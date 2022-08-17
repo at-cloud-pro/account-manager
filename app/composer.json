@@ -1,6 +1,6 @@
 {
-    "version": "1.0.4",
-    "description": "",
+    "version": "1.0.0",
+    "description": "Single sign-on server and account manager for internal projects.",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
