@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional;
+namespace App\Tests\functional\Api;
 
 use App\Tests\functional\helper\HttpClientAwareTestCase;
 
 /**
- * @covers \App\Controller\GetCurrentUserAction
+ * @covers \App\Controller\Api\GetCurrentUserAction
  *
  * @internal
  */
