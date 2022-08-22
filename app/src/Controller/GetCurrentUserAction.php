@@ -15,7 +15,7 @@ final class GetCurrentUserAction extends AbstractController
     {
         $payload = [
             'id' => '00000000-0000-0000-0000-000000000000',
-            'name' => 'John Doe'
+            'name' => 'John Doe',
         ];
 
         return $this->json($payload);
