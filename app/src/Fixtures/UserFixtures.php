@@ -27,6 +27,7 @@ class UserFixtures extends Fixture
             'awesomejoe'
         );
 
+        $manager->persist($testUser);
         $manager->flush();
     }
 }

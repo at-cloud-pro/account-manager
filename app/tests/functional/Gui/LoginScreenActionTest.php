@@ -16,7 +16,7 @@ final class LoginScreenActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->request('GET', '/auth');
+        $client->request('GET', '/authorize');
         $this->assertResponseIsSuccessful();
     }
 }
