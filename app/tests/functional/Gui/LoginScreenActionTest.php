@@ -14,9 +14,9 @@ final class LoginScreenActionTest extends WebTestCase
 {
     public function testPageLoadsCorrectly(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
 
-        $client->request('GET', '/secured');
+        $client->request('GET', '/auth');
         $this->assertResponseIsSuccessful();
     }
 }

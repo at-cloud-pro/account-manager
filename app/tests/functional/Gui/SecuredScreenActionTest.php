@@ -14,9 +14,9 @@ final class SecuredScreenActionTest extends WebTestCase
 {
     public function testPageLoadsCorrectly(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
 
         $client->request('GET', '/secured');
-        $this->assertResponseIsSuccessful();
+        $this->assertResponseStatusCodeSame(401);
     }
 }
