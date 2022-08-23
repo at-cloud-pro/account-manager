@@ -404,9 +404,6 @@
     "symfony/options-resolver": {
         "version": "v6.0.3"
     },
-    "symfony/password-hasher": {
-        "version": "v6.0.3"
-    },
     "symfony/phpunit-bridge": {
         "version": "6.0",
         "recipe": {
@@ -446,12 +443,6 @@
     "symfony/process": {
         "version": "v6.0.5"
     },
-    "symfony/property-access": {
-        "version": "v6.0.5"
-    },
-    "symfony/property-info": {
-        "version": "v6.0.3"
-    },
     "symfony/proxy-manager-bridge": {
         "version": "v6.0.6"
     },
@@ -482,15 +473,6 @@
         "files": [
             "config/packages/security.yaml"
         ]
-    },
-    "symfony/security-core": {
-        "version": "v6.0.5"
-    },
-    "symfony/security-csrf": {
-        "version": "v6.0.3"
-    },
-    "symfony/security-http": {
-        "version": "v6.0.5"
     },
     "symfony/service-contracts": {
         "version": "v3.0.0"
