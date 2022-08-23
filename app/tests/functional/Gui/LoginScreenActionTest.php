@@ -12,11 +12,19 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
  */
 final class LoginScreenActionTest extends WebTestCase
 {
-    public function testPageLoadsCorrectly(): void
+    public function testLaunchWithoutCallbackUrlParamWillRedirectToErrorPage(): void
     {
         $client = self::createClient();
 
         $client->request('GET', '/authorize');
+        $this->assertResponseRedirects('/error/no-callback-params');
+    }
+
+    public function testLaunchWithCorrectHostParam(): void
+    {
+        $client = self::createClient();
+
+        $client->request('GET', '/authorize', ['callback_host' => 'http://localhost:8080']);
         $this->assertResponseIsSuccessful();
     }
 }
