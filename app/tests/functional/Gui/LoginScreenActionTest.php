@@ -6,6 +6,10 @@ namespace App\Tests\functional\Gui;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
+/**
+ * @internal
+ * @covers \App\Controller\Gui\LoginScreenAction
+ */
 final class LoginScreenActionTest extends WebTestCase
 {
     public function testPageLoadsCorrectly(): void

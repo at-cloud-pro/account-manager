@@ -6,6 +6,10 @@ namespace App\Tests\functional\Gui;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
+/**
+ * @internal
+ * @covers \App\Controller\Gui\SecuredScreenAction
+ */
 final class SecuredScreenActionTest extends WebTestCase
 {
     public function testPageLoadsCorrectly(): void
