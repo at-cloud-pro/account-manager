@@ -13,6 +13,6 @@ final class LoginScreenAction extends AbstractController
     #[Route('/auth', name: 'app_login', methods: ['GET', 'POST'])]
     public function __invoke(): Response
     {
-        return $this->render('/login/form.html.twig');
+        return $this->render('/login/sign_in_form.html.twig');
     }
 }
