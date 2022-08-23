@@ -1,0 +1,10 @@
+login:
+  page_title: 'Zaloguj się do usługi AT Cloud'
+  header: 'Logowanie'
+  email: 'Adres e-mail'
+  password: 'Hasło'
+  remember_me: 'Zapamiętaj użytkownika'
+  button_text: 'Zaloguj się'
+  errors:
+    invalid_credentials: 'Nie znaleziono użytkownika z podanym adresem e-mail i hasłem.'
+    account_locked: 'Twoje konto zostało zablokowane. Skontaktuj się z administratorem aby dowiedzieć się dlaczego.'

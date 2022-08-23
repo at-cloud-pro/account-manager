@@ -93,7 +93,7 @@ Use the command below to run unit tests. Initially this project contains
 (NullTest pattern).
 
 ```
-docker compose exec app composer run-unit-tests
+docker compose run -e APP_ENV=test --rm app composer run-unit-tests
 ```
 
 #### Functional
@@ -101,7 +101,7 @@ docker compose exec app composer run-unit-tests
 Use the command below to run functional tests:
 
 ```
-docker compose exec app composer run-functional-tests
+docker compose run -e APP_ENV=test -it --rm app composer run-functional-tests
 ```
 
 Functional test is testing here the hello-world endpoint.
