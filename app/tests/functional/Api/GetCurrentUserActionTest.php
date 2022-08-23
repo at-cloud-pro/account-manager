@@ -23,6 +23,8 @@ final class GetCurrentUserActionTest extends WebTestCase
         self::assertSame(200, $response->getStatusCode());
 
         $json = $response->getContent();
+        self::assertIsString($json);
+
         $content = json_decode($json, true);
 
         self::assertArrayHasKey('id', $content);
