@@ -1,5 +1,5 @@
 login:
-  app_name: 'Geneva SSO'
+  page_title: 'Zaloguj się do usługi AT Cloud'
   header: 'Logowanie'
   email: 'Adres e-mail'
   password: 'Hasło'
