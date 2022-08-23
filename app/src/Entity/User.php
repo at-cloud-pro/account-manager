@@ -19,26 +19,26 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private Uuid $id;
 
     #[ORM\Column(length: 180, unique: true)]
-    private ?string $email = null;
+    private string $email;
 
     #[ORM\Column(length: 255)]
-    private ?string $name = null;
+    private string $name;
 
     /** @var string[] */
     #[ORM\Column(type: 'json')]
     private array $roles = [];
-    
-    #[ORM\Column]
-    private ?string $password = null;
 
     #[ORM\Column]
-    private ?DateTimeImmutable $createdAt = null;
+    private string $password;
+
+    #[ORM\Column]
+    private DateTimeImmutable $createdAt;
 
     public function getId(): Uuid
     {
         return $this->id;
     }
-    
+
     public function setId(Uuid $id): void
     {
         $this->id = $id;
@@ -74,7 +74,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->roles = $roles;
     }
-    
+
     public function getPassword(): string
     {
         return $this->password;
@@ -89,7 +89,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
     }
 
-    public function getCreatedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
