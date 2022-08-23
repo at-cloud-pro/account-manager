@@ -5,7 +5,7 @@ services:
       # Otherwise test services are not available
       APP_ENV: "test"
       # We're turning off the debug to make builds much faster
-      APP_DEBUG: "false"
+#      APP_DEBUG: "false"
     ports:
       - "8080"
   mariadb:
