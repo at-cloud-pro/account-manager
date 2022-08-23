@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Api;
 
-use App\Tests\functional\helper\HttpClientAwareTestCase;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
