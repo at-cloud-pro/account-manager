@@ -6,7 +6,7 @@ namespace App\Service;
 
 use App\Entity\Service;
 
-class ServiceFactory
+final class ServiceFactory
 {
     /** @return Service[] */
     public static function getHardcoded(): array
