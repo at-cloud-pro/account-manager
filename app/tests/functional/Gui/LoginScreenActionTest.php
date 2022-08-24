@@ -27,9 +27,6 @@ final class LoginScreenActionTest extends WebTestCase
 
         $crawler = $client->request('GET', '/authorize', ['callback_host' => 'http://localhost:8080']);
 
-        $expectedUrl = 'http://localhost/authorize?callback_host=http%3A%2F%2Flocalhost%3A8080';
-        self::assertSame($expectedUrl, $client->getRequest()->getUri());
-
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
 
