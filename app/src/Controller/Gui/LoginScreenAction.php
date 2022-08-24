@@ -27,7 +27,7 @@ final class LoginScreenAction extends AbstractController
         try {
             $this->callbackSessionStore->initWithRequestData($request);
         } catch (ServiceRecognizedException) {
-            return $this->redirectToRoute('app_error', ['error' => 'host-not-recognized']);
+            return $this->redirectToRoute('app_error', ['error' => 'service-not-recognized']);
         }
 
         $callbackHost = $this->callbackSessionStore->getServiceCanonicalName();

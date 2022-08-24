@@ -7,7 +7,6 @@ namespace App\Tests\unit\Service;
 use App\Repository\ServiceRepositoryInterface;
 use App\Service\CallbackSessionStore;
 use Monolog\Test\TestCase;
-use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;

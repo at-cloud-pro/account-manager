@@ -15,8 +15,12 @@ final class LoginErrorAction extends AbstractController
     {
         $responseMatrix = [
             'no-callback-params' => 'Brak parametrów zwrotnych URL.',
-            'host-not-recognized' => 'Host zwrotny nie został rozpoznany.',
+            'service-not-recognized' => 'Host zwrotny nie został rozpoznany.',
         ];
+
+        if (!in_array($error, array_keys($responseMatrix))) {
+            throw $this->createNotFoundException();
+        }
 
         return $this->render('/errors/generic_error.html.twig', [
             'message' => $responseMatrix[$error],
