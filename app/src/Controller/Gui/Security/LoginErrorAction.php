@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\Gui;
+namespace App\Controller\Gui\Security;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;

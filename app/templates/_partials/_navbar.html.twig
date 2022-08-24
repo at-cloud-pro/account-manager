@@ -1,0 +1,39 @@
+<div class="text-center mt-3 mb-3">
+     <div class="shadow bg-secondary" style="border-radius: 100%; width: 150px; height: 150px; margin: 30px auto; display: flex; justify-content: center; align-items: center">
+         <span style="color: #F8F9FA; font-weight: bold; font-size: 3em;">JD</span>
+     </div>
+     <h2 class="h3 mb-4" style="font-weight: bold;">{{ app.user.name }}</h2>
+</div>
+<hr />
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link active" aria-hidden="true" href="#">
+            <span class="bi bi-person-circle pe-1"></span>
+            Manage your account
+        </a>
+    </li>
+</ul>
+<hr />
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link active" aria-hidden="true" href="#">
+            <span class="bi bi-people-fill pe-1"></span>
+            Manage all accounts
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="#">
+            <span class="bi bi-code-square pe-1"></span>
+            Manage services
+        </a>
+    </li>
+</ul>
+<hr />
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link text-danger" href="{{ url('app_logout') }}">
+            <span class="bi bi-box-arrow-right pe-1"></span>
+            Log out
+        </a>
+    </li>
+</ul>

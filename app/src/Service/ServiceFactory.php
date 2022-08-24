@@ -11,14 +11,22 @@ final class ServiceFactory
     /** @return Service[] */
     public static function getHardcoded(): array
     {
-        $localhost = new Service(
+        $mockService = new Service(
             'Mock Service',
-            'localhost',
+            'mock_service',
             'http://localhost',
             '/after_login',
             'dev',
         );
+        
+        $sso = new Service(
+            'Single Sign-On Admin',
+            'sso',
+            'http://localhost:48080',
+            '/dashboard',
+            'dev'
+        );
 
-        return [$localhost];
+        return [$mockService, $sso];
     }
 }

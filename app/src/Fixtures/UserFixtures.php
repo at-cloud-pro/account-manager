@@ -27,7 +27,17 @@ class UserFixtures extends Fixture
             'awesomejoe'
         );
 
+        $admin = $this->userFactory->createNew(
+            Uuid::v4(),
+            'Alice Admin',
+            'alice.admin@example.com',
+            'aliceadmin'
+        );
+        
+        $admin->setRoles(['ROLE_SSO_ADMIN']);
+
         $manager->persist($testUser);
+        $manager->persist($admin);
         $manager->flush();
     }
 }

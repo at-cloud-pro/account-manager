@@ -1,0 +1,23 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'login' %}
+
+{% block title %}{{ 'login.page_title'|trans }}{% endblock %}
+
+{% block form_body %}
+    {% include '_partials/_heading.html.twig' %}
+    <div class="card p-4 d-block w-25 mx-auto">
+        <p>
+            This is SSO server homepage. Nothing's there. If you were redirected here something wrong must happened
+            with your request.
+        </p>
+        <p>However, there's a chance that you are here on purpose, then check out these links:</p>
+        <ul>
+            <li>
+                <a href="{{ url('app_login', {'service': 'sso'}) }}">Log in to SSO admin panel.</a>
+            </li>
+            <li>
+                <a class="disabled" href="">Review our docs</a>
+            </li>
+        </ul>
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container" >
+        <div class="d-flex flex-row mt-3" style="min-height: calc(100vh - 24px)">
+            <div class="flex-fill me-5" style="min-width: 250px">
+                {% include '_partials/_navbar.html.twig' %}
+            </div>
+            <div class="p-3">
+                {% block dashboard_body %}{% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
