@@ -60,14 +60,14 @@ final class LoginScreenActionTest extends WebTestCase
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
 
-        $incorrectData = [
+        $incorrectFormData = [
             '_username' => 'john.doe@example.com',
             '_password' => 'definitely-not-right-password',
             '_remember_me' => true,
         ];
 
         // 2. We're filling form with incorrect data
-        $crawler = $client->submit($form, $incorrectData);
+        $crawler = $client->submit($form, $incorrectFormData);
 
         // 3. We expect being form to show up with error message
         self::assertResponseIsSuccessful();
@@ -79,7 +79,7 @@ final class LoginScreenActionTest extends WebTestCase
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
 
-        $data = [
+        $correctFormData = [
             '_username' => 'john.doe@example.com',
             '_password' => 'awesomejoe',
             '_remember_me' => true,
@@ -87,7 +87,7 @@ final class LoginScreenActionTest extends WebTestCase
         $client->followRedirects(false);
 
         // 4. We're filling form once again but with correct data
-        $client->submit($form, $data);
+        $client->submit($form, $correctFormData);
 
         // 5. We expect to be redirected correctly
         self::assertResponseRedirects('http://localhost/after_login?token=john.doe%40example.com', 302);
