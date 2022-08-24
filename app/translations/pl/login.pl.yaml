@@ -1,5 +1,6 @@
 login:
-  page_title: 'Zaloguj się do usługi AT Cloud'
+  page_title: 'AT Cloud | Zaloguj się'
+  error_page_title: 'AT Cloud | Wystąpił błąd uniemożliwiający kontynuację'
   header: 'Logowanie'
   email: 'Adres e-mail'
   password: 'Hasło'
@@ -11,4 +12,3 @@ login:
   fatals:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
     service-not-recognized: 'Host zwrotny nie został rozpoznany.'
-    
