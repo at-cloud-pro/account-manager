@@ -6,7 +6,6 @@ namespace App\Twig;
 
 use App\Repository\ServiceRepository;
 use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 final class ServiceDetailsFilter extends AbstractExtension
@@ -18,11 +17,11 @@ final class ServiceDetailsFilter extends AbstractExtension
         $this->serviceRepository = $serviceRepository;
     }
 
-    /** @return TwigFunction */
+    /** @return TwigFunction[] */
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('callerService', fn(string $canonicalName) => $this->serviceRepository->findOneByCanonicalName($canonicalName)),
+            new TwigFunction('callerService', fn (string $canonicalName) => $this->serviceRepository->findOneByCanonicalName($canonicalName)),
         ];
     }
 }
