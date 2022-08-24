@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Service;
+use App\Service\ServiceFactory;
 
 final class ServiceRepository implements ServiceRepositoryInterface
 {
@@ -13,34 +14,27 @@ final class ServiceRepository implements ServiceRepositoryInterface
 
     public function __construct()
     {
-        $mockService = new Service(
-            'Mock Service',
-            'http://localhost',
-            '/after_login',
-            'dev',
-        );
-
-        $this->services[] = $mockService;
+        $this->services = ServiceFactory::getHardcoded();
     }
 
-    public function findOneByHost(string $host): Service|null
+    public function findOneByCanonicalName(string $canonicalName): Service|null
     {
-        $filtered = array_filter($this->services, fn (Service $service) => $service->getHost() === $host);
-        $matchingHost = array_values($filtered);
+        $filtered = array_filter($this->services, fn (Service $service) => $service->getCanonicalName() === $canonicalName);
+        $matchingName = array_values($filtered);
 
-        if (0 === count($matchingHost)) {
+        if (0 === count($matchingName)) {
             return null;
         }
 
-        if (1 === count($matchingHost)) {
-            return $matchingHost[0];
+        if (1 === count($matchingName)) {
+            return $matchingName[0];
         }
 
-        throw new \RuntimeException('More than one service for given host found.');
+        throw new \RuntimeException('More than one service for given canonical name found.');
     }
 
-    public function checkCallbackHostIsRegistered(string $host): bool
+    public function checkServiceExistsByCanonicalName(string $canonicalName): bool
     {
-        return $this->findOneByHost($host) instanceof Service;
+        return $this->findOneByCanonicalName($canonicalName) instanceof Service;
     }
 }

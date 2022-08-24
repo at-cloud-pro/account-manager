@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui;
 
-use App\Exception\CallbackHostNotRecognizedException;
+use App\Exception\ServiceRecognizedException;
 use App\Service\CallbackSessionStoreInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,11 +26,11 @@ final class LoginScreenAction extends AbstractController
     {
         try {
             $this->callbackSessionStore->initWithRequestData($request);
-        } catch (CallbackHostNotRecognizedException) {
+        } catch (ServiceRecognizedException) {
             return $this->redirectToRoute('app_error', ['error' => 'host-not-recognized']);
         }
 
-        $callbackHost = $this->callbackSessionStore->getCallbackHost();
+        $callbackHost = $this->callbackSessionStore->getServiceCanonicalName();
 
         if (!is_string($callbackHost)) {
             return $this->redirectToRoute('app_error', ['error' => 'no-callback-params']);

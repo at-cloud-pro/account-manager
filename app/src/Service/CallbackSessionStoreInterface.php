@@ -10,7 +10,7 @@ interface CallbackSessionStoreInterface
 {
     public function initWithRequestData(Request $request): void;
 
-    public function getCallbackHost(): string|null;
+    public function getServiceCanonicalName(): string|null;
 
     public function clear(): void;
 }

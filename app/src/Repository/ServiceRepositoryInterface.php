@@ -8,7 +8,7 @@ use App\Entity\Service;
 
 interface ServiceRepositoryInterface
 {
-    public function findOneByHost(string $host): Service|null;
+    public function findOneByCanonicalName(string $canonicalName): Service|null;
 
-    public function checkCallbackHostIsRegistered(string $host): bool;
+    public function checkServiceExistsByCanonicalName(string $canonicalName): bool;
 }
