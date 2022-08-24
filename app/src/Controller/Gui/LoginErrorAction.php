@@ -10,20 +10,17 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class LoginErrorAction extends AbstractController
 {
-    #[Route('/error/{error}', name: 'app_error', methods: ['GET', 'POST'])]
-    public function __invoke(string $error): Response
+    #[Route('/error/{errorKey}', name: 'app_error', methods: ['GET', 'POST'])]
+    public function __invoke(string $errorKey): Response
     {
-        $responseMatrix = [
-            'no-callback-params' => 'Brak parametrów zwrotnych URL.',
-            'service-not-recognized' => 'Host zwrotny nie został rozpoznany.',
-        ];
+        $allowedErrorKeys = ['no-callback-params','service-not-recognized'];
 
-        if (!in_array($error, array_keys($responseMatrix))) {
+        if (!in_array($errorKey, $allowedErrorKeys)) {
             throw $this->createNotFoundException();
         }
 
         return $this->render('/errors/generic_error.html.twig', [
-            'message' => $responseMatrix[$error],
+            'errorKey' => $errorKey,
         ]);
     }
 }

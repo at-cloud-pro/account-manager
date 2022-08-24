@@ -8,3 +8,7 @@ login:
   errors:
     invalid_credentials: 'Nie znaleziono użytkownika z podanym adresem e-mail i hasłem.'
     account_locked: 'Twoje konto zostało zablokowane. Skontaktuj się z administratorem aby dowiedzieć się dlaczego.'
+  fatals:
+    no_callback_params: 'Brak parametrów zwrotnych URL.'
+    service-not-recognized: 'Host zwrotny nie został rozpoznany.'
+    
