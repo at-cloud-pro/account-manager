@@ -58,6 +58,10 @@ jobs:
         run: docker-compose exec -T app composer run-phpstan-analysis
       - name: Run unit tests
         run: docker-compose exec -T app composer run-unit-tests
+      - name: Prepare database structure for functional tests
+        run: docker-compose exec -T app bin/console --env=test doctrine:schema:update
+      - name: Prepare database fixtures for functional tests
+        run: docker-compose exec -T app bin/console --env=test doctrine:fixtures:load
       - name: Run functional tests
         run: docker-compose exec --env APP_ENV=test -T app composer run-functional-tests
       - name: Destroy Docker containers
