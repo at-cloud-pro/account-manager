@@ -43,12 +43,12 @@ final class RedirectToOriginListener
 
         $uri = $service->getHost().$service->getUrl();
 
-        //todo: token generation
+        // todo: token generation
         $token = $event->getUser()->getUserIdentifier();
-        
+
         $encodedToken = urlencode($token);
 
-        $url = "$uri?token=$encodedToken";
+        $url = "{$uri}?token={$encodedToken}";
 
         $response = new RedirectResponse($url, Response::HTTP_FOUND);
 

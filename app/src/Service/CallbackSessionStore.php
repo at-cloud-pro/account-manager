@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Exception\ServiceRecognizedException;
-use App\Repository\ServiceRepository;
+use App\Repository\ServiceRepositoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
@@ -15,9 +15,9 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
     public const SERVICE_CANONICAL_NAME_SESSION_KEY = 'service_canonical_name_session_key';
 
     private SessionInterface $session;
-    private ServiceRepository $serviceRepository;
+    private ServiceRepositoryInterface $serviceRepository;
 
-    public function __construct(RequestStack $requestStack, ServiceRepository $serviceRepository)
+    public function __construct(RequestStack $requestStack, ServiceRepositoryInterface $serviceRepository)
     {
         $this->session = $requestStack->getSession();
         $this->serviceRepository = $serviceRepository;
