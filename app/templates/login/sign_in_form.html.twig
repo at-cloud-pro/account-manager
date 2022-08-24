@@ -4,9 +4,7 @@
 {% block title %}{{ 'login.page_title'|trans }}{% endblock %}
 
 {% block form_body %}
-    <div class="card px-4 py-3 d-block mb-3 w-25 mx-auto" style="margin-top: 200px">
-        <span class="text-uppercase fw-bold d-block" style="text-align: center;">AT Cloud</span>
-    </div>
+    {% include '_partials/_heading.html.twig' %}
 
     <form class="card p-4 d-block w-25 mx-auto" action="{{ path('app_login') }}" method="POST">
         <h1 class="mb-4 display-6 text-sm-start">{{ 'login.header'|trans }}</h1>
@@ -32,9 +30,10 @@
             </label>
         </div>
 
-        <input type="hidden" name="_target_path" value=""/>
+{#        <input type="hidden" name="_target_path" value=""/>#}
 
-        <button type="submit" class="btn btn-primary w-100">
+
+        <button name="_submit" type="submit" class="btn btn-primary w-100">
             {{ 'login.button_text'|trans }}
         </button>
     </form>
@@ -55,4 +54,5 @@
         </span>
         </div>
     {% endif %}
+    {% include '_partials/_service_info.html.twig' %}
 {% endblock %}

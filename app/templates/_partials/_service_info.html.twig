@@ -1,0 +1,9 @@
+{% trans_default_domain 'login' %}
+{% set service = callerService('localhost') %}
+<p style="position: absolute; left:20px; bottom: 0; font-size: 0.8em" class="text-muted">
+    {{
+    'login.login_to_other_service'
+    |trans({'%service_name%': service.name})
+    |replace({'[':'<span style="font-weight: bold">', ']': '</span>'})
+    |raw }}
+</p>

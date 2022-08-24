@@ -1,10 +1,15 @@
 login:
-  page_title: 'Zaloguj się do usługi AT Cloud'
+  page_title: 'AT Cloud | Zaloguj się'
+  error_page_title: 'AT Cloud | Wystąpił błąd uniemożliwiający kontynuację'
   header: 'Logowanie'
   email: 'Adres e-mail'
   password: 'Hasło'
   remember_me: 'Zapamiętaj użytkownika'
   button_text: 'Zaloguj się'
+  login_to_other_service: 'Po zalogowaniu zostaniesz przekierowany do zewnętrznej usługi [%service_name%].'
   errors:
     invalid_credentials: 'Nie znaleziono użytkownika z podanym adresem e-mail i hasłem.'
     account_locked: 'Twoje konto zostało zablokowane. Skontaktuj się z administratorem aby dowiedzieć się dlaczego.'
+  fatals:
+    no_callback_params: 'Brak parametrów zwrotnych URL.'
+    service-not-recognized: 'Host zwrotny nie został rozpoznany.'
