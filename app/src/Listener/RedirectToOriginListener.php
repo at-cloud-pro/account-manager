@@ -42,8 +42,11 @@ final class RedirectToOriginListener
         }
         
         $uri = $service->getHost().$service->getUrl();
+        
+        //todo: token generation
+        $token = $event->getUser()->getUserIdentifier();
 
-        $url = "$uri?user_email={$event->getUser()->getUserIdentifier()}";
+        $url = "$uri?token=$token";
 
         $response = new RedirectResponse($url, Response::HTTP_MOVED_PERMANENTLY);
 
