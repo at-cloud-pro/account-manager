@@ -23,9 +23,9 @@ final class LoginScreenActionTest extends WebTestCase
     public function testLoggingWithCorrectData(): void
     {
         $client = self::createClient();
-        $client->followRedirects();
 
-        $crawler = $client->request('GET', '/authorize', ['callback_host' => 'http://localhost:8080']);
+        // 1. We expect to see form screen
+        $crawler = $client->request('GET', '/authorize', ['service' => 'localhost']);
 
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
@@ -38,14 +38,62 @@ final class LoginScreenActionTest extends WebTestCase
             '_remember_me' => true,
         ];
 
+        // 2. We're filling form with correct data
         $client->submit($form, $data);
 
-        // at this moment this is expected behavior, we're redirected to main symfony page
-        self::assertSame('http://localhost/', $client->getRequest()->getUri());
-        self::assertResponseStatusCodeSame(404);
+        // 3. We expect to be redirected correctly
+        self::assertResponseRedirects('http://localhost/after_login?token=john.doe%40example.com', 302);
+
+        // 4. Once we're back in SSO, the service parameter is lost, and default behavior occurs
+        $client->request('GET', '/authorize');
+        self::assertResponseRedirects('/error/no-callback-params', 302);
     }
 
     public function testOnceMistakenICanJustFillFormOnceAgainAndCallbackParameterPersists(): void
     {
+        $client = self::createClient();
+        $client->followRedirects();
+
+        // 2. We expect to see form screen
+        $crawler = $client->request('GET', '/authorize', ['service' => 'localhost']);
+
+        $submitButtonNode = $crawler->selectButton('_submit');
+        $form = $submitButtonNode->form();
+
+        $incorrectData = [
+            '_username' => 'john.doe@example.com',
+            '_password' => 'definitely-not-right-password',
+            '_remember_me' => true,
+        ];
+
+        // 2. We're filling form with incorrect data
+        $crawler = $client->submit($form, $incorrectData);
+
+        // 3. We expect being form to show up with error message
+        self::assertResponseIsSuccessful();
+        self::assertSame('http://localhost/authorize', $client->getRequest()->getUri());
+
+        $filtered = $crawler->filter('.text-danger');
+        self::assertCount(1, $filtered);
+
+        $submitButtonNode = $crawler->selectButton('_submit');
+        $form = $submitButtonNode->form();
+
+        $data = [
+            '_username' => 'john.doe@example.com',
+            '_password' => 'awesomejoe',
+            '_remember_me' => true,
+        ];
+        $client->followRedirects(false);
+
+        // 4. We're filling form once again but with correct data
+        $client->submit($form, $data);
+
+        // 5. We expect to be redirected correctly
+        self::assertResponseRedirects('http://localhost/after_login?token=john.doe%40example.com', 302);
+
+        // 6. Once we're back in SSO, the service parameter is lost, and default behavior occurs
+        $client->request('GET', '/authorize');
+        self::assertResponseRedirects('/error/no-callback-params', 302);
     }
 }

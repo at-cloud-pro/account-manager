@@ -40,15 +40,17 @@ final class RedirectToOriginListener
         if (null === $service) {
             return;
         }
-        
+
         $uri = $service->getHost().$service->getUrl();
-        
+
         //todo: token generation
         $token = $event->getUser()->getUserIdentifier();
+        
+        $encodedToken = urlencode($token);
 
-        $url = "$uri?token=$token";
+        $url = "$uri?token=$encodedToken";
 
-        $response = new RedirectResponse($url, Response::HTTP_MOVED_PERMANENTLY);
+        $response = new RedirectResponse($url, Response::HTTP_FOUND);
 
         $event->setResponse($response);
     }
