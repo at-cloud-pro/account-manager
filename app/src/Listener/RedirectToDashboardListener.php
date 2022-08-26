@@ -33,7 +33,7 @@ final class RedirectToDashboardListener
         }
 
         $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
-        
+
         if ('sso' !== $canonicalName) {
             return;
         }

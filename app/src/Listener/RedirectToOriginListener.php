@@ -7,7 +7,7 @@ namespace App\Listener;
 use App\Entity\User;
 use App\Repository\ServiceRepositoryInterface;
 use App\Service\Definition\CallbackSessionStoreInterface;
-use App\Service\TokenGeneratorInterface;
+use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,12 +18,12 @@ final class RedirectToOriginListener
 {
     private CallbackSessionStoreInterface $callbackSessionStore;
     private ServiceRepositoryInterface $serviceRepository;
-    private TokenGeneratorInterface $tokenGenerator;
+    private JWTTokenManagerInterface $tokenGenerator;
 
     public function __construct(
         CallbackSessionStoreInterface $callbackSessionStore,
         ServiceRepositoryInterface $serviceRepository,
-        TokenGeneratorInterface $tokenGenerator
+        JWTTokenManagerInterface $tokenGenerator
     ) {
         $this->callbackSessionStore = $callbackSessionStore;
         $this->serviceRepository = $serviceRepository;
@@ -61,7 +61,7 @@ final class RedirectToOriginListener
             return;
         }
 
-        $token = $this->tokenGenerator->generateTokenForUser($user);
+        $token = $this->tokenGenerator->create($user);
 
         $url = "{$uri}?token={$token}";
 

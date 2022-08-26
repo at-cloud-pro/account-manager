@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controller\Api\Security;
 
-use App\Entity\User;
 use Nelmio\ApiDocBundle\Annotation\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
