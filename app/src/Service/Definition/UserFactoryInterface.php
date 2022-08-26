@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Service\Definition;
 
 use App\Entity\User;
 use Symfony\Component\Uid\Uuid;

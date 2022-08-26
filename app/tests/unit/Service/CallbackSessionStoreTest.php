@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\unit\Service;
 
 use App\Repository\ServiceRepositoryInterface;
-use App\Service\CallbackSessionStore;
+use App\Service\Impl\CallbackSessionStore;
 use Monolog\Test\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

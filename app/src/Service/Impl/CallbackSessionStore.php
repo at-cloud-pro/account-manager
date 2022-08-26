@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Service\Impl;
 
 use App\Exception\ServiceRecognizedException;
 use App\Repository\ServiceRepositoryInterface;
+use App\Service\Definition\CallbackSessionStoreInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;

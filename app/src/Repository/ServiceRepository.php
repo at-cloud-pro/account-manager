@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Service;
-use App\Service\ServiceFactory;
+use App\Service\Impl\ServiceFactory;
 
 final class ServiceRepository implements ServiceRepositoryInterface
 {

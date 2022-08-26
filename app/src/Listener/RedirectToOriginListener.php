@@ -6,7 +6,7 @@ namespace App\Listener;
 
 use App\Entity\User;
 use App\Repository\ServiceRepositoryInterface;
-use App\Service\CallbackSessionStoreInterface;
+use App\Service\Definition\CallbackSessionStoreInterface;
 use App\Service\TokenGeneratorInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;

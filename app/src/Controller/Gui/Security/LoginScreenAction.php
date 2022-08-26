@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Gui\Security;
 
 use App\Exception\ServiceRecognizedException;
-use App\Service\CallbackSessionStoreInterface;
+use App\Service\Definition\CallbackSessionStoreInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

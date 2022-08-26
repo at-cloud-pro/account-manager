@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Service\Impl;
 
+use App\Service\Definition\DateTimeFactoryInterface;
 use DateTimeImmutable;
 
 final class DateTimeFactory implements DateTimeFactoryInterface
