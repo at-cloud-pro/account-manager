@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Listener;
 
+use App\Entity\User;
 use App\Repository\ServiceRepositoryInterface;
 use App\Service\CallbackSessionStoreInterface;
+use App\Service\TokenGeneratorInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,11 +18,17 @@ final class RedirectToOriginListener
 {
     private CallbackSessionStoreInterface $callbackSessionStore;
     private ServiceRepositoryInterface $serviceRepository;
+    private TokenGeneratorInterface $tokenGenerator;
 
-    public function __construct(CallbackSessionStoreInterface $callbackSessionStore, ServiceRepositoryInterface $serviceRepository)
+    public function __construct(
+        CallbackSessionStoreInterface $callbackSessionStore,
+        ServiceRepositoryInterface $serviceRepository,
+        TokenGeneratorInterface $tokenGenerator
+    )
     {
         $this->callbackSessionStore = $callbackSessionStore;
         $this->serviceRepository = $serviceRepository;
+        $this->tokenGenerator = $tokenGenerator;
     }
 
     public function onLoginSuccess(LoginSuccessEvent $event): void
@@ -43,12 +51,15 @@ final class RedirectToOriginListener
 
         $uri = $service->getHost().$service->getUrl();
 
-        // todo: token generation
-        $token = $event->getUser()->getUserIdentifier();
-
-        $encodedToken = urlencode($token);
-
-        $url = "{$uri}?token={$encodedToken}";
+        $user = $event->getUser();
+        
+        if(!$user instanceof User){
+            return;
+        }
+        
+        $token = $this->tokenGenerator->generateTokenForUser($user);
+            
+        $url = "{$uri}?token={$token}";
 
         $response = new RedirectResponse($url, Response::HTTP_FOUND);
 

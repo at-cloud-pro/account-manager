@@ -49,4 +49,4 @@ app/var
 #############################
 /app/log/*
 !app/var/log/.gitkeep
-
+app/config/jwt/*.pem
