@@ -24,8 +24,7 @@ final class RedirectToOriginListener
         CallbackSessionStoreInterface $callbackSessionStore,
         ServiceRepositoryInterface $serviceRepository,
         TokenGeneratorInterface $tokenGenerator
-    )
-    {
+    ) {
         $this->callbackSessionStore = $callbackSessionStore;
         $this->serviceRepository = $serviceRepository;
         $this->tokenGenerator = $tokenGenerator;
@@ -36,7 +35,7 @@ final class RedirectToOriginListener
         $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
 
         // this will never happen, we're checking if name is recognized before
-        if (null === $canonicalName) {
+        if (null === $canonicalName || 'sso' === $canonicalName) {
             return;
         }
 
@@ -52,13 +51,13 @@ final class RedirectToOriginListener
         $uri = $service->getHost().$service->getUrl();
 
         $user = $event->getUser();
-        
-        if(!$user instanceof User){
+
+        if (!$user instanceof User) {
             return;
         }
-        
+
         $token = $this->tokenGenerator->generateTokenForUser($user);
-            
+
         $url = "{$uri}?token={$token}";
 
         $response = new RedirectResponse($url, Response::HTTP_FOUND);

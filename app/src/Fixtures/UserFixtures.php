@@ -33,7 +33,7 @@ class UserFixtures extends Fixture
             'alice.admin@example.com',
             'aliceadmin'
         );
-        
+
         $admin->setRoles(['ROLE_SSO_ADMIN']);
 
         $manager->persist($testUser);

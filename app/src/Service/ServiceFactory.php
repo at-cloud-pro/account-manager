@@ -18,7 +18,7 @@ final class ServiceFactory
             '/after_login',
             'dev',
         );
-        
+
         $sso = new Service(
             'Single Sign-On Admin',
             'sso',
