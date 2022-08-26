@@ -1,0 +1,5 @@
+errors:
+  page_title: 'AT Cloud | Wystąpił błąd uniemożliwiający kontynuację'
+  message:
+    no_callback_params: 'Brak parametrów zwrotnych URL.'
+    service_not_recognized: 'Host zwrotny nie został rozpoznany.'

@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Controller\Api\Security\Response;
 
 use App\Entity\User;
+use Nelmio\ApiDocBundle\Annotation\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Uid\Uuid;
 
 final class CurrentUserData
 {
-    #[OA\Property(description: 'The unique identifier of the user', type: 'string', format: 'uuid')]
+    #[OA\Property(ref: '#/components/schemas/uuid', description: 'The unique identifier of the user')]
     public readonly Uuid $id;
 
     #[OA\Property(description: 'User\'s name and surname', type: 'string')]

@@ -19,7 +19,7 @@ final class CheckJwtTokenAction extends AbstractController
      */
     #[Route('/api/security/check-token', name: 'api_security_check-token', methods: ['GET'])]
     #[OA\Response(
-        response: 200,
+        response: 204,
         description: 'Token works properly.',
         content: null
     )]

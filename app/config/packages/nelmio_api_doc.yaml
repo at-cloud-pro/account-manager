@@ -10,6 +10,13 @@ nelmio_api_doc:
                     type: http
                     scheme: bearer
                     bearerFormat: JWT
+            schemas:
+                uuid:
+                    type: string
+                    pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+                    minLength: 36
+                    maxLength: 36
+                    example: '1321e152-e07c-49cb-a67f-7f4c509e2192'
         security:
             - Bearer: [ ]
     areas:
