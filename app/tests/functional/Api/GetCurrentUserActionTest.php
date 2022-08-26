@@ -7,7 +7,7 @@ namespace App\Tests\functional\Api;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
- * @covers \App\Controller\Api\GetCurrentUserAction
+ * @covers \App\Controller\Api\Security\GetCurrentUserAction
  *
  * @internal
  */

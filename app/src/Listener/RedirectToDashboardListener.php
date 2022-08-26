@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Listener;
 
 use App\Service\CallbackSessionStoreInterface;
-use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,10 +28,10 @@ final class RedirectToDashboardListener
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
         // prevent API login redirects
-        if($event->getFirewallName() !== 'gui'){
+        if ('gui' !== $event->getFirewallName()) {
             return;
         }
-        
+
         $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
 
         if ('sso' === $canonicalName) {
