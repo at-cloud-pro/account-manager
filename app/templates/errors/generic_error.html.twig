@@ -1,15 +1,15 @@
 {% extends 'form.html.twig' %}
-{% trans_default_domain 'login' %}
+{% trans_default_domain 'error' %}
 
-{% block title %}{{ 'login.error_page_title'|trans }}{% endblock %}
+{% block title %}{{ 'error.error_page_title'|trans }}{% endblock %}
 
 {% block form_body %}
     {% include '_partials/_heading.html.twig' %}
 
     <div class="card p-4 d-block w-25 mx-auto">
-        <h1 class="mb-4 display-6 text-sm-start">{{ 'login.header'|trans }}</h1>
+        <h1 class="mb-4 display-6 text-sm-start">{{ 'error.header'|trans }}</h1>
         <span class="form-label text-secondary text-sm-start">
-            {{ ('login.fatals.'~errorKey|replace({'-': '_'}))|trans }}
+            {{ ('error.message.'~errorKey|replace({'-': '_'}))|trans }}
         </span>
     </div>
 {% endblock %}
