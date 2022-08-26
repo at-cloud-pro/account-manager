@@ -12,7 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
  */
 final class LoginScreenActionTest extends WebTestCase
 {
-    public function testLaunchWithoutCallbackUrlParamWillRedirectToErrorPage(): void
+    public function testEntryWithoutCallbackUrl(): void
     {
         $client = self::createClient();
 
@@ -20,7 +20,7 @@ final class LoginScreenActionTest extends WebTestCase
         self::assertResponseRedirects('/error/no-callback-params', 302);
     }
 
-    public function testLoggingWithCorrectData(): void
+    public function testAttemptToLogInWithCorrectData(): void
     {
         $client = self::createClient();
 
@@ -60,7 +60,7 @@ final class LoginScreenActionTest extends WebTestCase
         self::assertResponseRedirects('/error/no-callback-params', 302);
     }
 
-    public function testOnceMistakenICanJustFillFormOnceAgainAndCallbackParameterPersists(): void
+    public function testOnceMistakenICanFillFormOnceAgain(): void
     {
         $client = self::createClient();
         $client->followRedirects();
@@ -117,5 +117,30 @@ final class LoginScreenActionTest extends WebTestCase
         // 6. Once we're back in SSO, the service parameter is lost, and default behavior occurs
         $client->request('GET', '/authorize');
         self::assertResponseRedirects('/error/no-callback-params', 302);
+    }
+
+    public function testLoggingInToSsoRedirectsToSsoDashboard(): void
+    {
+        $client = self::createClient();
+
+        // 1. We expect to see form screen
+        $crawler = $client->request('GET', '/authorize', ['service' => 'sso']);
+
+        $submitButtonNode = $crawler->selectButton('_submit');
+        $form = $submitButtonNode->form();
+
+        self::assertSame('POST', $form->getMethod());
+
+        $data = [
+            '_username' => 'john.doe@example.com',
+            '_password' => 'awesomejoe',
+            '_remember_me' => true,
+        ];
+
+        // 2. We're filling form with correct data
+        $client->submit($form, $data);
+
+        // 3. We expect to be redirected correctly
+        self::assertResponseRedirects('/admin/accounts', 302);
     }
 }

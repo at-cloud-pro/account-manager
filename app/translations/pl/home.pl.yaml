@@ -1,6 +1,6 @@
 home:
   page_title: 'AT Cloud | Strona główna SSO'
-  home_text: 'Strona główna SSO. Jeżeli tutaj trafiłeś - najprawdopodobniej stało się to z powodu błedu.'
+  home_text: 'Strona główna SSO. Jeżeli tutaj trafiłeś - najprawdopodobniej stało się to z powodu błędu.'
   follow_text: 'Jednak jeżeli jesteś tutaj celowo, to najprawdopodobniej przydadzą Ci się te linki:'
   links:
     go_to_docs: 'Zobacz naszą dokumentację API'
