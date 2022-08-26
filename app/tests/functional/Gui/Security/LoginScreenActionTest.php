@@ -25,7 +25,7 @@ final class LoginScreenActionTest extends WebTestCase
         $client = self::createClient();
 
         // 1. We expect to see form screen
-        $crawler = $client->request('GET', '/authorize', ['service' => 'localhost']);
+        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service']);
 
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
@@ -42,7 +42,18 @@ final class LoginScreenActionTest extends WebTestCase
         $client->submit($form, $data);
 
         // 3. We expect to be redirected correctly
-        self::assertResponseRedirects('http://localhost/after_login?token=john.doe%40example.com', 302);
+        // since we cannot predict JWT we're checking separately the URL and the token itself
+        $response = $client->getResponse();
+        $location = $response->headers->get('Location');
+
+        self::assertIsString($location);
+        [$url, $jwt] = explode('?token=', $location);
+
+        self::assertSame('http://localhost/after_login', $url);
+
+        $jwtRegex = '(^[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*$)';
+        self::assertMatchesRegularExpression($jwtRegex, $jwt);
+        self::assertResponseStatusCodeSame(302);
 
         // 4. Once we're back in SSO, the service parameter is lost, and default behavior occurs
         $client->request('GET', '/authorize');
@@ -55,7 +66,7 @@ final class LoginScreenActionTest extends WebTestCase
         $client->followRedirects();
 
         // 2. We expect to see form screen
-        $crawler = $client->request('GET', '/authorize', ['service' => 'localhost']);
+        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service']);
 
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
@@ -90,7 +101,18 @@ final class LoginScreenActionTest extends WebTestCase
         $client->submit($form, $correctFormData);
 
         // 5. We expect to be redirected correctly
-        self::assertResponseRedirects('http://localhost/after_login?token=john.doe%40example.com', 302);
+        // since we cannot predict JWT we're checking separately the URL and the token itself
+        $response = $client->getResponse();
+        $location = $response->headers->get('Location');
+
+        self::assertIsString($location);
+        [$url, $jwt] = explode('?token=', $location);
+
+        self::assertSame('http://localhost/after_login', $url);
+
+        $jwtRegex = '(^[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*$)';
+        self::assertMatchesRegularExpression($jwtRegex, $jwt);
+        self::assertResponseStatusCodeSame(302);
 
         // 6. Once we're back in SSO, the service parameter is lost, and default behavior occurs
         $client->request('GET', '/authorize');

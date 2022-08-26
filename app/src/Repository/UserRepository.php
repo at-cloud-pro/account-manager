@@ -56,6 +56,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->add($user, true);
     }
 
+    public function findOneByEmail(string $email): User|null
+    {
+        return $this->findOneBy(['email' => $email]);
+    }
+
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */
