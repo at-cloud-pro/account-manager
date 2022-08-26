@@ -32,6 +32,11 @@ final class RedirectToOriginListener
 
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
+        // prevent API login redirects
+        if($event->getFirewallName() !== 'gui'){
+            return;
+        }
+        
         $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
 
         // this will never happen, we're checking if name is recognized before

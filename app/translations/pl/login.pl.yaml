@@ -13,4 +13,4 @@ login:
     account_locked: 'Twoje konto zostało zablokowane. Skontaktuj się z administratorem aby dowiedzieć się dlaczego.'
   fatals:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
-    service-not-recognized: 'Host zwrotny nie został rozpoznany.'
+    service_not_recognized: 'Host zwrotny nie został rozpoznany.'

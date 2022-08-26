@@ -28,13 +28,18 @@ final class RedirectToDashboardListener
 
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
+        // prevent API login redirects
+        if($event->getFirewallName() !== 'gui'){
+            return;
+        }
+        
         $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
 
         if ('sso' === $canonicalName) {
             return;
         }
 
-        $path = $this->router->generate('app_dashboard');
+        $path = $this->router->generate('app_admin_account-list');
         $response = new RedirectResponse($path, Response::HTTP_FOUND);
         $event->setResponse($response);
     }
