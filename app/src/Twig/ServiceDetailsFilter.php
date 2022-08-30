@@ -21,7 +21,7 @@ final class ServiceDetailsFilter extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('callerService', fn (string $canonicalName) => $this->serviceRepository->findOneByCanonicalName($canonicalName)),
+            new TwigFunction('callerService', fn (string|null $canonicalName) => $canonicalName),
         ];
     }
 }

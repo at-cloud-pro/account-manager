@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\Environment;
 use App\Entity\Service;
 use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareService;
+use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
 use App\Service\ServiceFactory\StaticServiceFactory;
 
 final class MockServiceRepository implements ServiceRepositoryInterface
@@ -24,7 +25,7 @@ final class MockServiceRepository implements ServiceRepositoryInterface
         return $this->services;
     }
 
-    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): EnvironmentAwareService|null
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): EnvironmentAwareServiceInterface|null
     {
         $filtered = array_filter($this->services, fn (Service $service) => $service->getCanonicalName() === $canonicalName);
         $matchingName = array_values($filtered);
@@ -49,6 +50,6 @@ final class MockServiceRepository implements ServiceRepositoryInterface
 
     public function exists(string $canonicalName, string $environmentName): bool
     {
-        return $this->findOneByCanonicalNameAndEnvironmentName($canonicalName, $environmentName) instanceof Service;
+        return $this->findOneByCanonicalNameAndEnvironmentName($canonicalName, $environmentName) instanceof EnvironmentAwareService;
     }
 }

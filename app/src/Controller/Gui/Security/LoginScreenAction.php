@@ -42,8 +42,7 @@ final class LoginScreenAction extends AbstractController
 
         return $this->render('/login/sign_in_form.html.twig', [
             'last_username' => $lastUsername,
-            'error' => $error,
-            'callback_host' => $callbackHost,
+            'error' => $error
         ]);
     }
 }
