@@ -18,7 +18,7 @@ final class AccountListAction extends AbstractController
         $this->userRepository = $userRepository;
     }
 
-    #[Route('/admin/accounts', name: 'app_admin_account-list')]
+    #[Route('/dashboard/accounts', name: 'app_admin_account-list')]
     public function __invoke(): Response
     {
         $accounts = $this->userRepository->findAll();

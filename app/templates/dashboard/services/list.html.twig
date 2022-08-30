@@ -1,0 +1,29 @@
+{% extends 'dashboard.html.twig' %}
+
+{% block dashboard_body %}
+    <h1 class="mb-4">Services</h1>
+    <table class="table table-responsive" style="width: 100%">
+        <thead>
+        <tr>
+            <th scope="col">Nazwa usługi</th>
+            <th scope="col">Środowiska</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for service in services %}
+            <tr>
+                <td>
+                    <span>{{ service.name }}</span>
+                    <br />
+                    <span class="text-secondary fw-light" style="font-size: 0.8em">{{ service.canonicalName }}</span>
+                </td>
+                <td>
+                    {% for environment in service.environments  %}
+                        <span class="badge bg-secondary">{{ environment.name }}</span>
+                    {% endfor %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

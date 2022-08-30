@@ -7,7 +7,7 @@ namespace App\Repository;
 use App\Entity\Service;
 use App\Service\Impl\ServiceFactory;
 
-final class ServiceRepository implements ServiceRepositoryInterface
+final class MockServiceRepository implements ServiceRepositoryInterface
 {
     /** @var Service[] */
     private array $services;
@@ -15,6 +15,11 @@ final class ServiceRepository implements ServiceRepositoryInterface
     public function __construct()
     {
         $this->services = ServiceFactory::getHardcoded();
+    }
+
+    public function findAll(): array
+    {
+        return $this->services;
     }
 
     public function findOneByCanonicalName(string $canonicalName): Service|null

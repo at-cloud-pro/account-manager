@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
-use App\Repository\ServiceRepository;
+use App\Repository\MockServiceRepository;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 final class ServiceDetailsFilter extends AbstractExtension
 {
-    private ServiceRepository $serviceRepository;
+    private MockServiceRepository $serviceRepository;
 
-    public function __construct(ServiceRepository $serviceRepository)
+    public function __construct(MockServiceRepository $serviceRepository)
     {
         $this->serviceRepository = $serviceRepository;
     }

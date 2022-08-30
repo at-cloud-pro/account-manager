@@ -52,8 +52,11 @@ final class RedirectToOriginListener
         if (null === $service) {
             return;
         }
+        
+        $envDescriptor = 'dev';
+        $environment = $service->getEnvironmentByName($envDescriptor);
 
-        $uri = $service->getHost().$service->getUrl();
+        $uri = $environment->getHost().$environment->getUrl();
 
         $user = $event->getUser();
 
