@@ -6,7 +6,8 @@ namespace App\Listener;
 
 use App\Entity\User;
 use App\Repository\ServiceRepositoryInterface;
-use App\Service\Definition\CallbackSessionStoreInterface;
+use App\Service\Callback\CallbackSessionStoreInterface;
+use App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -17,7 +18,6 @@ use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 final class RedirectToOriginListener
 {
     private CallbackSessionStoreInterface $callbackSessionStore;
-    private ServiceRepositoryInterface $serviceRepository;
     private JWTTokenManagerInterface $tokenGenerator;
 
     public function __construct(
@@ -26,7 +26,6 @@ final class RedirectToOriginListener
         JWTTokenManagerInterface $tokenGenerator
     ) {
         $this->callbackSessionStore = $callbackSessionStore;
-        $this->serviceRepository = $serviceRepository;
         $this->tokenGenerator = $tokenGenerator;
     }
 
@@ -37,37 +36,23 @@ final class RedirectToOriginListener
             return;
         }
 
-        $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
-
-        // this will never happen, we're checking if name is recognized before
-        if (null === $canonicalName || 'sso' === $canonicalName) {
-            return;
-        }
-
-        $this->callbackSessionStore->clear();
-
-        $service = $this->serviceRepository->findOneByCanonicalName($canonicalName);
-
-        // this will never happen, we're checking if service is recognized before
-        if (null === $service) {
-            return;
-        }
-        
-        $envDescriptor = 'dev';
-        $environment = $service->getEnvironmentByName($envDescriptor);
-
-        $uri = $environment->getHost().$environment->getUrl();
-
         $user = $event->getUser();
 
         if (!$user instanceof User) {
             return;
         }
 
+        $action = $this->callbackSessionStore->getAction();
+
+        if (!$action instanceof RedirectToExternalServiceCallbackAction) {
+            return;
+        }
+
+        $this->callbackSessionStore->clearSessionState();
+        $redirectUrl = $action->getRedirectRoute();
         $token = $this->tokenGenerator->create($user);
 
-        $url = "{$uri}?token={$token}";
-
+        $url = "{$redirectUrl}?token={$token}";
         $response = new RedirectResponse($url, Response::HTTP_FOUND);
 
         $event->setResponse($response);

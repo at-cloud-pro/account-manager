@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Impl;
+namespace App\Service\UserFactory;
 
 use App\Entity\User;
-use App\Service\Definition\UserFactoryInterface;
+use App\Service\DateTime\DateTimeFactory;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Uid\Uuid;
 

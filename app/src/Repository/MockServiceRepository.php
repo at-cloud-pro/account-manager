@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Entity\Environment;
 use App\Entity\Service;
-use App\Service\Impl\ServiceFactory;
+use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareService;
+use App\Service\ServiceFactory\StaticServiceFactory;
 
 final class MockServiceRepository implements ServiceRepositoryInterface
 {
@@ -14,7 +16,7 @@ final class MockServiceRepository implements ServiceRepositoryInterface
 
     public function __construct()
     {
-        $this->services = ServiceFactory::getHardcoded();
+        $this->services = StaticServiceFactory::getHardcoded();
     }
 
     public function findAll(): array
@@ -22,7 +24,7 @@ final class MockServiceRepository implements ServiceRepositoryInterface
         return $this->services;
     }
 
-    public function findOneByCanonicalName(string $canonicalName): Service|null
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): EnvironmentAwareService|null
     {
         $filtered = array_filter($this->services, fn (Service $service) => $service->getCanonicalName() === $canonicalName);
         $matchingName = array_values($filtered);
@@ -31,15 +33,22 @@ final class MockServiceRepository implements ServiceRepositoryInterface
             return null;
         }
 
-        if (1 === count($matchingName)) {
-            return $matchingName[0];
+        if (1 !== count($matchingName)) {
+            throw new \RuntimeException('More than one service for given canonical name found.');
         }
 
-        throw new \RuntimeException('More than one service for given canonical name found.');
+        $service = $matchingName[0];
+        $environment = $service->getEnvironmentByName($environmentName);
+
+        if (!$environment instanceof Environment) {
+            return null;
+        }
+
+        return new EnvironmentAwareService($service->getName(), $environment);
     }
 
-    public function checkServiceExistsByCanonicalName(string $canonicalName): bool
+    public function exists(string $canonicalName, string $environmentName): bool
     {
-        return $this->findOneByCanonicalName($canonicalName) instanceof Service;
+        return $this->findOneByCanonicalNameAndEnvironmentName($canonicalName, $environmentName) instanceof Service;
     }
 }

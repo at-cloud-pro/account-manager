@@ -8,6 +8,7 @@ final class Service
 {
     private string $name;
     private string $canonicalName;
+
     /** @var Environment[] */
     private array $environments;
 
@@ -37,11 +38,11 @@ final class Service
     public function getEnvironmentByName(string $name): Environment|null
     {
         foreach ($this->environments as $environment) {
-           if($environment->getName() === $name){
-               return $environment;
-           }
+            if ($environment->getName() === $name) {
+                return $environment;
+            }
         }
-        
+
         return null;
     }
 }

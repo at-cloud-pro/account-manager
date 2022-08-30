@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Service;
+use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareService;
 
 interface ServiceRepositoryInterface
 {
     /** @return Service[] */
     public function findAll(): array;
 
-    public function findOneByCanonicalName(string $canonicalName): Service|null;
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): EnvironmentAwareService|null;
 
-    public function checkServiceExistsByCanonicalName(string $canonicalName): bool;
+    public function exists(string $canonicalName, string $environmentName): bool;
 }

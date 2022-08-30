@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Fixtures;
 
-use App\Service\Definition\UserFactoryInterface;
+use App\Service\UserFactory\UserFactoryInterface;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;

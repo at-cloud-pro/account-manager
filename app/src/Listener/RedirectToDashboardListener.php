@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Listener;
 
-use App\Service\Definition\CallbackSessionStoreInterface;
+use App\Service\Callback\CallbackSessionStoreInterface;
+use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -32,13 +33,13 @@ final class RedirectToDashboardListener
             return;
         }
 
-        $canonicalName = $this->callbackSessionStore->getServiceCanonicalName();
+        $action = $this->callbackSessionStore->getAction();
 
-        if ('sso' !== $canonicalName) {
+        if (!$action instanceof StayInSsoCallbackAction) {
             return;
         }
 
-        $path = $this->router->generate('app_admin_account-list');
+        $path = $this->router->generate($action->getRedirectRoute());
         $response = new RedirectResponse($path, Response::HTTP_FOUND);
         $event->setResponse($response);
     }
