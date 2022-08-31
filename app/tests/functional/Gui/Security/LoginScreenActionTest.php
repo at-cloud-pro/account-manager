@@ -25,7 +25,7 @@ final class LoginScreenActionTest extends WebTestCase
         $client = self::createClient();
 
         // 1. We expect to see form screen
-        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service']);
+        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service_1']);
 
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
@@ -49,7 +49,7 @@ final class LoginScreenActionTest extends WebTestCase
         self::assertIsString($location);
         [$url, $jwt] = explode('?token=', $location);
 
-        self::assertSame('http://localhost/after_login', $url);
+        self::assertSame('https://mock-domain-1.com/mock-url-2', $url);
 
         $jwtRegex = '(^[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*$)';
         self::assertMatchesRegularExpression($jwtRegex, $jwt);
@@ -66,7 +66,7 @@ final class LoginScreenActionTest extends WebTestCase
         $client->followRedirects();
 
         // 2. We expect to see form screen
-        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service']);
+        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service_1']);
 
         $submitButtonNode = $crawler->selectButton('_submit');
         $form = $submitButtonNode->form();
@@ -108,7 +108,7 @@ final class LoginScreenActionTest extends WebTestCase
         self::assertIsString($location);
         [$url, $jwt] = explode('?token=', $location);
 
-        self::assertSame('http://localhost/after_login', $url);
+        self::assertSame('https://mock-domain-1.com/mock-url-2', $url);
 
         $jwtRegex = '(^[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*$)';
         self::assertMatchesRegularExpression($jwtRegex, $jwt);
@@ -141,6 +141,6 @@ final class LoginScreenActionTest extends WebTestCase
         $client->submit($form, $data);
 
         // 3. We expect to be redirected correctly
-        self::assertResponseRedirects('/admin/accounts', 302);
+        self::assertResponseRedirects('/dashboard/accounts', 302);
     }
 }
