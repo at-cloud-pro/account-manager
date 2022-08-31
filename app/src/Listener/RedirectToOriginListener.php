@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Listener;
 
 use App\Entity\User;
-use App\Repository\ServiceRepositoryInterface;
 use App\Service\Callback\CallbackSessionStoreInterface;
 use App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
@@ -22,7 +21,6 @@ final class RedirectToOriginListener
 
     public function __construct(
         CallbackSessionStoreInterface $callbackSessionStore,
-        ServiceRepositoryInterface $serviceRepository,
         JWTTokenManagerInterface $tokenGenerator
     ) {
         $this->callbackSessionStore = $callbackSessionStore;
