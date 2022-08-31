@@ -8,7 +8,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
- * @coversNothing
+ * @covers \App\Controller\Gui\HomeAction
  */
 final class HomeActionTest extends WebTestCase
 {
