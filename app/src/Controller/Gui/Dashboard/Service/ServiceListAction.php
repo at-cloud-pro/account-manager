@@ -23,6 +23,6 @@ final class ServiceListAction extends AbstractController
     {
         $services = $this->serviceRepository->findAll();
 
-        return $this->render('dashboard/services/list.html.twig', ['services' => $services]);
+        return $this->render('domain/dashboard/services/list.html.twig', ['services' => $services]);
     }
 }

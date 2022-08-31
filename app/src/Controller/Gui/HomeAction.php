@@ -13,6 +13,6 @@ final class HomeAction extends AbstractController
     #[Route('/', name: 'app_home')]
     public function __invoke(): Response
     {
-        return $this->render('home/home.html.twig');
+        return $this->render('domain/home/home.html.twig');
     }
 }

@@ -40,9 +40,9 @@ final class LoginScreenAction extends AbstractController
         $error = $authenticationUtils->getLastAuthenticationError();
         $lastUsername = $authenticationUtils->getLastUsername();
 
-        return $this->render('/login/sign_in_form.html.twig', [
+        return $this->render('domain/login/sign_in_form.html.twig', [
             'last_username' => $lastUsername,
-            'error' => $error
+            'error' => $error,
         ]);
     }
 }

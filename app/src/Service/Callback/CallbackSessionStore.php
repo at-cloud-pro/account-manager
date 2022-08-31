@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Service\Callback;
 
 use App\Repository\ServiceRepositoryInterface;
-use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareService;
 use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
 use App\Service\Callback\Exception\CallbackParamsNotFoundException;
 use App\Service\Callback\Exception\CallbackServiceNotRecognizedException;

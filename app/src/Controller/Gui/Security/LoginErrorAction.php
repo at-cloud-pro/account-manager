@@ -19,7 +19,7 @@ final class LoginErrorAction extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        return $this->render('/errors/generic_error.html.twig', [
+        return $this->render('domain/errors/generic_error.html.twig', [
             'errorKey' => $errorKey,
         ]);
     }
