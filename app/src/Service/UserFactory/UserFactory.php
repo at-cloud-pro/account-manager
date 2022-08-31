@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Service\UserFactory;
+
+use App\Entity\User;
+use App\Service\DateTime\DateTimeFactory;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Uid\Uuid;
+
+final class UserFactory implements UserFactoryInterface
+{
+    private readonly UserPasswordHasherInterface $hasher;
+    private DateTimeFactory $timeFactory;
+
+    public function __construct(UserPasswordHasherInterface $hasher, DateTimeFactory $timeFactory)
+    {
+        $this->hasher = $hasher;
+        $this->timeFactory = $timeFactory;
+    }
+
+    public function createNew(Uuid $id, string $name, string $email, string $plainPassword): User
+    {
+        $user = new User();
+        $user->setId($id);
+
+        $user->setEmail($email);
+        $user->setName($name);
+
+        $hashedPassword = $this->hasher->hashPassword($user, $plainPassword);
+        $user->setPassword($hashedPassword);
+
+        $now = $this->timeFactory->now();
+        $user->setCreatedAt($now);
+
+        return $user;
+    }
+}

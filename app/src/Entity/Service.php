@@ -8,17 +8,15 @@ final class Service
 {
     private string $name;
     private string $canonicalName;
-    private string $host;
-    private string $url;
-    private string $environment;
 
-    public function __construct(string $name, string $canonicalName, string $host, string $url, string $environment)
+    /** @var Environment[] */
+    private array $environments;
+
+    public function __construct(string $name, string $canonicalName, Environment ...$environments)
     {
         $this->name = $name;
         $this->canonicalName = $canonicalName;
-        $this->host = $host;
-        $this->url = $url;
-        $this->environment = $environment;
+        $this->environments = $environments;
     }
 
     public function getName(): string
@@ -31,18 +29,20 @@ final class Service
         return $this->canonicalName;
     }
 
-    public function getHost(): string
+    /** @return Environment[] */
+    public function getEnvironments(): array
     {
-        return $this->host;
+        return $this->environments;
     }
 
-    public function getUrl(): string
+    public function getEnvironmentByName(string $name): Environment|null
     {
-        return $this->url;
-    }
+        foreach ($this->environments as $environment) {
+            if ($environment->getName() === $name) {
+                return $environment;
+            }
+        }
 
-    public function getEnvironment(): string
-    {
-        return $this->environment;
+        return null;
     }
 }

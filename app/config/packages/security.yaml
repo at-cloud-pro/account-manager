@@ -10,15 +10,24 @@ security:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
-        main:
+        api:
+            pattern: ^/api
+            stateless: true
+            jwt: ~
+        gui:
             lazy: true
             provider: app_user_provider
+            logout:
+                path: app_logout
+                target: /
             form_login:
                 login_path: app_login
                 check_path: app_login
     access_control:
          - { path: ^/secured, roles: ROLE_USER }
          - { path: ^/authorize, roles: PUBLIC_ACCESS }
+         - { path: ^/api(?!/doc$), roles: IS_AUTHENTICATED_FULLY }
+
 
 when@test:
     security:
