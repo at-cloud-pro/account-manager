@@ -1,16 +1,14 @@
-{% extends 'dashboard.html.twig' %}
+{% extends 'form.html.twig' %}
 {% trans_default_domain 'accounts' %}
-{% block dashboard_body %}
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>{{ 'accounts.header'|trans }}</h1>
-        <a class="btn btn-primary" href="{{ url('app.dashboard.show_account_list') }}">
-            <span class="bi bi-person-plus"></span>
+{% block form_body %}
+    <div class="w-50 mt-4 mx-auto">
+        <a class="btn btn-secondary btn-sm my-2" href="{{ url('app.dashboard.show_account_list') }}">
+            <span class="bi bi-arrow-left"></span>
             <span>{{ 'accounts.back_to_list_button'|trans }}</span>
         </a>
-    </div>
-
-    <div class="container" style="margin: 50px auto 0; width: 75%">
-        <h2>{{ 'accounts.creating_new.header'|trans }}</h2>
-        {{ form(form) }}
+        <h2 class="my-3">{{ 'accounts.creating_new.header'|trans }}</h2>
+        <div class="m-2">
+            {{ form(form) }}
+        </div>
     </div>
 {% endblock %}
