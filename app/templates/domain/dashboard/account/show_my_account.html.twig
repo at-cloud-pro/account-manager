@@ -1,0 +1,69 @@
+{% extends 'dashboard.html.twig' %}
+{% trans_default_domain 'accounts' %}
+
+{% block dashboard_body %}
+    <section class="container bg-white shadow-sm p-4 my-4" style="border-radius: 5px">
+        <h2 class="h4 mb-4">Podstawowe informacje</h2>
+        <div class="d-flex w-100 m-4">
+            <div style="width: 33.3%">
+                <h3 class="h6 text-secondary">Adres e-mail</h3>
+                <span class="d-block mt-2">{{ app.user.email }}</span>
+                <span class="d-block text-success fw-bold mt-2">
+                    <span>Zweryfikowano</span>
+                    <span class="bi bi-check-circle-fill"></span>
+                </span>
+            </div>
+            <div style="width: 33.3%">
+                <h3 class="h6 text-secondary">Bezpieczeństwo</h3>
+                <span class="d-block fw-light">
+                    <span>Hasło zmienione</span>
+                    <span class="fw-bold mt-2">3 miesiące temu</span>
+                </span>
+                <a class="d-block mt-2" href="">Zmień hasło</a>
+            </div>
+            <div style="width: 33.3%">
+                <h3 class="h6 text-secondary">Data rejestracji</h3>
+                <span>{{ app.user.createdAt.format('d-m-Y H:s') }}</span>
+            </div>
+        </div>
+
+        <h2 class="h4 my-6">Informacje rozliczeniowe</h2>
+        <div class="d-flex w-100 m-4">
+            <div style="width: 33.3%">
+                <h3 class="h6 text-secondary">Adres korespondencyjny</h3>
+                <span class="d-block">Al. Jerozolimskie 50/10</span>
+                <span class="d-block">00-001 Warszawa</span>
+                <span class="d-block">Polska</span>
+            </div>
+            <div style="width: 33.3%">
+                <h3 class="h6 text-secondary">Dane do faktur VAT</h3>
+                <span class="d-block">
+                    <span class="fw-bold">Nazwa firmy:</span>
+                    <span>John Doe</span>
+                </span>
+                <span class="d-block">
+                    <span class="fw-bold">NIP:</span>
+                    <span>00000000000</span>
+                </span>
+                <span class="d-block">
+                    <span class="fw-bold">KRS:</span>
+                    <span class="fst-italic">nie dodano</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="container bg-white shadow-sm p-4 my-4" style="border-radius: 5px">
+        <h2 class="h4 mb-4">Historia aktywności</h2>
+        <div class="d-flex w-100">
+            <span class="text-secondary">Ta sekcja będzie dostępna już niedługo.</span>
+        </div>
+    </section>
+
+    <section class="container bg-white shadow-sm p-4 my-4" style="border-radius: 5px">
+        <h2 class="h4 mb-4 text-danger">Zarządzanie</h2>
+        <div class="d-flex w-100">
+            <span class="text-secondary">Ta sekcja będzie dostępna już niedługo.</span>
+        </div>
+    </section>
+{% endblock %}

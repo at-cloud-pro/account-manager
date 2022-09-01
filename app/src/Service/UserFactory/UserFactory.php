@@ -38,8 +38,8 @@ final class UserFactory implements UserFactoryInterface
         $user->setPassword($hashedPassword);
 
         $diff = array_diff($roles, User::AVAILABLE_ROLES);
-        
-        if(count($diff) !== 0){
+
+        if (0 !== count($diff)) {
             throw new \RuntimeException('Attempted to create new account with not recognized role.');
         }
 

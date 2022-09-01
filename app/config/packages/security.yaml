@@ -24,9 +24,9 @@ security:
                 login_path: app_login
                 check_path: app_login
     access_control:
-         - { path: ^/secured, roles: ROLE_USER }
-         - { path: ^/authorize, roles: PUBLIC_ACCESS }
-         - { path: ^/api(?!/doc$), roles: IS_AUTHENTICATED_FULLY }
+         - { path: '^/dashboard/*', roles: ROLE_USER }
+         - { path: '^/authorize', roles: PUBLIC_ACCESS }
+         - { path: '^/api(?!/doc$)', roles: IS_AUTHENTICATED_FULLY }
 
 
 when@test:
