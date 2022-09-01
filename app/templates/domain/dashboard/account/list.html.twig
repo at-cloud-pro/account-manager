@@ -13,16 +13,20 @@
         <thead>
         <tr>
             <th scope="col">Imię i nazwisko</th>
+            <th scope="col">Adres e-mail</th>
             <th scope="col">Data utworzenia</th>
         </tr>
         </thead>
         <tbody>
         {% for account in accounts %}
             <tr>
+                <td class="align-middle">{{ account.name }}</td>
                 <td class="align-middle">
-                    <span>{{ account.name }}</span>
+                    <span>{{ account.email }}</span>
                     <br />
-                    <span class="text-secondary fw-light" style="font-size: 0.8em">{{ account.email }}</span>
+                    <span class="text-secondary fw-light" style="font-size: 0.8em">
+                        Adres email nie został zweryfikowany.
+                    </span>
                 </td>
                 <td class="align-middle">{{ account.createdAt.format('d-m-Y') }}</td>
             </tr>
