@@ -28,23 +28,26 @@ final class CreateNewAccountAction extends AbstractController
     #[Route('/dashboard/accounts/create', name: 'app.dashboard.create_new_account')]
     public function __invoke(Request $request): Response
     {
-        $form = $this->createForm(CreateAccountFormType::class);
+        $form = $this->createForm(CreateAccountFormType::class, new CreateAccountFormData());
         $form->handleRequest($request);
 
-        if(!$form->isSubmitted() || !$form->isValid()){
-            return $this->renderForm(
-                'domain/dashboard/account/create_new_form.html.twig',
-                ['form' => $form]
-            );
+        if (!$form->isSubmitted() || !$form->isValid()) {
+            return $this->renderForm('domain/dashboard/account/create_new_form.html.twig', ['form' => $form]);
         }
-        
+
         /** @var CreateAccountFormData $formData */
         $formData = $form->getData();
-        
-        $user = $this->userFactory->createNew(Uuid::v4(), $formData->name, $formData->email, $formData->password);
-        
+
+        $user = $this->userFactory->createNew(
+            Uuid::v4(),
+            $formData->name,
+            $formData->email,
+            $formData->password,
+            $formData->privileges
+        );
+
         $this->userRepository->add($user, true);
-        
+
         return $this->redirectToRoute('app.dashboard.show_account_list');
     }
 }
