@@ -1,3 +1,4 @@
+{% trans_default_domain 'dashboard' %}
 <div class="text-center mt-3 mb-3">
      <div class="shadow bg-secondary" style="border-radius: 100%; width: 150px; height: 150px; margin: 30px auto; display: flex; justify-content: center; align-items: center">
          <span style="color: #F8F9FA; font-weight: bold; font-size: 3em;">JD</span>
@@ -9,7 +10,7 @@
     <li class="nav-item">
         <a class="nav-link active" aria-hidden="true" href="#">
             <span class="bi bi-person-circle pe-1"></span>
-            Manage your account
+            {{ 'dashboard.navbar.manage_your_account'|trans }}
         </a>
     </li>
 </ul>
@@ -18,13 +19,13 @@
     <li class="nav-item">
         <a class="nav-link" href="{{ url('app.dashboard.show_account_list') }}">
             <span class="bi bi-people-fill pe-1"></span>
-            Manage all accounts
+            {{ 'dashboard.navbar.manage_all_accounts'|trans }}
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="{{ url('app_dashboard_service-list') }}">
             <span class="bi bi-code-square pe-1"></span>
-            Manage services
+            {{ 'dashboard.navbar.manage_services'|trans }}
         </a>
     </li>
 </ul>
@@ -33,7 +34,7 @@
     <li class="nav-item">
         <a class="nav-link active" aria-hidden="true" href="{{ url('app.swagger_ui') }}">
             <span class="bi bi-file-earmark-binary-fill pe-1"></span>
-            See API documentation
+            {{ 'dashboard.navbar.see_api_docs'|trans }}
         </a>
     </li>
 </ul>
@@ -42,7 +43,7 @@
     <li class="nav-item">
         <a class="nav-link text-danger" href="{{ url('app_logout') }}">
             <span class="bi bi-box-arrow-right pe-1"></span>
-            Log out
+            {{ 'dashboard.navbar.logout'|trans }}
         </a>
     </li>
 </ul>

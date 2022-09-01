@@ -19,28 +19,41 @@ final class CreateAccountFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', TextType::class)
-            ->add('email', EmailType::class)
+            ->add('name', TextType::class, [
+                'label' => 'accounts.creating_new.fields.name',
+            ])
+            ->add('email', EmailType::class, [
+                'label' => 'accounts.creating_new.fields.email',
+                'help' => 'accounts.creating_new.fields.email_help',
+            ])
             ->add('password', RepeatedType::class, [
                 'type' => PasswordType::class,
-                'first_options' => ['label' => 'Password'],
-                'second_options' => ['label' => 'Repeat Password'],
+                'first_options' => [
+                    'label' => 'accounts.creating_new.fields.password_one',
+                    'help' => 'accounts.creating_new.fields.password_one_help',
+                ],
+                'second_options' => ['label' => 'accounts.creating_new.fields.password_repeat'],
             ])
             ->add('privileges', ChoiceType::class, [
                 'choices' => [
-                    'Zwykły użytkownik' => 'ROLE_USER',
-                    'Aministrator' => 'ROLE_ADMIN',
+                    'accounts.creating_new.fields.privileges_user' => 'ROLE_USER',
+                    'accounts.creating_new.fields.privileges_admin' => 'ROLE_ADMIN',
                 ],
                 'multiple' => true,
                 'expanded' => true,
-                'label' => 'Uprawnienia',
+                'label' => 'accounts.creating_new.fields.privileges',
             ])
-            ->add('save', SubmitType::class)
+            ->add('save', SubmitType::class, [
+                'label' => 'accounts.creating_new.submit',
+            ])
         ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['data_class' => CreateAccountFormData::class]);
+        $resolver->setDefaults([
+            'data_class' => CreateAccountFormData::class,
+            'translation_domain' => 'accounts',
+        ]);
     }
 }

@@ -1,0 +1,7 @@
+dashboard:
+  navbar:
+    manage_your_account: 'Zarządzaj swoim kontem'
+    manage_all_accounts: 'Zarządzanie kontami'
+    manage_services: 'Zarządzanie usługami'
+    see_api_docs: 'Dokumentacja API'
+    logout: 'Wyloguj się'
