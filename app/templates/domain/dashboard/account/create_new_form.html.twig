@@ -1,0 +1,16 @@
+{% extends 'dashboard.html.twig' %}
+
+{% block dashboard_body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Accounts</h1>
+        <a class="btn btn-primary" href="{{ url('app.dashboard.show_account_list') }}">
+            <span class="bi bi-person-plus"></span>
+            <span>Wróć do menu</span>
+        </a>
+    </div>
+
+    <div class="container" style="margin: 50px auto 0; width: 75%">
+        <h2>Creating new account</h2>
+        {{ form(form) }}
+    </div>
+{% endblock %}

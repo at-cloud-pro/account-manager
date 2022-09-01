@@ -27,7 +27,7 @@ final class CreateInitialAccountCommandTest extends KernelTestCase
         $container = $kernel->getContainer();
         $probablyUserRepository = $container->get(UserRepository::class);
 
-        if(!$probablyUserRepository instanceof UserRepository){
+        if (!$probablyUserRepository instanceof UserRepository) {
             throw new \RuntimeException();
         }
 
@@ -44,7 +44,7 @@ final class CreateInitialAccountCommandTest extends KernelTestCase
 
         $commandTester->assertCommandIsSuccessful();
 
-        $account = $this->userRepository->findOneBy(['name'=> 'Initial Admin Account']);
+        $account = $this->userRepository->findOneBy(['name' => 'Initial Admin Account']);
 
         self::assertNotNull($account);
 
