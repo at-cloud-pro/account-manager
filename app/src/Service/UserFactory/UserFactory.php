@@ -37,6 +37,14 @@ final class UserFactory implements UserFactoryInterface
         $hashedPassword = $this->hasher->hashPassword($user, $plainPassword);
         $user->setPassword($hashedPassword);
 
+        $diff = array_diff($roles, User::AVAILABLE_ROLES);
+        
+        if(count($diff) !== 0){
+            throw new \RuntimeException('Attempted to create new account with not recognized role.');
+        }
+
+        $user->setRoles($roles);
+
         $now = $this->timeFactory->now();
         $user->setCreatedAt($now);
 
