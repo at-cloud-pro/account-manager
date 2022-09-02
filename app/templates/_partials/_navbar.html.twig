@@ -14,21 +14,23 @@
         </a>
     </li>
 </ul>
-<hr />
-<ul class="nav flex-column">
-    <li class="nav-item">
-        <a class="nav-link" href="{{ url('app.dashboard.show_account_list') }}">
-            <span class="bi bi-people-fill pe-1"></span>
-            {{ 'dashboard.navbar.manage_all_accounts'|trans }}
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{ url('app_dashboard_service-list') }}">
-            <span class="bi bi-code-square pe-1"></span>
-            {{ 'dashboard.navbar.manage_services'|trans }}
-        </a>
-    </li>
-</ul>
+{% if is_granted('ROLE_ADMIN') %}
+    <hr />
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url('app.dashboard.show_account_list') }}">
+                <span class="bi bi-people-fill pe-1"></span>
+                {{ 'dashboard.navbar.manage_all_accounts'|trans }}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url('app_dashboard_service-list') }}">
+                <span class="bi bi-code-square pe-1"></span>
+                {{ 'dashboard.navbar.manage_services'|trans }}
+            </a>
+        </li>
+    </ul>
+{% endif %}
 <hr />
 <ul class="nav flex-column">
     <li class="nav-item">
