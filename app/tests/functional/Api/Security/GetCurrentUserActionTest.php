@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Api\Security;
 
-use App\Repository\UserRepository;
+use App\Security\Firewall;
+use App\Tests\helper\AccountForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -16,16 +16,12 @@ use Symfony\Component\Uid\Uuid;
  */
 final class GetCurrentUserActionTest extends WebTestCase
 {
+    use AccountForTestTrait;
+
     public function testGettingCurrentUser(): void
     {
-        $client = static::createClient();
-
-        /** @var UserRepository $userRepository */
-        $userRepository = $this->getContainer()->get(UserRepository::class);
-
-        /** @var UserInterface $testUser */
-        $testUser = $userRepository->findOneByEmail('john.doe@example.com');
-        $client->loginUser($testUser);
+        $client = self::createClient();
+        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_API);
 
         $client->request('GET', '/api/security/me');
         $response = $client->getResponse();
@@ -41,9 +37,9 @@ final class GetCurrentUserActionTest extends WebTestCase
         self::assertTrue(Uuid::isValid($content['id']));
 
         self::assertArrayHasKey('name', $content);
-        self::assertSame('John Doe', $content['name']);
+        self::assertSame('Alice Doe', $content['name']);
 
         self::assertArrayHasKey('email', $content);
-        self::assertSame('john.doe@example.com', $content['email']);
+        self::assertSame('alice.doe@example.com', $content['email']);
     }
 }
