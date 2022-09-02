@@ -32,7 +32,7 @@ class UserFixtures extends Fixture
             Uuid::v4(),
             'Alice Doe',
             'alice.doe@example.com',
-            'aliceadmin'
+            'awesomealice'
         );
 
         $manager->persist($testUser);
