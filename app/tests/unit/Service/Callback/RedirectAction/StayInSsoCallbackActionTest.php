@@ -17,6 +17,6 @@ final class StayInSsoCallbackActionTest extends TestCase
     {
         $sut = new StayInSsoCallbackAction();
 
-        self::assertSame('app.dashboard.show_account_list', $sut->getRedirectRoute());
+        self::assertSame('app.dashboard.show_my_account', $sut->getRedirectRoute());
     }
 }

@@ -3,7 +3,7 @@
 
 {% block dashboard_body %}
     <section class="container p-3">
-        <h2 class="h4 mb-4">Podstawowe informacje</h2>
+        <h2 class="h4 mb-6">Podstawowe informacje</h2>
         <div class="d-flex w-100 p-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">Adres e-mail</h3>
@@ -19,7 +19,9 @@
                     <span>Hasło zmienione</span>
                     <span class="fw-bold mt-2">3 miesiące temu</span>
                 </span>
-                <a class="d-block mt-2" href="">Zmień hasło</a>
+                <a class="d-block mt-2" href="{{ url('app.dashboard.account.password_change') }}">
+                    Zmień hasło
+                </a>
             </div>
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">Data rejestracji</h3>

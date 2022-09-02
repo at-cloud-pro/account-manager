@@ -1,6 +1,7 @@
 accounts:
   header: 'Zarządzanie kontami'
   back_to_list_button: 'Wróć do listy użytkowników'
+  back_to_profile: 'Wróć do swojego konta'
   create_new_account: 'Utwórz nowe konto'
   fields:
     name_and_surname: 'Imię i nazwisko'
@@ -24,4 +25,14 @@ accounts:
       privileges: 'Uprawnienia użytkownika'
       privileges_admin: 'Administrator'
       privileges_user: 'Użytkownik'
+    submit: 'Utwórz nowego użytkownika'
+  change_password:
+    header: 'Zmiana hasła użytkownika'
+    fields:
+      current_password: 'Obecne hasło'
+      password_one: 'Nowe hasło'
+      password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
+          dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
+          Twojego konta.'
+      password_repeat: 'Powtórz nowe hasło'
     submit: 'Utwórz nowego użytkownika'
