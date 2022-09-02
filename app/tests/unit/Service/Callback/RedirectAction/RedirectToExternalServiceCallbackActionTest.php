@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- * @coversNothing
+ * @covers \App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction
  */
 final class RedirectToExternalServiceCallbackActionTest extends TestCase
 {

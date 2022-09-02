@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- * @coversNothing
+ * @covers \App\Service\Callback\RedirectAction\StayInSsoCallbackAction
  */
 final class StayInSsoCallbackActionTest extends TestCase
 {
