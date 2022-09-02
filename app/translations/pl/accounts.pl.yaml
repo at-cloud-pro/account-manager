@@ -35,4 +35,4 @@ accounts:
           dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
           Twojego konta.'
       password_repeat: 'Powtórz nowe hasło'
-    submit: 'Utwórz nowego użytkownika'
+    submit: 'Zmień hasło'
