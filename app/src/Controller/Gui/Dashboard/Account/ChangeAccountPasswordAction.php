@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Dashboard\Account;
 
+use App\Entity\User;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordData;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordFormType;
 use App\Service\UserPasswordUpdater\CurrentUserPasswordChangerInterface;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +23,7 @@ final class ChangeAccountPasswordAction extends AbstractController
         $this->userPasswordChanger = $userPasswordChanger;
     }
 
+    #[IsGranted(User::ROLE_USER)]
     #[Route('/dashboard/account/change-password', name: 'app.dashboard.account.password_change')]
     public function __invoke(Request $request): Response
     {

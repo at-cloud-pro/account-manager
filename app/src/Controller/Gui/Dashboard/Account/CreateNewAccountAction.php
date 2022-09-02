@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Dashboard\Account;
 
+use App\Entity\User;
 use App\Form\CreateAccount\CreateAccountFormData;
 use App\Form\CreateAccount\CreateAccountFormType;
 use App\Repository\UserRepository;
 use App\Service\UserFactory\UserFactoryInterface;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,6 +27,7 @@ final class CreateNewAccountAction extends AbstractController
         $this->userFactory = $userFactory;
     }
 
+    #[IsGranted(User::ROLE_ADMIN)]
     #[Route('/dashboard/accounts/create', name: 'app.dashboard.create_new_account')]
     public function __invoke(Request $request): Response
     {

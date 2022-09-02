@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Dashboard\Account;
 
+use App\Entity\User;
 use App\Repository\UserRepository;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -18,6 +20,7 @@ final class ShowAccountListAction extends AbstractController
         $this->userRepository = $userRepository;
     }
 
+    #[IsGranted(User::ROLE_ADMIN)]
     #[Route('/dashboard/accounts', name: 'app.dashboard.show_account_list')]
     public function __invoke(): Response
     {
