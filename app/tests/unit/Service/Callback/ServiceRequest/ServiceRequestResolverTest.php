@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- * @coversNothing
+ * @covers \App\Service\Callback\ServiceRequest\ServiceRequestResolver
  */
 final class ServiceRequestResolverTest extends TestCase
 {

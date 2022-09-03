@@ -12,12 +12,12 @@
         <tbody>
         {% for service in services %}
             <tr>
-                <td>
+                <td class="align-middle">
                     <span>{{ service.name }}</span>
                     <br />
                     <span class="text-secondary fw-light" style="font-size: 0.8em">{{ service.canonicalName }}</span>
                 </td>
-                <td>
+                <td class="align-middle">
                     {% for environment in service.environments  %}
                         <span class="badge bg-secondary">{{ environment.name }}</span>
                     {% endfor %}

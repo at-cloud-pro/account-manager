@@ -20,8 +20,14 @@ final class UserFactory implements UserFactoryInterface
         $this->timeFactory = $timeFactory;
     }
 
-    public function createNew(Uuid $id, string $name, string $email, string $plainPassword): User
-    {
+    /** @param string[] $roles */
+    public function createNew(
+        Uuid $id,
+        string $name,
+        string $email,
+        string $plainPassword,
+        array $roles = ['ROLE_USER']
+    ): User {
         $user = new User();
         $user->setId($id);
 
@@ -30,6 +36,14 @@ final class UserFactory implements UserFactoryInterface
 
         $hashedPassword = $this->hasher->hashPassword($user, $plainPassword);
         $user->setPassword($hashedPassword);
+
+        $diff = array_diff($roles, User::AVAILABLE_ROLES);
+
+        if (0 !== count($diff)) {
+            throw new \RuntimeException('Attempted to create new account with not recognized role.');
+        }
+
+        $user->setRoles($roles);
 
         $now = $this->timeFactory->now();
         $user->setCreatedAt($now);

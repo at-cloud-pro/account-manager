@@ -10,3 +10,6 @@ services:
             - '../src/Entity/'
             - '../src/Migrations/'
             - '../src/Kernel.php'
+
+    App\Repository\UserRepository:
+        public: true

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Api\Security;
 
-use App\Repository\UserRepository;
+use App\Security\Firewall;
+use App\Tests\helper\AccountForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @covers \App\Controller\Api\Security\CheckJwtTokenAction
@@ -15,6 +15,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
  */
 final class CheckJwtTokenActionTest extends WebTestCase
 {
+    use AccountForTestTrait;
+
     public function testCheckingJwtTokenAsNonLoggedUser(): void
     {
         $client = static::createClient();
@@ -35,13 +37,7 @@ final class CheckJwtTokenActionTest extends WebTestCase
     public function testCheckingJwtTokenAsLoggedInUser(): void
     {
         $client = static::createClient();
-
-        /** @var UserRepository $userRepository */
-        $userRepository = $this->getContainer()->get(UserRepository::class);
-
-        /** @var UserInterface $testUser */
-        $testUser = $userRepository->findOneByEmail('john.doe@example.com');
-        $client->loginUser($testUser);
+        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_API);
 
         $client->request('GET', 'api/security/check-token');
 

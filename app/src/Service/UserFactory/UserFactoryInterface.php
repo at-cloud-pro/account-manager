@@ -9,5 +9,6 @@ use Symfony\Component\Uid\Uuid;
 
 interface UserFactoryInterface
 {
-    public function createNew(Uuid $id, string $name, string $email, string $plainPassword): User;
+    /** @param string[] $roles */
+    public function createNew(Uuid $id, string $name, string $email, string $plainPassword, array $roles = ['ROLE_USER']): User;
 }

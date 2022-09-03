@@ -141,6 +141,6 @@ final class LoginScreenActionTest extends WebTestCase
         $client->submit($form, $data);
 
         // 3. We expect to be redirected correctly
-        self::assertResponseRedirects('/dashboard/accounts', 302);
+        self::assertResponseRedirects('/dashboard', 302);
     }
 }

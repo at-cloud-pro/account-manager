@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- * @coversNothing
+ * @covers \App\Service\Callback\RedirectAction\StayInSsoCallbackAction
  */
 final class StayInSsoCallbackActionTest extends TestCase
 {
@@ -17,6 +17,6 @@ final class StayInSsoCallbackActionTest extends TestCase
     {
         $sut = new StayInSsoCallbackAction();
 
-        self::assertSame('app_admin_account-list', $sut->getRedirectRoute());
+        self::assertSame('app.dashboard.show_my_account', $sut->getRedirectRoute());
     }
 }

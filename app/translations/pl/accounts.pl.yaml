@@ -1,0 +1,38 @@
+accounts:
+  header: 'Zarządzanie kontami'
+  back_to_list_button: 'Wróć do listy użytkowników'
+  back_to_profile: 'Wróć do swojego konta'
+  create_new_account: 'Utwórz nowe konto'
+  fields:
+    name_and_surname: 'Imię i nazwisko'
+    e_mail: 'Adres e-mail'
+    e_mail_not_verified: 'Adres email nie został zweryfikowany.'
+    created_at: 'Data utworzenia'
+    actions: 'Akcje'
+    action_edit: 'Edytuj'
+  creating_new:
+    header: 'Tworzenie nowego konta'
+    fields:
+      name: 'Imię i nazwisko'
+      email: 'Adres e-mail'
+      email_help: 'Na ten adres e-mail będzie wysłana wiadomość z linkiem aktywacyjnym. Upewnij się że wpisany adres
+      jest poprawny, w przeciwnym wypadku zalogowanie się do nowego konta będzie niemożliwe.'
+      password_one: 'Hasło'
+      password_one_help: 'Hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
+      dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
+      Twojego konta.'
+      password_repeat: 'Powtórz hasło'
+      privileges: 'Uprawnienia użytkownika'
+      privileges_admin: 'Administrator'
+      privileges_user: 'Użytkownik'
+    submit: 'Utwórz nowego użytkownika'
+  change_password:
+    header: 'Zmiana hasła użytkownika'
+    fields:
+      current_password: 'Obecne hasło'
+      password_one: 'Nowe hasło'
+      password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
+          dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
+          Twojego konta.'
+      password_repeat: 'Powtórz nowe hasło'
+    submit: 'Zmień hasło'
