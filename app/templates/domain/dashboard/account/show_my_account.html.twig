@@ -1,61 +1,61 @@
 {% extends 'dashboard.html.twig' %}
-{% trans_default_domain 'accounts' %}
+{% trans_default_domain 'dashboard' %}
 
 {% block dashboard_body %}
     <section class="container p-3">
-        <h2 class="h4 mb-6">Podstawowe informacje</h2>
+        <h2 class="h4 mb-6">{{ 'dashboard.profile.basic_info'|trans }}</h2>
         <div class="d-flex w-100 p-4">
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">Adres e-mail</h3>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.email'|trans }}</h3>
                 <span class="d-block mt-2">{{ app.user.email }}</span>
                 <span class="d-block text-success fw-bold mt-2">
-                    <span>Zweryfikowano</span>
+                    <span>{{ 'dashboard.profile.email_verified'|trans }}</span>
                     <span class="bi bi-check-circle-fill"></span>
                 </span>
             </div>
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">Bezpieczeństwo</h3>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.security'|trans }}</h3>
                 <span class="d-block fw-light">
                     <span>Hasło zmienione</span>
                     <span class="fw-bold mt-2">3 miesiące temu</span>
                 </span>
                 <a class="d-block mt-2" href="{{ url('app.dashboard.account.password_change') }}">
-                    Zmień hasło
+                    {{ 'dashboard.profile.change_password'|trans }}
                 </a>
             </div>
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">Data rejestracji</h3>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.created_at'|trans }}</h3>
                 <span>{{ app.user.createdAt.format('d-m-Y H:s') }}</span>
             </div>
         </div>
     </section>
 
     <section class="container p-3">
-        <h2 class="h4 my-6">Informacje rozliczeniowe</h2>
+        <h2 class="h4 my-6">{{ 'dashboard.profile.accounting_details'|trans }}</h2>
         <div class="d-flex w-100 p-4">
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">Adres korespondencyjny</h3>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.address'|trans }}</h3>
                 <span class="d-block">Al. Jerozolimskie 50/10</span>
                 <span class="d-block">00-001 Warszawa</span>
                 <span class="d-block">Polska</span>
             </div>
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">Dane do faktur VAT</h3>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.invoice_details'|trans }}</h3>
                 <span class="d-block">
-                    <span class="fw-bold">Nazwa firmy:</span>
+                    <span class="fw-bold">{{ 'dashboard.profile.company_name'|trans }}</span>
                     <span>John Doe</span>
                 </span>
                 <span class="d-block">
-                    <span class="fw-bold">NIP:</span>
+                    <span class="fw-bold">{{ 'dashboard.profile.tax_id'|trans }}</span>
                     <span>00000000000</span>
                 </span>
                 <span class="d-block">
-                    <span class="fw-bold">KRS:</span>
-                    <span class="fst-italic">nie dodano</span>
+                    <span class="fw-bold">{{ 'dashboard.profile.court_registry_id'|trans }}</span>
+                    <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
                 </span>
             </div>
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">Metody płatności</h3>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.payment_methods'|trans }}</h3>
                 <span class="d-block">
                     Ta sekcja będzie dostępna <br/> już niedługo.
                 </span>
@@ -64,16 +64,16 @@
     </section>
 
     <section class="container p-3">
-        <h2 class="h4 mb-4">Historia aktywności</h2>
+        <h2 class="h4 mb-4">{{ 'dashboard.profile.accounting_details'|trans }}</h2>
         <div class="d-flex w-100">
-            <span class="text-secondary">Ta sekcja będzie dostępna już niedługo.</span>
+            <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
         </div>
     </section>
 
     <section class="container p-3">
-        <h2 class="h4 mb-4 text-danger">Zarządzanie</h2>
+        <h2 class="h4 mb-4 text-danger">{{ 'dashboard.profile.management'|trans }}</h2>
         <div class="d-flex w-100">
-            <span class="text-secondary">Ta sekcja będzie dostępna już niedługo.</span>
+            <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
         </div>
     </section>
 {% endblock %}
