@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-final class Service
+final class MockService
 {
     private string $name;
     private string $canonicalName;
 
-    /** @var Environment[] */
+    /** @var ExternalServiceEnvironment[] */
     private array $environments;
 
-    public function __construct(string $name, string $canonicalName, Environment ...$environments)
+    public function __construct(string $name, string $canonicalName, ExternalServiceEnvironment ...$environments)
     {
         $this->name = $name;
         $this->canonicalName = $canonicalName;
@@ -29,13 +29,13 @@ final class Service
         return $this->canonicalName;
     }
 
-    /** @return Environment[] */
+    /** @return ExternalServiceEnvironment[] */
     public function getEnvironments(): array
     {
         return $this->environments;
     }
 
-    public function getEnvironmentByName(string $name): Environment|null
+    public function getEnvironmentByName(string $name): ExternalServiceEnvironment|null
     {
         foreach ($this->environments as $environment) {
             if ($environment->getName() === $name) {

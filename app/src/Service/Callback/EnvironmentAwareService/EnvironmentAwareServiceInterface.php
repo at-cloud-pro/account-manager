@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Service\Callback\EnvironmentAwareService;
 
-use App\Entity\Environment;
+use App\Entity\ExternalServiceEnvironment;
 
 interface EnvironmentAwareServiceInterface
 {
     public function getServiceName(): string;
 
-    public function getEnvironment(): Environment;
+    public function getEnvironment(): ExternalServiceEnvironment;
 }
