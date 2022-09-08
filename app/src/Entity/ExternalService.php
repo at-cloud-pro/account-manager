@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Doctrine\Type\EnvironmentCollectionType;
-use App\Doctrine\Type\NormalizableInterface;
 use App\Repository\ExternalServiceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
@@ -14,7 +14,7 @@ use Symfony\Component\Uid\Uuid;
 class ExternalService
 {
     #[ORM\Id]
-    #[ORM\Column()]
+    #[ORM\Column(type: 'uuid')]
     private Uuid $id;
 
     #[ORM\Column(length: 255)]
@@ -22,15 +22,22 @@ class ExternalService
 
     #[ORM\Column(length: 255)]
     private string $canonicalName;
-    
-    #[ORM\Column(type: EnvironmentCollectionType::NAME)]
-    private array $environments = [];
+
+    #[ORM\OneToMany(
+        mappedBy: 'externalService',
+        targetEntity: ExternalServiceEnvironment::class,
+        cascade: ["persist"],
+        orphanRemoval: true
+    )]
+    private Collection $environments;
 
     public function __construct(string $friendlyName, string $canonicalName)
     {
         $this->id = Uuid::v4();
         $this->friendlyName = $friendlyName;
         $this->canonicalName = $canonicalName;
+
+        $this->environments = new ArrayCollection();
     }
 
     public function getId(): Uuid
@@ -58,14 +65,33 @@ class ExternalService
         $this->canonicalName = $canonicalName;
     }
 
-    public function addEnvironment(ExternalServiceEnvironment $environment): void
-    {
-        $this->environments[] = $environment;
-    }
-
-    /** @return ExternalServiceEnvironment[] */
-    public function getEnvironments(): array
+    /**
+     * @return Collection<int, ExternalServiceEnvironment>
+     */
+    public function getEnvironments(): Collection
     {
         return $this->environments;
+    }
+
+    public function addEnvironment(ExternalServiceEnvironment $environment): self
+    {
+        if (!$this->environments->contains($environment)) {
+            $this->environments->add($environment);
+            $environment->setExternalService($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEnvironment(ExternalServiceEnvironment $environment): self
+    {
+        if ($this->environments->removeElement($environment)) {
+            // set the owning side to null (unless already changed)
+            if ($environment->getExternalService() === $this) {
+                $environment->setExternalService(null);
+            }
+        }
+
+        return $this;
     }
 }

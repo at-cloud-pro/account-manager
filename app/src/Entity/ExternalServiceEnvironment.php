@@ -4,20 +4,61 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Doctrine\Type\NormalizableInterface;
-use JetBrains\PhpStorm\ArrayShape;
-use Webmozart\Assert\Assert;
+use App\Repository\ExternalServiceEnvironmentRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
 
-final class ExternalServiceEnvironment implements NormalizableInterface
+#[ORM\Entity(repositoryClass: ExternalServiceEnvironmentRepository::class)]
+class ExternalServiceEnvironment
 {
-    private string $name;
-    private string $host;
-    private string $url;
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid')]
+    private Uuid $id;
 
-    public function __construct(string $name, string $host, string $url)
+    #[ORM\Column(length: 255)]
+    private ?string $host;
+
+    #[ORM\Column(length: 255)]
+    private ?string $url;
+
+    #[ORM\Column(length: 255)]
+    private ?string $name;
+
+    #[ORM\ManyToOne(inversedBy: 'environments')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?ExternalService $externalService = null;
+
+    public function __construct(string $host, string $url, string $name)
     {
-        $this->name = $name;
+        $this->id = Uuid::v4();
+
         $this->host = $host;
+        $this->url = $url;
+        $this->name = $name;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getHost(): string
+    {
+        return $this->host;
+    }
+
+    public function setHost(string $host): void
+    {
+        $this->host = $host;
+    }
+
+    public function getUrl(): string
+    {
+        return $this->url;
+    }
+
+    public function setUrl(string $url): void
+    {
         $this->url = $url;
     }
 
@@ -26,35 +67,18 @@ final class ExternalServiceEnvironment implements NormalizableInterface
         return $this->name;
     }
 
-    public function getHost(): string
+    public function setName(string $name): void
     {
-        return $this->host;
+        $this->name = $name;
     }
 
-    public function getUrl(): string
+    public function getExternalService(): ?ExternalService
     {
-        return $this->url;
+        return $this->externalService;
     }
 
-    public function toArray(): array
+    public function setExternalService(?ExternalService $externalService): void
     {
-        return [
-            'name' =>$this->name,
-            'host' =>$this->host,
-            'url' =>$this->url,
-        ];
-    }
-
-    public static function fromArray(array $serialized): static
-    {
-        Assert::keyExists($serialized, 'name');
-        Assert::keyExists($serialized, 'host');
-        Assert::keyExists($serialized, 'url');
-
-        Assert::string($serialized['name']);
-        Assert::string($serialized['host']);
-        Assert::string($serialized['url']);
-        
-        return new self($serialized['name'], $serialized['host'], $serialized['url']);
+        $this->externalService = $externalService;
     }
 }

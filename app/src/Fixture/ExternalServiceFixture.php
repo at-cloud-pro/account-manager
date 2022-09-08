@@ -13,22 +13,21 @@ final class ExternalServiceFixture extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-
         $service1 = new ExternalService(
             'Mock MockService 1',
             'mock_service_1'
         );
 
         $env1 = new ExternalServiceEnvironment(
-            'dev',
             'http://dev.mock-domain-1.com',
-            '/mock-url-1'
+            '/mock-url-1',
+            'dev'
         );
 
         $env2 = new ExternalServiceEnvironment(
-            'prod',
             'https://mock-domain-1.com',
-            '/mock-url-2'
+            '/mock-url-2',
+            'prod',
         );
 
         $service1->addEnvironment($env1);
@@ -42,25 +41,28 @@ final class ExternalServiceFixture extends Fixture
         );
 
         $env3 = new ExternalServiceEnvironment(
-            'dev',
             'http://localhost',
-            '/mock-url-3'
+            '/mock-url-3',
+            'dev'
         );
         $env4 = new ExternalServiceEnvironment(
-            'stage',
             'http://stage.mock-domain-2.com',
-            '/mock-url-4'
+            '/mock-url-4',
+            'stage'
+
         );
 
         $env5 = new ExternalServiceEnvironment(
-            'prod',
             'https://mock-domain-3.com',
-            '/mock-url-5'
+            '/mock-url-5',
+            'prod'
         );
 
         $service2->addEnvironment($env3);
         $service2->addEnvironment($env4);
         $service2->addEnvironment($env5);
+
+        $manager->persist($service2);
 
         $manager->flush();
     }
