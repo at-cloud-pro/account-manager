@@ -49,7 +49,6 @@ final class ExternalServiceFixture extends Fixture
             'http://stage.mock-domain-2.com',
             '/mock-url-4',
             'stage'
-
         );
 
         $env5 = new ExternalServiceEnvironment(

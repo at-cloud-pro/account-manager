@@ -16,7 +16,8 @@ final class Version20220908074555 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('
+        $this->addSql(
+            '
             CREATE TABLE external_service (
                 id BINARY(16) NOT NULL COMMENT \'(DC2Type:uuid)\',
                 friendly_name VARCHAR(255) NOT NULL,
@@ -26,7 +27,7 @@ final class Version20220908074555 extends AbstractMigration
             COLLATE `utf8mb4_unicode_ci`
             ENGINE = InnoDB'
         );
-        
+
         $this->addSql('
             CREATE TABLE external_service_environment (
                 id BINARY(16) NOT NULL COMMENT \'(DC2Type:uuid)\',
@@ -41,7 +42,7 @@ final class Version20220908074555 extends AbstractMigration
             COLLATE `utf8mb4_unicode_ci`
             ENGINE = InnoDB
         ');
-        
+
         $this->addSql('
             ALTER TABLE external_service_environment
             ADD CONSTRAINT FK_AC5A663EF7A22634
