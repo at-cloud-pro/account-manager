@@ -4,7 +4,7 @@
 {% block dashboard_body %}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>{{ 'service.details.header'|trans }}</h1>
-        <a class="btn btn-primary" href="{{ url('app.dashboard.service.show_services_list') }}">
+        <a class="btn btn-outline-primary" href="{{ url('app.dashboard.service.show_services_list') }}">
             <span class="bi bi-arrow-left-square"></span>
             <span>{{ 'service.details.back_to_list_button'|trans }}</span>
         </a>
@@ -27,7 +27,7 @@
         </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex justify-content-between align-items-center pb-4">
         <h2 class="h4 mt-2 mb-3">Środowiska aplikacji</h2>
         <a class="btn btn-primary btn-sm"
            href="{{ url('app.dashboard.service.create_new_environment', {'serviceId': service.id}) }}"

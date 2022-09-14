@@ -16,13 +16,13 @@ class ExternalServiceEnvironment
     private Uuid $id;
 
     #[ORM\Column(length: 255)]
-    private ?string $host;
+    private string $host;
 
     #[ORM\Column(length: 255)]
-    private ?string $url;
+    private string $url;
 
     #[ORM\Column(length: 255)]
-    private ?string $name;
+    private string $name;
 
     #[ORM\ManyToOne(inversedBy: 'environments')]
     #[ORM\JoinColumn(nullable: false)]

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Gui\Dashboard\Service;
 
 use App\Entity\User;
-use App\Repository\ServiceRepositoryInterface;
+use App\Repository\ExternalServiceRepository;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,9 +13,9 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class ServiceListAction extends AbstractController
 {
-    private ServiceRepositoryInterface $serviceRepository;
+    private ExternalServiceRepository $serviceRepository;
 
-    public function __construct(ServiceRepositoryInterface $serviceRepository)
+    public function __construct(ExternalServiceRepository $serviceRepository)
     {
         $this->serviceRepository = $serviceRepository;
     }

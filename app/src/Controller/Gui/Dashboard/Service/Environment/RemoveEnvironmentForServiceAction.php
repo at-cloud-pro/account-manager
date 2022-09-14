@@ -29,6 +29,11 @@ final class RemoveEnvironmentForServiceAction extends AbstractController
         $service = $this->serviceRepository->find($serviceId);
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
 
+        // in case request is outdated and for example someone removed service or environment right before
+        if (null === $service || null === $environment) {
+            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+        }
+
         $service->removeEnvironment($environment);
         $this->serviceRepository->add($service, true);
 

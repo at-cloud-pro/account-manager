@@ -2,6 +2,7 @@
 
 namespace App\Controller\Gui\Dashboard\Service\Environment;
 
+use App\Entity\ExternalService;
 use App\Entity\ExternalServiceEnvironment;
 use App\Form\CreateNewEnvironment\CreateNewEnvironmentData;
 use App\Form\CreateNewEnvironment\CreateNewEnvironmentType;
@@ -25,6 +26,11 @@ final class CreateNewEnvironmentForServiceAction extends AbstractController
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
         $service = $this->serviceRepository->find($serviceId);
+
+        // in case request is outdated and for example someone removed service right before
+        if (!$service instanceof ExternalService) {
+            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+        }
 
         $form = $this->createForm(CreateNewEnvironmentType::class);
         $form->handleRequest($request);
