@@ -22,7 +22,7 @@ service:
         (-) oraz podkreślenie (_). Długość nazwy systemowej musi mieścić się w przedziale od 8 do 64 znaków."
       save: "Rejestruj nową usługę"
   details:
-    header: "Zarządzanie usługą"
+    header: "Informacje i zarządzanie usługą"
     back_to_list_button: "Wróć do listy usług"
     friendly_name:
       label: "Przyjazna nazwa"
