@@ -49,12 +49,14 @@ final class CreateNewEnvironmentData
 
         $envNames = $envs->map(fn (ExternalServiceEnvironment $env) => $env->getName());
 
-        if ($envNames->contains($this->name)) {
-            $context->buildViolation('error.form.env_name_must_be_unique_in_service')
-                ->atPath('name')
-                ->setTranslationDomain('error')
-                ->addViolation()
-            ;
+        if (!$envNames->contains($this->name)) {
+            return;
         }
+
+        $context->buildViolation('error.form.env_name_must_be_unique_in_service')
+            ->atPath('name')
+            ->setTranslationDomain('error')
+            ->addViolation()
+        ;
     }
 }

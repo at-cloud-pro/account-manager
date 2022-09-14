@@ -61,7 +61,10 @@
                         </div>
 
                         <div class="mt-4">
-                            <a href="#" class="btn btn-warning">
+                            <a class="btn btn-warning" href="{{ path('app.dashboard.services.edit_environment', {
+                                'environmentId': environment.id,
+                                'serviceId': service.id
+                            }) }}">
                                 <span class="visually-hidden">Edytuj środowisko</span>
                                 <i class="bi bi-pencil"></i>
                             </a>

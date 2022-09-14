@@ -53,3 +53,8 @@ service:
         help: "Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania 
         własnych parametrów GET zapytania. Przykład: /after-login."
       save: "Stwórz nowe środowisko"
+  edit_environment:
+    header: 'Edytowanie istniejącego środowiska'
+    fields:
+      save: "Wprowadź zmiany"
+    back_to_details: 'Wróć do zarządzania usługą (bez wprowadzania zmian)'
