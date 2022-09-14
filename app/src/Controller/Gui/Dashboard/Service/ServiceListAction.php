@@ -21,7 +21,7 @@ final class ServiceListAction extends AbstractController
     }
 
     #[IsGranted(User::ROLE_ADMIN)]
-    #[Route('/dashboard/services', name: 'app_dashboard_service-list')]
+    #[Route('/dashboard/services', name: 'app.dashboard.service.show_services_list')]
     public function __invoke(): Response
     {
         $services = $this->serviceRepository->findAll();
