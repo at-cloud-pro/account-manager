@@ -26,6 +26,10 @@ final class ServiceDetailsAction extends AbstractController
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->serviceRepository->find($serviceId);
+        
+        if($service === null){
+            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+        }
 
         return $this->render('domain/dashboard/services/details.html.twig', ['service' => $service]);
     }
