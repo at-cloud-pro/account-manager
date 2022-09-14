@@ -3,7 +3,7 @@
 
 {% block dashboard_body %}
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>{{ 'service.details.header'|trans }}</h1>
+        <h1>{{ 'service.details.basic_info'|trans }}</h1>
         <a class="btn btn-outline-primary" href="{{ url('app.dashboard.service.show_services_list') }}">
             <span class="bi bi-arrow-left-square"></span>
             <span>{{ 'service.details.back_to_list_button'|trans }}</span>
@@ -28,7 +28,7 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center my-2">
-        <h2 class="h4 mt-2 mb-3">Środowiska aplikacji</h2>
+        <h2 class="h4 mt-2 mb-3">{{ 'service.details.environments.heading'|trans }}</h2>
         <a class="btn btn-primary btn-sm"
            href="{{ url('app.dashboard.service.create_new_environment', {'serviceId': service.id}) }}"
         >
@@ -48,16 +48,22 @@
                                 <span class="text-dark fw-bold">{{ environment.name }}</span>
                             {% endif %}
                         </h3>
-                        <span class="h6 card-subtitle mb-2 text-muted">Nazwa środowiska</span>
+                        <span class="h6 card-subtitle mb-2 text-muted">
+                            {{ 'service.details.environments.env_name'|trans }}
+                        </span>
 
                         <div class="my-2">
                             <span class="d-block fs-italic">{{ environment.host }}</span>
-                            <span class="h6 card-subtitle mb-2 text-muted">Host do przekierowania</span>
+                            <span class="h6 card-subtitle mb-2 text-muted">
+                                {{ 'service.details.environments.redirect_host'|trans }}
+                            </span>
                         </div>
 
                         <div class="my-2">
                             <span class="d-block fs-italic">{{ environment.url }}</span>
-                            <span class="h6 card-subtitle mb-2 text-muted">URL do przekierowania</span>
+                            <span class="h6 card-subtitle mb-2 text-muted">
+                                {{ 'service.details.environments.redirect_url'|trans }}
+                            </span>
                         </div>
 
                         <div class="mt-4">
@@ -65,14 +71,18 @@
                                 'environmentId': environment.id,
                                 'serviceId': service.id
                             }) }}">
-                                <span class="visually-hidden">Edytuj środowisko</span>
+                                <span class="visually-hidden">
+                                    {{ 'service.details.environments.edit'|trans }}
+                                </span>
                                 <i class="bi bi-pencil"></i>
                             </a>
                             <a class="btn btn-danger" href="{{ path('app.dashboard.service.remove_environment', {
                                 'environmentId': environment.id,
                                 'serviceId': service.id,
                             }) }}">
-                                <span class="visually-hidden">Usuń środowisko</span>
+                                <span class="visually-hidden">
+                                    {{ 'service.details.environments.remove'|trans }}
+                                </span>
                                 <i class="bi bi-trash"></i>
                             </a>
                         </div>
@@ -82,11 +92,11 @@
         </div>
     {% else %}
         <div class="w-50 d-block p-4 my-4 mx-auto text-muted">
-            Nie znaleziono obecnie żadnego środowiska. Nowe środowisko możesz dodać używając przycisku powyżej.
+            {{ 'service.details.environments.none_found'|trans }}
         </div>
     {% endif %}
 
-    <h2 class="h4 my-2">Podsumowanie przekierowań</h2>
+    <h2 class="h4 my-2">{{ 'service.details.redirections.heading'|trans }}</h2>
     {% if service.environments is not empty %}
         <div class="p-3 mb-3">
             <p class="d-block text-secondary mb-5">
@@ -143,34 +153,33 @@
         </div>
     {% else %}
         <div class="w-50 d-block p-4 my-4 mx-auto text-muted">
-            Nie znaleziono obecnie żadnego środowiska. Podsumowanie przekierowań pojawi się, gdy dostępne będzie
-            przynajmniej jedno środowisko.
+            {{ 'service.details.redirections.none_found'|trans }}
         </div>
     {% endif %}
 
-    <h2 class="d-block h4 my-2 text-danger">Zarządzanie</h2>
+    <h2 class="d-block h4 my-2 text-danger">{{ 'service.details.management.heading'|trans }}</h2>
     <div class="mb-5">
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 m-3 text-muted">
-                Ta funkcja będzie dostępna już wkrótce.
+                {{ 'service.details.management.feature_avail_soon'|trans }}
             </p>
             <a class="btn btn-warning w-25 m-3 disabled" href="#" disabled>
                 <i class="bi bi-archive"></i>
-                <span>Tymczasowo wyłącz usługę</span>
+                <span>
+                    {{ 'service.details.management.turn_off'|trans }}
+                </span>
             </a>
         </div>
         <hr class="mx-3">
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 m-3 text-muted">
-                Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
-                powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane
-                statystyki.
+                {{ 'service.details.management.remove_label'|trans }}
             </p>
             <a class="btn btn-danger w-25 m-3" href="{{ path('app.dashboard.service.remove_service', {
                 'serviceId': service.id
             }) }}">
                 <i class="bi bi-trash"></i>
-                <span>Bezpowrotnie usuń usługę</span>
+                <span>{{ 'service.details.management.remove_button'|trans }}</span>
             </a>
         </div>
     </div>

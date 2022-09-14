@@ -6,8 +6,8 @@ service:
     friendly_name: "Nazwa usługi"
     environments: "Środowiska"
     go_to_details: "Przejdź do szczegółów"
-    register_new_environment: 'Dodaj nowe środowisko'
-    back_to_details: 'Wróć do zarządzania usługą'
+    register_new_environment: "Dodaj nowe środowisko"
+    back_to_details: "Wróć do zarządzania usługą"
   creating_new_service:
     header: "Rejestracja nowej usługi"
     fields:
@@ -24,6 +24,7 @@ service:
   details:
     header: "Informacje i zarządzanie usługą"
     back_to_list_button: "Wróć do listy usług"
+    basic_info: "Podstawowe informacje"
     friendly_name:
       label: "Przyjazna nazwa"
       help: "Ta nazwa pomoże Tobie identyfikować usługę spośród wielu na liście. Może ona także zostać wyświetlona
@@ -32,13 +33,32 @@ service:
       label: "Nazwa systemowa"
       help: "Na podstawie tej nazwy będziemy wiedzieli, żeby użytkownika przekierować do Twojej aplikacji."
     redirections:
-      env_name: 'Środowisko'
-      whole_url: 'Pełna ścieżka wejściowa'
-      whole_url_help: 'Na tą ścieżkę musisz przekierować użytkownika'
-      callback_url: 'Pełna ścieżka wyjściowa'
-      callback_url_help: 'Pod ten adres przekierujemy użytkownika gdy zaloguje się poprawnie'
+      heading: "Podsumowanie przekierowań"
+      none_found: "Nie znaleziono obecnie żadnego środowiska. Podsumowanie przekierowań pojawi się, gdy dostępne będzie
+                 przynajmniej jedno środowisko."
+      env_name: "Środowisko"
+      whole_url: "Pełna ścieżka wejściowa"
+      whole_url_help: "Na tą ścieżkę musisz przekierować użytkownika"
+      callback_url: "Pełna ścieżka wyjściowa"
+      callback_url_help: "Pod ten adres przekierujemy użytkownika gdy zaloguje się poprawnie"
+    environments:
+      heading: "Środowiska aplikacji"
+      env_name: "Nazwa środowiska"
+      redirect_host: "Adres WWW do przekierowania"
+      redirect_url: "URL do przekierowania"
+      edit: "Edytuj środowisko"
+      remove: "Usuń środowisko"
+      none_found: "Nie znaleziono obecnie żadnego środowiska. Nowe środowisko możesz dodać używając przycisku powyżej."
+    management:
+      heading: "Zarządzanie"
+      feature_avail_soon: "Ta funkcja będzie dostępna już wkrótce."
+      turn_off: "Tymczasowo wyłącz usługę"
+      remove_label: "Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
+                powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane
+                statystyki."
+      remove_button: "Bezpowrotnie usuń usługę"
   creating_new_environment:
-    header: 'Dodawanie nowego środowiska'
+    header: "Dodawanie nowego środowiska"
     fields:
       name:
         label: "Krótka nazwa środowiska"
@@ -54,7 +74,7 @@ service:
         własnych parametrów GET zapytania. Przykład: /after-login."
       save: "Stwórz nowe środowisko"
   edit_environment:
-    header: 'Edytowanie istniejącego środowiska'
+    header: "Edytowanie istniejącego środowiska"
     fields:
       save: "Wprowadź zmiany"
-    back_to_details: 'Wróć do zarządzania usługą (bez wprowadzania zmian)'
+    back_to_details: "Wróć do zarządzania usługą (bez wprowadzania zmian)"
