@@ -10,15 +10,15 @@
         </a>
     </div>
     <h2 class="h4 my-6">Podstawowa konfiguracja</h2>
-    <div class="d-flex w-100 p-2">
-        <div class="w-50 py-2 px-4">
+    <div class="d-flex w-100 p-3">
+        <div class="w-50 my-2 me-4">
             <h3 class="h6 text-secondary">{{ 'service.details.friendly_name.label'|trans }}</h3>
             <span class="d-block mt-2 h5">{{ service.friendlyName }}</span>
             <p class="text-secondary mt-2">
                 {{ 'service.details.friendly_name.help'|trans }}
             </p>
         </div>
-        <div class="w-50 py-2 px-4">
+        <div class="w-50 my-2 ms-4">
             <h3 class="h6 text-secondary">{{ 'service.details.canonical_name.label'|trans }}</h3>
             <span class="d-block mt-2 h5">{{ service.canonicalName }}</span>
             <p class="text-secondary mt-2">
@@ -36,85 +36,92 @@
             <span>{{ 'service.list.register_new_environment'|trans }}</span>
         </a>
     </div>
-    <div class="d-flex flex-row flex-wrap align-items-start justify-items-start p-3">
-        {% for environment in service.environments %}
-            <div class="card m-2" style="width: 18rem;">
-                <div class="card-body">
-                    <h3 class="h5 card-title">
-                        {% if environment.name is same as 'prod' %}
-                            <span class="text-primary fw-bold">{{ environment.name }}</span>
-                        {% else %}
-                            <span class="text-dark fw-bold">{{ environment.name }}</span>
-                        {% endif %}
-                    </h3>
-                    <span class="h6 card-subtitle mb-2 text-muted">Nazwa środowiska</span>
+    {% if service.environments is not empty %}
+        <div class="d-flex flex-row flex-wrap align-items-start justify-items-start p-3">
+            {% for environment in service.environments %}
+                <div class="card m-2" style="width: 18rem;">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">
+                            {% if environment.name is same as 'prod' %}
+                                <span class="text-primary fw-bold">{{ environment.name }}</span>
+                            {% else %}
+                                <span class="text-dark fw-bold">{{ environment.name }}</span>
+                            {% endif %}
+                        </h3>
+                        <span class="h6 card-subtitle mb-2 text-muted">Nazwa środowiska</span>
 
-                    <div class="my-2">
-                        <span class="d-block fs-italic">{{ environment.host }}</span>
-                        <span class="h6 card-subtitle mb-2 text-muted">Host do przekierowania</span>
-                    </div>
+                        <div class="my-2">
+                            <span class="d-block fs-italic">{{ environment.host }}</span>
+                            <span class="h6 card-subtitle mb-2 text-muted">Host do przekierowania</span>
+                        </div>
 
-                    <div class="my-2">
-                        <span class="d-block fs-italic">{{ environment.url }}</span>
-                        <span class="h6 card-subtitle mb-2 text-muted">URL do przekierowania</span>
-                    </div>
+                        <div class="my-2">
+                            <span class="d-block fs-italic">{{ environment.url }}</span>
+                            <span class="h6 card-subtitle mb-2 text-muted">URL do przekierowania</span>
+                        </div>
 
-                    <div class="mt-4">
-                        <a href="#" class="btn btn-warning">
-                            <span class="visually-hidden">Edytuj środowisko</span>
-                            <i class="bi bi-pencil"></i>
-                        </a>
-                        <a class="btn btn-danger" href="{{ path('app.dashboard.service.remove_environment', {
-                            'environmentId': environment.id,
-                            'serviceId': service.id,
-                        }) }}">
-                            <span class="visually-hidden">Usuń środowisko</span>
-                            <i class="bi bi-trash"></i>
-                        </a>
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-warning">
+                                <span class="visually-hidden">Edytuj środowisko</span>
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a class="btn btn-danger" href="{{ path('app.dashboard.service.remove_environment', {
+                                'environmentId': environment.id,
+                                'serviceId': service.id,
+                            }) }}">
+                                <span class="visually-hidden">Usuń środowisko</span>
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        {% endfor %}
-    </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="w-50 d-block p-4 my-4 mx-auto text-muted">
+            Nie znaleziono obecnie żadnego środowiska. Nowe środowisko możesz dodać używając przycisku powyżej.
+        </div>
+    {% endif %}
 
     <h2 class="h4 my-2">Podsumowanie przekierowań</h2>
-    <div class="p-3">
-        <p class="d-block text-secondary mb-5">
-            Poniżej znajdziesz listę środowisk, adresy wejściowe oraz wyjściowe. Sprawdź poprawność danych przed
-            publikacją. Do ścieżki wyjściowej zostanie dodany parametr <span class="text-primary">token</span> -
-            jest to token JWT, którego jako developer możesz użyć między innymi do autoryzacji.
-        </p>
-        <table class="table table-responsive my-2" style="width: 100%">
-            <thead>
-            <tr>
-                <th scope="col" class="align-middle">{{ 'service.details.redirections.env_name'|trans }}</th>
-                <th scope="col" class="align-middle">
-                    <span>{{ 'service.details.redirections.whole_url'|trans }}</span>
-                    <br />
-                    <span class="text-secondary fw-normal" style="font-size: 0.8em;">
+    {% if service.environments is not empty %}
+        <div class="p-3 mb-3">
+            <p class="d-block text-secondary mb-5">
+                Poniżej znajdziesz listę środowisk, adresy wejściowe oraz wyjściowe. Sprawdź poprawność danych przed
+                publikacją. Do ścieżki wyjściowej zostanie dodany parametr <span class="text-primary">token</span> -
+                jest to token JWT, którego jako developer możesz użyć między innymi do autoryzacji.
+            </p>
+            <table class="table table-responsive my-2" style="width: 100%">
+                <thead>
+                <tr>
+                    <th scope="col" class="align-middle">{{ 'service.details.redirections.env_name'|trans }}</th>
+                    <th scope="col" class="align-middle">
+                        <span>{{ 'service.details.redirections.whole_url'|trans }}</span>
+                        <br />
+                        <span class="text-secondary fw-normal" style="font-size: 0.8em;">
                         {{ 'service.details.redirections.whole_url_help'|trans }}
                     </span>
-                </th>
-                <th scope="col" class="align-middle">
-                    <span>{{ 'service.details.redirections.callback_url'|trans }}</span>
-                    <br />
-                    <span class="text-secondary fw-normal" style="font-size: 0.8em;">
+                    </th>
+                    <th scope="col" class="align-middle">
+                        <span>{{ 'service.details.redirections.callback_url'|trans }}</span>
+                        <br />
+                        <span class="text-secondary fw-normal" style="font-size: 0.8em;">
                         {{ 'service.details.redirections.callback_url_help'|trans }}
                     </span>
-                </th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for environment in service.environments %}
-                <tr>
-                    <td class="align-middle">
-                        {% if environment.name is same as 'prod' %}
-                            <span class="badge bg-primary">{{ environment.name }}</span>
-                        {% else %}
-                            <span class="badge bg-secondary">{{ environment.name }}</span>
-                        {% endif %}
-                    </td>
-                    <td class="align-middle">
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for environment in service.environments %}
+                    <tr>
+                        <td class="align-middle">
+                            {% if environment.name is same as 'prod' %}
+                                <span class="badge bg-primary">{{ environment.name }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ environment.name }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="align-middle">
                     <span style="font-size: 0.8em;">
                          {% if environment.name is same as 'prod' %}
                              <span class="text-secondary">/authorize?service=</span><span class="text-primary">{{ service.canonicalName }}</span>
@@ -122,35 +129,41 @@
                              <span class="text-secondary">/authorize?service=</span><span class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
                          {% endif %}
                     </span>
-                    </td>
-                    <td>
-                        <span class="text-secondary" style="font-size: 0.8em;">{{ environment.host }}{{ environment.url }}<span title="Token JWT który wykorzystasz aby np. pobrać dane użytkownika" class="text-primary">?token=...</span></span>
-                    </td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
+                        </td>
+                        <td>
+                            <span class="text-secondary" style="font-size: 0.8em;">{{ environment.host }}{{ environment.url }}<span title="Token JWT który wykorzystasz aby np. pobrać dane użytkownika" class="text-primary">?token=...</span></span>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="w-50 d-block p-4 my-4 mx-auto text-muted">
+            Nie znaleziono obecnie żadnego środowiska. Podsumowanie przekierowań pojawi się, gdy dostępne będzie
+            przynajmniej jedno środowisko.
+        </div>
+    {% endif %}
 
     <h2 class="d-block h4 my-2 text-danger">Zarządzanie</h2>
     <div class="mb-5">
         <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 p-3 text-muted">
+            <p class="w-50 m-3 text-muted">
                 Ta funkcja będzie dostępna już wkrótce.
             </p>
-            <a class="btn btn-warning w-25 disabled" href="" disabled="">
+            <a class="btn btn-warning w-25 m-3 disabled" href="#" disabled>
                 <i class="bi bi-archive"></i>
                 <span>Tymczasowo wyłącz usługę</span>
             </a>
         </div>
-        <hr class="ms-3">
+        <hr class="mx-3">
         <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 p-3 text-muted">
+            <p class="w-50 m-3 text-muted">
                 Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
                 powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane
                 statystyki.
             </p>
-            <a class="btn btn-danger w-25" href="{{ path('app.dashboard.service.remove_service', {
+            <a class="btn btn-danger w-25 m-3" href="{{ path('app.dashboard.service.remove_service', {
                 'serviceId': service.id
             }) }}">
                 <i class="bi bi-trash"></i>
