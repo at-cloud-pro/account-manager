@@ -20,11 +20,11 @@ final class CreateNewEnvironmentType extends AbstractType
                 'label' => 'service.creating_new_environment.fields.name.label',
                 'help' => 'service.creating_new_environment.fields.name.help',
             ])
-            ->add('host', TextType::class, [
+            ->add('host', UrlType::class, [
                 'label' => 'service.creating_new_environment.fields.host.label',
                 'help' => 'service.creating_new_environment.fields.host.help',
             ])
-            ->add('url', UrlType::class, [
+            ->add('url', TextType::class, [
                 'label' => 'service.creating_new_environment.fields.url.label',
                 'help' => 'service.creating_new_environment.fields.url.help',
             ])

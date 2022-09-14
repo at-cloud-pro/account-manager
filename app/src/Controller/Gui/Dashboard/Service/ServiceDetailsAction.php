@@ -26,8 +26,8 @@ final class ServiceDetailsAction extends AbstractController
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->serviceRepository->find($serviceId);
-        
-        if($service === null){
+
+        if (null === $service) {
             return $this->redirectToRoute('app.dashboard.service.show_services_list');
         }
 

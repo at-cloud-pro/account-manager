@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Form\CreateNewEnvironment;
 
+use App\Entity\ExternalService;
+use App\Entity\ExternalServiceEnvironment;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class CreateNewEnvironmentData
 {
@@ -17,4 +20,41 @@ final class CreateNewEnvironmentData
 
     #[Assert\NotBlank]
     public string $url;
+
+    public ExternalService $service;
+
+    public function __construct(ExternalService $service)
+    {
+        $this->service = $service;
+    }
+
+    #[Assert\Callback]
+    public function testUrlStartsWithSlash(ExecutionContextInterface $context): void
+    {
+        $startsWithSlash = str_starts_with($this->url, '/');
+
+        if (!$startsWithSlash) {
+            $context->buildViolation('error.form.url_must_starts_with_slash')
+                ->atPath('url')
+                ->setTranslationDomain('error')
+                ->addViolation()
+            ;
+        }
+    }
+
+    #[Assert\Callback()]
+    public function testNameDoesNotExistsInService(ExecutionContextInterface $context): void
+    {
+        $envs = $this->service->getEnvironments();
+
+        $envNames = $envs->map(fn (ExternalServiceEnvironment $env) => $env->getName());
+
+        if ($envNames->contains($this->name)) {
+            $context->buildViolation('error.form.env_name_must_be_unique_in_service')
+                ->atPath('name')
+                ->setTranslationDomain('error')
+                ->addViolation()
+            ;
+        }
+    }
 }

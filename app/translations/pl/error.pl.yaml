@@ -4,3 +4,6 @@ error:
   message:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
     service_not_recognized: 'Host zwrotny nie został rozpoznany.'
+  form:
+    url_must_starts_with_slash: "Adres URL musi zaczynać się od znaku '/'."
+    env_name_must_be_unique_in_service: "Podana nazwa środowiska już w tej usłudze istnieje."

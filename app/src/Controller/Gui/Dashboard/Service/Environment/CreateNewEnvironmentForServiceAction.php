@@ -32,7 +32,9 @@ final class CreateNewEnvironmentForServiceAction extends AbstractController
             return $this->redirectToRoute('app.dashboard.service.show_services_list');
         }
 
-        $form = $this->createForm(CreateNewEnvironmentType::class);
+        $initialData = new CreateNewEnvironmentData($service);
+
+        $form = $this->createForm(CreateNewEnvironmentType::class, $initialData);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
