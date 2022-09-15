@@ -50,9 +50,9 @@ final class RemoveServiceActionTest extends WebTestCase
     {
         $client = self::createClient();
         $service = $this->getPreparedService();
-        
+
         $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/remove";
-        $client->request('GET',  $uri);
+        $client->request('GET', $uri);
 
         self::assertInstanceOf(ExternalService::class, $this->getServiceByCanonicalName('mock_service_1'));
         self::assertResponseRedirects('http://localhost/authorize', 302);
