@@ -6,7 +6,7 @@ namespace App\Tests\functional\Gui\Dashboard\Service;
 
 use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
-use App\Tests\helper\ServiceForTestTrait;
+use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -16,13 +16,13 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 final class CreateNewServiceActionTest extends WebTestCase
 {
     use AccountForTestTrait;
-    use ServiceForTestTrait;
+    use ExternalServiceForTestTrait;
 
     public function testCreationWithCorrectAuth(): void
     {
         $client = self::createClient();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
         $crawler = $client->request('GET', '/dashboard/services/create_new_service');
 
         $submitButtonNode = $crawler->selectButton('create_new_service[save]');
@@ -49,7 +49,7 @@ final class CreateNewServiceActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
         $client->request('GET', '/dashboard/services/create_new_service');
 
         self::assertResponseStatusCodeSame(403);

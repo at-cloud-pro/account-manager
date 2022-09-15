@@ -20,7 +20,7 @@ final class ShowServiceListActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
 
         $client->request('GET', '/dashboard/services');
         self::assertResponseIsSuccessful();
@@ -30,7 +30,7 @@ final class ShowServiceListActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
 
         $client->request('GET', '/dashboard/services');
         self::assertResponseStatusCodeSame(403);

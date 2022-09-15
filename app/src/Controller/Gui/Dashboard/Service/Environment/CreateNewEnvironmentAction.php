@@ -1,12 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controller\Gui\Dashboard\Service\Environment;
 
 use App\Entity\ExternalService;
 use App\Entity\ExternalServiceEnvironment;
+use App\Entity\User;
 use App\Form\CreateNewEnvironment\CreateNewEnvironmentData;
 use App\Form\CreateNewEnvironment\CreateNewEnvironmentType;
 use App\Repository\ExternalServiceRepository;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,6 +26,7 @@ final class CreateNewEnvironmentAction extends AbstractController
         $this->serviceRepository = $serviceRepository;
     }
 
+    #[IsGranted(User::ROLE_ADMIN)]
     #[Route('/dashboard/services/{serviceId}/create_environment', name: 'app.dashboard.service.create_new_environment')]
     public function __invoke(Request $request, Uuid $serviceId): Response
     {

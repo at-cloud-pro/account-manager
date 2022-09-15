@@ -6,7 +6,7 @@ namespace App\Tests\functional\Gui\Dashboard\Service;
 
 use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
-use App\Tests\helper\ServiceForTestTrait;
+use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -17,15 +17,15 @@ use Symfony\Component\Uid\Uuid;
 final class ShowServiceDetailsActionTest extends WebTestCase
 {
     use AccountForTestTrait;
-    use ServiceForTestTrait;
+    use ExternalServiceForTestTrait;
 
     public function testAccessWithCorrectAuth(): void
     {
         $client = self::createClient();
 
-        $service = $this->getServiceWithPreparedEnvironments();
+        $service = $this->getPreparedService();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
 
         self::assertResponseIsSuccessful();
@@ -35,9 +35,9 @@ final class ShowServiceDetailsActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $service = $this->getServiceWithPreparedEnvironments();
+        $service = $this->getPreparedService();
 
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
 
         self::assertResponseStatusCodeSame(403);
@@ -47,7 +47,7 @@ final class ShowServiceDetailsActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $service = $this->getServiceWithPreparedEnvironments();
+        $service = $this->getPreparedService();
 
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
         self::assertResponseRedirects('http://localhost/authorize', 302);
@@ -59,7 +59,7 @@ final class ShowServiceDetailsActionTest extends WebTestCase
 
         $notExistingUuid = Uuid::v4();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
         $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}");
 
         self::assertResponseRedirects('/dashboard/services', 302);

@@ -10,7 +10,7 @@ $finder
 
 $config = new PhpCsFixer\Config();
 $config
-    ->setRules(['@PhpCsFixer' => true])
+    ->setRules(['@PhpCsFixer' => true, 'declare_strict_types' => true])
     ->setFinder($finder);
 
 return $config;

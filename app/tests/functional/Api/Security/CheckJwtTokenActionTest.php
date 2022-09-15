@@ -37,7 +37,7 @@ final class CheckJwtTokenActionTest extends WebTestCase
     public function testCheckingJwtTokenAsLoggedInUser(): void
     {
         $client = static::createClient();
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_API);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_API);
 
         $client->request('GET', 'api/security/check-token');
 

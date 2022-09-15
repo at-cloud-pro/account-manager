@@ -8,7 +8,7 @@ use App\Entity\ExternalService;
 use App\Repository\ExternalServiceRepository;
 
 /** @method getContainer() */
-trait ServiceForTestTrait
+trait ExternalServiceForTestTrait
 {
     public function getServiceByCanonicalName(string $canonicalName): ExternalService|null
     {
@@ -18,7 +18,7 @@ trait ServiceForTestTrait
         return $serviceRepository->findOneBy(['canonicalName' => $canonicalName]);
     }
 
-    public function getServiceWithPreparedEnvironments(): ExternalService
+    public function getPreparedService(): ExternalService
     {
         $service = $this->getServiceByCanonicalName('mock_service_1');
 

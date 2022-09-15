@@ -17,7 +17,7 @@ trait AccountForTestTrait
         return $userRepository->findOneByEmail($email);
     }
 
-    public function getApplicationBaseUser(): User
+    public function getPreparedBaseUser(): User
     {
         $user = $this->getAuthUserByEmail('alice.doe@example.com');
 
@@ -28,7 +28,7 @@ trait AccountForTestTrait
         return $user;
     }
 
-    public function getApplicationAdminUser(): User
+    public function getPreparedAdminUser(): User
     {
         $user = $this->getAuthUserByEmail('john.doe@example.com');
 

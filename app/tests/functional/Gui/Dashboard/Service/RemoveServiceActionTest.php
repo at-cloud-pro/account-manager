@@ -7,7 +7,7 @@ namespace App\Tests\functional\Gui\Dashboard\Service;
 use App\Entity\ExternalService;
 use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
-use App\Tests\helper\ServiceForTestTrait;
+use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -18,15 +18,15 @@ use Symfony\Component\Uid\Uuid;
 final class RemoveServiceActionTest extends WebTestCase
 {
     use AccountForTestTrait;
-    use ServiceForTestTrait;
+    use ExternalServiceForTestTrait;
 
     public function testRemoveWithCorrectAuth(): void
     {
         $client = self::createClient();
 
-        $service = $this->getServiceWithPreparedEnvironments();
+        $service = $this->getPreparedService();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove");
 
         self::assertResponseRedirects('/dashboard/services', 302);
@@ -37,9 +37,9 @@ final class RemoveServiceActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $service = $this->getServiceWithPreparedEnvironments();
+        $service = $this->getPreparedService();
 
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove");
 
         self::assertInstanceOf(ExternalService::class, $this->getServiceByCanonicalName('mock_service_1'));
@@ -50,7 +50,7 @@ final class RemoveServiceActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $service = $this->getServiceWithPreparedEnvironments();
+        $service = $this->getPreparedService();
 
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove");
 
@@ -64,7 +64,7 @@ final class RemoveServiceActionTest extends WebTestCase
 
         $notExistingUuid = Uuid::v4();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
         $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}/remove");
 
         self::assertResponseRedirects('/dashboard/services', 302);

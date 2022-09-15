@@ -1,0 +1,82 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\functional\Gui\Dashboard\Service\Environment;
+
+use App\Entity\ExternalServiceEnvironment;
+use App\Security\Firewall;
+use App\Tests\helper\AccountForTestTrait;
+use App\Tests\helper\ExternalServiceEnvironmentForTestTrait;
+use App\Tests\helper\ExternalServiceForTestTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Uid\Uuid;
+
+/**
+ * @internal
+ * @covers \App\Controller\Gui\Dashboard\Service\Environment\RemoveEnvironmentAction
+ */
+final class RemoveEnvironmentActionTest extends WebTestCase
+{
+    use AccountForTestTrait;
+    use ExternalServiceForTestTrait;
+    use ExternalServiceEnvironmentForTestTrait;
+
+    public function testRemoveWithCorrectAuth(): void
+    {
+        $client = self::createClient();
+
+        $service = $this->getPreparedService();
+        $env = $this->getPreparedExternalServiceEnvironment();
+
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
+        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove_environment/{$env->getId()->toRfc4122()}");
+
+        self::assertNull($this->getExternalServiceEnvironmentById($env->getId()));
+
+        // fixtures has 2 env, so we expect 1 after removal
+        $service = $this->getPreparedService();
+        self::assertCount(1, $service->getEnvironments());
+
+        self::assertResponseRedirects("/dashboard/services/{$service->getId()->toRfc4122()}", 302);
+    }
+
+    public function testAccessAsNormalUser(): void
+    {
+        $client = self::createClient();
+
+        $service = $this->getPreparedService();
+        $env = $this->getPreparedExternalServiceEnvironment();
+
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
+        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove_environment/{$env->getId()->toRfc4122()}");
+
+        self::assertInstanceOf(ExternalServiceEnvironment::class, $this->getExternalServiceEnvironmentById($env->getId()));
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testAccessAsUnauthorized(): void
+    {
+        $client = self::createClient();
+
+        $service = $this->getPreparedService();
+        $env = $this->getPreparedExternalServiceEnvironment();
+
+        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove_environment/{$env->getId()->toRfc4122()}");
+
+        self::assertInstanceOf(ExternalServiceEnvironment::class, $this->getExternalServiceEnvironmentById($env->getId()));
+        self::assertResponseRedirects('http://localhost/authorize', 302);
+    }
+
+    public function testNotExistingUuidRedirectsCorrectly(): void
+    {
+        $client = self::createClient();
+
+        $notExistingUuid = Uuid::v4();
+
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
+        $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}/remove_environment/{$notExistingUuid->toRfc4122()}");
+
+        self::assertResponseRedirects('/dashboard/services', 302);
+    }
+}
