@@ -8,10 +8,11 @@ use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
- * @covers \App\Controller\Gui\Dashboard\Service\ShowServiceListAction
+ * @covers \App\Controller\Gui\Dashboard\Service\ShowServiceDetailsAction
  */
 final class ShowServiceDetailsActionTest extends WebTestCase
 {
@@ -49,6 +50,18 @@ final class ShowServiceDetailsActionTest extends WebTestCase
         $service = $this->getServiceWithPreparedEnvironments();
 
         $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
-        self::assertResponseRedirects('http://localhost/authorize');
+        self::assertResponseRedirects('http://localhost/authorize', 302);
+    }
+
+    public function testNotExistingUuidRedirectsCorrectly(): void
+    {
+        $client = self::createClient();
+
+        $notExistingUuid = Uuid::v4();
+
+        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}");
+
+        self::assertResponseRedirects('/dashboard/services', 302);
     }
 }

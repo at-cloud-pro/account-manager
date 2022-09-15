@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\helper;
 
 use App\Entity\ExternalService;
-use App\Entity\User;
 use App\Repository\ExternalServiceRepository;
-use App\Repository\UserRepository;
 
 /** @method getContainer() */
 trait ServiceForTestTrait
