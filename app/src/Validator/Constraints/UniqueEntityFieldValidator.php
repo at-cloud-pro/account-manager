@@ -8,7 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 
-class UniqueValueInEntityValidator extends ConstraintValidator
+final class UniqueEntityFieldValidator extends ConstraintValidator
 {
     private EntityManagerInterface $entityManager;
 
@@ -19,7 +19,7 @@ class UniqueValueInEntityValidator extends ConstraintValidator
 
     public function validate(mixed $value, Constraint $constraint): void
     {
-        if (!$constraint instanceof UniqueValueInEntity) {
+        if (!$constraint instanceof UniqueEntityField) {
             return;
         }
 

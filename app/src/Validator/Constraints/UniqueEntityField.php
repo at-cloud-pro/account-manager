@@ -8,7 +8,7 @@ use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
 #[\Attribute]
-final class UniqueValueInEntity extends Constraint
+final class UniqueEntityField extends Constraint
 {
     public string $message = 'This value is already used.';
     public string $entityClass;

@@ -11,11 +11,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class CreateNewServiceData
 {
     #[Assert\NotBlank]
-    #[AppAssert\UniqueValueInEntity(ExternalService::class, 'friendlyName')]
+    #[AppAssert\UniqueEntityField(ExternalService::class, 'friendlyName')]
     public string $friendlyName;
 
     #[Assert\NotBlank]
     #[Assert\Length(min: 5, max: 64)]
-    #[AppAssert\UniqueValueInEntity(ExternalService::class, 'canonicalName')]
+    #[AppAssert\UniqueEntityField(ExternalService::class, 'canonicalName')]
     public string $canonicalName;
 }
