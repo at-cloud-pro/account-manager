@@ -62,7 +62,8 @@ final class RemoveEnvironmentActionTest extends WebTestCase
         $service = $this->getPreparedService();
         $env = $this->getPreparedExternalServiceEnvironment();
 
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove_environment/{$env->getId()->toRfc4122()}");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/remove_environment/{$env->getId()->toRfc4122()}";
+        $client->request('GET', $uri);
 
         self::assertInstanceOf(ExternalServiceEnvironment::class, $this->getExternalServiceEnvironmentById($env->getId()));
         self::assertResponseRedirects('http://localhost/authorize', 302);
@@ -75,7 +76,8 @@ final class RemoveEnvironmentActionTest extends WebTestCase
         $notExistingUuid = Uuid::v4();
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}/remove_environment/{$notExistingUuid->toRfc4122()}");
+        $uri = "/dashboard/services/{$notExistingUuid->toRfc4122()}/remove_environment/{$notExistingUuid->toRfc4122()}";
+        $client->request('GET', $uri);
 
         self::assertResponseRedirects('/dashboard/services', 302);
     }

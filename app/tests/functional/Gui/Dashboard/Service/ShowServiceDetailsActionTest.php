@@ -26,7 +26,8 @@ final class ShowServiceDetailsActionTest extends WebTestCase
         $service = $this->getPreparedService();
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}";
+        $client->request('GET', $uri);
 
         self::assertResponseIsSuccessful();
     }
@@ -38,7 +39,8 @@ final class ShowServiceDetailsActionTest extends WebTestCase
         $service = $this->getPreparedService();
 
         $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}";
+        $client->request('GET', $uri);
 
         self::assertResponseStatusCodeSame(403);
     }
@@ -49,7 +51,8 @@ final class ShowServiceDetailsActionTest extends WebTestCase
 
         $service = $this->getPreparedService();
 
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}";
+        $client->request('GET', $uri);
         self::assertResponseRedirects('http://localhost/authorize', 302);
     }
 
@@ -60,7 +63,8 @@ final class ShowServiceDetailsActionTest extends WebTestCase
         $notExistingUuid = Uuid::v4();
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}");
+        $uri = "/dashboard/services/{$notExistingUuid->toRfc4122()}";
+        $client->request('GET', $uri);
 
         self::assertResponseRedirects('/dashboard/services', 302);
     }

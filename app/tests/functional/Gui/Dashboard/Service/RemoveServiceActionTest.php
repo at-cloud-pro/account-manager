@@ -23,11 +23,11 @@ final class RemoveServiceActionTest extends WebTestCase
     public function testRemoveWithCorrectAuth(): void
     {
         $client = self::createClient();
-
         $service = $this->getPreparedService();
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/remove";
+        $client->request('GET', $uri);
 
         self::assertResponseRedirects('/dashboard/services', 302);
         self::assertNull($this->getServiceByCanonicalName('mock_service_1'));
@@ -36,11 +36,11 @@ final class RemoveServiceActionTest extends WebTestCase
     public function testAccessAsNormalUser(): void
     {
         $client = self::createClient();
-
         $service = $this->getPreparedService();
 
         $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/remove";
+        $client->request('GET', $uri);
 
         self::assertInstanceOf(ExternalService::class, $this->getServiceByCanonicalName('mock_service_1'));
         self::assertResponseStatusCodeSame(403);
@@ -49,10 +49,10 @@ final class RemoveServiceActionTest extends WebTestCase
     public function testAccessAsUnauthorized(): void
     {
         $client = self::createClient();
-
         $service = $this->getPreparedService();
-
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/remove");
+        
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/remove";
+        $client->request('GET',  $uri);
 
         self::assertInstanceOf(ExternalService::class, $this->getServiceByCanonicalName('mock_service_1'));
         self::assertResponseRedirects('http://localhost/authorize', 302);
@@ -65,7 +65,8 @@ final class RemoveServiceActionTest extends WebTestCase
         $notExistingUuid = Uuid::v4();
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}/remove");
+        $uri = "/dashboard/services/{$notExistingUuid->toRfc4122()}/remove";
+        $client->request('GET', $uri);
 
         self::assertResponseRedirects('/dashboard/services', 302);
     }

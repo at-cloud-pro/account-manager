@@ -26,7 +26,8 @@ final class CreateNewEnvironmentActionTest extends WebTestCase
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
         $service = $this->getPreparedService();
 
-        $crawler = $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/create_environment");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/create_environment";
+        $crawler = $client->request('GET', $uri);
 
         $submitButtonNode = $crawler->selectButton('create_new_environment[save]');
         $form = $submitButtonNode->form();
@@ -70,7 +71,8 @@ final class CreateNewEnvironmentActionTest extends WebTestCase
         $client = self::createClient();
         $service = $this->getPreparedService();
 
-        $client->request('GET', "/dashboard/services/{$service->getId()->toRfc4122()}/create_environment");
+        $uri = "/dashboard/services/{$service->getId()->toRfc4122()}/create_environment";
+        $client->request('GET', $uri);
 
         self::assertResponseRedirects('http://localhost/authorize', 302);
     }
@@ -82,7 +84,8 @@ final class CreateNewEnvironmentActionTest extends WebTestCase
         $notExistingUuid = Uuid::v4();
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
-        $client->request('GET', "/dashboard/services/{$notExistingUuid->toRfc4122()}/create_environment");
+        $uri = "/dashboard/services/{$notExistingUuid->toRfc4122()}/create_environment";
+        $client->request('GET', $uri);
 
         self::assertResponseRedirects('/dashboard/services', 302);
     }
