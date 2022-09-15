@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
- * @covers \App\Controller\Gui\Dashboard\Service\ServiceListAction
+ * @covers \App\Controller\Gui\Dashboard\Service\ShowServiceListAction
  */
 final class ServiceListActionTest extends WebTestCase
 {

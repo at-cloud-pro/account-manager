@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Callback;
 
-use App\Repository\ServiceRepositoryInterface;
+use App\Repository\ExternalServiceRepository;
 use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
 use App\Service\Callback\Exception\CallbackParamsNotFoundException;
 use App\Service\Callback\Exception\CallbackServiceNotRecognizedException;
@@ -14,7 +14,6 @@ use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
 use App\Service\Callback\ServiceRequest\ServiceRequestResolver;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 final class CallbackSessionStore implements CallbackSessionStoreInterface
 {
@@ -25,9 +24,9 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
     private const SSO_SERVICE_NAME = 'sso';
 
     private RequestStack $requestStack;
-    private ServiceRepositoryInterface $serviceRepository;
+    private ExternalServiceRepository $serviceRepository;
 
-    public function __construct(RequestStack $requestStack, ServiceRepositoryInterface $serviceRepository)
+    public function __construct(RequestStack $requestStack, ExternalServiceRepository $serviceRepository)
     {
         $this->requestStack = $requestStack;
         $this->serviceRepository = $serviceRepository;
@@ -95,7 +94,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
     public function clearSessionState(): void
     {
         $session = $this->requestStack->getSession();
-        
+
         $session->remove(self::SERVICE_NAME_SESSION_KEY);
         $session->remove(self::ENVIRONMENT_NAME_SESSION_KEY);
         $session->remove(self::IS_SSO_SESSION_KEY);

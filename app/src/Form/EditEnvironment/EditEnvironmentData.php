@@ -31,7 +31,7 @@ final class EditEnvironmentData
         $this->name = $environment->getName();
         $this->host = $environment->getHost();
         $this->url = $environment->getUrl();
-        
+
         $this->service = $service;
     }
 

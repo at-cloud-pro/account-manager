@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Uid\Uuid;
 
-final class CreateNewEnvironmentForServiceAction extends AbstractController
+final class CreateNewEnvironmentAction extends AbstractController
 {
     private ExternalServiceRepository $serviceRepository;
 

@@ -10,8 +10,9 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Uid\Uuid;
 
-final class ServiceListAction extends AbstractController
+final class ShowServiceDetailsAction extends AbstractController
 {
     private ExternalServiceRepository $serviceRepository;
 
@@ -21,11 +22,15 @@ final class ServiceListAction extends AbstractController
     }
 
     #[IsGranted(User::ROLE_ADMIN)]
-    #[Route('/dashboard/services', name: 'app.dashboard.service.show_services_list')]
-    public function __invoke(): Response
+    #[Route('/dashboard/services/{serviceId}', name: 'app.dashboard.service.show_service_details')]
+    public function __invoke(Uuid $serviceId): Response
     {
-        $services = $this->serviceRepository->findAll();
+        $service = $this->serviceRepository->find($serviceId);
 
-        return $this->render('domain/dashboard/services/list.html.twig', ['services' => $services]);
+        if (null === $service) {
+            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+        }
+
+        return $this->render('domain/dashboard/services/details.html.twig', ['service' => $service]);
     }
 }
