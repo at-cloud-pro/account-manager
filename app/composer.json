@@ -1,5 +1,5 @@
 {
-    "version": "1.0.7",
+    "version": "1.0.8",
     "description": "Single sign-on server and account manager for internal projects.",
     "type": "project",
     "license": "proprietary",
