@@ -22,9 +22,9 @@ service:
         (-) oraz podkreślenie (_). Długość nazwy systemowej musi mieścić się w przedziale od 8 do 64 znaków."
       save: "Rejestruj nową usługę"
   details:
-    header: "Informacje i zarządzanie usługą"
+    header: "Szczegóły i zarządzanie usługą"
     back_to_list_button: "Wróć do listy usług"
-    basic_info: "Podstawowe informacje"
+    basic_info: "Podstawowa konfiguracja"
     friendly_name:
       label: "Przyjazna nazwa"
       help: "Ta nazwa pomoże Tobie identyfikować usługę spośród wielu na liście. Może ona także zostać wyświetlona
@@ -34,6 +34,9 @@ service:
       help: "Na podstawie tej nazwy będziemy wiedzieli, żeby użytkownika przekierować do Twojej aplikacji."
     redirections:
       heading: "Podsumowanie przekierowań"
+      summary: "Poniżej znajdziesz listę środowisk, adresy wejściowe oraz wyjściowe. Sprawdź poprawność danych przed
+                publikacją. Do ścieżki wyjściowej zostanie dodany parametr [%param_name%] -
+                 jest to token JWT, którego jako developer możesz użyć między innymi do autoryzacji."
       none_found: "Nie znaleziono obecnie żadnego środowiska. Podsumowanie przekierowań pojawi się, gdy dostępne będzie
                  przynajmniej jedno środowisko."
       env_name: "Środowisko"

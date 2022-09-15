@@ -2,7 +2,8 @@
 {% trans_default_domain 'service' %}
 {% block form_body %}
     <div class="w-50 mt-4 mx-auto">
-        <a class="btn btn-outline-secondary btn-sm my-2" href="{{ url('app.dashboard.service.show_service_details', {'serviceId': service.id}) }}">
+        <a class="btn btn-outline-secondary btn-sm my-2"
+           href="{{ url('app.dashboard.service.show_service_details', {'serviceId': service.id}) }}">
             <span class="bi bi-arrow-left"></span>
             <span>{{ 'service.edit_environment.back_to_details'|trans }}</span>
         </a>

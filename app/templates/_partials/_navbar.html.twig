@@ -1,11 +1,12 @@
 {% trans_default_domain 'dashboard' %}
 <div class="text-center mt-3 mb-3">
-     <div class="shadow bg-secondary" style="border-radius: 100%; width: 150px; height: 150px; margin: 30px auto; display: flex; justify-content: center; align-items: center">
-         <span style="color: #F8F9FA; font-weight: bold; font-size: 3em;">JD</span>
-     </div>
-     <h2 class="h3 mb-4" style="font-weight: bold;">{{ app.user.name }}</h2>
+    <div class="shadow bg-secondary"
+         style="border-radius: 100%; width: 150px; height: 150px; margin: 30px auto; display: flex; justify-content: center; align-items: center">
+        <span style="color: #F8F9FA; font-weight: bold; font-size: 3em;">JD</span>
+    </div>
+    <h2 class="h3 mb-4" style="font-weight: bold;">{{ app.user.name }}</h2>
 </div>
-<hr />
+<hr/>
 <ul class="nav flex-column">
     <li class="nav-item">
         <a class="nav-link active" aria-hidden="true" href="{{ url('app.dashboard.show_my_account') }}">
@@ -15,7 +16,7 @@
     </li>
 </ul>
 {% if is_granted('ROLE_ADMIN') %}
-    <hr />
+    <hr/>
     <ul class="nav flex-column">
         <li class="nav-item">
             <a class="nav-link" href="{{ url('app.dashboard.show_account_list') }}">
@@ -31,7 +32,7 @@
         </li>
     </ul>
 {% endif %}
-<hr />
+<hr/>
 <ul class="nav flex-column">
     <li class="nav-item">
         <a class="nav-link active" aria-hidden="true" href="{{ url('app.swagger_ui') }}">
@@ -40,7 +41,7 @@
         </a>
     </li>
 </ul>
-<hr />
+<hr/>
 <ul class="nav flex-column">
     <li class="nav-item">
         <a class="nav-link text-danger" href="{{ url('app_logout') }}">
