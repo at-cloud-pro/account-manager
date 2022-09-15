@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\Callback;
 
-use App\Repository\ServiceRepositoryInterface;
-use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
+use App\Entity\ExternalServiceEnvironment;
+use App\Repository\ExternalServiceRepository;
 use App\Service\Callback\Exception\CallbackParamsNotFoundException;
 use App\Service\Callback\Exception\CallbackServiceNotRecognizedException;
 use App\Service\Callback\RedirectAction\CallbackActionInterface;
@@ -14,7 +14,6 @@ use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
 use App\Service\Callback\ServiceRequest\ServiceRequestResolver;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 final class CallbackSessionStore implements CallbackSessionStoreInterface
 {
@@ -24,12 +23,12 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
 
     private const SSO_SERVICE_NAME = 'sso';
 
-    private SessionInterface $session;
-    private ServiceRepositoryInterface $serviceRepository;
+    private RequestStack $requestStack;
+    private ExternalServiceRepository $serviceRepository;
 
-    public function __construct(RequestStack $requestStack, ServiceRepositoryInterface $serviceRepository)
+    public function __construct(RequestStack $requestStack, ExternalServiceRepository $serviceRepository)
     {
-        $this->session = $requestStack->getSession();
+        $this->requestStack = $requestStack;
         $this->serviceRepository = $serviceRepository;
     }
 
@@ -42,7 +41,6 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
         $serviceNameFromRequest = $request->get('service');
 
         $isSessionConfigured = $this->isSessionConfigured();
-
         $isServiceNameInRequestGiven = is_string($serviceNameFromRequest);
 
         if (!$isSessionConfigured && !$isServiceNameInRequestGiven) {
@@ -53,9 +51,11 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
             return;
         }
 
+        $session = $this->requestStack->getSession();
+
         if (self::SSO_SERVICE_NAME === $serviceNameFromRequest) {
             $this->clearSessionState();
-            $this->session->set(self::IS_SSO_SESSION_KEY, true);
+            $session->set(self::IS_SSO_SESSION_KEY, true);
 
             return;
         }
@@ -66,23 +66,25 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
             throw new CallbackServiceNotRecognizedException();
         }
 
-        $this->session->set(self::IS_SSO_SESSION_KEY, false);
-        $this->session->set(self::SERVICE_NAME_SESSION_KEY, $serviceRequest->serviceName);
-        $this->session->set(self::ENVIRONMENT_NAME_SESSION_KEY, $serviceRequest->environmentName);
+        $session->set(self::IS_SSO_SESSION_KEY, false);
+        $session->set(self::SERVICE_NAME_SESSION_KEY, $serviceRequest->serviceName);
+        $session->set(self::ENVIRONMENT_NAME_SESSION_KEY, $serviceRequest->environmentName);
     }
 
     public function getAction(): CallbackActionInterface
     {
-        if ($this->session->get(self::IS_SSO_SESSION_KEY, false)) {
+        $session = $this->requestStack->getSession();
+
+        if ($session->get(self::IS_SSO_SESSION_KEY, false)) {
             return new StayInSsoCallbackAction();
         }
 
-        $serviceCanonicalName = $this->session->get(self::SERVICE_NAME_SESSION_KEY);
-        $envName = $this->session->get(self::ENVIRONMENT_NAME_SESSION_KEY);
+        $serviceCanonicalName = $session->get(self::SERVICE_NAME_SESSION_KEY);
+        $envName = $session->get(self::ENVIRONMENT_NAME_SESSION_KEY);
 
         $environmentAwareService = $this->serviceRepository->findOneByCanonicalNameAndEnvironmentName($serviceCanonicalName, $envName);
 
-        if (!$environmentAwareService instanceof EnvironmentAwareServiceInterface) {
+        if (!$environmentAwareService instanceof ExternalServiceEnvironment) {
             throw new \RuntimeException('You cannot log into this service no more.');
         }
 
@@ -91,15 +93,19 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
 
     public function clearSessionState(): void
     {
-        $this->session->remove(self::SERVICE_NAME_SESSION_KEY);
-        $this->session->remove(self::ENVIRONMENT_NAME_SESSION_KEY);
-        $this->session->remove(self::IS_SSO_SESSION_KEY);
+        $session = $this->requestStack->getSession();
+
+        $session->remove(self::SERVICE_NAME_SESSION_KEY);
+        $session->remove(self::ENVIRONMENT_NAME_SESSION_KEY);
+        $session->remove(self::IS_SSO_SESSION_KEY);
     }
 
     private function isSessionConfigured(): bool
     {
-        $isSsoLogin = $this->session->get(self::IS_SSO_SESSION_KEY, false);
-        $isExternalAppLogin = $this->session->has(self::SERVICE_NAME_SESSION_KEY);
+        $session = $this->requestStack->getSession();
+
+        $isSsoLogin = $session->get(self::IS_SSO_SESSION_KEY, false);
+        $isExternalAppLogin = $session->has(self::SERVICE_NAME_SESSION_KEY);
 
         return $isSsoLogin || $isExternalAppLogin;
     }

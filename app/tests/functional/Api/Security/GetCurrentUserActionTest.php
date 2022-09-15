@@ -21,7 +21,7 @@ final class GetCurrentUserActionTest extends WebTestCase
     public function testGettingCurrentUser(): void
     {
         $client = self::createClient();
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_API);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_API);
 
         $client->request('GET', '/api/security/me');
         $response = $client->getResponse();

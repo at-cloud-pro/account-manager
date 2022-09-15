@@ -5,23 +5,23 @@ declare(strict_types=1);
 namespace App\Controller\Gui\Dashboard\Service;
 
 use App\Entity\User;
-use App\Repository\ServiceRepositoryInterface;
+use App\Repository\ExternalServiceRepository;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-final class ServiceListAction extends AbstractController
+final class ShowServiceListAction extends AbstractController
 {
-    private ServiceRepositoryInterface $serviceRepository;
+    private ExternalServiceRepository $serviceRepository;
 
-    public function __construct(ServiceRepositoryInterface $serviceRepository)
+    public function __construct(ExternalServiceRepository $serviceRepository)
     {
         $this->serviceRepository = $serviceRepository;
     }
 
     #[IsGranted(User::ROLE_ADMIN)]
-    #[Route('/dashboard/services', name: 'app_dashboard_service-list')]
+    #[Route('/dashboard/services', name: 'app.dashboard.service.show_services_list')]
     public function __invoke(): Response
     {
         $services = $this->serviceRepository->findAll();

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Fixtures;
+namespace App\Fixture;
 
 use App\Service\UserFactory\UserFactoryInterface;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
 
-class UserFixtures extends Fixture
+class UserFixture extends Fixture
 {
     private readonly UserFactoryInterface $userFactory;
 

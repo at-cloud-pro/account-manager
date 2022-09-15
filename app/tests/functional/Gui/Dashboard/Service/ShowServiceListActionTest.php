@@ -10,9 +10,9 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
- * @covers \App\Controller\Gui\Dashboard\Service\ServiceListAction
+ * @covers \App\Controller\Gui\Dashboard\Service\ShowServiceListAction
  */
-final class ServiceListActionTest extends WebTestCase
+final class ShowServiceListActionTest extends WebTestCase
 {
     use AccountForTestTrait;
 
@@ -20,7 +20,7 @@ final class ServiceListActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->loginUser($this->getApplicationAdminUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
 
         $client->request('GET', '/dashboard/services');
         self::assertResponseIsSuccessful();
@@ -30,7 +30,7 @@ final class ServiceListActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->loginUser($this->getApplicationBaseUser(), Firewall::NAME_GUI);
+        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
 
         $client->request('GET', '/dashboard/services');
         self::assertResponseStatusCodeSame(403);

@@ -1,27 +1,43 @@
 {% extends 'dashboard.html.twig' %}
+{% trans_default_domain 'service' %}
 
 {% block dashboard_body %}
-    <h1 class="mb-4">Services</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>{{ 'service.list.header'|trans }}</h1>
+        <a class="btn btn-primary" href="{{ url('app.dashboard.service.create_new_service') }}">
+            <span class="bi bi-person-plus"></span>
+            <span>{{ 'service.list.register_new_service'|trans }}</span>
+        </a>
+    </div>
     <table class="table table-responsive" style="width: 100%">
         <thead>
         <tr>
-            <th scope="col">Nazwa usługi</th>
-            <th scope="col">Środowiska</th>
+            <th scope="col">{{ 'service.list.friendly_name'|trans }}</th>
+            <th scope="col">{{ 'service.list.environments'|trans }}</th>
+            <th scope="col"></th>
         </tr>
         </thead>
         <tbody>
         {% for service in services %}
             <tr>
                 <td class="align-middle">
-                    <span>{{ service.name }}</span>
-                    <br />
+                    <span>{{ service.friendlyName }}</span>
+                    <br/>
                     <span class="text-secondary fw-light" style="font-size: 0.8em">{{ service.canonicalName }}</span>
                 </td>
                 <td class="align-middle">
-                    {% for environment in service.environments  %}
+                    {% for environment in service.environments %}
                         <span class="badge bg-secondary">{{ environment.name }}</span>
                     {% endfor %}
                 </td>
+                <td class="align-middle">
+                    <a href="{{ url('app.dashboard.service.show_service_details', {'serviceId': service.id}) }}"
+                       class="btn btn-sm btn-outline-primary">
+                        <span>{{ 'service.list.go_to_details'|trans }}</span>
+                        <i class="bi bi-arrow-right-square-fill ms-2"></i>
+                    </a>
+                </td>
+
             </tr>
         {% endfor %}
         </tbody>
