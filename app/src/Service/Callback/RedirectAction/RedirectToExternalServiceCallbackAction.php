@@ -4,21 +4,19 @@ declare(strict_types=1);
 
 namespace App\Service\Callback\RedirectAction;
 
-use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
+use App\Entity\ExternalServiceEnvironment;
 
 final class RedirectToExternalServiceCallbackAction implements CallbackActionInterface
 {
-    private EnvironmentAwareServiceInterface $environmentAwareService;
+    private ExternalServiceEnvironment $environment;
 
-    public function __construct(EnvironmentAwareServiceInterface $environmentAwareService)
+    public function __construct(ExternalServiceEnvironment $environment)
     {
-        $this->environmentAwareService = $environmentAwareService;
+        $this->environment = $environment;
     }
 
     public function getRedirectRoute(): string
     {
-        $environment = $this->environmentAwareService->getEnvironment();
-
-        return $environment->getHost().$environment->getUrl();
+        return $this->environment->getHost().$this->environment->getUrl();
     }
 }

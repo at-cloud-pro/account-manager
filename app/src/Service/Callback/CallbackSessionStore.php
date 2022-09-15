@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\Callback;
 
+use App\Entity\ExternalServiceEnvironment;
 use App\Repository\ExternalServiceRepository;
-use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
 use App\Service\Callback\Exception\CallbackParamsNotFoundException;
 use App\Service\Callback\Exception\CallbackServiceNotRecognizedException;
 use App\Service\Callback\RedirectAction\CallbackActionInterface;
@@ -84,7 +84,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
 
         $environmentAwareService = $this->serviceRepository->findOneByCanonicalNameAndEnvironmentName($serviceCanonicalName, $envName);
 
-        if (!$environmentAwareService instanceof EnvironmentAwareServiceInterface) {
+        if (!$environmentAwareService instanceof ExternalServiceEnvironment) {
             throw new \RuntimeException('You cannot log into this service no more.');
         }
 

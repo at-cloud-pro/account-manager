@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\Callback;
 
-use App\Repository\ServiceRepositoryInterface;
+use App\Repository\ExternalServiceRepository;
 use App\Service\Callback\CallbackSessionStore;
 use App\Service\Callback\Exception\CallbackParamsNotFoundException;
 use Monolog\Test\TestCase;
@@ -29,7 +29,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn('mock-service')
         ;
 
-        $repositoryMock = $this->createMock(ServiceRepositoryInterface::class);
+        $repositoryMock = $this->createMock(ExternalServiceRepository::class);
         $repositoryMock
             ->method('exists')
             ->with('mock-service')
@@ -56,7 +56,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn(null)
         ;
 
-        $repositoryMock = $this->createMock(ServiceRepositoryInterface::class);
+        $repositoryMock = $this->createMock(ExternalServiceRepository::class);
 
         $sut = new CallbackSessionStore($emptySessionMock, $repositoryMock);
         $sut->initWithRequestData($requestMock);
@@ -73,7 +73,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn(null)
         ;
 
-        $repositoryMock = $this->createMock(ServiceRepositoryInterface::class);
+        $repositoryMock = $this->createMock(ExternalServiceRepository::class);
 
         $sut = new CallbackSessionStore($configuredSessionMock, $repositoryMock);
         $sut->initWithRequestData($requestMock);
@@ -93,7 +93,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn('another-mock-service')
         ;
 
-        $repositoryMock = $this->createMock(ServiceRepositoryInterface::class);
+        $repositoryMock = $this->createMock(ExternalServiceRepository::class);
         $repositoryMock
             ->method('exists')
             ->with('another-mock-service')

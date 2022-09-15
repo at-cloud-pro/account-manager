@@ -6,8 +6,6 @@ namespace App\Repository;
 
 use App\Entity\ExternalService;
 use App\Entity\ExternalServiceEnvironment;
-use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareService;
-use App\Service\Callback\EnvironmentAwareService\EnvironmentAwareServiceInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -19,7 +17,7 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method ExternalService[]    findAll()
  * @method ExternalService[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ExternalServiceRepository extends ServiceEntityRepository implements ServiceRepositoryInterface
+class ExternalServiceRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
@@ -44,35 +42,28 @@ class ExternalServiceRepository extends ServiceEntityRepository implements Servi
         }
     }
 
-    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): EnvironmentAwareServiceInterface|null
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): ExternalServiceEnvironment|null
     {
-        return null;
-//        $services = $this->findAll();
-//
-//        $filtered = array_filter($services, fn (ExternalService $service) => $service->getCanonicalName() === $canonicalName);
-//        $matchingName = array_values($filtered);
-//
-//        if (0 === count($matchingName)) {
-//            return null;
-//        }
-//
-//        if (1 !== count($matchingName)) {
-//            throw new \RuntimeException('More than one service for given canonical name found.');
-//        }
-//
-//        $service = $matchingName[0];
-//
-//        if (!$environment instanceof ExternalServiceEnvironment) {
-//            return null;
-//        }
-//
-//        return new EnvironmentAwareService($service->getName(), $environment);
+        $service = $this->findOneBy(['canonicalName' => $canonicalName]);
+
+        if (null === $service) {
+            return null;
+        }
+
+        $serviceEnvironments = $service->getEnvironments();
+        $matchingEnvs = $serviceEnvironments->filter(fn (ExternalServiceEnvironment $env) => $env->getName() === $environmentName);
+
+        if (0 === $matchingEnvs->count()) {
+            return null;
+        }
+
+        return $matchingEnvs->getValues()[0];
     }
 
     public function exists(string $canonicalName, string $environmentName): bool
     {
         $service = $this->findOneByCanonicalNameAndEnvironmentName($canonicalName, $environmentName);
 
-        return $service instanceof EnvironmentAwareServiceInterface;
+        return $service instanceof ExternalServiceEnvironment;
     }
 }
