@@ -40,7 +40,7 @@ final class EmailVerifier implements EmailVerifierInterface
         ]);
 
         if (null === $codeEntity) {
-            throw new \RuntimeException('Code is not correct or used.');
+            throw new \RuntimeException('Code is not correct or already used.');
         }
 
         $user->confirmEmailIsVerified();

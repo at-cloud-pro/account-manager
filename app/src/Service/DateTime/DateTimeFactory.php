@@ -12,9 +12,4 @@ final class DateTimeFactory implements DateTimeFactoryInterface
     {
         return new DateTimeImmutable();
     }
-
-    public function oldest(): DateTimeImmutable
-    {
-        return new DateTimeImmutable('1970-01-01 00:00');
-    }
 }

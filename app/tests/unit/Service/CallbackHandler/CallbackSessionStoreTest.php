@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\Callback;
+namespace App\Tests\unit\Service\CallbackHandler;
 
 use App\Repository\ExternalServiceRepository;
 use App\Service\CallbackHandler\CallbackSessionStore;
