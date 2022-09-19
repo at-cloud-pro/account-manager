@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Listener\User;
 
+use App\Entity\User;
 use App\Events\UserWasCreated;
 use App\Repository\UserRepository;
 use App\Service\EmailVerification\EmailSenderInterface;
@@ -23,12 +24,8 @@ final class SendVerificationEmailOnUserCreation
 
     public function whenUserWasCreated(UserWasCreated $event): void
     {
+        /** @var User $user */
         $user = $this->userRepository->find($event->id);
-
-        if (null === $user) {
-            return;
-        }
-
         $this->emailSender->sendVerificationEmail($user);
     }
 }
