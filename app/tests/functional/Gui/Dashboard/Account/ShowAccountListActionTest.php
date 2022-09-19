@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Account\ShowAccountListAction
  */
 final class ShowAccountListActionTest extends WebTestCase

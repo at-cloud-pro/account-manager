@@ -12,6 +12,7 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
+ *
  * @covers \App\Command\CreateInitialAccountCommand
  */
 final class CreateInitialAccountCommandTest extends KernelTestCase

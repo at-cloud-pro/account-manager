@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Service\CreateNewServiceAction
  */
 final class CreateNewServiceActionTest extends WebTestCase

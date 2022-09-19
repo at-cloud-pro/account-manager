@@ -13,6 +13,7 @@ use Symfony\Component\Security\Core\Security;
 
 /**
  * @internal
+ *
  * @covers \App\Service\UserPasswordUpdater\CurrentUserPasswordChanger
  */
 final class CurrentUserPasswordChangerTest extends TestCase

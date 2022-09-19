@@ -12,6 +12,7 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Service\ShowServiceDetailsAction
  */
 final class ShowServiceDetailsActionTest extends WebTestCase

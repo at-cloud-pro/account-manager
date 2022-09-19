@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorage;
 
 /**
  * @internal
+ *
  * @covers \App\Service\Callback\CallbackSessionStore
  */
 final class CallbackSessionStoreTest extends TestCase

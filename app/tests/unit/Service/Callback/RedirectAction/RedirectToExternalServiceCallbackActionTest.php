@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
+ *
  * @covers \App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction
  */
 final class RedirectToExternalServiceCallbackActionTest extends TestCase
