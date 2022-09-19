@@ -6,7 +6,7 @@ namespace App\Listener\User;
 
 use App\Events\UserWasCreated;
 use App\Repository\UserRepository;
-use App\Service\EmailVerifier\EmailSenderInterface;
+use App\Service\EmailVerification\EmailSenderInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 #[AsEventListener(event: UserWasCreated::class, method: 'whenUserWasCreated')]

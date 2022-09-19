@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service\UserPasswordUpdater;
+namespace App\Service\UserPasswordChanger;
 
 use App\Entity\User;
 use App\Repository\UserRepository;

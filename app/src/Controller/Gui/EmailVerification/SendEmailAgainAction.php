@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Gui\EmailVerification;
 
 use App\Entity\User;
-use App\Service\EmailVerifier\EmailSender;
+use App\Service\EmailVerification\EmailSender;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;

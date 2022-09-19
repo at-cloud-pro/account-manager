@@ -6,7 +6,7 @@ namespace App\Tests\unit\Service\UserPasswordUpdater;
 
 use App\Entity\User;
 use App\Repository\UserRepository;
-use App\Service\UserPasswordUpdater\CurrentUserPasswordChanger;
+use App\Service\UserPasswordChanger\CurrentUserPasswordChanger;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Security;
@@ -14,7 +14,7 @@ use Symfony\Component\Security\Core\Security;
 /**
  * @internal
  *
- * @covers \App\Service\UserPasswordUpdater\CurrentUserPasswordChanger
+ * @covers \App\Service\UserPasswordChanger\CurrentUserPasswordChanger
  */
 final class CurrentUserPasswordChangerTest extends TestCase
 {

@@ -20,8 +20,9 @@
                 {{ 'accounts.verify_email.resent_link'|trans }}
             </a>
         {% else %}
-            <span class="d-block mx-2 my-3 text-success">
-                {{ 'accounts.verify_email.resent_link_unavailable'|trans }}
+            <p class="mx-2 my-3 text-success d-flex align-items-center">
+                <span class="bi bi-envelope-check mx-3 fs-3"></span>
+                <span>{{ 'accounts.verify_email.resent_link_unavailable'|trans }}</span>
             </span>
         {% endif %}
 
