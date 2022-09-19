@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Listener;
+namespace App\Listener\RedirectOnLogin;
 
+use App\Security\Firewall;
 use App\Service\Callback\CallbackSessionStoreInterface;
 use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -29,7 +30,7 @@ final class RedirectToDashboardListener
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
         // prevent API login redirects
-        if ('gui' !== $event->getFirewallName()) {
+        if (Firewall::NAME_GUI !== $event->getFirewallName()) {
             return;
         }
 

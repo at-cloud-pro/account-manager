@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Fixture;
 
 use App\Service\UserFactory\UserFactoryInterface;
+use App\Service\UserFactory\UserRegistrationSource;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
 
-class UserFixture extends Fixture
+final class UserFixture extends Fixture
 {
     private readonly UserFactoryInterface $userFactory;
 
@@ -25,14 +26,17 @@ class UserFixture extends Fixture
             'John Doe',
             'john.doe@example.com',
             'awesomejoe',
-            ['ROLE_USER', 'ROLE_ADMIN']
+            ['ROLE_USER', 'ROLE_ADMIN'],
+            UserRegistrationSource::FROM_APP_FIXTURES
         );
 
         $admin = $this->userFactory->createNew(
             Uuid::v4(),
             'Alice Doe',
             'alice.doe@example.com',
-            'awesomealice'
+            'awesomealice',
+            ['ROLE_USER'],
+            UserRegistrationSource::FROM_APP_FIXTURES
         );
 
         $manager->persist($testUser);

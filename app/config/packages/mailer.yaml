@@ -1,0 +1,7 @@
+framework:
+  mailer:
+    dsn: "%env(resolve:SENDGRID_API_DSN)%"
+    envelope:
+      sender: 'AT Cloud <noreply@archi-tektur.pl>'
+    headers:
+      From: 'AT Cloud <noreply@archi-tektur.pl>'

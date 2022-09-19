@@ -1,0 +1,18 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'accounts' %}
+{% block form_body %}
+    <div class="w-50 mt-4 mx-auto">
+        <a class="btn btn-outline-secondary btn-sm my-2" href="{{ url('app.dashboard.show_my_account') }}">
+            <span>{{ 'accounts.verify_email.skip_button'|trans }}</span>
+            <span class="bi bi-arrow-right"></span>
+        </a>
+        <h2 class="my-3">{{ 'accounts.verify_email.header'|trans }}</h2>
+        <div class="mx-2 my-3">{{ 'accounts.verify_email.description'|trans }}</div>
+        <div class="mx-2 my-3">{{ 'accounts.verify_email.description_check_email'|trans }}</div>
+        <div class="mx-2 my-3">
+            {{ form(form) }}
+        </div>
+        <a class="mx-2 my-3" href="#">{{ 'accounts.verify_email.resent_link'|trans }}</a>
+
+    </div>
+{% endblock %}

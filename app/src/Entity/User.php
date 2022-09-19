@@ -18,6 +18,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     public const ROLE_USER = 'ROLE_USER';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
+    public const ROLE_EMAIL_VERIFIED = 'ROLE_EMAIL_VERIFIED';
     public const AVAILABLE_ROLES = [self::ROLE_USER, self::ROLE_ADMIN];
 
     #[ORM\Id]
@@ -39,6 +40,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private DateTimeImmutable $createdAt;
+
+    #[ORM\Column(length: 255)]
+    private string $registrationSource;
 
     public function getId(): Uuid
     {
@@ -113,5 +117,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setName(string $name): void
     {
         $this->name = $name;
+    }
+
+    public function getRegistrationSource(): string
+    {
+        return $this->registrationSource;
+    }
+
+    public function setRegistrationSource(string $registrationSource): void
+    {
+        $this->registrationSource = $registrationSource;
+    }
+
+    public function confirmEmailIsVerified(): void
+    {
+        $this->roles = array_merge($this->roles, [self::ROLE_EMAIL_VERIFIED]);
     }
 }

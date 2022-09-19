@@ -33,6 +33,21 @@ accounts:
       password_one: 'Nowe hasło'
       password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
           dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
-          Twojego konta.'
+          Twojego konta, na przykład alerty gdy w aplikacji zostanie zmienione hasło.'
       password_repeat: 'Powtórz nowe hasło'
     submit: 'Zmień hasło'
+  verify_email:
+    header: "Zweryfikuj swój adres e-mail"
+    description: "Weryfikacja adresu e-mail jest dla nas bardzo ważna. Pozwala ona nam chronić się przed spamem, a Tobie
+    gwarantuje ona bezpieczeństwo. Nigdy nie będziemy wysyłać spamu - jedynie komunikaty krytyczne związane z
+    bezpieczeństwem Twojego konta."
+    description_check_email: "W trakcie rejestracji na Twój adres e-mail wysłaliśmy wiadomość z sześciocyfrowym kodem.
+    Wpisz go w polu poniżej."
+    fields:
+      code:
+        label: "Wpisz kod otrzymany w wiadomości e-mail"
+        help: "Jeżeli nie otrzymałeś wiadomości e-mail, sprawdź folder zawierający spam. Jeżeli minęło kilka minut i 
+        nadal nie otrzymałeś wiadomości - śmiało kliknij link poniżej, wyślemy ją jeszcze raz."
+      save: "Weryfikuj adres e-mail"
+    skip_button: "Pomiń weryfikację adresu email"
+    resent_link: "Wyślij ponownie wiadomość e-mail z kodem"

@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Listener;
+namespace App\Listener\RedirectOnLogin;
 
 use App\Entity\User;
+use App\Security\Firewall;
 use App\Service\Callback\CallbackSessionStoreInterface;
 use App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
@@ -30,7 +31,7 @@ final class RedirectToOriginListener
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
         // prevent API login redirects
-        if ('gui' !== $event->getFirewallName()) {
+        if (Firewall::NAME_GUI !== $event->getFirewallName()) {
             return;
         }
 
