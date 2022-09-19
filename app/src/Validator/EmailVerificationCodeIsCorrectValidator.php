@@ -41,7 +41,7 @@ final class EmailVerificationCodeIsCorrectValidator extends ConstraintValidator
         }
 
         $codeEntity = $this->verifyEmailCodeRepository->findOneBy(
-            ['user' => $user, 'code' => $value],
+            ['user' => $user, 'code' => $value, 'usedAt' => null],
             ['createdAt' => 'DESC']
         );
 

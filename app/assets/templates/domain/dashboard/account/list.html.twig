@@ -22,13 +22,26 @@
         <tbody>
         {% for account in accounts %}
             <tr>
-                <td class="align-middle">{{ account.name }}</td>
+                <td class="align-middle">
+                    <span>{{ account.name }}</span>
+                    {% if account is same as app.user %}
+                        <span class="fw-bold">({{ 'accounts.fields.name_you'|trans }})</span>
+                    {% endif %}
+                </td>
                 <td class="align-middle">
                     <span>{{ account.email }}</span>
                     <br/>
-                    <span class="text-secondary fw-light" style="font-size: 0.8em">
-                        {{ 'accounts.fields.e_mail_not_verified'|trans }}
-                    </span>
+                    {% if 'ROLE_EMAIL_VERIFIED' in account.roles %}
+                        <span class="text-success fw-light" style="font-size: 0.8em">
+                            <span class="bi bi-envelope-check"></span>
+                            <span>{{ 'accounts.fields.e_mail_verified'|trans }}</span>
+                        </span>
+                    {% else %}
+                        <span class="text-secondary fw-light" style="font-size: 0.8em">
+                            <span class="bi bi-envelope-dash"></span>
+                            <span>{{ 'accounts.fields.e_mail_not_verified'|trans }}</span>
+                        </span>
+                    {% endif %}
                 </td>
                 <td class="align-middle">{{ account.createdAt.format('d-m-Y') }}</td>
                 <td class="align-middle">

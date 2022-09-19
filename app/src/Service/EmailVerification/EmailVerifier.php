@@ -36,10 +36,11 @@ final class EmailVerifier implements EmailVerifierInterface
         $codeEntity = $this->verifyEmailCodeRepository->findOneBy([
             'user' => $user,
             'code' => $code,
+            'usedAt' => null
         ]);
 
         if (null === $codeEntity) {
-            throw new \RuntimeException('Code is not correct.');
+            throw new \RuntimeException('Code is not correct or used.');
         }
 
         $user->confirmEmailIsVerified();

@@ -5,11 +5,14 @@ accounts:
   create_new_account: 'Utwórz nowe konto'
   fields:
     name_and_surname: 'Imię i nazwisko'
+    name_you: 'Ty'
     e_mail: 'Adres e-mail'
-    e_mail_not_verified: 'Adres email nie został zweryfikowany.'
+    e_mail_not_verified: 'Adres email nie został zweryfikowany'
+    e_mail_verified: 'Adres e-mail zweryfikowany'
     created_at: 'Data utworzenia'
     actions: 'Akcje'
     action_edit: 'Edytuj'
+
   creating_new:
     header: 'Tworzenie nowego konta'
     fields:
