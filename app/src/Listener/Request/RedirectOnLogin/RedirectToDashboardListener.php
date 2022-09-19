@@ -6,8 +6,8 @@ namespace App\Listener\Request\RedirectOnLogin;
 
 use App\Entity\User;
 use App\Security\Firewall;
-use App\Service\Callback\CallbackSessionStoreInterface;
-use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
+use App\Service\CallbackHandler\CallbackSessionStoreInterface;
+use App\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;

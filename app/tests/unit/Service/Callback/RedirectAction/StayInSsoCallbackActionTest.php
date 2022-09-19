@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\Callback\RedirectAction;
 
-use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
+use App\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Service\Callback\RedirectAction\StayInSsoCallbackAction
+ * @covers \App\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction
  */
 final class StayInSsoCallbackActionTest extends TestCase
 {

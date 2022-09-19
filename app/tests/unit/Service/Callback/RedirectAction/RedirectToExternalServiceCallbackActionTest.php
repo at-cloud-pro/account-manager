@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Tests\unit\Service\Callback\RedirectAction;
 
 use App\Entity\ExternalServiceEnvironment;
-use App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction;
+use App\Service\CallbackHandler\RedirectAction\RedirectToExternalServiceCallbackAction;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction
+ * @covers \App\Service\CallbackHandler\RedirectAction\RedirectToExternalServiceCallbackAction
  */
 final class RedirectToExternalServiceCallbackActionTest extends TestCase
 {

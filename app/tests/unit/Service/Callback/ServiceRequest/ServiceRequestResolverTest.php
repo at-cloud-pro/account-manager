@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\Callback\ServiceRequest;
 
-use App\Service\Callback\ServiceRequest\ServiceRequestResolver;
+use App\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Service\Callback\ServiceRequest\ServiceRequestResolver
+ * @covers \App\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver
  */
 final class ServiceRequestResolverTest extends TestCase
 {

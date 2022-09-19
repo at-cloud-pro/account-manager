@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Callback\ServiceRequest;
+namespace App\Service\CallbackHandler\ServiceRequest;
 
 final class ServiceRequestResolver
 {

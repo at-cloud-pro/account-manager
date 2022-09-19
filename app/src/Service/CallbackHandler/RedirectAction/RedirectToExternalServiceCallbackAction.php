@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Callback\RedirectAction;
+namespace App\Service\CallbackHandler\RedirectAction;
 
 use App\Entity\ExternalServiceEnvironment;
 

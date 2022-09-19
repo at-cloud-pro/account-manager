@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Callback;
+namespace App\Service\CallbackHandler;
 
 use App\Entity\ExternalServiceEnvironment;
 use App\Repository\ExternalServiceRepository;
-use App\Service\Callback\Exception\CallbackParamsNotFoundException;
-use App\Service\Callback\Exception\CallbackServiceNotRecognizedException;
-use App\Service\Callback\RedirectAction\CallbackActionInterface;
-use App\Service\Callback\RedirectAction\RedirectToExternalServiceCallbackAction;
-use App\Service\Callback\RedirectAction\StayInSsoCallbackAction;
-use App\Service\Callback\ServiceRequest\ServiceRequestResolver;
+use App\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
+use App\Service\CallbackHandler\Exception\CallbackServiceNotRecognizedException;
+use App\Service\CallbackHandler\RedirectAction\CallbackActionInterface;
+use App\Service\CallbackHandler\RedirectAction\RedirectToExternalServiceCallbackAction;
+use App\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
+use App\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 

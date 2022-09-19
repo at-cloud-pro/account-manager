@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Service\Callback;
+namespace App\Service\CallbackHandler;
 
-use App\Service\Callback\RedirectAction\CallbackActionInterface;
+use App\Service\CallbackHandler\RedirectAction\CallbackActionInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 interface CallbackSessionStoreInterface

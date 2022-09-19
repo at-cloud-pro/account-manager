@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\unit\Service\Callback;
 
 use App\Repository\ExternalServiceRepository;
-use App\Service\Callback\CallbackSessionStore;
-use App\Service\Callback\Exception\CallbackParamsNotFoundException;
+use App\Service\CallbackHandler\CallbackSessionStore;
+use App\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
 use Monolog\Test\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorage;
 /**
  * @internal
  *
- * @covers \App\Service\Callback\CallbackSessionStore
+ * @covers \App\Service\CallbackHandler\CallbackSessionStore
  */
 final class CallbackSessionStoreTest extends TestCase
 {
