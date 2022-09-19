@@ -48,7 +48,7 @@ final class RedirectToDashboardListener
         $path = $this->router->generate($action->getRedirectRoute());
 
         // if user has not verified their email, redirect them to do this
-        if(!$this->security->isGranted(User::ROLE_EMAIL_VERIFIED)){
+        if (!$this->security->isGranted(User::ROLE_EMAIL_VERIFIED)) {
             $path = $this->router->generate('app.dashboard.verify_email');
         }
 

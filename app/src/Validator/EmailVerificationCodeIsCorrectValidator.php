@@ -30,13 +30,13 @@ final class EmailVerificationCodeIsCorrectValidator extends ConstraintValidator
         }
 
         // this should be checked by previous checks
-        if(!is_string($value)){
+        if (!is_string($value)) {
             return;
         }
 
         $user = $this->security->getUser();
-        
-        if(!$user instanceof User){
+
+        if (!$user instanceof User) {
             return;
         }
 
@@ -46,7 +46,7 @@ final class EmailVerificationCodeIsCorrectValidator extends ConstraintValidator
         );
 
         // we're good
-        if($codeEntity instanceof VerifyEmailCode){
+        if ($codeEntity instanceof VerifyEmailCode) {
             return;
         }
 

@@ -36,7 +36,7 @@ final class EmailVerifier implements EmailVerifierInterface
         $codeEntity = $this->verifyEmailCodeRepository->findOneBy([
             'user' => $user,
             'code' => $code,
-            'usedAt' => null
+            'usedAt' => null,
         ]);
 
         if (null === $codeEntity) {

@@ -23,7 +23,7 @@ final class UniqueEntityField extends Constraint
         $this->entityClass = $entityClass;
         $this->field = $field;
     }
-    
+
     public function validatedBy(): string
     {
         return UniqueEntityFieldValidator::class;
