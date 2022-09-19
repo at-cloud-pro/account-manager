@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Events\UserWasCreated;
+namespace App\Listener\User;
 
+use App\Events\UserWasCreated;
 use App\Repository\UserRepository;
 use App\Service\EmailVerifier\EmailSenderInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;

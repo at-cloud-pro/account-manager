@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Listener\RedirectOnLogin;
+namespace App\Listener\Request\RedirectOnLogin;
 
 use App\Security\Firewall;
 use App\Service\Callback\CallbackSessionStoreInterface;

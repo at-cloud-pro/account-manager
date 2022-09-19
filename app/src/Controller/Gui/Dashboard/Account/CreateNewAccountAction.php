@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Gui\Dashboard\Account;
 
 use App\Entity\User;
-use App\Events\UserWasCreated\UserWasCreated;
+use App\Events\UserWasCreated;
 use App\Form\CreateAccount\CreateAccountFormData;
 use App\Form\CreateAccount\CreateAccountFormType;
 use App\Repository\UserRepository;
