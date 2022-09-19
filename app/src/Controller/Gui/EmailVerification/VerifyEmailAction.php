@@ -7,6 +7,7 @@ namespace App\Controller\Gui\EmailVerification;
 use App\Entity\User;
 use App\Form\VerifyUserEmail\VerifyUserEmailData;
 use App\Form\VerifyUserEmail\VerifyUserEmailType;
+use App\Service\EmailVerifier\EmailSenderInterface;
 use App\Service\EmailVerifier\EmailVerifierInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,10 +17,12 @@ use Symfony\Component\Routing\Annotation\Route;
 final class VerifyEmailAction extends AbstractController
 {
     private EmailVerifierInterface $emailVerifier;
+    private EmailSenderInterface $emailSender;
 
-    public function __construct(EmailVerifierInterface $emailVerifier)
+    public function __construct(EmailVerifierInterface $emailVerifier, EmailSenderInterface $emailSender)
     {
         $this->emailVerifier = $emailVerifier;
+        $this->emailSender = $emailSender;
     }
 
     #[Route('/dashboard/accounts/verify_email', name: 'app.dashboard.verify_email')]
@@ -30,7 +33,14 @@ final class VerifyEmailAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/dashboard/verify_email/form.html.twig', ['form' => $form]);
+            /** @var User $currentUser */
+            $currentUser = $this->getUser();
+            $allowSendNextEmail = $this->emailSender->canSendNextEmail($currentUser);
+
+            return $this->renderForm('domain/dashboard/verify_email/form.html.twig', [
+                'form' => $form,
+                'allowSendNextEmail' => $allowSendNextEmail,
+            ]);
         }
 
         /** @var VerifyUserEmailData $formData */

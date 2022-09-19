@@ -7,12 +7,24 @@
             <span class="bi bi-arrow-right"></span>
         </a>
         <h2 class="my-3">{{ 'accounts.verify_email.header'|trans }}</h2>
+
         <div class="mx-2 my-3">{{ 'accounts.verify_email.description'|trans }}</div>
         <div class="mx-2 my-3">{{ 'accounts.verify_email.description_check_email'|trans }}</div>
+
         <div class="mx-2 my-3">
             {{ form(form) }}
         </div>
-        <a class="mx-2 my-3" href="#">{{ 'accounts.verify_email.resent_link'|trans }}</a>
+
+        {% if allowSendNextEmail %}
+            <a class="mx-2 my-3" href="{{ url('app.dashboard.send_again_verification_email') }}">
+                {{ 'accounts.verify_email.resent_link'|trans }}
+            </a>
+        {% else %}
+            <span class="d-block mx-2 my-3 text-success">
+                {{ 'accounts.verify_email.resent_link_unavailable'|trans }}
+            </span>
+        {% endif %}
+
 
     </div>
 {% endblock %}

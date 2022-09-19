@@ -51,3 +51,5 @@ accounts:
       save: "Weryfikuj adres e-mail"
     skip_button: "Pomiń weryfikację adresu email"
     resent_link: "Wyślij ponownie wiadomość e-mail z kodem"
+    resent_link_unavailable: 'Wiadomość e-mail została niedawno wysłana, poczekaj 15 minut. Jeżeli do tego czasu
+     wiadomość nie dotrze, będziesz mógł wysłać ją jeszcze raz.'

@@ -7,11 +7,25 @@
         <div class="d-flex w-100 p-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.email'|trans }}</h3>
-                <span class="d-block mt-2">{{ app.user.email }}</span>
-                <span class="d-block text-success fw-bold mt-2">
-                    <span>{{ 'dashboard.profile.email_verified'|trans }}</span>
-                    <span class="bi bi-check-circle-fill"></span>
-                </span>
+                {% if is_granted('ROLE_EMAIL_VERIFIED') %}
+                    <span class="d-block mt-2">{{ app.user.email }}</span>
+                    <span class="d-block text-success fw-bold mt-2">
+                        <span>{{ 'dashboard.profile.email_verified'|trans }}</span>
+                        <span class="bi bi-check-circle-fill"></span>
+                    </span>
+                {% else %}
+                    <span class="d-block mt-2">
+                        <span style="font-style: italic">{{ app.user.email }}</span>
+                        <span class="text-warning fw-bold">(niezweryfikowany)</span>
+
+                    </span>
+                    <a class="btn btn-sm btn-primary mt-2" href="{{ url('app.dashboard.verify_email') }}">
+                        <span>{{ 'dashboard.profile.email_verify'|trans }}</span>
+                        <span class="bi bi-arrow-right"></span>
+
+                    </a>
+                {% endif %}
+
             </div>
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.security'|trans }}</h3>

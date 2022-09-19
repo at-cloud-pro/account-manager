@@ -9,4 +9,6 @@ use DateTimeImmutable;
 interface DateTimeFactoryInterface
 {
     public function now(): DateTimeImmutable;
+
+    public function oldest(): DateTimeImmutable;
 }

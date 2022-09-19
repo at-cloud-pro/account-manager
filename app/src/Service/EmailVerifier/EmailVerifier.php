@@ -7,22 +7,28 @@ namespace App\Service\EmailVerifier;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Repository\VerifyEmailCodeRepository;
+use App\Security\Firewall;
 use App\Service\DateTime\DateTimeFactoryInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class EmailVerifier implements EmailVerifierInterface
 {
     private VerifyEmailCodeRepository $verifyEmailCodeRepository;
     private UserRepository $userRepository;
     private DateTimeFactoryInterface $dateTimeFactory;
+    private TokenStorageInterface $tokenStorage;
 
     public function __construct(
         VerifyEmailCodeRepository $verifyEmailCodeRepository,
         UserRepository $userRepository,
-        DateTimeFactoryInterface $dateTimeFactory
+        DateTimeFactoryInterface $dateTimeFactory,
+        TokenStorageInterface $tokenStorage,
     ) {
         $this->verifyEmailCodeRepository = $verifyEmailCodeRepository;
         $this->userRepository = $userRepository;
         $this->dateTimeFactory = $dateTimeFactory;
+        $this->tokenStorage = $tokenStorage;
     }
 
     public function markCodeCorrect(User $user, string $code): void
@@ -41,5 +47,9 @@ final class EmailVerifier implements EmailVerifierInterface
 
         $this->userRepository->add($user, true);
         $this->verifyEmailCodeRepository->add($codeEntity);
+
+        // Symfony will log out user while authenticating their e-mail, hence workaround
+        $token = new UsernamePasswordToken($user, Firewall::NAME_GUI, $user->getRoles());
+        $this->tokenStorage->setToken($token);
     }
 }
