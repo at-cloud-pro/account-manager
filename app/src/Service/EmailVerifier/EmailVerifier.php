@@ -24,21 +24,21 @@ final class EmailVerifier implements EmailVerifierInterface
         $this->userRepository = $userRepository;
         $this->dateTimeFactory = $dateTimeFactory;
     }
-    
+
     public function markCodeCorrect(User $user, string $code): void
     {
         $codeEntity = $this->verifyEmailCodeRepository->findOneBy([
             'user' => $user,
-            'code' => $code
+            'code' => $code,
         ]);
-        
-        if(null === $codeEntity) {
+
+        if (null === $codeEntity) {
             throw new \RuntimeException('Code is not correct.');
         }
-        
+
         $user->confirmEmailIsVerified();
         $codeEntity->markUsed($this->dateTimeFactory->now());
-        
+
         $this->userRepository->add($user, true);
         $this->verifyEmailCodeRepository->add($codeEntity);
     }

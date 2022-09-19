@@ -29,7 +29,7 @@ final class VerifyEmailAction extends AbstractController
 
         $form->handleRequest($request);
 
-        if(!$form->isSubmitted() || !$form->isValid()) {
+        if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->renderForm('domain/dashboard/verify_email/form.html.twig', ['form' => $form]);
         }
 
