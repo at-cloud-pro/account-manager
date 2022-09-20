@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\functional\Gui\Dashboard\EmailVerification;
+
+use App\Entity\User;
+use App\Entity\VerifyEmailCode;
+use App\Fixture\UserFixture;
+use App\Repository\VerifyEmailCodeRepository;
+use App\Security\Firewall;
+use App\Tests\helper\AccountForTestTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+/**
+ * @internal
+ *
+ * @covers \App\Controller\Gui\EmailVerification\VerifyEmailAction
+ */
+final class VerifyEmailActionTest extends WebTestCase
+{
+    use AccountForTestTrait;
+
+    public function testSuccessfulEmailVerification(): void
+    {
+        $client = self::createClient();
+
+        /**
+         * @see UserFixture alice has not verified her email
+         *
+         * @var User $user
+         */
+        $user = $this->getAuthUserByEmail('alice.doe@example.com');
+
+        // we artificially check if we can
+        /** @var VerifyEmailCodeRepository $repository */
+        $repository = $this->getContainer()->get(VerifyEmailCodeRepository::class);
+        $code = new VerifyEmailCode('123456', $user, new \DateTimeImmutable());
+        $repository->add($code);
+
+        $client->loginUser($user, Firewall::NAME_GUI);
+
+        // we're loading verify email page
+        $crawler = $client->request('GET', '/dashboard/accounts/verify_email');
+        self::assertResponseIsSuccessful();
+
+        $submitButtonNode = $crawler->selectButton('verify_user_email[save]');
+        $form = $submitButtonNode->form();
+
+        self::assertSame('POST', $form->getMethod());
+
+        $data = ['verify_user_email[code]' => '123456'];
+
+        $client->submit($form, $data);
+
+        // we want to be redirected to dashboard
+        self::assertResponseRedirects('/dashboard');
+
+        // we want code to be marked as used
+        $code = $repository->findOneBy(['code' => '123456']);
+        self::assertNotNull($code);
+        self::assertNotNull($code->getUsedAt());
+
+        // we want user to gain new role (ROLE_EMAIL_VERIFIED)
+        $user = $this->getAuthUserByEmail('alice.doe@example.com');
+        self::assertNotNull($user);
+        self::assertSame(['ROLE_USER', 'ROLE_EMAIL_VERIFIED'], $user->getRoles());
+    }
+
+    public function testIfUserCanPostponeEmailVerification(): void
+    {
+        $client = self::createClient();
+
+        /**
+         * @see UserFixture alice has not verified her email
+         *
+         * @var User $user
+         */
+        $user = $this->getAuthUserByEmail('alice.doe@example.com');
+        $client->loginUser($user, Firewall::NAME_GUI);
+
+        $client->request('GET', '/dashboard/accounts/verify_email');
+        self::assertResponseIsSuccessful();
+
+        $client->clickLink('Pomiń weryfikację adresu email');
+        self::assertSame('/dashboard', $client->getRequest()->getRequestUri());
+    }
+}

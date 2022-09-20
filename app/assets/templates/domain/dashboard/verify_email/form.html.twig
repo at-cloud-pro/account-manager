@@ -16,14 +16,14 @@
         </div>
 
         {% if allowSendNextEmail %}
-            <a class="mx-2 my-3" href="{{ url('app.dashboard.send_again_verification_email') }}">
+            <a id="resend_link" class="mx-2 my-3" href="{{ url('app.dashboard.send_again_verification_email') }}">
                 {{ 'accounts.verify_email.resent_link'|trans }}
             </a>
         {% else %}
             <p class="mx-2 my-3 text-success d-flex align-items-center">
                 <span class="bi bi-envelope-check mx-3 fs-3"></span>
                 <span>{{ 'accounts.verify_email.resent_link_unavailable'|trans }}</span>
-            </span>
+            </p>
         {% endif %}
 
 
