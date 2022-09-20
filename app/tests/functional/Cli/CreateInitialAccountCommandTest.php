@@ -26,13 +26,11 @@ final class CreateInitialAccountCommandTest extends KernelTestCase
         $this->application = new Application($kernel);
 
         $container = $kernel->getContainer();
-        $probablyUserRepository = $container->get(UserRepository::class);
 
-        if (!$probablyUserRepository instanceof UserRepository) {
-            throw new \RuntimeException();
-        }
+        /** @var UserRepository $userRepository */
+        $userRepository = $container->get(UserRepository::class);
 
-        $this->userRepository = $probablyUserRepository;
+        $this->userRepository = $userRepository;
 
         parent::setUp();
     }

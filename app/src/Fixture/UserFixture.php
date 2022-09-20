@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Fixture;
 
+use App\Entity\User;
 use App\Service\UserFactory\UserFactoryInterface;
 use App\Service\UserFactory\UserRegistrationSource;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -21,7 +22,7 @@ final class UserFixture extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        $testUser = $this->userFactory->createNew(
+        $john = $this->userFactory->createNew(
             Uuid::v4(),
             'John Doe',
             'john.doe@example.com',
@@ -30,7 +31,7 @@ final class UserFixture extends Fixture
             UserRegistrationSource::FROM_APP_FIXTURES
         );
 
-        $admin = $this->userFactory->createNew(
+        $alice = $this->userFactory->createNew(
             Uuid::v4(),
             'Alice Doe',
             'alice.doe@example.com',
@@ -39,8 +40,10 @@ final class UserFixture extends Fixture
             UserRegistrationSource::FROM_APP_FIXTURES
         );
 
-        $manager->persist($testUser);
-        $manager->persist($admin);
+        $alice->setRoles([...$alice->getRoles(), User::ROLE_EMAIL_VERIFIED]);
+
+        $manager->persist($john);
+        $manager->persist($alice);
         $manager->flush();
     }
 }

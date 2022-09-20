@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Security;
 
+use App\Tests\helper\AccountForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -13,6 +14,8 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
  */
 final class LoginScreenActionTest extends WebTestCase
 {
+    use AccountForTestTrait;
+
     public function testEntryWithoutCallbackUrl(): void
     {
         $client = self::createClient();
@@ -120,7 +123,7 @@ final class LoginScreenActionTest extends WebTestCase
         self::assertResponseRedirects('/error/no-callback-params', 302);
     }
 
-    public function testLoggingInToSsoRedirectsToSsoDashboard(): void
+    public function testLoggingInToSsoRedirectsToSsoVerifyPasswordPage(): void
     {
         $client = self::createClient();
 
@@ -133,8 +136,35 @@ final class LoginScreenActionTest extends WebTestCase
         self::assertSame('POST', $form->getMethod());
 
         $data = [
+            // john has not verified his email (fixtures)
             '_username' => 'john.doe@example.com',
             '_password' => 'awesomejoe',
+            '_remember_me' => true,
+        ];
+
+        // 2. We're filling form with correct data
+        $client->submit($form, $data);
+
+        // 3. We expect to be redirected correctly
+        self::assertResponseRedirects('/dashboard/accounts/verify_email', 302);
+    }
+
+    public function testLoggingInToSsoRedirectsToSsoDashboardOnceUserHasVerifiedTheirEmail(): void
+    {
+        $client = self::createClient();
+
+        // 1. We expect to see form screen
+        $crawler = $client->request('GET', '/authorize', ['service' => 'sso']);
+
+        $submitButtonNode = $crawler->selectButton('_submit');
+        $form = $submitButtonNode->form();
+
+        self::assertSame('POST', $form->getMethod());
+
+        $data = [
+            // alice has verified her email (fixtures)
+            '_username' => 'alice.doe@example.com',
+            '_password' => 'awesomealice',
             '_remember_me' => true,
         ];
 
