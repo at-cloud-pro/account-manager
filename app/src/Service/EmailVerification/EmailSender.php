@@ -8,8 +8,10 @@ use App\Entity\User;
 use App\Entity\VerifyEmailCode;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
+use App\Service\EmailVerification\Exception\EmailAlreadySentException;
 use App\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 
@@ -32,10 +34,14 @@ final class EmailSender implements EmailSenderInterface
         $this->mailer = $mailer;
     }
 
+    /**
+     * @throws EmailAlreadySentException
+     * @throws TransportExceptionInterface
+     */
     public function sendVerificationEmail(User $user): void
     {
         if (!$this->canSendNextEmail($user)) {
-            return;
+            throw EmailAlreadySentException::waitForReturn();
         }
 
         $randomNumber = $this->randomNumberGenerator->generateAsString(6);

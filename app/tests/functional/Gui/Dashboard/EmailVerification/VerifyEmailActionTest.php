@@ -85,4 +85,11 @@ final class VerifyEmailActionTest extends WebTestCase
         $client->clickLink('Pomiń weryfikację adresu email');
         self::assertSame('/dashboard', $client->getRequest()->getRequestUri());
     }
+
+    public function testIfUnloggedUserCannotSeeTheEmailVerificationPage(): void
+    {
+        $client = self::createClient();
+        $client->request('GET', '/dashboard/accounts/verify_email');
+        self::assertResponseRedirects('http://localhost/authorize', 302);
+    }
 }
