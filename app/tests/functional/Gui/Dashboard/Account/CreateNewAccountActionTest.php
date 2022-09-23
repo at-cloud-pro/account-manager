@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Account\CreateNewAccountAction
  */
 final class CreateNewAccountActionTest extends WebTestCase

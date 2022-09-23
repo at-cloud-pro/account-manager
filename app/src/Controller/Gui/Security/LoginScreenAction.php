@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Security;
 
-use App\Service\Callback\CallbackSessionStoreInterface;
-use App\Service\Callback\Exception\CallbackParamsNotFoundException;
-use App\Service\Callback\Exception\CallbackServiceNotRecognizedException;
+use App\Service\CallbackHandler\CallbackSessionStoreInterface;
+use App\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
+use App\Service\CallbackHandler\Exception\CallbackServiceNotRecognizedException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

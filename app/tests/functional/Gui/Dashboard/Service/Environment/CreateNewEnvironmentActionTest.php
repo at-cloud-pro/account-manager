@@ -13,6 +13,7 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Service\Environment\CreateNewEnvironmentAction
  */
 final class CreateNewEnvironmentActionTest extends WebTestCase

@@ -14,6 +14,7 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Service\Environment\EditEnvironmentAction
  */
 final class EditEnvironmentActionTest extends WebTestCase

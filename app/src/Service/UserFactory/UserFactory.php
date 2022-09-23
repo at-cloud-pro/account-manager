@@ -26,7 +26,8 @@ final class UserFactory implements UserFactoryInterface
         string $name,
         string $email,
         string $plainPassword,
-        array $roles = ['ROLE_USER']
+        array $roles = ['ROLE_USER'],
+        UserRegistrationSource $source = UserRegistrationSource::FROM_APP_FIXTURES
     ): User {
         $user = new User();
         $user->setId($id);
@@ -36,6 +37,8 @@ final class UserFactory implements UserFactoryInterface
 
         $hashedPassword = $this->hasher->hashPassword($user, $plainPassword);
         $user->setPassword($hashedPassword);
+
+        $user->setRegistrationSource($source->value);
 
         $diff = array_diff($roles, User::AVAILABLE_ROLES);
 

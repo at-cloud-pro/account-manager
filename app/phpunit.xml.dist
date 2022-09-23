@@ -23,6 +23,10 @@
         <env name="JWT_PUBLIC_KEY" value="%kernel.project_dir%/config/jwt/public.pem"/>
         <env name="JWT_PASSPHRASE" value="16ee7b7c15ef648f6a9d9116d59c558d"/>
         <!-- ###- lexik/jwt-authentication-bundle ### -->
+
+        <!-- ###+ symfony/sendgrid-mailer ### -->
+        <!-- MAILER_DSN=sendgrid://KEY@default -->
+        <!-- ###- symfony/sendgrid-mailer ### -->
     </php>
 
     <testsuites>

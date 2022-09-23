@@ -13,6 +13,7 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
+ *
  * @covers \App\Controller\Gui\Dashboard\Service\RemoveServiceAction
  */
 final class RemoveServiceActionTest extends WebTestCase

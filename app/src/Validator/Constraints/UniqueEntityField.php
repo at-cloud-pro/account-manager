@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Validator\Constraints;
 
+use App\Validator\UniqueEntityFieldValidator;
+use Attribute;
 use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
-#[\Attribute]
+#[Attribute(Attribute::TARGET_PROPERTY)]
 final class UniqueEntityField extends Constraint
 {
     public string $message = 'This value is already used.';
@@ -20,5 +22,10 @@ final class UniqueEntityField extends Constraint
         parent::__construct($options, $groups, $payload);
         $this->entityClass = $entityClass;
         $this->field = $field;
+    }
+
+    public function validatedBy(): string
+    {
+        return UniqueEntityFieldValidator::class;
     }
 }

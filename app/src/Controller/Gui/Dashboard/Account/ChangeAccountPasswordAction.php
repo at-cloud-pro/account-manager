@@ -7,7 +7,7 @@ namespace App\Controller\Gui\Dashboard\Account;
 use App\Entity\User;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordData;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordFormType;
-use App\Service\UserPasswordUpdater\CurrentUserPasswordChangerInterface;
+use App\Service\UserPasswordChanger\CurrentUserPasswordChangerInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

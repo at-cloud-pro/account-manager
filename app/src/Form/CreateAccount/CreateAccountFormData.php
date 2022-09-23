@@ -11,7 +11,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class CreateAccountFormData
 {
     #[Assert\NotBlank]
-    #[Assert\NotEqualTo('Initial Admin Account')]
     public string $name;
 
     #[Assert\NotBlank]
