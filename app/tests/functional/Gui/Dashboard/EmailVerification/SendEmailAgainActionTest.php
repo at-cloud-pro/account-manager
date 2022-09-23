@@ -39,7 +39,7 @@ final class SendEmailAgainActionTest extends WebTestCase
 
         $client->request('GET', '/dashboard/accounts/resend_verification_email');
         self::assertEmailCount(1);
-        
+
         $client->followRedirect();
         self::assertResponseIsSuccessful();
 
