@@ -91,10 +91,7 @@
         "run-lint-check": "./vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes",
         "run-lint-fix": "./vendor/bin/php-cs-fixer fix --allow-risky=yes",
         "run-phpstan-analysis": "./vendor/bin/phpstan analyse",
-        "run-all-tests": [
-            "@run-unit-tests",
-            "@run-functional-tests"
-        ],
+        "run-all-tests": "php bin/phpunit",
         "build": {}
     },
     "conflict": {
