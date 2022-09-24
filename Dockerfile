@@ -1,6 +1,6 @@
 FROM ghcr.io/archi-tektur/caddy-php:1.1.0 AS app
 
-ENV VERSION="1.0.9"
+ENV VERSION="1.0.10"
 
 RUN apt-get update && apt-get install git -y
 
