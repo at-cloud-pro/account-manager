@@ -30,8 +30,8 @@
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.security'|trans }}</h3>
                 <span class="d-block fw-light">
-                    <span>Hasło zmienione</span>
-                    <span class="fw-bold mt-2">3 miesiące temu</span>
+                    <span>{{ 'dashboard.profile.password_last_update'|trans }}</span>
+                    <span class="fw-bold mt-2">{{ app.user.passwordLastChange|ago }}</span>
                 </span>
                 <a class="d-block mt-2" href="{{ url('app.dashboard.account.password_change') }}">
                     {{ 'dashboard.profile.change_password'|trans }}

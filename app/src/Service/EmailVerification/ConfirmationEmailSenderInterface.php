@@ -6,7 +6,7 @@ namespace App\Service\EmailVerification;
 
 use App\Entity\User;
 
-interface EmailSenderInterface
+interface ConfirmationEmailSenderInterface
 {
     public function sendVerificationEmail(User $user): void;
 

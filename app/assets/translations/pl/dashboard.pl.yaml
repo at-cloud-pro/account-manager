@@ -24,3 +24,4 @@ dashboard:
     management: "Zarządzanie"
     section_available_soon: "Ta sekcja będzie dostępna już niedługo."
     email_verify: 'Zweryfikuj adres e-mail'
+    password_last_update: 'Hasło zmienione'

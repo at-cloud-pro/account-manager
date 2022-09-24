@@ -29,6 +29,8 @@ final class UserFactory implements UserFactoryInterface
         array $roles = ['ROLE_USER'],
         UserRegistrationSource $source = UserRegistrationSource::FROM_APP_FIXTURES
     ): User {
+        $now = $this->timeFactory->now();
+
         $user = new User();
         $user->setId($id);
 
@@ -36,7 +38,7 @@ final class UserFactory implements UserFactoryInterface
         $user->setName($name);
 
         $hashedPassword = $this->hasher->hashPassword($user, $plainPassword);
-        $user->setPassword($hashedPassword);
+        $user->changePassword($hashedPassword, $now);
 
         $user->setRegistrationSource($source->value);
 
@@ -47,8 +49,6 @@ final class UserFactory implements UserFactoryInterface
         }
 
         $user->setRoles($roles);
-
-        $now = $this->timeFactory->now();
         $user->setCreatedAt($now);
 
         return $user;

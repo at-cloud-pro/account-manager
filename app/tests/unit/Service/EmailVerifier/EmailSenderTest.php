@@ -8,7 +8,7 @@ use App\Entity\User;
 use App\Entity\VerifyEmailCode;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
-use App\Service\EmailVerification\EmailSender;
+use App\Service\EmailVerification\ConfirmationEmailSender;
 use App\Service\RandomNumberGenerator\RandomNumber;
 use App\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
 use PHPUnit\Framework\TestCase;
@@ -19,7 +19,7 @@ use Symfony\Component\Mime\Address;
 /**
  * @internal
  *
- * @covers \App\Service\EmailVerification\EmailSender
+ * @covers \App\Service\EmailVerification\ConfirmationEmailSender
  */
 final class EmailSenderTest extends TestCase
 {
@@ -73,7 +73,7 @@ final class EmailSenderTest extends TestCase
             ->with($expectedEntity)
         ;
 
-        $sut = new EmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
         $sut->sendVerificationEmail($userMock);
     }
 
@@ -87,7 +87,7 @@ final class EmailSenderTest extends TestCase
 
         $repositoryMock->method('findOneBy')->willReturn(null);
 
-        $sut = new EmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
         self::assertTrue($sut->canSendNextEmail($userMock));
     }
 
@@ -115,7 +115,7 @@ final class EmailSenderTest extends TestCase
             ->willReturn(new \DateTimeImmutable('2022-01-01 12:16'))
         ;
 
-        $sut = new EmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
         self::assertTrue($sut->canSendNextEmail($userMock));
     }
 
@@ -143,7 +143,7 @@ final class EmailSenderTest extends TestCase
             ->willReturn(new \DateTimeImmutable('2022-01-01 12:14'))
         ;
 
-        $sut = new EmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
         self::assertFalse($sut->canSendNextEmail($userMock));
     }
 }

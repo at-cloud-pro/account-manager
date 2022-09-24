@@ -6,7 +6,7 @@ namespace App\Controller\Gui\Dashboard\Account;
 
 use App\Entity\User;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordData;
-use App\Form\ChangeAccountPassword\ChangeAccountPasswordFormType;
+use App\Form\ChangeAccountPassword\ChangeAccountPasswordType;
 use App\Service\UserPasswordChanger\CurrentUserPasswordChangerInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,7 +27,7 @@ final class ChangeAccountPasswordAction extends AbstractController
     #[Route('/dashboard/account/change-password', name: 'app.dashboard.account.password_change')]
     public function __invoke(Request $request): Response
     {
-        $form = $this->createForm(ChangeAccountPasswordFormType::class);
+        $form = $this->createForm(ChangeAccountPasswordType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
