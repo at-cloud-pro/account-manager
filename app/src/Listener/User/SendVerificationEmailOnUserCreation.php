@@ -7,16 +7,16 @@ namespace App\Listener\User;
 use App\Entity\User;
 use App\Events\UserWasCreated;
 use App\Repository\UserRepository;
-use App\Service\EmailVerification\EmailSenderInterface;
+use App\Service\EmailVerification\ConfirmationEmailSenderInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 #[AsEventListener(event: UserWasCreated::class, method: 'whenUserWasCreated')]
 final class SendVerificationEmailOnUserCreation
 {
     private UserRepository $userRepository;
-    private EmailSenderInterface $emailSender;
+    private ConfirmationEmailSenderInterface $emailSender;
 
-    public function __construct(UserRepository $userRepository, EmailSenderInterface $emailSender)
+    public function __construct(UserRepository $userRepository, ConfirmationEmailSenderInterface $emailSender)
     {
         $this->userRepository = $userRepository;
         $this->emailSender = $emailSender;

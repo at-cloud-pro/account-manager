@@ -7,7 +7,7 @@ namespace App\Controller\Gui\EmailVerification;
 use App\Entity\User;
 use App\Form\VerifyUserEmail\VerifyUserEmailData;
 use App\Form\VerifyUserEmail\VerifyUserEmailType;
-use App\Service\EmailVerification\EmailSenderInterface;
+use App\Service\EmailVerification\ConfirmationEmailSenderInterface;
 use App\Service\EmailVerification\EmailVerifierInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,9 +17,9 @@ use Symfony\Component\Routing\Annotation\Route;
 final class VerifyEmailAction extends AbstractController
 {
     private EmailVerifierInterface $emailVerifier;
-    private EmailSenderInterface $emailSender;
+    private ConfirmationEmailSenderInterface $emailSender;
 
-    public function __construct(EmailVerifierInterface $emailVerifier, EmailSenderInterface $emailSender)
+    public function __construct(EmailVerifierInterface $emailVerifier, ConfirmationEmailSenderInterface $emailSender)
     {
         $this->emailVerifier = $emailVerifier;
         $this->emailSender = $emailSender;

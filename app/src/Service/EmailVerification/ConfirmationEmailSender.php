@@ -9,13 +9,13 @@ use App\Entity\VerifyEmailCode;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
 use App\Service\EmailVerification\Exception\EmailAlreadySentException;
+use App\Service\Mailer\EmailBuilder\ConfirmEmailBuilder;
 use App\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
-use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\Address;
+use Symfony\Component\Mime\Email;
 
-final class EmailSender implements EmailSenderInterface
+final class ConfirmationEmailSender implements ConfirmationEmailSenderInterface
 {
     private VerifyEmailCodeRepository $verifyEmailCodeRepository;
     private DateTimeFactoryInterface $dateTimeFactory;
@@ -34,6 +34,11 @@ final class EmailSender implements EmailSenderInterface
         $this->mailer = $mailer;
     }
 
+    public function send(Email $email): void
+    {
+        $this->mailer->send($email);
+    }
+
     /**
      * @throws EmailAlreadySentException
      * @throws TransportExceptionInterface
@@ -45,23 +50,11 @@ final class EmailSender implements EmailSenderInterface
         }
 
         $randomNumber = $this->randomNumberGenerator->generateAsString(6);
-        $verifyCodeEntry = new VerifyEmailCode(
-            $randomNumber->toString(),
-            $user,
-            $this->dateTimeFactory->now()
-        );
 
+        $verifyCodeEntry = new VerifyEmailCode($randomNumber->toString(), $user, $this->dateTimeFactory->now());
         $this->verifyEmailCodeRepository->add($verifyCodeEntry);
 
-        $email = new TemplatedEmail();
-
-        $email
-            ->to(new Address($user->getEmail(), $user->getName()))
-            ->subject('Confirm an email on your fresh-new account!')
-            ->htmlTemplate('emails/confirm_email.html.twig')
-            ->context(['name' => $user->getName(), 'code' => $randomNumber->toString()])
-        ;
-
+        $email = ConfirmEmailBuilder::buildEmail($user, $randomNumber);
         $this->mailer->send($email);
     }
 

@@ -44,6 +44,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private string $registrationSource;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $passwordLastChange = null;
+
     public function getId(): Uuid
     {
         return $this->id;
@@ -132,5 +135,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function confirmEmailIsVerified(): void
     {
         $this->roles = array_merge($this->roles, [self::ROLE_EMAIL_VERIFIED]);
+    }
+
+    public function getPasswordLastChange(): ?DateTimeImmutable
+    {
+        return $this->passwordLastChange;
+    }
+
+    public function changePassword(string $newHashedPassword, DateTimeImmutable $passwordLastChange): void
+    {
+        $this->password = $newHashedPassword;
+        $this->passwordLastChange = $passwordLastChange;
     }
 }
