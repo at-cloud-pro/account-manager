@@ -17,9 +17,10 @@ final class RedirectToExternalServiceCallbackActionTest extends TestCase
 {
     public function testUrlIsGeneratedCorrectlyFromMockData(): void
     {
-        $environmentMock = new ExternalServiceEnvironment('https://mock-service.com', '/redirect', 'dev');
+        $host = 'https://mock-service.com';
+        $url = '/redirect';
 
-        $sut = new RedirectToExternalServiceCallbackAction($environmentMock);
+        $sut = new RedirectToExternalServiceCallbackAction($host, $url);
 
         self::assertSame('https://mock-service.com/redirect', $sut->getRedirectRoute());
     }
