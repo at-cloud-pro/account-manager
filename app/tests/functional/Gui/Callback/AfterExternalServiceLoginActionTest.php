@@ -6,12 +6,16 @@ namespace App\Tests\functional\Gui\Callback;
 
 use App\Entity\Profile;
 use App\Repository\ProfileRepository;
-use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @internal
+ *
+ * @covers \App\Controller\Gui\Callback\AfterExternalServiceLoginAction
+ */
 final class AfterExternalServiceLoginActionTest extends WebTestCase
 {
     use AccountForTestTrait;
@@ -67,7 +71,7 @@ final class AfterExternalServiceLoginActionTest extends WebTestCase
 
         $crawler = $client->submit($form, $data);
         $uri = $crawler->getUri();
-        
+
         self::assertIsString($uri);
 
         [$url, $token] = explode('?token=', $uri);

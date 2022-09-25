@@ -38,10 +38,9 @@ final class GetCurrentUserActionTest extends WebTestCase
         $profile = new Profile($user, $service, 'id', $id);
         $profileRepository->add($profile, true);
 
-
         $client->loginUser($user, Firewall::NAME_API);
 
-        $client->request('GET', '/api/security/me', server: ['HTTP_X-Sso-External-Service-Id'=> $service->getId()]);
+        $client->request('GET', '/api/security/me', server: ['HTTP_X-Sso-External-Service-Id' => $service->getId()]);
         self::assertResponseStatusCodeSame(200);
 
         $response = $client->getResponse();
