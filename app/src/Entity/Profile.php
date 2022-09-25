@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use App\Repository\ProfileRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
+
+#[ORM\Entity(repositoryClass: ProfileRepository::class)]
+class Profile
+{
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid')]
+    private Uuid $id;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private User $user;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ExternalService $externalService;
+
+    #[ORM\Column(length: 255)]
+    private string $identifierType;
+
+    #[ORM\Column(length: 255)]
+    private string $identifierValue;
+
+    public function __construct(User $user, ExternalService $service, string $identifierType, string $identifierValue)
+    {
+        $this->id = Uuid::v4();
+
+        $this->user = $user;
+        $this->externalService = $service;
+        $this->identifierType = $identifierType;
+        $this->identifierValue = $identifierValue;
+    }
+
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
+
+    public function getUser(): User
+    {
+        return $this->user;
+    }
+
+    public function getExternalService(): ExternalService
+    {
+        return $this->externalService;
+    }
+
+    public function getIdentifierType(): string
+    {
+        return $this->identifierType;
+    }
+
+    public function getIdentifierValue(): string
+    {
+        return $this->identifierValue;
+    }
+}
