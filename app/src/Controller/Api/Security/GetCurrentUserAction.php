@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controller\Api\Security;
 
-use App\Controller\Api\RestApiResponse\SimpleGenericResponse;
 use App\Controller\Api\Security\Response\CurrentUserData;
 use App\Controller\Api\Security\Response\UserIdentifier;
 use App\Entity\User;
@@ -39,7 +38,7 @@ final class GetCurrentUserAction extends AbstractController
         description: 'ID of a service requesting the data',
         in: 'header',
         required: true,
-        schema: new OA\Schema( type: 'string', format: 'uuid')
+        schema: new OA\Schema(type: 'string', format: 'uuid')
     )]
     #[OA\Response(
         response: 200,
@@ -80,12 +79,5 @@ final class GetCurrentUserAction extends AbstractController
         $payload = new CurrentUserData($user->getName(), $identifier);
 
         return $this->json($payload);
-    }
-
-    private function noHeaderSet(): JsonResponse
-    {
-        $response = new SimpleGenericResponse(Response::HTTP_FORBIDDEN, 'No service ID provided in header.');
-
-        return $this->json($response, Response::HTTP_FORBIDDEN);
     }
 }

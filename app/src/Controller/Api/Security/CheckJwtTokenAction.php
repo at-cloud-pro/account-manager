@@ -22,7 +22,7 @@ final class CheckJwtTokenAction extends AbstractController
         description: 'ID of a service requesting the data',
         in: 'header',
         required: true,
-        schema: new OA\Schema( type: 'string', format: 'uuid')
+        schema: new OA\Schema(type: 'string', format: 'uuid')
     )]
     #[OA\Response(
         response: 204,

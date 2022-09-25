@@ -47,10 +47,10 @@ final class FailApiRequestWhenHeaderNotSet
 
         $excludedUrls = [
             '/api/doc',
-            '/api/doc.json'
+            '/api/doc.json',
         ];
 
-        if(in_array($request->getRequestUri(), $excludedUrls)){
+        if (in_array($request->getRequestUri(), $excludedUrls)) {
             return;
         }
 

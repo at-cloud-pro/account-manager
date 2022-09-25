@@ -9,7 +9,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<ExternalServiceUserProfile>
+ * @extends ServiceEntityRepository<Profile>
  *
  * @method null|Profile find($id, $lockMode = null, $lockVersion = null)
  * @method null|Profile findOneBy(array $criteria, array $orderBy = null)
