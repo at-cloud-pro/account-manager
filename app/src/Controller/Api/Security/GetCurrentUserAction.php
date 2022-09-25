@@ -15,6 +15,7 @@ use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class GetCurrentUserAction extends AbstractController
@@ -51,16 +52,13 @@ final class GetCurrentUserAction extends AbstractController
     #[Security(name: 'Bearer')]
     public function __invoke(Request $request): JsonResponse
     {
+        /** @var User $user */
         $user = $this->getUser();
-
-        if (!$user instanceof User) {
-            throw $this->createNotFoundException();
-        }
 
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
 
         if (null === $externalServiceId) {
-            throw $this->createAccessDeniedException('You must include a X-Sso-External-Service-Id header in your request.');
+            return $this->noHeaderSet();
         }
 
         $service = $this->externalServiceRepository->find($externalServiceId);
@@ -78,5 +76,14 @@ final class GetCurrentUserAction extends AbstractController
         $payload = new CurrentUserData($user->getName(), $identifier);
 
         return $this->json($payload);
+    }
+    
+    private function noHeaderSet(): JsonResponse
+    {
+        return $this->json([
+            'code' => Response::HTTP_FORBIDDEN,
+            'message' => Response::$statusTexts[Response::HTTP_FORBIDDEN],
+            'details' => 'No service ID provided in header.'
+        ], Response::HTTP_FORBIDDEN);
     }
 }

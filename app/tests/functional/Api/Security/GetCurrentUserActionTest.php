@@ -69,5 +69,19 @@ final class GetCurrentUserActionTest extends WebTestCase
         $client->request('GET', '/api/security/me');
 
         self::assertResponseStatusCodeSame(403);
+
+        $json = $client->getResponse()->getContent();
+        self::assertNotFalse($json);
+        
+        $content = json_decode($json, true);
+
+        self::assertArrayHasKey('code', $content);
+        self::assertSame(403, $content['code']);
+
+        self::assertArrayHasKey('message', $content);
+        self::assertSame('Forbidden', $content['message']);
+
+        self::assertArrayHasKey('details', $content);
+        self::assertSame('No service ID provided in header.', $content['details']);
     }
 }
