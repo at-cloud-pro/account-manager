@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\CallbackHandler;
 
+use App\Entity\ExternalService;
 use App\Entity\ExternalServiceEnvironment;
 use App\Repository\ExternalServiceRepository;
 use App\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
@@ -88,7 +89,23 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
             throw new \RuntimeException('You cannot log into this service no more.');
         }
 
-        return new RedirectToExternalServiceCallbackAction($environmentAwareService);
+        return new RedirectToExternalServiceCallbackAction(
+            $environmentAwareService->getHost(),
+            $environmentAwareService->getUrl()
+        );
+    }
+
+    public function getService(): ExternalService|null
+    {
+        $session = $this->requestStack->getSession();
+
+        if ($session->get(self::IS_SSO_SESSION_KEY, false)) {
+            return null;
+        }
+
+        $serviceCanonicalName = $session->get(self::SERVICE_NAME_SESSION_KEY);
+
+        return $this->serviceRepository->findOneBy(['canonicalName' => $serviceCanonicalName]);
     }
 
     public function clearSessionState(): void

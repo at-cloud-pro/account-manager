@@ -1,0 +1,13 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'login' %}
+
+{% block title %}{{ "login.creating_profile.page_title"|trans }}{% endblock %}
+
+{% block form_body %}
+    <div class="w-50 mt-4 mx-auto">
+        <h2 class="my-3">{{ "login.creating_profile.header"|trans }}</h2>
+        <div class="m-2">
+            {{ form(form) }}
+        </div>
+    </div>
+{% endblock %}

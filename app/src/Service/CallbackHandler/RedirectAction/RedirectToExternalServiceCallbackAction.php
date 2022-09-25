@@ -4,19 +4,17 @@ declare(strict_types=1);
 
 namespace App\Service\CallbackHandler\RedirectAction;
 
-use App\Entity\ExternalServiceEnvironment;
-
 final class RedirectToExternalServiceCallbackAction implements CallbackActionInterface
 {
-    private ExternalServiceEnvironment $environment;
+    private string $redirectRoute;
 
-    public function __construct(ExternalServiceEnvironment $environment)
+    public function __construct(string $host, string $url)
     {
-        $this->environment = $environment;
+        $this->redirectRoute = $host.$url;
     }
 
     public function getRedirectRoute(): string
     {
-        return $this->environment->getHost().$this->environment->getUrl();
+        return $this->redirectRoute;
     }
 }

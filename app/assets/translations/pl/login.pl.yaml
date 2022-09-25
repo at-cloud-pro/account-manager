@@ -14,3 +14,16 @@ login:
   fatals:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
     service_not_recognized: 'Host zwrotny nie został rozpoznany.'
+  creating_profile:
+    page_title: 'AT Cloud | Logowanie do zewnętrznej usługi'
+    header: 'Wybierz sposób w jaki usługa będzie Cię identyfikować'
+    fields:
+      type:
+        label: 'Rodzaj identyfikatora'
+        help: 'Jeżeli wybierzesz adres e-mail, usługodawca będzie mógł kontaktować się z Tobą za jego pośrednictwem.
+        Jeżeli wybierzesz unikalny identyfikator - usługa nie będzie mieć takiej możliwości.'
+        values:
+          id: 'Unikalny identyfikator'
+          email: 'Adres e-mail'
+      save: 'Utwórz profil z wybranym identyfikatorem'
+
