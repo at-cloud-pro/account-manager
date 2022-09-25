@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Api\Security;
 
+use App\Controller\Api\RestApiResponse\SimpleGenericResponse;
 use App\Controller\Api\Security\Response\CurrentUserData;
 use App\Controller\Api\Security\Response\UserIdentifier;
 use App\Entity\User;
@@ -52,8 +53,8 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 403,
-        description: 'You did not sent correct header or user never logged in to your service',
-        content: null
+        description: 'Access denied error, see the `details` key for more detailed description.',
+        content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Tag(name: 'Security')]
     #[Security(name: 'Bearer')]
