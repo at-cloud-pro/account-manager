@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Api\Security;
 
+use App\Controller\Api\RestApiResponse\SimpleGenericResponse;
 use App\Controller\Api\Security\Response\CurrentUserData;
 use App\Controller\Api\Security\Response\UserIdentifier;
 use App\Entity\User;
@@ -57,10 +58,6 @@ final class GetCurrentUserAction extends AbstractController
 
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
 
-        if (null === $externalServiceId) {
-            return $this->noHeaderSet();
-        }
-
         $service = $this->externalServiceRepository->find($externalServiceId);
 
         $profile = $this->profileRepository->findOneBy([
@@ -77,13 +74,11 @@ final class GetCurrentUserAction extends AbstractController
 
         return $this->json($payload);
     }
-    
+
     private function noHeaderSet(): JsonResponse
     {
-        return $this->json([
-            'code' => Response::HTTP_FORBIDDEN,
-            'message' => Response::$statusTexts[Response::HTTP_FORBIDDEN],
-            'details' => 'No service ID provided in header.'
-        ], Response::HTTP_FORBIDDEN);
+        $response = new SimpleGenericResponse(Response::HTTP_FORBIDDEN, 'No service ID provided in header.');
+
+        return $this->json($response, Response::HTTP_FORBIDDEN);
     }
 }

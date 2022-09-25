@@ -72,7 +72,7 @@ final class GetCurrentUserActionTest extends WebTestCase
 
         $json = $client->getResponse()->getContent();
         self::assertNotFalse($json);
-        
+
         $content = json_decode($json, true);
 
         self::assertArrayHasKey('code', $content);
