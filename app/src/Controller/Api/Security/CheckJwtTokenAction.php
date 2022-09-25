@@ -17,6 +17,13 @@ final class CheckJwtTokenAction extends AbstractController
      * Endpoint for easy and resource-friendly check if your JWT token received by SSO is working correctly.
      */
     #[Route('/api/security/check-token', name: 'api_security_check-token', methods: ['GET'])]
+    #[OA\Parameter(
+        name: 'X-Sso-External-Service-Id',
+        description: 'ID of a service requesting the data',
+        in: 'header',
+        required: true,
+        schema: new OA\Schema( type: 'string', format: 'uuid')
+    )]
     #[OA\Response(
         response: 204,
         description: 'Token works properly.',

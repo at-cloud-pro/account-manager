@@ -34,6 +34,13 @@ final class GetCurrentUserAction extends AbstractController
      * Receive information about current user basing on JWT token.
      */
     #[Route('/api/security/me', name: 'api_security_me', methods: ['GET'])]
+    #[OA\Parameter(
+        name: 'X-Sso-External-Service-Id',
+        description: 'ID of a service requesting the data',
+        in: 'header',
+        required: true,
+        schema: new OA\Schema( type: 'string', format: 'uuid')
+    )]
     #[OA\Response(
         response: 200,
         description: 'Successful response',

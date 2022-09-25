@@ -45,6 +45,15 @@ final class FailApiRequestWhenHeaderNotSet
             return;
         }
 
+        $excludedUrls = [
+            '/api/doc',
+            '/api/doc.json'
+        ];
+
+        if(in_array($request->getRequestUri(), $excludedUrls)){
+            return;
+        }
+
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
 
         if (null === $externalServiceId) {
