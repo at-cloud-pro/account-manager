@@ -33,7 +33,7 @@ final class GatherUserIdentifierTypeAction extends AbstractController
         $form = $this->createForm(CreateProfileType::class);
         $form->handleRequest($request);
 
-        if(!$form->isSubmitted() || !$form->isValid()) {
+        if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->renderForm('domain/login/gather_user_id_type.html.twig', ['form' => $form]);
         }
 
@@ -47,7 +47,7 @@ final class GatherUserIdentifierTypeAction extends AbstractController
         $externalService = $this->callbackSessionStore->getService();
 
         $identifierType = $formData->type;
-        $identifierValue = $identifierType === 'id' ? Uuid::v4()->toRfc4122() : $user->getEmail();
+        $identifierValue = 'id' === $identifierType ? Uuid::v4()->toRfc4122() : $user->getEmail();
 
         $profile = new Profile($user, $externalService, $identifierType, $identifierValue);
         $this->profileRepository->add($profile, true);

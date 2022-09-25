@@ -31,14 +31,14 @@ final class Version20220925071702 extends AbstractMigration
             COLLATE `utf8mb4_unicode_ci`
             ENGINE = InnoDB
         ');
-        
+
         $this->addSql('
             ALTER TABLE profile
             ADD CONSTRAINT FK_8157AA0FA76ED395
             FOREIGN KEY (user_id)
             REFERENCES user (id)
         ');
-        
+
         $this->addSql('
             ALTER TABLE profile
             ADD CONSTRAINT FK_8157AA0FF7A22634

@@ -17,7 +17,7 @@ interface CallbackSessionStoreInterface
     public function getAction(): CallbackActionInterface;
 
     /**
-     * @return \App\Entity\ExternalService|null null when redirecting to SSO Admin Panel, service if redirecting to service
+     * @return null|\App\Entity\ExternalService null when redirecting to SSO Admin Panel, service if redirecting to service
      */
     public function getService(): ExternalService|null;
 }

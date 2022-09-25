@@ -23,7 +23,6 @@ final class AfterExternalServiceLoginAction extends AbstractController
         CallbackSessionStoreInterface $callbackSessionStore,
         JWTTokenManagerInterface $tokenGenerator
     ) {
-
         $this->profileRepository = $repository;
         $this->callbackSessionStore = $callbackSessionStore;
         $this->tokenGenerator = $tokenGenerator;
@@ -40,10 +39,10 @@ final class AfterExternalServiceLoginAction extends AbstractController
 
         $profile = $this->profileRepository->findOneBy([
             'user' => $user,
-            'externalService' => $service
+            'externalService' => $service,
         ]);
 
-        if(null === $profile) {
+        if (null === $profile) {
             return $this->redirectToRoute('app.callback.gather_identifier_type');
         }
 
