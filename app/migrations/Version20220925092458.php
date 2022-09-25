@@ -7,11 +7,11 @@ namespace migrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-final class Version20220925071702 extends AbstractMigration
+final class Version20220925092458 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Add profile entity to register user activities';
+        return 'Add Profile entity to create separation between parent profile and application-wide profile';
     }
 
     public function up(Schema $schema): void
@@ -25,20 +25,20 @@ final class Version20220925071702 extends AbstractMigration
                 identifier_value VARCHAR(255) NOT NULL,
                 INDEX IDX_8157AA0FA76ED395 (user_id),
                 INDEX IDX_8157AA0FF7A22634 (external_service_id),
+                INDEX IDX_8157AA0FA76ED395F7A22634 (user_id, external_service_id),
                 PRIMARY KEY(id)
-            ) 
-            DEFAULT CHARACTER SET utf8mb4
+            ) DEFAULT CHARACTER SET utf8mb4
             COLLATE `utf8mb4_unicode_ci`
             ENGINE = InnoDB
         ');
-
+        
         $this->addSql('
             ALTER TABLE profile
             ADD CONSTRAINT FK_8157AA0FA76ED395
             FOREIGN KEY (user_id)
             REFERENCES user (id)
         ');
-
+        
         $this->addSql('
             ALTER TABLE profile
             ADD CONSTRAINT FK_8157AA0FF7A22634

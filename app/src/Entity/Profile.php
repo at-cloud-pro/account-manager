@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ProfileRepository::class)]
+#[ORM\Index(columns: ['user_id', 'external_service_id'])]
 class Profile
 {
     #[ORM\Id]
