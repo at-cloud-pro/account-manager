@@ -20,7 +20,10 @@ final class CreateProfileType extends AbstractType
             ->add('type', ChoiceType::class, [
                 'label' => 'login.creating_profile.fields.type.label',
                 'help' => 'login.creating_profile.fields.type.help',
-                'choices' => ['id' => 'id','email' => 'email'],
+                'choices' => [
+                    'login.creating_profile.fields.type.values.id' => 'id',
+                    'login.creating_profile.fields.type.values.email' => 'email'
+                ],
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'login.creating_profile.fields.save',
