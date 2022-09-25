@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Security;
 
+use App\Form\LoginForm\LoginFormData;
+use App\Form\LoginForm\LoginFormType;
 use App\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
 use App\Service\CallbackHandler\Exception\CallbackServiceNotRecognizedException;
@@ -37,12 +39,11 @@ final class LoginScreenAction extends AbstractController
             return $this->redirectToRoute('app_error', ['errorKey' => 'no-callback-params']);
         }
 
-        $error = $authenticationUtils->getLastAuthenticationError();
-        $lastUsername = $authenticationUtils->getLastUsername();
+        $emptyForm = new LoginFormData($authenticationUtils->getLastUsername());
+        $form = $this->createForm(LoginFormType::class, $emptyForm);
 
-        return $this->render('domain/login/sign_in_form.html.twig', [
-            'last_username' => $lastUsername,
-            'error' => $error,
-        ]);
+        $error = $authenticationUtils->getLastAuthenticationError();
+
+        return $this->render('domain/login/sign_in_form.html.twig', ['form' => $form->createView(), 'error' => $error]);
     }
 }
