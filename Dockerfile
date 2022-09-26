@@ -1,8 +1,4 @@
 FROM php:8.1-fpm AS rte
-# $ cat /etc/passwd | grep 'www-data'
-# www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
-# $ cat /etc/group | grep 'www-data'
-# www-data:x:33:
 
 # Install Caddy
 RUN apt-get update && apt-get install --yes --no-install-recommends \
@@ -108,10 +104,23 @@ RUN pecl install \
 
 # Xdebug configuration
 COPY ./etc/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+
+# Cache
+ENV PHP_OPCACHE_ENABLE: "true"
+# Logs
+ENV CADDY_LOG_OUTPUT: "file /app/var/log/caddy.log"
+ENV CADDY_LOG_LEVEL: "INFO"
+ENV FPM_ACCESS_LOG: "/app/var/log/php-fpm.access.log"
+ENV FPM_ERROR_LOG: "/app/var/log/php-fpm.error.log"
+ENV FPM_LOG_LEVEL: "notice"
+ENV PHP_ERROR_LOG: "/app/var/log/php.error.log"
+ENV PHP_LOG_LEVEL: 0
+ENV XDEBUG_OUTPUT_DIR: "/app/var/log"
+# Debugging
+ENV PHP_IDE_CONFIG: ""
 ENV XDEBUG_MODE="off"
 ENV XDEBUG_CONFIG=""
 ENV XDEBUG_OUTPUT_DIR="/tmp"
-
 
 FROM sdk AS app
 
