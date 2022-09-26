@@ -42,8 +42,14 @@ final class LoginScreenAction extends AbstractController
         $emptyForm = new LoginFormData($authenticationUtils->getLastUsername());
         $form = $this->createForm(LoginFormType::class, $emptyForm);
 
+        $serviceName = $this->callbackSessionStore->getService()?->getFriendlyName();
+
         $error = $authenticationUtils->getLastAuthenticationError();
 
-        return $this->render('domain/login/sign_in_form.html.twig', ['form' => $form->createView(), 'error' => $error]);
+        return $this->render('domain/login/sign_in_form.html.twig', [
+            'form' => $form->createView(),
+            'error' => $error,
+            'service_name' => $serviceName
+        ]);
     }
 }

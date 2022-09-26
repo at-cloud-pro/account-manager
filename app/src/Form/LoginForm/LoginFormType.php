@@ -18,10 +18,18 @@ final class LoginFormType extends AbstractType
     {
         $builder
             ->add('email', EmailType::class, [
+                'label' => 'login.sign_in_form.fields.email'
             ])
-            ->add('password', PasswordType::class)
-            ->add('shouldUserBeRemembered', CheckboxType::class)
-            ->add('save', SubmitType::class);
+            ->add('password', PasswordType::class, [
+                'label' => 'login.sign_in_form.fields.password'
+            ])
+            ->add('shouldUserBeRemembered', CheckboxType::class, [
+                'label' => 'login.sign_in_form.fields.remember_me'
+            ])
+            ->add('save', SubmitType::class, [
+                'label' => 'login.sign_in_form.fields.button',
+                'attr' => ['class' => 'btn btn-primary d-block w-100']
+            ]);
 
     }
 
