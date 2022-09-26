@@ -117,11 +117,11 @@ FROM sdk AS app
 
 ENV VERSION="8.1.4"
 
-COPY ./app/composer.json ./app/composer.lock /app/
+COPY ./app /app
+
 RUN composer install \
 && composer clear-cache
 
-COPY ./app /app
 RUN composer run-script build \
 && chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
