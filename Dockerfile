@@ -21,3 +21,5 @@ RUN chmod --recursive a+w /app/var/log \
 && chmod --recursive a+w /app/vendor
 
 USER www-data:www-data
+
+ENTRYPOINT ["php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
