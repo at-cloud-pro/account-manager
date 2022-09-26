@@ -5,5 +5,4 @@ services:
     ports:
       - "8080"
   mariadb:
-    # Functional tests will need working database
     ports: ["3306"]

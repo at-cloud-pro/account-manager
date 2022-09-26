@@ -128,6 +128,10 @@ ENV VERSION="8.1.4"
 
 COPY ./app /app
 
+# Add entrypoint to container
+COPY ./etc/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
 RUN composer install \
 && composer clear-cache
 
@@ -138,5 +142,8 @@ RUN composer run-script build \
 && chmod --recursive a+w /app/var/log
 
 USER www-data:www-data
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1

@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
       target: app
     image: ghcr.io/archi-tektur/geneva-sso:app-${VERSION:-1.0.11}
+    depends_on:
+      - mariadb
     environment:
       APP_URL: "http://app:8080"
       # Application
