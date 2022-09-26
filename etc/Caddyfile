@@ -1,6 +1,3 @@
-# Docs:
-# https://caddyserver.com/docs/caddyfile
-
 {
   admin off
   auto_https off
@@ -12,7 +9,6 @@
     level {$CADDY_LOG_LEVEL}
   }
 }
-
 :8080 {
   root * /app/public
   header -Server
