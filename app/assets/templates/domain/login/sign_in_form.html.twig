@@ -27,20 +27,9 @@
     </p>
 
     {% if error is defined and error and error.messageKey is same as 'Invalid credentials.' %}
-        <div class="card px-4 py-3 d-block mt-3 w-25 mx-auto">
-        <span class="text-danger">
-            <i class="bi bi-exclamation-circle-fill"></i>
-            {{ 'login.errors.invalid_credentials'|trans }}
-        </span>
-        </div>
-    {% endif %}
-
-    {% if error is defined and error and error.message is same as 'User is archived.' %}
-        <div class="card px-4 py-3 d-block mt-3 w-25 mx-auto">
-        <span class="text-danger">
-            <i class="bi bi-exclamation-circle-fill"></i>
-            {{ 'login.errors.account_locked'|trans }}
-        </span>
+        <div class="alert alert-danger d-flex justify-content-between flex-row align-items-center mt-3 w-25 mx-auto">
+            <span class="bi bi-exclamation-circle-fill me-3"></span>
+            <span>{{ 'login.errors.invalid_credentials'|trans }}</span>
         </div>
     {% endif %}
 {% endblock %}

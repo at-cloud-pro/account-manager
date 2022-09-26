@@ -24,7 +24,8 @@ final class LoginFormType extends AbstractType
                 'label' => 'login.sign_in_form.fields.password'
             ])
             ->add('shouldUserBeRemembered', CheckboxType::class, [
-                'label' => 'login.sign_in_form.fields.remember_me'
+                'label' => 'login.sign_in_form.fields.remember_me',
+                'required' => false
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'login.sign_in_form.fields.button',

@@ -16,15 +16,15 @@ final class CreateProfileType extends AbstractType
     {
         $builder
             ->add('type', ChoiceType::class, [
-                'label' => 'login.creating_profile.fields.type.label',
-                'help' => 'login.creating_profile.fields.type.help',
+                'label' => 'login.gather_user_id.fields.type.label',
+                'help' => 'login.gather_user_id.fields.type.help',
                 'choices' => [
-                    'login.creating_profile.fields.type.values.id' => 'id',
-                    'login.creating_profile.fields.type.values.email' => 'email',
+                    'login.gather_user_id.fields.type.values.id' => 'id',
+                    'login.gather_user_id.fields.type.values.email' => 'email',
                 ],
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'login.creating_profile.fields.save',
+                'label' => 'login.gather_user_id.fields.save',
             ])
         ;
     }
