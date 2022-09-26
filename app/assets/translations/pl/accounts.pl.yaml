@@ -22,8 +22,8 @@ accounts:
       jest poprawny, w przeciwnym wypadku zalogowanie się do nowego konta będzie niemożliwe.'
       password_one: 'Hasło'
       password_one_help: 'Hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
-      dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
-      Twojego konta.'
+          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, 
+          zwiększy to bezpieczeństwo Twojego konta.'
       password_repeat: 'Powtórz hasło'
       privileges: 'Uprawnienia użytkownika'
       privileges_admin: 'Administrator'
@@ -35,8 +35,8 @@ accounts:
       current_password: 'Obecne hasło'
       password_one: 'Nowe hasło'
       password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
-          dużej litery, jednej cyfra oraz jeden znak specjalny. Zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo
-          Twojego konta, na przykład alerty gdy w aplikacji zostanie zmienione hasło.'
+          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, 
+          zwiększy to bezpieczeństwo Twojego konta.'
       password_repeat: 'Powtórz nowe hasło'
     submit: 'Zmień hasło'
   verify_email:

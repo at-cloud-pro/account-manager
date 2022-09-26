@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Form\CreateAccount;
+namespace App\Form\SignUpForm;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -14,7 +14,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-final class CreateAccountType extends AbstractType
+final class SignUpFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -34,15 +34,6 @@ final class CreateAccountType extends AbstractType
                 ],
                 'second_options' => ['label' => 'accounts.creating_new.fields.password_repeat'],
             ])
-            ->add('privileges', ChoiceType::class, [
-                'choices' => [
-                    'accounts.creating_new.fields.privileges_user' => 'ROLE_USER',
-                    'accounts.creating_new.fields.privileges_admin' => 'ROLE_ADMIN',
-                ],
-                'multiple' => true,
-                'expanded' => true,
-                'label' => 'accounts.creating_new.fields.privileges',
-            ])
             ->add('save', SubmitType::class, [
                 'label' => 'accounts.creating_new.submit',
             ])
@@ -52,7 +43,7 @@ final class CreateAccountType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => CreateAccountData::class,
+            'data_class' => SignUpFormData::class,
             'translation_domain' => 'accounts',
         ]);
     }

@@ -25,6 +25,11 @@ login:
           id: 'Unikalny identyfikator'
           email: 'Adres e-mail'
       save: 'Utwórz profil z wybranym identyfikatorem'
+  sign_up_form:
+    page_title: 'AT Cloud | Rejestracja'
+    header: 'Tworzenie nowego konta AT Cloud'
+    sign_in_proposition: 'Masz już konto? [Zaloguj się]'
+
 
   error_page_title: 'AT Cloud | Wystąpił błąd uniemożliwiający kontynuację'
 
@@ -34,5 +39,3 @@ login:
   fatals:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
     service_not_recognized: 'Host zwrotny nie został rozpoznany.'
-
-

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Form\CreateAccount;
+namespace App\Form\CreateAccountAsAdmin;
 
 use App\Entity\User;
 use App\Validator\Constraints as AppAssert;

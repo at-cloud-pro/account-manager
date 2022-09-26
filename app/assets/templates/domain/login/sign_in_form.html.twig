@@ -21,7 +21,7 @@
 
     <p class="w-25 mt-4 mx-auto text-muted">
         {{ 'login.sign_in_form.sign_up_proposition'|trans|replace({
-            '[': '<a class="text-primary" href="#">',
+            '[': '<a class="text-primary" href="'~url('app.sign_up')~'">',
             ']': '</a>'
         })|raw }}
     </p>

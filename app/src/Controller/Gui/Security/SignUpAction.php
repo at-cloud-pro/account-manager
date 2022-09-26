@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller\Gui\Security;
+
+use App\Events\UserWasCreated;
+use App\Form\SignUpForm\SignUpFormType;
+use App\Repository\UserRepository;
+use App\Service\UserFactory\UserFactoryInterface;
+use App\Service\UserFactory\UserRegistrationSource;
+use Psr\EventDispatcher\EventDispatcherInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Uid\Uuid;
+
+final class SignUpAction extends AbstractController
+{
+    private UserRepository $userRepository;
+    private UserFactoryInterface $userFactory;
+    private EventDispatcherInterface $eventDispatcher;
+
+    public function __construct(UserRepository $userRepository, UserFactoryInterface $userFactory, EventDispatcherInterface $eventDispatcher)
+    {
+        $this->userRepository = $userRepository;
+        $this->userFactory = $userFactory;
+        $this->eventDispatcher = $eventDispatcher;
+    }
+
+    #[Route('/sign_up', name: 'app.sign_up')]
+    public function __invoke(Request $request): Response
+    {
+        $form = $this->createForm(SignUpFormType::class);
+        $form->handleRequest($request);
+
+        if(!$form->isSubmitted() || !$form->isValid()) {
+            return $this->render('domain/login/sign_up_form.html.twig', ['form' => $form->createView()]);
+        }
+
+        /** @var \App\Form\SignUpForm\SignUpFormData $formData */
+        $formData = $form->getData();
+
+        $id = Uuid::v4();
+        $user = $this->userFactory->createNew(
+            $id,
+            $formData->name,
+            $formData->email,
+            $formData->password,
+            ['ROLE_USER'],
+            UserRegistrationSource::FROM_SELF_REGISTRATION
+        );
+
+        $this->userRepository->add($user, true);
+
+        $event = new UserWasCreated($id, $formData->name, $formData->email, $user->getCreatedAt());
+        $this->eventDispatcher->dispatch($event);
+
+        return $this->redirectToRoute('app_login');
+    }
+}
