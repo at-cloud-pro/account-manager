@@ -57,6 +57,10 @@ ENV CADDY_LOG_OUTPUT="stderr"
 # DEBUG|INFO|WARN|ERROR|PANIC|FATAL (https://caddyserver.com/docs/json/logging/logs/level/)
 ENV CADDY_LOG_LEVEL="ERROR"
 
+# let Caddy create cache
+RUN mkdir /var/www/.config/caddy
+RUN chmod +x /var/www/.config/caddy
+
 # FPM configuration
 COPY ./etc/php-fpm.conf /usr/local/etc/php-fpm.d/php-fpm.conf
 ENV FPM_WORKERS_COUNT="2"
