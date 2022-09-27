@@ -55,6 +55,9 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
 
 # Caddy configuration
 COPY ./etc/Caddyfile /etc/caddy/Caddyfile
+RUN mkdir -p /var/www/.config/caddy
+RUN chmod -R 777 /var/www/.config
+
 ENV CADDY_CGI_SERVER_HOST="127.0.0.1"
 ENV CADDY_CGI_SERVER_PORT="9000"
 ENV CADDY_LOG_OUTPUT="stderr"
