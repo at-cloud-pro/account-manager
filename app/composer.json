@@ -92,7 +92,7 @@
         "run-lint-fix": "./vendor/bin/php-cs-fixer fix --allow-risky=yes",
         "run-phpstan-analysis": "./vendor/bin/phpstan analyse",
         "run-all-tests": "php bin/phpunit",
-        "build": {}
+        "build": "@auto-scripts"
     },
     "conflict": {
         "symfony/symfony": "*"
