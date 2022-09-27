@@ -127,6 +127,6 @@ RUN chmod a+x /usr/local/bin/entrypoint.sh
 
 USER www-data:www-data
 
-ENTRYPOINT ['entrypoint.sh']
+ENTRYPOINT ['composer', 'deploy']
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
