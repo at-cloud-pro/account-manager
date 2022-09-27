@@ -115,3 +115,5 @@ RUN chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
 && chown --recursive www-data:www-data /app/var/log \
 && chmod --recursive a+w /app/var/log
+
+ENV SENDGRID_API_KEY=${SENDGRID_API_KEY}
