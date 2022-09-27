@@ -89,7 +89,7 @@ tests.
 
 #### Unit
 Use the command below to run unit tests. Initially this project contains
-[one test](https://github.com/archi-tektur/geneva-sso/app/tests/NullTest.php) with one assertion
+[one test](https://github.com/archi-tektur/at-cloud-sso/app/tests/NullTest.php) with one assertion
 (NullTest pattern).
 
 ```
