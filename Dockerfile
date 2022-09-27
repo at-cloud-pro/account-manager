@@ -123,3 +123,5 @@ RUN composer run-script build \
 ENV APP_ENV="prod"
 
 USER www-data:www-data
+
+HEALTHCHECK CMD curl --fail http://localhost:3000 || exit 1
