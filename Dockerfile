@@ -122,11 +122,11 @@ RUN composer run-script build \
 
 ENV APP_ENV="prod"
 
-COPY bin/entrypoint.sh /etc/www/entrypoint.sh
-RUN chmod a+x /etc/www/entrypoint.sh
+COPY ./bin/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod a+x /usr/local/bin/entrypoint.sh
 
 USER www-data:www-data
 
-ENTRYPOINT ['/etc/www/entrypoint.sh']
+ENTRYPOINT ['entrypoint.sh']
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
