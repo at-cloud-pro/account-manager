@@ -59,7 +59,7 @@ ENV CADDY_LOG_LEVEL="ERROR"
 
 # let Caddy create cache
 RUN mkdir -p /var/www/.config/caddy
-RUN chmod +x /var/www/.config/caddy
+RUN chmod -R +rw /var/www/.config/caddy
 
 # FPM configuration
 COPY ./etc/php-fpm.conf /usr/local/etc/php-fpm.d/php-fpm.conf
