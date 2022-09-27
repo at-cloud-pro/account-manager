@@ -9,8 +9,6 @@ use App\Events\UserWasCreated;
 use App\Form\CreateAccountAsAdmin\CreateAccountData;
 use App\Form\CreateAccountAsAdmin\CreateAccountType;
 use App\Form\CreateProfile\CreateProfileData;
-use App\Form\SignUpForm\SignUpFormData;
-use App\Form\SignUpForm\SignUpFormType;
 use App\Repository\UserRepository;
 use App\Service\UserFactory\UserFactoryInterface;
 use App\Service\UserFactory\UserRegistrationSource;
