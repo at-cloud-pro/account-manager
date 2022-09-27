@@ -133,4 +133,8 @@ USER www-data:www-data
 # Run database migrations
 RUN bin/console doctrine:migrations:migrate --no-interaction
 
+ENTRYPOINT bin/console doctrine:migrations:migrate --no-interaction
+CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
+
+
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
