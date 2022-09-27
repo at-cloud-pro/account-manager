@@ -124,6 +124,6 @@ ENV APP_ENV="prod"
 
 USER www-data:www-data
 
-ENTRYPOINT ['composer', 'deploy']
+ENTRYPOINT ["composer", "deploy"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
