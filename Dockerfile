@@ -85,7 +85,7 @@ ENV PHP_LOG_LEVEL="E_ERROR"
 ENV COMPOSER_ALLOW_SUPERUSER="1"
 
 # Entrypoint
-COPY ./bin/entrypoint.bash /usr/local/bin/entrypoint.bash
+COPY ./etc/entrypoint.bash /usr/local/bin/entrypoint.bash
 RUN chmod a+x /usr/local/bin/entrypoint.bash
 ENTRYPOINT ["entrypoint.bash"]
 CMD ["bash", "-c", "php-fpm --daemonize && nginx"]
