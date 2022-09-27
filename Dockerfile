@@ -115,10 +115,6 @@ ENV VERSION="0.9.0"
 
 COPY ./app /app
 
-# Add entrypoint to container
-COPY ./etc/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
-
 RUN composer install \
 && composer clear-cache
 
