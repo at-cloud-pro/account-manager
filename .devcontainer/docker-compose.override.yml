@@ -4,8 +4,8 @@ services:
     environment:
       PHP_OPCACHE_ENABLE: "false"
       # Logs
-      NGINX_ACCESS_LOG: "/app/logs/nginx.access.log"
-      NGINX_ERROR_LOG: "/app/logs/nginx.error.log"
+      NGINX_ACCESS_LOG: "/app/var/log/nginx.access.log"
+      NGINX_ERROR_LOG: "/app/var/log/nginx.error.log"
       NGINX_LOG_LEVEL: "info"
       FPM_ACCESS_LOG: "/app/var/log/php-fpm.access.log"
       FPM_ERROR_LOG: "/app/var/log/php-fpm.error.log"
