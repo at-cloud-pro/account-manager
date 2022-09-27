@@ -53,7 +53,7 @@ final class CreateAccountType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => SignUpFormData::class,
+            'data_class' => CreateAccountData::class,
             'translation_domain' => 'accounts',
         ]);
     }
