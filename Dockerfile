@@ -122,10 +122,10 @@ RUN composer run-script build \
 
 ENV APP_ENV="prod"
 
-USER www-data:www-data
-
 COPY bin/entrypoint.sh /etc/www/entrypoint.sh
 RUN chmod a+x /etc/www/entrypoint.sh
+
+USER www-data:www-data
 
 ENTRYPOINT ['/etc/www/entrypoint.sh']
 
