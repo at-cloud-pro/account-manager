@@ -122,9 +122,6 @@ RUN composer run-script build \
 
 ENV APP_ENV="prod"
 
-COPY ./bin/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod a+x /usr/local/bin/entrypoint.sh
-
 USER www-data:www-data
 
 ENTRYPOINT ['composer', 'deploy']
