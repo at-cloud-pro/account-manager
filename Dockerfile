@@ -124,4 +124,9 @@ ENV APP_ENV="prod"
 
 USER www-data:www-data
 
+COPY bin/entrypoint.sh /etc/www/entrypoint.sh
+RUN chmod a+x /etc/www/entrypoint.sh
+
+ENTRYPOINT ['/etc/www/entrypoint.sh']
+
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
