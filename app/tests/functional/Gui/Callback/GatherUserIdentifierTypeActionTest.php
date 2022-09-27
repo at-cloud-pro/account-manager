@@ -44,7 +44,7 @@ final class GatherUserIdentifierTypeActionTest extends WebTestCase
         $data = [
             'login_form[email]' => 'alice.doe@example.com',
             'login_form[password]' => 'awesomealice',
-            'login_form[shouldUserBeRemembered]' => 1
+            'login_form[shouldUserBeRemembered]' => 1,
         ];
 
         $crawler = $client->submit($form, $data);
@@ -94,7 +94,7 @@ final class GatherUserIdentifierTypeActionTest extends WebTestCase
         $data = [
             'login_form[email]' => 'alice.doe@example.com',
             'login_form[password]' => 'awesomealice',
-            'login_form[shouldUserBeRemembered]' => 1
+            'login_form[shouldUserBeRemembered]' => 1,
         ];
 
         $crawler = $client->submit($form, $data);
