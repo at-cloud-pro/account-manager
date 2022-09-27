@@ -46,10 +46,10 @@ RUN rm \
   sodium
 
 # Install Composer
-RUN apt-get update && apt-get install --yes --no-install-recommends \
-  git \
-&& apt-get clean && rm -rf /var/lib/apt/lists/* \
-&& php -r 'copy("https://getcomposer.org/installer", "/usr/local/bin/composer-installer");' \
+RUN apt-get update && apt-get install --yes --no-install-recommends git
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN php -r 'copy("https://getcomposer.org/installer", "/usr/local/bin/composer-installer");' \
 && php /usr/local/bin/composer-installer --install-dir=/usr/local/bin --filename=composer \
 && rm /usr/local/bin/composer-installer
 
@@ -94,11 +94,9 @@ WORKDIR /app
 FROM rte AS sdk
 
 # Install Xdebug
-RUN pecl install \
-  xdebug \
-&& pecl clear-cache \
-&& docker-php-ext-enable \
-  xdebug
+RUN pecl install xdebug
+RUN pecl clear-cache
+RUN docker-php-ext-enable xdebug
 
 # Xdebug configuration
 COPY ./etc/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
@@ -114,11 +112,10 @@ ENV VERSION="8.1.4"
 COPY ./app /app
 RUN composer install
 
-RUN composer run-script build \
-&& chmod --recursive a+r /app \
-&& chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/var/log \
-&& chmod --recursive a+w /app/var/log
+RUN chmod --recursive a+r /app
+RUN chmod --recursive a+x /app/bin/*
+RUN chown --recursive www-data:www-data /app/var/log
+RUN chmod --recursive a+w /app/var/log
 
 ENV APP_ENV="prod"
 
