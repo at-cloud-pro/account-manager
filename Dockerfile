@@ -1,4 +1,8 @@
 FROM php:8.1-fpm AS rte
+# $ cat /etc/passwd | grep 'www-data'
+# www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+# $ cat /etc/group | grep 'www-data'
+# www-data:x:33:
 
 # Install Caddy
 RUN apt-get update && apt-get install --yes --no-install-recommends \
@@ -86,15 +90,6 @@ WORKDIR /app
 
 FROM rte AS sdk
 
-# Install Composer bash completion
-RUN apt-get update && apt-get install --yes --no-install-recommends \
-  bash-completion \
-&& apt-get clean && rm -rf /var/lib/apt/lists/* \
-&& echo ". /etc/bash_completion" >> ~/.bashrc \
-&& composer global require bamarni/symfony-console-autocomplete \
-&& composer clear-cache \
-&& echo "$(php ~/.composer/vendor/bin/symfony-autocomplete --shell bash composer)" > /etc/bash_completion.d/composer
-
 # Install Xdebug
 RUN pecl install \
   xdebug \
@@ -104,36 +99,17 @@ RUN pecl install \
 
 # Xdebug configuration
 COPY ./etc/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
-
-# Cache
-ENV PHP_OPCACHE_ENABLE: "true"
-# Logs
-ENV CADDY_LOG_OUTPUT: "file /app/var/log/caddy.log"
-ENV CADDY_LOG_LEVEL: "INFO"
-ENV FPM_ACCESS_LOG: "/app/var/log/php-fpm.access.log"
-ENV FPM_ERROR_LOG: "/app/var/log/php-fpm.error.log"
-ENV FPM_LOG_LEVEL: "notice"
-ENV PHP_ERROR_LOG: "/app/var/log/php.error.log"
-ENV PHP_LOG_LEVEL: 0
-ENV XDEBUG_OUTPUT_DIR: "/app/var/log"
-# Debugging
-ENV PHP_IDE_CONFIG: ""
 ENV XDEBUG_MODE="off"
 ENV XDEBUG_CONFIG=""
 ENV XDEBUG_OUTPUT_DIR="/tmp"
 
+
 FROM sdk AS app
 
-ENV VERSION="1.0.12"
+ENV VERSION="8.1.4"
 
 COPY ./app /app
-
-# Add entrypoint to container
-COPY ./etc/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
-
-RUN composer install \
-&& composer clear-cache
+RUN composer install
 
 RUN composer run-script build \
 && chmod --recursive a+r /app \
@@ -142,8 +118,3 @@ RUN composer run-script build \
 && chmod --recursive a+w /app/var/log
 
 USER www-data:www-data
-
-ENTRYPOINT ["/entrypoint.sh"]
-CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
-
-HEALTHCHECK CMD curl --fail http://localhost || exit 1
