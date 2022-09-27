@@ -120,4 +120,6 @@ RUN composer run-script build \
 && chown --recursive www-data:www-data /app/var/log \
 && chmod --recursive a+w /app/var/log
 
+ENV APP_ENV="prod"
+
 USER www-data:www-data

@@ -11,10 +11,6 @@
     format json
     level {$CADDY_LOG_LEVEL}
   }
-
-  storage file_system {
-          root /var/lib/caddy
-      }
 }
 
 :8080 {
