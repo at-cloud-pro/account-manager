@@ -18,20 +18,20 @@ final class LoginFormType extends AbstractType
     {
         $builder
             ->add('email', EmailType::class, [
-                'label' => 'login.sign_in_form.fields.email'
+                'label' => 'login.sign_in_form.fields.email',
             ])
             ->add('password', PasswordType::class, [
-                'label' => 'login.sign_in_form.fields.password'
+                'label' => 'login.sign_in_form.fields.password',
             ])
             ->add('shouldUserBeRemembered', CheckboxType::class, [
                 'label' => 'login.sign_in_form.fields.remember_me',
-                'required' => false
+                'required' => false,
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'login.sign_in_form.fields.button',
-                'attr' => ['class' => 'btn btn-primary d-block w-100']
-            ]);
-
+                'attr' => ['class' => 'btn btn-primary d-block w-100'],
+            ])
+        ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -41,5 +41,4 @@ final class LoginFormType extends AbstractType
             'translation_domain' => 'login',
         ]);
     }
-
 }

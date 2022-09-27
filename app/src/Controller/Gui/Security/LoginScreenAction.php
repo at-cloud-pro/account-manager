@@ -49,7 +49,7 @@ final class LoginScreenAction extends AbstractController
         return $this->render('domain/login/sign_in_form.html.twig', [
             'form' => $form->createView(),
             'error' => $error,
-            'service_name' => $serviceName
+            'service_name' => $serviceName,
         ]);
     }
 }

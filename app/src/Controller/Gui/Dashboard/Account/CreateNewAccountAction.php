@@ -6,8 +6,11 @@ namespace App\Controller\Gui\Dashboard\Account;
 
 use App\Entity\User;
 use App\Events\UserWasCreated;
-use App\Form\CreateAccountAsAdmin\SignUpFormData;
-use App\Form\CreateAccountAsAdmin\SignUpFormType;
+use App\Form\CreateAccountAsAdmin\CreateAccountData;
+use App\Form\CreateAccountAsAdmin\CreateAccountType;
+use App\Form\CreateProfile\CreateProfileData;
+use App\Form\SignUpForm\SignUpFormData;
+use App\Form\SignUpForm\SignUpFormType;
 use App\Repository\UserRepository;
 use App\Service\UserFactory\UserFactoryInterface;
 use App\Service\UserFactory\UserRegistrationSource;
@@ -36,14 +39,14 @@ final class CreateNewAccountAction extends AbstractController
     #[Route('/dashboard/accounts/create', name: 'app.dashboard.create_new_account')]
     public function __invoke(Request $request): Response
     {
-        $form = $this->createForm(SignUpFormType::class, new SignUpFormData());
+        $form = $this->createForm(CreateAccountType::class, new CreateProfileData());
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->renderForm('domain/dashboard/account/create_new_form.html.twig', ['form' => $form]);
         }
 
-        /** @var SignUpFormData $formData */
+        /** @var CreateAccountData $formData */
         $formData = $form->getData();
 
         $user = $this->userFactory->createNew(

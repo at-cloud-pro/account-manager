@@ -15,7 +15,7 @@ final class LoginFormData
     #[Assert\NotBlank]
     public string $password;
     public bool $shouldUserBeRemembered;
-    
+
     public function __construct(string $email)
     {
         $this->email = $email;
