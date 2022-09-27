@@ -4,14 +4,14 @@ services:
     environment:
       PHP_OPCACHE_ENABLE: "false"
       # Logs
-      CADDY_LOG_OUTPUT: "file /app/var/log/caddy.log"
+      CADDY_LOG_OUTPUT: "file app/var/log/caddy.log"
       CADDY_LOG_LEVEL: "INFO"
-      FPM_ACCESS_LOG: "/app/var/log/php-fpm.access.log"
-      FPM_ERROR_LOG: "/app/var/log/php-fpm.error.log"
+      FPM_ACCESS_LOG: "app/var/log/php-fpm.access.log"
+      FPM_ERROR_LOG: "app/var/log/php-fpm.error.log"
       FPM_LOG_LEVEL: "notice"
-      PHP_ERROR_LOG: "/app/var/log/php.error.log"
+      PHP_ERROR_LOG: "app/var/log/php.error.log"
       PHP_LOG_LEVEL: "E_ALL"
-      XDEBUG_OUTPUT_DIR: "/app/var/log"
+      XDEBUG_OUTPUT_DIR: "app/var/log"
       # Debugging
       PHP_IDE_CONFIG: "serverName=docker"
       XDEBUG_MODE: "debug"
@@ -19,13 +19,13 @@ services:
       # Application
       APP_ENV: "dev"
       APP_SECRET: "a9806d99cd5c1503d8af30c963c9411f"
-      DATABASE_URL: "mysql://user:password@mariadb:3306/geneva-sso"
+      DATABASE_URL: "mysql://user:password@mariadb:3306/at-cloud-sso"
       JWT_PASSPHRASE: "NotSoSafe"
       # External services
       SENDGRID_API_KEY: ""
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
-    ports: ["48080:8080"]
+    ports: ["48080:80"]
     volumes:
       - type: volume
         source: composer_cache

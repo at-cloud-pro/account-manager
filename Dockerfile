@@ -1,4 +1,8 @@
 FROM php:8.1-fpm AS rte
+# $ cat /etc/passwd | grep 'www-data'
+# www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+# $ cat /etc/group | grep 'www-data'
+# www-data:x:33:
 
 # Install Caddy
 RUN apt-get update && apt-get install --yes --no-install-recommends \
@@ -42,15 +46,18 @@ RUN rm \
   sodium
 
 # Install Composer
-RUN apt-get update && apt-get install --yes --no-install-recommends \
-  git \
-&& apt-get clean && rm -rf /var/lib/apt/lists/* \
-&& php -r 'copy("https://getcomposer.org/installer", "/usr/local/bin/composer-installer");' \
+RUN apt-get update && apt-get install --yes --no-install-recommends git
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN php -r 'copy("https://getcomposer.org/installer", "/usr/local/bin/composer-installer");' \
 && php /usr/local/bin/composer-installer --install-dir=/usr/local/bin --filename=composer \
 && rm /usr/local/bin/composer-installer
 
 # Caddy configuration
 COPY ./etc/Caddyfile /etc/caddy/Caddyfile
+RUN mkdir -p /var/www/.config/caddy
+RUN chmod -R 777 /var/www/.config
+
 ENV CADDY_CGI_SERVER_HOST="127.0.0.1"
 ENV CADDY_CGI_SERVER_PORT="9000"
 ENV CADDY_LOG_OUTPUT="stderr"
@@ -79,71 +86,39 @@ ENV COMPOSER_ALLOW_SUPERUSER="1"
 # Entrypoint
 ENTRYPOINT []
 CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
-EXPOSE 8080 9000
+EXPOSE 80 9000
 HEALTHCHECK NONE
 WORKDIR /app
 
 
 FROM rte AS sdk
 
-# Install Composer bash completion
-RUN apt-get update && apt-get install --yes --no-install-recommends \
-  bash-completion \
-&& apt-get clean && rm -rf /var/lib/apt/lists/* \
-&& echo ". /etc/bash_completion" >> ~/.bashrc \
-&& composer global require bamarni/symfony-console-autocomplete \
-&& composer clear-cache \
-&& echo "$(php ~/.composer/vendor/bin/symfony-autocomplete --shell bash composer)" > /etc/bash_completion.d/composer
-
 # Install Xdebug
-RUN pecl install \
-  xdebug \
-&& pecl clear-cache \
-&& docker-php-ext-enable \
-  xdebug
+RUN pecl install xdebug
+RUN pecl clear-cache
+RUN docker-php-ext-enable xdebug
 
 # Xdebug configuration
 COPY ./etc/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
-
-# Cache
-ENV PHP_OPCACHE_ENABLE: "true"
-# Logs
-ENV CADDY_LOG_OUTPUT: "file /app/var/log/caddy.log"
-ENV CADDY_LOG_LEVEL: "INFO"
-ENV FPM_ACCESS_LOG: "/app/var/log/php-fpm.access.log"
-ENV FPM_ERROR_LOG: "/app/var/log/php-fpm.error.log"
-ENV FPM_LOG_LEVEL: "notice"
-ENV PHP_ERROR_LOG: "/app/var/log/php.error.log"
-ENV PHP_LOG_LEVEL: 0
-ENV XDEBUG_OUTPUT_DIR: "/app/var/log"
-# Debugging
-ENV PHP_IDE_CONFIG: ""
 ENV XDEBUG_MODE="off"
 ENV XDEBUG_CONFIG=""
 ENV XDEBUG_OUTPUT_DIR="/tmp"
 
+
 FROM sdk AS app
 
-ENV VERSION="1.0.12"
+ENV VERSION="8.1.4"
 
 COPY ./app /app
+RUN composer install
 
-# Add entrypoint to container
-COPY ./etc/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN chmod --recursive a+r /app
+RUN chmod --recursive a+x /app/bin/*
+RUN chown --recursive www-data:www-data /app/var/log
+RUN chmod --recursive a+w /app/var/log
 
-RUN composer install \
-&& composer clear-cache
-
-RUN composer run-script build \
-&& chmod --recursive a+r /app \
-&& chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/var/log \
-&& chmod --recursive a+w /app/var/log
+ENV APP_ENV="prod"
 
 USER www-data:www-data
-
-ENTRYPOINT ["/entrypoint.sh"]
-CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
