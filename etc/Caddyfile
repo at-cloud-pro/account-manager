@@ -2,6 +2,12 @@
 # https://caddyserver.com/docs/caddyfile
 
 {
+    storage file_system {
+        root /var/lib/caddy
+    }
+}
+
+{
   admin off
   auto_https off
   grace_period 35s
