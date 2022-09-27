@@ -8,7 +8,7 @@ services:
     depends_on:
       - mariadb
     environment:
-      APP_URL: "http://app:8080"
+      APP_URL: "http://app:80"
       # Application
       APP_ENV: "dev"
       APP_SECRET: "a9806d99cd5c1503d8af30c963c9411f"

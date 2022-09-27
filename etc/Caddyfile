@@ -13,7 +13,7 @@
   }
 }
 
-0.0.0.0:8080 {
+:80 {
   root * /app/public
   header -Server
   php_fastcgi {$CADDY_CGI_SERVER_HOST}:{$CADDY_CGI_SERVER_PORT}
