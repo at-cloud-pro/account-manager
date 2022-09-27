@@ -4,23 +4,18 @@ FROM php:8.1-fpm AS rte
 RUN apt-get update && apt-get install --yes --no-install-recommends \
   gettext \
   nginx \
-  apt-transport-https \
-  debian-archive-keyring \
-  debian-keyring \
-  gnupg2 \
 && apt-get clean && rm -rf /var/lib/apt/lists/* \
 && service nginx stop \
- && rm \
-   /etc/nginx/nginx.conf \
-   /etc/nginx/sites-available/* \
-   /etc/nginx/sites-enabled/*
+&& rm \
+  /etc/nginx/nginx.conf \
+  /etc/nginx/sites-available/* \
+  /etc/nginx/sites-enabled/*
 
 # Install PHP extensions
 RUN rm \
   /usr/local/etc/php-fpm.d/* \
   /usr/local/etc/php/conf.d/* \
 && apt-get update && apt-get install --yes --no-install-recommends \
-  libicu-dev \
   libpq-dev \
   libzip-dev \
   unzip \
@@ -31,7 +26,6 @@ RUN rm \
   redis \
 && pecl clear-cache \
 && docker-php-ext-install \
-  intl \
   opcache \
   pdo_mysql \
   pdo_pgsql \
@@ -50,7 +44,6 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
 
 # Nginx configuration
 COPY ./etc/nginx.template.conf /etc/nginx/nginx.template.conf
-
 ENV NGINX_WORKERS_COUNT="1"
 ENV NGINX_CGI_SERVER_HOST="127.0.0.1"
 ENV NGINX_CGI_SERVER_PORT="9000"
@@ -79,11 +72,10 @@ ENV PHP_LOG_LEVEL="E_ERROR"
 ENV COMPOSER_ALLOW_SUPERUSER="1"
 
 # Entrypoint
-COPY ./etc/entrypoint.bash /usr/local/bin/entrypoint.bash
+COPY ./bin/entrypoint.bash /usr/local/bin/entrypoint.bash
 RUN chmod a+x /usr/local/bin/entrypoint.bash
 ENTRYPOINT ["entrypoint.bash"]
 CMD ["bash", "-c", "php-fpm --daemonize && nginx"]
-
 EXPOSE 8080 9000
 HEALTHCHECK NONE
 WORKDIR /app
@@ -109,21 +101,19 @@ RUN pecl install \
 
 # Xdebug configuration
 COPY ./etc/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
-
 ENV XDEBUG_MODE="off"
 ENV XDEBUG_CONFIG=""
 ENV XDEBUG_OUTPUT_DIR="/tmp"
+
 
 FROM sdk AS app
 
 ENV VERSION="0.9.0"
 
 COPY ./app /app
-
 RUN composer install
 
-RUN composer run-script build \
-&& chmod --recursive a+r /app \
+RUN chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/var/log \
-&& chmod --recursive a+w /app/var/log
+&& chown --recursive www-data:www-data /app/logs \
+&& chmod --recursive a+w /app/logs
