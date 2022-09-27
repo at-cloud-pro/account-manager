@@ -1,0 +1,35 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'login' %}
+
+{% block title %}{{ 'login.sign_in_form.page_title'|trans }}{% endblock %}
+
+{% block form_body %}
+    <div class="w-50 mx-auto" style="padding-top: 200px">
+        <h1 class="mb-4 d-block text-secondary fw-bold text-center">{{ 'login.sign_in_form.header'|trans }}</h1>
+        <div class="w-50 mb-4 mx-auto">
+            {% if service_name is not null %}
+                <div class="alert alert-primary mb-4" role="alert">
+                    {{ 'login.sign_in_form.redirect_to_external_service'|trans({'%service_name%': service_name})|replace({
+                        '[': '<span class="fw-bold">',
+                        ']': '</span>'
+                    })|raw }}
+                </div>
+            {% endif %}
+            {{ form(form) }}
+        </div>
+    </div>
+
+    <p class="w-25 mt-4 mx-auto text-muted">
+        {{ 'login.sign_in_form.sign_up_proposition'|trans|replace({
+            '[': '<a class="text-primary" href="'~url('app.sign_up')~'">',
+            ']': '</a>'
+        })|raw }}
+    </p>
+
+    {% if error is defined and error and error.messageKey is same as 'Invalid credentials.' %}
+        <div class="alert alert-danger d-flex justify-content-between flex-row align-items-center mt-3 w-25 mx-auto">
+            <span class="bi bi-exclamation-circle-fill me-3"></span>
+            <span>{{ 'login.errors.invalid_credentials'|trans }}</span>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+services:
+  app:
+    environment:
+      PHP_OPCACHE_ENABLE: "false"
+    ports:
+      - "80"
+  mariadb:
+    ports: ["3306"]

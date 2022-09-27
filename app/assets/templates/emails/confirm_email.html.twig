@@ -1,0 +1,29 @@
+{% apply inline_css(source('@styles/confirm_email_styles.css')) %}
+    <style>
+
+    </style>
+
+    <div class="outer_container">
+        <div class="inner_container">
+            <h1 class="header">Hej {{ name|split(' ')|first }}, witamy!</h1>
+            <p class="paragraph">
+                Dziękujemy za rejestrację w <span class="bold">AT Cloud</span>.
+                Aby aktywować swoje konto, zaloguj się, a następnie wprowadź
+                kod znajdujący się poniżej:
+            </p>
+
+            <h2 class="code">{{ code }}</h2>
+
+            <div class="paragraph">
+                Jeśli nie chcesz się zarejestrować, zignoruj tę wiadomość.
+            </div>
+            <div class="footer">
+                Z wyrazami szacunku,
+                <br />
+                Zespół <span class="bold">AT Cloud</span>
+                <br />
+                <a class="link" href="https://www.archi-tektur.pl">www.archi-tektur.pl</a>
+            </div>
+        </div>
+    </div>
+{% endapply %}

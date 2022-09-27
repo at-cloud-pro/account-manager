@@ -1,0 +1,58 @@
+accounts:
+  header: 'Zarządzanie kontami'
+  back_to_list_button: 'Wróć do listy użytkowników'
+  back_to_profile: 'Wróć do swojego konta'
+  create_new_account: 'Utwórz nowe konto'
+  fields:
+    name_and_surname: 'Imię i nazwisko'
+    name_you: 'Ty'
+    e_mail: 'Adres e-mail'
+    e_mail_not_verified: 'Adres email nie został zweryfikowany'
+    e_mail_verified: 'Adres e-mail zweryfikowany'
+    created_at: 'Data utworzenia'
+    actions: 'Akcje'
+    action_edit: 'Edytuj'
+
+  creating_new:
+    header: 'Tworzenie nowego konta'
+    fields:
+      name: 'Imię i nazwisko'
+      email: 'Adres e-mail'
+      email_help: 'Na ten adres e-mail będzie wysłana wiadomość z linkiem aktywacyjnym. Upewnij się że wpisany adres
+      jest poprawny, w przeciwnym wypadku zalogowanie się do nowego konta będzie niemożliwe.'
+      password_one: 'Hasło'
+      password_one_help: 'Hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
+          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, 
+          zwiększy to bezpieczeństwo Twojego konta.'
+      password_repeat: 'Powtórz hasło'
+      privileges: 'Uprawnienia użytkownika'
+      privileges_admin: 'Administrator'
+      privileges_user: 'Użytkownik'
+    submit: 'Utwórz nowego użytkownika'
+  change_password:
+    header: 'Zmiana hasła użytkownika'
+    fields:
+      current_password: 'Obecne hasło'
+      password_one: 'Nowe hasło'
+      password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
+          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, 
+          zwiększy to bezpieczeństwo Twojego konta.'
+      password_repeat: 'Powtórz nowe hasło'
+    submit: 'Zmień hasło'
+  verify_email:
+    header: "Zweryfikuj swój adres e-mail"
+    description: "Weryfikacja adresu e-mail jest dla nas bardzo ważna. Pozwala ona nam chronić się przed spamem, a Tobie
+    gwarantuje ona bezpieczeństwo. Nigdy nie będziemy wysyłać spamu - jedynie komunikaty krytyczne związane z
+    bezpieczeństwem Twojego konta."
+    description_check_email: "W trakcie rejestracji na Twój adres e-mail wysłaliśmy wiadomość z sześciocyfrowym kodem.
+    Wpisz go w polu poniżej."
+    fields:
+      code:
+        label: "Wpisz kod otrzymany w wiadomości e-mail"
+        help: "Jeżeli nie otrzymałeś wiadomości e-mail, sprawdź folder zawierający spam. Jeżeli minęło kilka minut i 
+        nadal nie otrzymałeś wiadomości - śmiało kliknij link poniżej, wyślemy ją jeszcze raz."
+      save: "Weryfikuj adres e-mail"
+    skip_button: "Pomiń weryfikację adresu email"
+    resent_link: "Wyślij ponownie wiadomość e-mail z kodem"
+    resent_link_unavailable: 'Wiadomość e-mail została niedawno wysłana, poczekaj 15 minut. Jeżeli do tego czasu
+     wiadomość nie dotrze, będziesz mógł wysłać ją jeszcze raz.'
