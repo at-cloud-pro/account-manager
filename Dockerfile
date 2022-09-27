@@ -125,11 +125,6 @@ ENV VERSION="0.9.0"
 
 COPY ./app /app
 
-#Copy entrypoint
-COPY etc/entrypoint.bash /etc/www/entrypoint.sh
-RUN chmod a+x /etc/www/entrypoint.bash
-
-
 RUN composer install
 
 RUN composer run-script build \
