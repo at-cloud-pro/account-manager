@@ -80,7 +80,6 @@ EXPOSE 8080 9000
 HEALTHCHECK NONE
 WORKDIR /app
 
-
 FROM rte AS sdk
 
 # Install Composer bash completion
@@ -105,7 +104,6 @@ ENV XDEBUG_MODE="off"
 ENV XDEBUG_CONFIG=""
 ENV XDEBUG_OUTPUT_DIR="/tmp"
 
-
 FROM sdk AS app
 
 ENV VERSION="0.9.0"
@@ -115,5 +113,5 @@ RUN composer install
 
 RUN chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/logs \
-&& chmod --recursive a+w /app/logs
+&& chown --recursive www-data:www-data /app/var/log \
+&& chmod --recursive a+w /app/var/log
