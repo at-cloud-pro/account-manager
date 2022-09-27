@@ -114,7 +114,7 @@ ENV VERSION="8.1.4"
 COPY ./app /app
 RUN composer install
 
-RUN composer run-script build \
+RUN composer run-script deploy \
 && chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
 && chown --recursive www-data:www-data /app/var/log \
@@ -123,7 +123,5 @@ RUN composer run-script build \
 ENV APP_ENV="prod"
 
 USER www-data:www-data
-
-ENTRYPOINT ["composer", "deploy"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
