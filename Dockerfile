@@ -124,4 +124,4 @@ ENV APP_ENV="prod"
 
 USER www-data:www-data
 
-HEALTHCHECK CMD curl --fail http://localhost:3000 || exit 1
+HEALTHCHECK CMD curl --fail http://localhost || exit 1
