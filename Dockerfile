@@ -115,8 +115,12 @@ ENV VERSION="0.9.0"
 
 COPY ./app /app
 
-RUN composer install \
-&& composer clear-cache
+#Copy entrypoint
+COPY ./etc/entrypoint.sh /etc/www/entrypoint.sh
+RUN chmod +x /etc/www/entrypoint.sh
+
+
+RUN composer install
 
 RUN composer run-script build \
 && chmod --recursive a+r /app \
@@ -126,7 +130,7 @@ RUN composer run-script build \
 
 USER www-data:www-data
 
-ENTRYPOINT ["./bin/console","doctrine:migrations:migrate","--no-interaction"]
+ENTRYPOINT ["/etc/www/entrypoint.sh"]
 CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
