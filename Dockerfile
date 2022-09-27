@@ -58,7 +58,7 @@ ENV CADDY_LOG_OUTPUT="stderr"
 ENV CADDY_LOG_LEVEL="ERROR"
 
 # let Caddy create cache
-RUN mkdir /var/www/.config/caddy
+RUN mkdir -p /var/www/.config/caddy
 RUN chmod +x /var/www/.config/caddy
 
 # FPM configuration
