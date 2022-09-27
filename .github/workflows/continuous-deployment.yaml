@@ -67,12 +67,12 @@ jobs:
       - name: Destroy Docker containers
         run: docker-compose down --volumes --remove-orphans
 
-      - if: github.event_name == 'push'
-        name: Publish Docker images
-        run: docker-compose push
-      - if: github.event_name == 'push'
-        name: Publish version
-        run: git push && git push --tags
+#      - if: github.event_name == 'push'
+#        name: Publish Docker images
+#        run: docker-compose push
+#      - if: github.event_name == 'push'
+#        name: Publish version
+#        run: git push && git push --tags
 
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         name: Deploy to production
