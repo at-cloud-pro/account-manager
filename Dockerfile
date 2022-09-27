@@ -114,7 +114,7 @@ ENV VERSION="8.1.4"
 COPY ./app /app
 RUN composer install
 
-RUN composer run-script deploy \
+RUN composer run-script build \
 && chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
 && chown --recursive www-data:www-data /app/var/log \
