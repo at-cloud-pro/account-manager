@@ -57,10 +57,6 @@ ENV CADDY_LOG_OUTPUT="stderr"
 # DEBUG|INFO|WARN|ERROR|PANIC|FATAL (https://caddyserver.com/docs/json/logging/logs/level/)
 ENV CADDY_LOG_LEVEL="ERROR"
 
-# let Caddy create cache
-RUN mkdir -p /var/www/.config/caddy
-RUN chown -R caddy:caddy /var/www/.config/caddy
-
 # FPM configuration
 COPY ./etc/php-fpm.conf /usr/local/etc/php-fpm.d/php-fpm.conf
 ENV FPM_WORKERS_COUNT="2"
@@ -134,6 +130,9 @@ RUN composer run-script build \
 
 USER www-data:www-data
 
-ENTRYPOINT ["/entrypoint.sh"]
+# Run database migrations
+RUN bin/console doctrine:migrations:migrate --no-interaction
+
+CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
