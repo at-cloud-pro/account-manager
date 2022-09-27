@@ -133,6 +133,4 @@ RUN composer run-script build \
 && chown --recursive www-data:www-data /app/var/log \
 && chmod --recursive a+w /app/var/log
 
-USER www-data:www-data
-
 HEALTHCHECK CMD curl --fail http://localhost || exit 1
