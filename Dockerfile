@@ -1,7 +1,9 @@
 FROM php:8.1-fpm AS rte
 
-# Install Caddy
+# Install Nginx
 RUN apt-get update && apt-get install --yes --no-install-recommends \
+  gettext \
+  nginx \
   apt-transport-https \
   debian-archive-keyring \
   debian-keyring \
@@ -13,8 +15,11 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
   caddy \
   mime-support \
 && apt-get clean && rm -rf /var/lib/apt/lists/* \
-&& rm \
-  /etc/caddy/Caddyfile
+&& service nginx stop \
+ && rm \
+   /etc/nginx/nginx.conf \
+   /etc/nginx/sites-available/* \
+   /etc/nginx/sites-enabled/*
 
 # Install PHP extensions
 RUN rm \
@@ -49,13 +54,16 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
 && php /usr/local/bin/composer-installer --install-dir=/usr/local/bin --filename=composer \
 && rm /usr/local/bin/composer-installer
 
-# Caddy configuration
-COPY ./etc/Caddyfile /etc/caddy/Caddyfile
-ENV CADDY_CGI_SERVER_HOST="127.0.0.1"
-ENV CADDY_CGI_SERVER_PORT="9000"
-ENV CADDY_LOG_OUTPUT="stderr"
-# DEBUG|INFO|WARN|ERROR|PANIC|FATAL (https://caddyserver.com/docs/json/logging/logs/level/)
-ENV CADDY_LOG_LEVEL="ERROR"
+# Nginx configuration
+COPY ./etc/nginx.template.conf /etc/nginx/nginx.template.conf
+
+ENV NGINX_WORKERS_COUNT="1"
+ENV NGINX_CGI_SERVER_HOST="127.0.0.1"
+ENV NGINX_CGI_SERVER_PORT="9000"
+ENV NGINX_ACCESS_LOG="/dev/stdout"
+ENV NGINX_ERROR_LOG="/dev/stderr"
+# debug|info|notice|warn|error|crit|alert|emerg (http://nginx.org/en/docs/ngx_core_module.html#error_log)
+ENV NGINX_LOG_LEVEL="error"
 
 # FPM configuration
 COPY ./etc/php-fpm.conf /usr/local/etc/php-fpm.d/php-fpm.conf
@@ -77,8 +85,11 @@ ENV PHP_LOG_LEVEL="E_ERROR"
 ENV COMPOSER_ALLOW_SUPERUSER="1"
 
 # Entrypoint
-ENTRYPOINT []
-CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
+COPY ./bin/entrypoint.bash /usr/local/bin/entrypoint.bash
+RUN chmod a+x /usr/local/bin/entrypoint.bash
+ENTRYPOINT ["entrypoint.bash"]
+CMD ["bash", "-c", "php-fpm --daemonize && nginx"]
+
 EXPOSE 8080 9000
 HEALTHCHECK NONE
 WORKDIR /app
@@ -116,8 +127,8 @@ ENV VERSION="0.9.0"
 COPY ./app /app
 
 #Copy entrypoint
-COPY ./etc/entrypoint.sh /etc/www/entrypoint.sh
-RUN chmod +x /etc/www/entrypoint.sh
+COPY etc/entrypoint.bash /etc/www/entrypoint.sh
+RUN chmod a+x /etc/www/entrypoint.bash
 
 
 RUN composer install
@@ -130,7 +141,6 @@ RUN composer run-script build \
 
 USER www-data:www-data
 
-ENTRYPOINT ["/etc/www/entrypoint.sh"]
 CMD ["bash", "-c", "php-fpm --daemonize && caddy run --config=/etc/caddy/Caddyfile"]
 
 HEALTHCHECK CMD curl --fail http://localhost || exit 1

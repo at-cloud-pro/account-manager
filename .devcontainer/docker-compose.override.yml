@@ -4,8 +4,9 @@ services:
     environment:
       PHP_OPCACHE_ENABLE: "false"
       # Logs
-      CADDY_LOG_OUTPUT: "file /app/var/log/caddy.log"
-      CADDY_LOG_LEVEL: "INFO"
+      NGINX_ACCESS_LOG: "/app/logs/nginx.access.log"
+      NGINX_ERROR_LOG: "/app/logs/nginx.error.log"
+      NGINX_LOG_LEVEL: "info"
       FPM_ACCESS_LOG: "/app/var/log/php-fpm.access.log"
       FPM_ERROR_LOG: "/app/var/log/php-fpm.error.log"
       FPM_LOG_LEVEL: "notice"
@@ -30,6 +31,9 @@ services:
       - type: volume
         source: composer_cache
         target: /root/.composer/cache
+      - type: bind
+        source: ./etc/nginx.template.conf
+        target: /etc/nginx/nginx.template.conf
       - type: bind
         source: ./app
         target: /app
