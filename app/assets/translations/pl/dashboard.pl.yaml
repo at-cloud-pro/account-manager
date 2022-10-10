@@ -25,3 +25,6 @@ dashboard:
     section_available_soon: "Ta sekcja będzie dostępna już niedługo."
     email_verify: 'Zweryfikuj adres e-mail'
     password_last_update: 'Hasło zmienione'
+    update_billing_data_button: 'Aktualizuj dane rozliczeniowe'
+    update_billing_data_text: 'Jeżeli Twoje dane rozliczeniowe, takie jak adres, osoba lub nazwa firmy uległy zmianie,
+    możesz w każdym momencie je zmienić. Pamiętaj - zmiana dotyczyć będzie tylko przyszłych dokumentów.'

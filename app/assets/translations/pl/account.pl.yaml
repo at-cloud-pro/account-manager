@@ -2,7 +2,7 @@ account:
   back_to_list_button: 'Wróć do listy użytkowników'
   form:
     billing_data:
-      header: 'Informacje rozliczeniowe'
+      header: 'Twoje informacje rozliczeniowe'
       address:
         label: 'Adres rozliczeniowy'
         help: 'Adres ten pojawi się w fakturach VAT.'
