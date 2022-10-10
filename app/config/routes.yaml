@@ -1,3 +1,6 @@
-controllers:
-    resource: ../src/Controller/
+legacy_controllers:
+    resource: '../src/Controller/'
+    type: attribute
+user:
+    resource: '../src/User/UI/Controller'
     type: attribute

@@ -49,19 +49,30 @@
         <div class="d-flex w-100 p-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.address'|trans }}</h3>
-                <span class="d-block">Al. Jerozolimskie 50/10</span>
-                <span class="d-block">00-001 Warszawa</span>
-                <span class="d-block">Polska</span>
+                {% if app.user.billingAddress is not null %}
+                    <p>{{ app.user.billingAddress|nl2br }}</p>
+                {% else %}
+                    <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
+                {% endif %}
             </div>
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.invoice_details'|trans }}</h3>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.company_name'|trans }}</span>
-                    <span>John Doe</span>
+                    {% if app.user.billingCompanyName is not null %}
+                        <span>{{ app.user.billingCompanyName }}</span>
+                    {% else %}
+                        <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
+                    {% endif %}
+                    <span></span>
                 </span>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.tax_id'|trans }}</span>
-                    <span>00000000000</span>
+                    {% if app.user.billingTaxIdentifier is not null %}
+                        <span>{{ app.user.billingTaxIdentifier }}</span>
+                    {% else %}
+                        <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
+                    {% endif %}
                 </span>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.court_registry_id'|trans }}</span>

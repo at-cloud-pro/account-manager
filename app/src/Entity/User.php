@@ -47,6 +47,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?\DateTimeImmutable $passwordLastChange = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingAddress = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingCompanyName = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingTaxIdentifier = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingCourtRegistryIdentifier = null;
+
     public function getId(): Uuid
     {
         return $this->id;
@@ -146,5 +158,45 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->password = $newHashedPassword;
         $this->passwordLastChange = $passwordLastChange;
+    }
+
+    public function getBillingAddress(): string|null
+    {
+        return $this->billingAddress;
+    }
+
+    public function setBillingAddress(string|null $billingAddress): void
+    {
+        $this->billingAddress = $billingAddress;
+    }
+
+    public function getBillingCompanyName(): string|null
+    {
+        return $this->billingCompanyName;
+    }
+
+    public function setBillingCompanyName(string|null $billingCompanyName): void
+    {
+        $this->billingCompanyName = $billingCompanyName;
+    }
+
+    public function getBillingTaxIdentifier(): string|null
+    {
+        return $this->billingTaxIdentifier;
+    }
+
+    public function setBillingTaxIdentifier(string|null $billingTaxIdentifier): void
+    {
+        $this->billingTaxIdentifier = $billingTaxIdentifier;
+    }
+
+    public function getBillingCourtRegistryIdentifier(): string|null
+    {
+        return $this->billingCourtRegistryIdentifier;
+    }
+
+    public function setBillingCourtRegistryIdentifier(string|null $billingCourtRegistryIdentifier): void
+    {
+        $this->billingCourtRegistryIdentifier = $billingCourtRegistryIdentifier;
     }
 }

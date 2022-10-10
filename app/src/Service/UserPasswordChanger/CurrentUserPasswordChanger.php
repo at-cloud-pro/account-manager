@@ -21,11 +21,11 @@ final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInte
     private DateTimeFactoryInterface $dateTimeFactory;
 
     public function __construct(
-        Security $security,
+        Security                    $security,
         UserPasswordHasherInterface $hasher,
-        UserRepository $userRepository,
-        EventDispatcherInterface $eventDispatcher,
-        DateTimeFactoryInterface $dateTimeFactory
+        UserRepository              $userRepository,
+        EventDispatcherInterface    $eventDispatcher,
+        DateTimeFactoryInterface    $dateTimeFactory
     ) {
         $this->security = $security;
         $this->hasher = $hasher;

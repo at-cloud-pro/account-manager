@@ -21,9 +21,9 @@ final class EmailVerifier implements EmailVerifierInterface
 
     public function __construct(
         VerifyEmailCodeRepository $verifyEmailCodeRepository,
-        UserRepository $userRepository,
-        DateTimeFactoryInterface $dateTimeFactory,
-        TokenStorageInterface $tokenStorage,
+        UserRepository            $userRepository,
+        DateTimeFactoryInterface  $dateTimeFactory,
+        TokenStorageInterface     $tokenStorage,
     ) {
         $this->verifyEmailCodeRepository = $verifyEmailCodeRepository;
         $this->userRepository = $userRepository;
