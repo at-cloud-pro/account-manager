@@ -4,16 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Api\Security;
 
-use App\Entity\Profile;
-use App\Repository\ProfileRepository;
-use App\Security\Firewall;
+use App\Common\Infrastructure\Doctrine\Entity\Profile;
+use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * @covers \App\Controller\Api\Security\GetCurrentUserAction
+ * @covers \App\User\UI\Controller\Api\GetCurrentUserAction
  *
  * @internal
  */
@@ -32,13 +31,13 @@ final class GetCurrentUserActionTest extends WebTestCase
 
         $container = $this->getContainer();
 
-        /** @var ProfileRepository $profileRepository */
+        /** @var \App\Common\Infrastructure\Doctrine\Repository\ProfileRepository $profileRepository */
         $profileRepository = $container->get(ProfileRepository::class);
 
         $profile = new Profile($user, $service, 'id', $id);
         $profileRepository->add($profile, true);
 
-        $client->loginUser($user, Firewall::NAME_API);
+        $client->loginUser($user, \App\Common\Infrastructure\Symfony\Security\Firewall::NAME_API);
 
         $client->request('GET', '/api/security/me', server: ['HTTP_X-Sso-External-Service-Id' => $service->getId()]);
         self::assertResponseStatusCodeSame(200);
@@ -65,7 +64,7 @@ final class GetCurrentUserActionTest extends WebTestCase
     public function testIfNotSettingHeaderShows403(): void
     {
         $client = self::createClient();
-        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_API);
+        $client->loginUser($this->getPreparedBaseUser(), \App\Common\Infrastructure\Symfony\Security\Firewall::NAME_API);
         $client->request('GET', '/api/security/me');
 
         self::assertResponseStatusCodeSame(403);

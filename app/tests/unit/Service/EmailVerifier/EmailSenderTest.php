@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\EmailVerifier;
 
-use App\Entity\User;
-use App\Entity\VerifyEmailCode;
-use App\Repository\VerifyEmailCodeRepository;
-use App\Service\DateTime\DateTimeFactoryInterface;
-use App\Service\EmailVerification\ConfirmationEmailSender;
-use App\Service\RandomNumberGenerator\RandomNumber;
-use App\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
+use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
+use App\Common\Domain\Service\RandomNumberGenerator\RandomNumber;
+use App\Common\Domain\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
+use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
+use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\User\Domain\Service\EmailVerification\ConfirmationEmailSender;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
@@ -19,7 +19,7 @@ use Symfony\Component\Mime\Address;
 /**
  * @internal
  *
- * @covers \App\Service\EmailVerification\ConfirmationEmailSender
+ * @covers \App\User\Domain\Service\EmailVerification\ConfirmationEmailSender
  */
 final class EmailSenderTest extends TestCase
 {

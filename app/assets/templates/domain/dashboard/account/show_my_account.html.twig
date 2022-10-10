@@ -49,19 +49,30 @@
         <div class="d-flex w-100 p-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.address'|trans }}</h3>
-                <span class="d-block">Al. Jerozolimskie 50/10</span>
-                <span class="d-block">00-001 Warszawa</span>
-                <span class="d-block">Polska</span>
+                {% if app.user.billingAddress is not null %}
+                    <p>{{ app.user.billingAddress|nl2br }}</p>
+                {% else %}
+                    <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
+                {% endif %}
             </div>
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.invoice_details'|trans }}</h3>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.company_name'|trans }}</span>
-                    <span>John Doe</span>
+                    {% if app.user.billingCompanyName is not null %}
+                        <span>{{ app.user.billingCompanyName }}</span>
+                    {% else %}
+                        <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
+                    {% endif %}
+                    <span></span>
                 </span>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.tax_id'|trans }}</span>
-                    <span>00000000000</span>
+                    {% if app.user.billingTaxIdentifier is not null %}
+                        <span>{{ app.user.billingTaxIdentifier }}</span>
+                    {% else %}
+                        <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
+                    {% endif %}
                 </span>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.court_registry_id'|trans }}</span>
@@ -86,8 +97,22 @@
 
     <section class="container p-3">
         <h2 class="h4 mb-4 text-danger">{{ 'dashboard.profile.management'|trans }}</h2>
-        <div class="d-flex w-100">
-            <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
+        <div class="card border-danger w-100">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                    <span class="w-50">
+                        {{ 'dashboard.profile.update_billing_data_text'|trans }}
+                    </span>
+                    <a href="{{ path('app.account.update-billing-data') }}"
+                            class="btn btn-outline-danger d-flex align-items-center justify-content-between">
+                        <span class="px-1 bi bi-pencil-square"></span>
+                        <span class="px-1">{{ 'dashboard.profile.update_billing_data_button'|trans }}</span>
+                    </a>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
+                </li>
+            </ul>
         </div>
     </section>
 {% endblock %}

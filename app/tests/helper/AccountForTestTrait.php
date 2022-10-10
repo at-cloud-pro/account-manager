@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\helper;
 
-use App\Entity\User;
-use App\Repository\UserRepository;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 
 /** @method getContainer() */
 trait AccountForTestTrait

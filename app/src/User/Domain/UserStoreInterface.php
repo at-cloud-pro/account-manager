@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\Domain;
+
+use App\User\Infrastructure\Doctrine\Entity\User;
+use Symfony\Component\Uid\Uuid;
+
+interface UserStoreInterface
+{
+    public function get(Uuid $id): User;
+
+    public function store(User $user): void;
+}

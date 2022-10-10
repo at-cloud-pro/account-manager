@@ -1,0 +1,18 @@
+account:
+  back_to_list_button: 'Wróć do listy użytkowników'
+  form:
+    billing_data:
+      header: 'Twoje informacje rozliczeniowe'
+      address:
+        label: 'Adres rozliczeniowy'
+        help: 'Adres ten pojawi się w fakturach VAT.'
+      company_name:
+        label: 'Osoba / nazwa firmy'
+        help: 'Wpisana forma będzie adresatem dokumentów rozliczeniowych w aplikacji.'
+      tax_identifier:
+        label: 'Numer NIP'
+        help: 'Możesz pozostawić to pole puste.'
+      court_registry_identifier:
+        label: 'Numer KRS'
+        help: 'Możesz pozostawić to pole puste.'
+      submit: 'Zapisz zmiany'

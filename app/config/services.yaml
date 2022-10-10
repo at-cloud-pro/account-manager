@@ -13,9 +13,9 @@ services:
             - '../src/Migrations/'
             - '../src/Kernel.php'
 
-    App\Repository\UserRepository:
+    App\User\Infrastructure\Doctrine\Repository\UserRepository:
         public: true
 
-    App\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:
+    App\Common\Infrastructure\Symfony\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:
         arguments:
             $firewallMap: '@security.firewall.map'

@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\UI\Controller\Gui;
+
+use App\Common\UI\Controller\AbstractCommandBusAwareController;
+use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\UI\Form\UpdateBillingDataForm;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+final class UpdateBillingDataAction extends AbstractCommandBusAwareController
+{
+    #[Route('dashboard/account/update-billing-data', name: 'app.account.update-billing-data')]
+    public function __invoke(Request $request): Response
+    {
+        /** @var User $currentUser */
+        $currentUser = $this->getUser();
+        $initialData = UpdateBillingDataCommand::fromUser($currentUser);
+
+        $form = $this->createForm(UpdateBillingDataForm::class, $initialData);
+        $form->handleRequest($request);
+
+        if (!$form->isSubmitted() || !$form->isValid()) {
+            return $this->render('pages/account/update_billing_data_form.html.twig', ['form' => $form->createView()]);
+        }
+
+        /** @var UpdateBillingDataCommand $command */
+        $command = $form->getData();
+        $this->do($command);
+
+        return $this->redirectToRoute('app.dashboard.show_my_account');
+    }
+}

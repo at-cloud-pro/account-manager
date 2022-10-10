@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Dashboard\Service;
 
-use App\Security\Firewall;
+use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
  *
- * @covers \App\Controller\Gui\Dashboard\Service\ShowServiceListAction
+ * @covers \App\Common\UI\Controller\Gui\Dashboard\Service\ShowServiceListAction
  */
 final class ShowServiceListActionTest extends WebTestCase
 {

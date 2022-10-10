@@ -9,7 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Controller\Gui\HomeAction
+ * @covers \App\Common\UI\Controller\Gui\HomeAction
  */
 final class HomeActionTest extends WebTestCase
 {

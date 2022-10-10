@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Api\Security;
 
-use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
- * @covers \App\Controller\Api\Security\CheckJwtTokenAction
+ * @covers \App\User\UI\Controller\Api\CheckJwtTokenAction
  *
  * @internal
  */
@@ -38,7 +37,7 @@ final class CheckJwtTokenActionTest extends WebTestCase
     public function testCheckingJwtTokenAsLoggedInUser(): void
     {
         $client = self::createClient();
-        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_API);
+        $client->loginUser($this->getPreparedBaseUser(), \App\Common\Infrastructure\Symfony\Security\Firewall::NAME_API);
 
         $client->request('GET', 'api/security/check-token');
 
@@ -49,7 +48,7 @@ final class CheckJwtTokenActionTest extends WebTestCase
     {
         $client = self::createClient();
         $service = $this->getPreparedService();
-        $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_API);
+        $client->loginUser($this->getPreparedBaseUser(), \App\Common\Infrastructure\Symfony\Security\Firewall::NAME_API);
 
         $client->request(
             'GET',

@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Controller\Gui\Security\LoginScreenAction
+ * @covers \App\Common\UI\Controller\Gui\Security\LoginScreenAction
  */
 final class LoginScreenActionTest extends WebTestCase
 {

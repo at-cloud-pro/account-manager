@@ -1,3 +1,6 @@
-controllers:
-    resource: ../src/Controller/
+common:
+    resource: '../src/Common/UI/Controller'
+    type: attribute
+user:
+    resource: '../src/User/UI/Controller'
     type: attribute

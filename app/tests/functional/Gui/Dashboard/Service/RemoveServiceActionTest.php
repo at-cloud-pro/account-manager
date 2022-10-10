@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Dashboard\Service;
 
-use App\Entity\ExternalService;
-use App\Security\Firewall;
+use App\Common\Infrastructure\Doctrine\Entity\ExternalService;
+use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -14,7 +14,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\Controller\Gui\Dashboard\Service\RemoveServiceAction
+ * @covers \App\Common\UI\Controller\Gui\Dashboard\Service\RemoveServiceAction
  */
 final class RemoveServiceActionTest extends WebTestCase
 {
