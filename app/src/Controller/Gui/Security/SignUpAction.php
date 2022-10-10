@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Security;
 
-use App\Events\UserWasCreated;
 use App\Form\SignUpForm\SignUpFormType;
-use App\Repository\UserRepository;
 use App\Service\UserFactory\UserFactoryInterface;
 use App\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\Events\UserWasCreated;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

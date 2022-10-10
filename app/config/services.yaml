@@ -13,7 +13,7 @@ services:
             - '../src/Migrations/'
             - '../src/Kernel.php'
 
-    App\Repository\UserRepository:
+    App\User\Infrastructure\Doctrine\Repository\UserRepository:
         public: true
 
     App\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\VerifyEmailCodeRepository;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 

@@ -4,13 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\User\Application\Command\UpdateBillingData;
 
-use App\Entity\User;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataHandler;
 use App\User\Domain\UserStoreInterface;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
 final class UpdateBillingDataCommandTest extends TestCase
 {
     public function testCorrectMethodsAreUsed(): void
@@ -21,19 +26,23 @@ final class UpdateBillingDataCommandTest extends TestCase
         $userMock
             ->expects(self::once())
             ->method('setBillingAddress')
-            ->with("Test Street \nTest City \nTestCountry");
+            ->with("Test Street \nTest City \nTestCountry")
+        ;
         $userMock
             ->expects(self::once())
             ->method('setBillingTaxIdentifier')
-            ->with('testTaxID');
+            ->with('testTaxID')
+        ;
         $userMock
             ->expects(self::once())
             ->method('setBillingCompanyName')
-            ->with('Test Company Name');
+            ->with('Test Company Name')
+        ;
         $userMock
             ->expects(self::once())
             ->method('setBillingCourtRegistryIdentifier')
-            ->with('testCourtID');
+            ->with('testCourtID')
+        ;
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);
         $userStoreMock

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Service\EmailVerification;
 
-use App\Entity\User;
-use App\Repository\UserRepository;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Security\Firewall;
 use App\Service\DateTime\DateTimeFactoryInterface;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
@@ -21,9 +21,9 @@ final class EmailVerifier implements EmailVerifierInterface
 
     public function __construct(
         VerifyEmailCodeRepository $verifyEmailCodeRepository,
-        UserRepository            $userRepository,
-        DateTimeFactoryInterface  $dateTimeFactory,
-        TokenStorageInterface     $tokenStorage,
+        UserRepository $userRepository,
+        DateTimeFactoryInterface $dateTimeFactory,
+        TokenStorageInterface $tokenStorage,
     ) {
         $this->verifyEmailCodeRepository = $verifyEmailCodeRepository;
         $this->userRepository = $userRepository;

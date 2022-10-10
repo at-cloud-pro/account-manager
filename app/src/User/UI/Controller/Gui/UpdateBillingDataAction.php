@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller;
+namespace App\User\UI\Controller\Gui;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
-use App\Entity\User;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\UI\Form\UpdateBillingDataForm;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,7 +20,7 @@ final class UpdateBillingDataAction extends AbstractCommandBusAwareController
         /** @var User $currentUser */
         $currentUser = $this->getUser();
         $initialData = UpdateBillingDataCommand::fromUser($currentUser);
-        
+
         $form = $this->createForm(UpdateBillingDataForm::class, $initialData);
         $form->handleRequest($request);
 

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Listener\Request\RedirectOnLogin;
 
-use App\Entity\User;
 use App\Security\Firewall;
 use App\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;

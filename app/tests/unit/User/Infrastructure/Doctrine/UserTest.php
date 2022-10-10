@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Entity;
+namespace App\Tests\unit\User\Infrastructure\Doctrine;
 
-use App\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Entity\User
+ * @covers \App\User\Infrastructure\Doctrine\Entity\User
  */
 final class UserTest extends TestCase
 {

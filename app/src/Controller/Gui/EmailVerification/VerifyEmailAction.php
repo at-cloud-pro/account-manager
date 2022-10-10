@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\EmailVerification;
 
-use App\Entity\User;
 use App\Form\VerifyUserEmail\VerifyUserEmailData;
 use App\Form\VerifyUserEmail\VerifyUserEmailType;
 use App\Service\EmailVerification\ConfirmationEmailSenderInterface;
@@ -33,7 +32,7 @@ final class VerifyEmailAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            /** @var User $currentUser */
+            /** @var \App\User\Infrastructure\Doctrine\Entity\User $currentUser */
             $currentUser = $this->getUser();
             $allowSendNextEmail = $this->emailSender->canSendNextEmail($currentUser);
 
@@ -46,7 +45,7 @@ final class VerifyEmailAction extends AbstractController
         /** @var VerifyUserEmailData $formData */
         $formData = $form->getData();
 
-        /** @var User $currentUser */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User $currentUser */
         $currentUser = $this->getUser();
         $this->emailVerifier->markCodeCorrect($currentUser, $formData->code);
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\UserFactory;
 
-use App\Entity\User;
 use App\Service\DateTime\DateTimeFactory;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Uid\Uuid;
 

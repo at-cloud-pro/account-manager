@@ -20,22 +20,22 @@ final class UpdateBillingDataForm extends AbstractType
             ->add('address', TextareaType::class, [
                 'label' => 'account.form.billing_data.address.label',
                 'help' => 'account.form.billing_data.address.help',
-                'required' => false
+                'required' => false,
             ])
             ->add('companyName', TextType::class, [
                 'label' => 'account.form.billing_data.company_name.label',
                 'help' => 'account.form.billing_data.company_name.help',
-                'required' => false
+                'required' => false,
             ])
             ->add('taxIdentifier', TextType::class, [
                 'label' => 'account.form.billing_data.tax_identifier.label',
                 'help' => 'account.form.billing_data.tax_identifier.help',
-                'required' => false
+                'required' => false,
             ])
             ->add('courtRegistryIdentifier', TextType::class, [
                 'label' => 'account.form.billing_data.court_registry_identifier.label',
                 'help' => 'account.form.billing_data.court_registry_identifier.help',
-                'required' => false
+                'required' => false,
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'account.form.billing_data.submit',

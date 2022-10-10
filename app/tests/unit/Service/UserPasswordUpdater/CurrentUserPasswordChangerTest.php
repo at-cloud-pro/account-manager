@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\UserPasswordUpdater;
 
-use App\Entity\User;
-use App\Events\UserPasswordChanged;
-use App\Repository\UserRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
 use App\Service\UserPasswordChanger\CurrentUserPasswordChanger;
+use App\User\Domain\Events\UserPasswordChanged;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;

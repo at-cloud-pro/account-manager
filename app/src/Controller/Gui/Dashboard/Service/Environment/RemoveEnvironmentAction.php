@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Dashboard\Service\Environment;
 
-use App\Entity\User;
 use App\Repository\ExternalServiceEnvironmentRepository;
 use App\Repository\ExternalServiceRepository;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

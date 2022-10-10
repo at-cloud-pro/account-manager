@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Service\UserPasswordChanger;
 
-use App\Entity\User;
-use App\Events\UserPasswordChanged;
-use App\Repository\UserRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
+use App\User\Domain\Events\UserPasswordChanged;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Security;
@@ -21,11 +21,11 @@ final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInte
     private DateTimeFactoryInterface $dateTimeFactory;
 
     public function __construct(
-        Security                    $security,
+        Security $security,
         UserPasswordHasherInterface $hasher,
-        UserRepository              $userRepository,
-        EventDispatcherInterface    $eventDispatcher,
-        DateTimeFactoryInterface    $dateTimeFactory
+        UserRepository $userRepository,
+        EventDispatcherInterface $eventDispatcher,
+        DateTimeFactoryInterface $dateTimeFactory
     ) {
         $this->security = $security;
         $this->hasher = $hasher;

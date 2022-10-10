@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Dashboard\EmailVerification;
 
-use App\Entity\User;
 use App\Entity\VerifyEmailCode;
 use App\Fixture\UserFixture;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -28,7 +28,7 @@ final class VerifyEmailActionTest extends WebTestCase
         /**
          * @see UserFixture alice has not verified her email
          *
-         * @var User $user
+         * @var \App\User\Infrastructure\Doctrine\Entity\User $user
          */
         $user = $this->getAuthUserByEmail('alice.doe@example.com');
 

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Service\EmailVerification;
 
-use App\Entity\User;
 use App\Entity\VerifyEmailCode;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
 use App\Service\EmailVerification\Exception\EmailAlreadySentException;
 use App\Service\Mailer\EmailBuilder\ConfirmEmailBuilder;
 use App\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Form\CreateAccountAsAdmin;
 
-use App\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use App\Validator\Constraints as AppAssert;
 use Symfony\Component\Validator\Constraints as Assert;
 

@@ -20,12 +20,12 @@ final class UpdateBillingDataHandler
     public function __invoke(UpdateBillingDataCommand $command): void
     {
         $user = $this->userStore->get($command->userId);
-        
+
         $user->setBillingAddress($command->address);
         $user->setBillingCompanyName($command->companyName);
         $user->setBillingTaxIdentifier($command->taxIdentifier);
         $user->setBillingCourtRegistryIdentifier($command->courtRegistryIdentifier);
-        
+
         $this->userStore->store($user);
     }
 }

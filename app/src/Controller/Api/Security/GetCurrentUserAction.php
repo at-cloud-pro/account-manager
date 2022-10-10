@@ -7,16 +7,15 @@ namespace App\Controller\Api\Security;
 use App\Controller\Api\RestApiResponse\SimpleGenericResponse;
 use App\Controller\Api\Security\Response\CurrentUserData;
 use App\Controller\Api\Security\Response\UserIdentifier;
-use App\Entity\User;
 use App\Repository\ExternalServiceRepository;
 use App\Repository\ProfileRepository;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Nelmio\ApiDocBundle\Annotation\Model;
 use Nelmio\ApiDocBundle\Annotation\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class GetCurrentUserAction extends AbstractController

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Validator;
 
-use App\Entity\User;
 use App\Entity\VerifyEmailCode;
 use App\Repository\VerifyEmailCodeRepository;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use App\Validator\Constraints\EmailVerificationCodeIsCorrect;
 use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Validator\Constraint;

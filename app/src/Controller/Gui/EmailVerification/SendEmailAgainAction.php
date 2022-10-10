@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\EmailVerification;
 
-use App\Entity\User;
 use App\Service\EmailVerification\ConfirmationEmailSender;
 use App\Service\EmailVerification\Exception\EmailAlreadySentException;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;

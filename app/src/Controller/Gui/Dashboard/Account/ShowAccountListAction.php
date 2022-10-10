@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Dashboard\Account;
 
-use App\Entity\User;
-use App\Repository\UserRepository;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;

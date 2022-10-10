@@ -32,7 +32,7 @@ final class AfterExternalServiceLoginAction extends AbstractController
     #[Route('/redirect_to_external_service', name: 'app.callback.redirect_to_external_service')]
     public function __invoke(): Response
     {
-        /** @var \App\Entity\User $user */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User $user */
         $user = $this->getUser();
 
         $service = $this->callbackSessionStore->getService();

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\EmailVerifier;
 
-use App\Entity\User;
 use App\Entity\VerifyEmailCode;
-use App\Repository\UserRepository;
 use App\Repository\VerifyEmailCodeRepository;
 use App\Service\DateTime\DateTimeFactoryInterface;
 use App\Service\EmailVerification\EmailVerifier;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;

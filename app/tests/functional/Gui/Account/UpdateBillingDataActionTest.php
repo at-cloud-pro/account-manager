@@ -10,7 +10,8 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
- * @covers \App\User\UI\Controller\UpdateBillingDataAction
+ *
+ * @covers \App\User\UI\Controller\Gui\UpdateBillingDataAction
  */
 final class UpdateBillingDataActionTest extends WebTestCase
 {

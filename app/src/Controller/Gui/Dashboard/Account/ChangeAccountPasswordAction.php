@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller\Gui\Dashboard\Account;
 
-use App\Entity\User;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordData;
 use App\Form\ChangeAccountPassword\ChangeAccountPasswordType;
 use App\Service\UserPasswordChanger\CurrentUserPasswordChangerInterface;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

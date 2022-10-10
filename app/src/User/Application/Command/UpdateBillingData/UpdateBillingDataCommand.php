@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Application\Command\UpdateBillingData;
 
-use App\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Component\Uid\Uuid;
 
 final class UpdateBillingDataCommand
@@ -14,7 +14,7 @@ final class UpdateBillingDataCommand
     public string|null $companyName;
     public string|null $taxIdentifier;
     public string|null $courtRegistryIdentifier;
-    
+
     public function __construct(Uuid $userId)
     {
         $this->userId = $userId;
@@ -27,7 +27,7 @@ final class UpdateBillingDataCommand
         $self->companyName = $user->getBillingCompanyName();
         $self->taxIdentifier = $user->getBillingTaxIdentifier();
         $self->courtRegistryIdentifier = $user->getBillingCourtRegistryIdentifier();
-        
+
         return $self;
     }
 }

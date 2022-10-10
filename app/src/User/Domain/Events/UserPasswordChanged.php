@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Events;
+namespace App\User\Domain\Events;
 
 use DateTimeImmutable;
 use Symfony\Component\Uid\Uuid;

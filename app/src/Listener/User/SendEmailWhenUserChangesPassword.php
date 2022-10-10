@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Listener\User;
 
-use App\Entity\User;
-use App\Events\UserPasswordChanged;
-use App\Repository\UserRepository;
 use App\Service\Mailer\EmailBuilder\PasswordChangedEmailBuilder;
+use App\User\Domain\Events\UserPasswordChanged;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Mailer\MailerInterface;
 

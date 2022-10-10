@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Command;
+namespace App\User\UI\Command;
 
-use App\Entity\User;
-use App\Repository\UserRepository;
 use App\Service\UserFactory\UserFactoryInterface;
 use App\Service\UserFactory\UserRegistrationSource;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
