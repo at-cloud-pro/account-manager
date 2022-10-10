@@ -2,7 +2,24 @@ services:
   app:
     environment:
       PHP_OPCACHE_ENABLE: "false"
+      APP_ENV: "test"
+      # Logs
+      CADDY_LOG_OUTPUT: "file app/var/log/caddy.log"
+      CADDY_LOG_LEVEL: "INFO"
+      FPM_ACCESS_LOG: "app/var/log/php-fpm.access.log"
+      FPM_ERROR_LOG: "app/var/log/php-fpm.error.log"
+      FPM_LOG_LEVEL: "notice"
+      PHP_ERROR_LOG: "app/var/log/php.error.log"
+      PHP_LOG_LEVEL: "E_ALL"
+      XDEBUG_OUTPUT_DIR: "app/var/log"
+      APP_SECRET: "a9806d99cd5c1503d8af30c963c9411f"
+      DATABASE_URL: "mysql://user:password@mariadb:3306/at-cloud-sso"
     ports:
       - "80"
+    volumes:
+      - type: bind
+        source: ./app
+        target: /app
+    working_dir: /app
   mariadb:
     ports: ["3306"]
