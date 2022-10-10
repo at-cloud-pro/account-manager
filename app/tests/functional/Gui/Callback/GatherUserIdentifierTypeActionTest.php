@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Callback;
 
-use App\Repository\ProfileRepository;
-use App\Security\Firewall;
+use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
+use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -78,7 +78,7 @@ final class GatherUserIdentifierTypeActionTest extends WebTestCase
 
         $container = $this->getContainer();
 
-        /** @var ProfileRepository $profileRepository */
+        /** @var \App\Common\Infrastructure\Doctrine\Repository\ProfileRepository $profileRepository */
         $profileRepository = $container->get(ProfileRepository::class);
 
         $user = $this->getPreparedBaseUser();

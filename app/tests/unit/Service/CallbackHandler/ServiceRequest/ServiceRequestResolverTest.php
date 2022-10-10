@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\CallbackHandler\ServiceRequest;
 
-use App\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver;
+use App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver
+ * @covers \App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver
  */
 final class ServiceRequestResolverTest extends TestCase
 {
@@ -24,7 +24,7 @@ final class ServiceRequestResolverTest extends TestCase
 
     public function testServiceNameWithDot(): void
     {
-        $resolved = ServiceRequestResolver::fromString('mock-service.dev');
+        $resolved = \App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver::fromString('mock-service.dev');
 
         self::assertSame('mock-service', $resolved->serviceName);
         self::assertSame('dev', $resolved->environmentName);

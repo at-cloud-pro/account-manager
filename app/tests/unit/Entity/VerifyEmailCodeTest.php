@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Entity;
 
-use App\Entity\VerifyEmailCode;
+use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Entity\VerifyEmailCode
+ * @covers \App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode
  */
 final class VerifyEmailCodeTest extends TestCase
 {

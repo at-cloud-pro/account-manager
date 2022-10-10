@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Dashboard\EmailVerification;
 
-use App\Entity\VerifyEmailCode;
-use App\Fixture\UserFixture;
-use App\Repository\VerifyEmailCodeRepository;
-use App\Security\Firewall;
+use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
+use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Fixture\UserFixture;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
  *
- * @covers \App\Controller\Gui\EmailVerification\VerifyEmailAction
+ * @covers \App\Common\UI\Controller\Gui\EmailVerification\VerifyEmailAction
  */
 final class VerifyEmailActionTest extends WebTestCase
 {

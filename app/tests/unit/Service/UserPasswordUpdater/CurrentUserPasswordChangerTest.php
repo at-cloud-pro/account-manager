@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\UserPasswordUpdater;
 
-use App\Service\DateTime\DateTimeFactoryInterface;
-use App\Service\UserPasswordChanger\CurrentUserPasswordChanger;
+use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\User\Domain\Events\UserPasswordChanged;
+use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger;
 use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use PHPUnit\Framework\TestCase;
@@ -18,7 +18,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\Service\UserPasswordChanger\CurrentUserPasswordChanger
+ * @covers \App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger
  */
 final class CurrentUserPasswordChangerTest extends TestCase
 {

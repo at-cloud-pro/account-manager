@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\CallbackHandler;
 
-use App\Repository\ExternalServiceRepository;
-use App\Service\CallbackHandler\CallbackSessionStore;
-use App\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
+use App\Common\Domain\Service\CallbackHandler\CallbackSessionStore;
+use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
+use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Monolog\Test\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorage;
 /**
  * @internal
  *
- * @covers \App\Service\CallbackHandler\CallbackSessionStore
+ * @covers \App\Common\Domain\Service\CallbackHandler\CallbackSessionStore
  */
 final class CallbackSessionStoreTest extends TestCase
 {
@@ -37,7 +37,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn(true)
         ;
 
-        $sut = new CallbackSessionStore($emptySessionMock, $repositoryMock);
+        $sut = new \App\Common\Domain\Service\CallbackHandler\CallbackSessionStore($emptySessionMock, $repositoryMock);
         $sut->initWithRequestData($requestMock);
 
         self::assertFalse($emptySessionMock->getSession()->get('app.callback.is_sso_login'));

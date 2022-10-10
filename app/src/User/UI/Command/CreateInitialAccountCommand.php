@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\User\UI\Command;
 
-use App\Service\UserFactory\UserFactoryInterface;
-use App\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\Service\UserFactory\UserFactoryInterface;
+use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;

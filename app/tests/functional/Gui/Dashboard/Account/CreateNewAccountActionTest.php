@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Gui\Dashboard\Account;
 
-use App\Security\Firewall;
+use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * @internal
  *
- * @covers \App\Controller\Gui\Dashboard\Account\CreateNewAccountAction
+ * @covers \App\Common\UI\Controller\Gui\Dashboard\Account\CreateNewAccountAction
  */
 final class CreateNewAccountActionTest extends WebTestCase
 {
