@@ -1,0 +1,25 @@
+name: continuous-integration
+on:
+  pull_request:
+    paths: [ "**", "!**.md" ]
+jobs:
+  integrate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      # Checkout repository
+      - { name: "Clone git repository", uses: actions/checkout@v2 }
+
+      # Build containers using minimal configuration created for CI
+      - { name: "Load CI configuration", run: ln -s ./.github/docker-compose.override.yml . }
+      - { name: "Build Docker images", run: docker-compose build }
+      - { name: "Run Docker containers", run: docker-compose up --detach }
+
+      # Standard checks: linter, static analysis and unit tests
+      - { name: "Run code lint check", run: docker-compose exec -T app composer run-lint-check }
+      - { name: "Run code static analysis", run: docker-compose exec -T app composer run-phpstan-analysis }
+      - { name: "Run unit tests", run: docker-compose exec -T app composer run-unit-tests }
+
+      # Run HTTP API & GUI tests
+      - { name: "Prepare test environment", run: bash bin/ci/prepare-test-env }
+      - { name: "Run functional tests", run: docker-compose exec -T app composer run-functional-tests }
