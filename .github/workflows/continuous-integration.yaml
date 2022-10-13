@@ -1,8 +1,5 @@
 name: continuous-integration
 on:
-  push:
-    branches: [ "main" ]
-    paths: [ "**", "!**.md" ]
   pull_request:
     paths: [ "**", "!**.md" ]
 jobs:
@@ -11,7 +8,7 @@ jobs:
     timeout-minutes: 10
     steps:
       # Checkout repository
-      - { name: "Clone Git repository", uses: actions/checkout@v2 }
+      - { name: "Clone git repository", uses: actions/checkout@v2 }
 
       # Build containers using minimal configuration created for CI
       - { name: "Load CI configuration", run: ln -s ./.github/docker-compose.override.yml . }
@@ -26,6 +23,3 @@ jobs:
       # Run HTTP API & GUI tests
       - { name: "Prepare test environment", run: bash bin/ci/prepare-test-env }
       - { name: "Run functional tests", run: docker-compose exec -T app composer run-functional-tests }
-
-      # Clear after testing
-      - { name: "Destroy Docker containers", run: docker-compose down --volumes --remove-orphans }
