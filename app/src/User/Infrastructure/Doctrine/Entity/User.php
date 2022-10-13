@@ -19,7 +19,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public const ROLE_USER = 'ROLE_USER';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
     public const ROLE_EMAIL_VERIFIED = 'ROLE_EMAIL_VERIFIED';
-    public const AVAILABLE_ROLES = [self::ROLE_USER, self::ROLE_ADMIN];
+    public const ROLE_ACCOUNT_FOR_REMOVAL= 'ROLE_ACCOUNT_FOR_REMOVAL';
+    public const ROLES_AVAILABLE_DURING_CREATION = [self::ROLE_USER, self::ROLE_ADMIN];
 
     #[ORM\Id]
     #[ORM\Column(type: 'uuid', unique: true)]
@@ -198,5 +199,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setBillingCourtRegistryIdentifier(string|null $billingCourtRegistryIdentifier): void
     {
         $this->billingCourtRegistryIdentifier = $billingCourtRegistryIdentifier;
+    }
+
+    public function markAccountForRemoval(): void
+    {
+        $this->roles = array_merge($this->roles, [self::ROLE_ACCOUNT_FOR_REMOVAL]);
     }
 }

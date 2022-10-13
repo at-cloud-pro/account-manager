@@ -22,6 +22,6 @@ final class CreateAccountData
 
     /** @var string[] */
     #[Assert\NotBlank]
-    #[Assert\All([new Assert\Choice(User::AVAILABLE_ROLES)])]
+    #[Assert\All([new Assert\Choice(User::ROLES_AVAILABLE_DURING_CREATION)])]
     public array $privileges = ['ROLE_USER'];
 }
