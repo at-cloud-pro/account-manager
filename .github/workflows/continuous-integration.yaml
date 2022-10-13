@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       # Start and configure CI operating system & tools
-      { name: "Login to GitHub Container Registry", uses: docker/login-action@v1, with: { registry: ghcr.io,, username: github.actor, password: secrets.GITHUB_TOKEN }
+      { name: "Login to GitHub Container Registry", uses: docker/login-action@v1, with: { registry: ghcr.io,, username: github.actor, password: secrets.GITHUB_TOKEN } }
       { name: "Set Git user", run: git config --global user.name 'github-actions' && git config --global user.email 'github-actions@github.com' }
       { name: "Clone Git repository", uses: actions/checkout@v2 }
       { name: "Setup Node.js", uses: actions/setup-node@v2, with: { node-version: '16', cache: npm, cache-dependency-path: ./.semver } }
