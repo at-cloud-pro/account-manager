@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Dashboard\Account\ShowMyAccountAction
+ * @covers \App\User\UI\Controller\Gui\ShowMyAccountAction
  */
 final class ShowMyAccountActionTest extends WebTestCase
 {

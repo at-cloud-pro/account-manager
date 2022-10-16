@@ -2,9 +2,9 @@
 {% trans_default_domain 'dashboard' %}
 
 {% block dashboard_body %}
-    <section class="container p-3">
+    <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 mb-6">{{ 'dashboard.profile.basic_info'|trans }}</h2>
-        <div class="d-flex w-100 p-4">
+        <div class="d-flex w-100 my-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.email'|trans }}</h3>
                 {% if is_granted('ROLE_EMAIL_VERIFIED') %}
@@ -44,9 +44,9 @@
         </div>
     </section>
 
-    <section class="container p-3">
+    <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 my-6">{{ 'dashboard.profile.accounting_details'|trans }}</h2>
-        <div class="d-flex w-100 p-4">
+        <div class="d-flex w-100 my-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.address'|trans }}</h3>
                 {% if app.user.billingAddress is not null %}
@@ -80,22 +80,20 @@
                 </span>
             </div>
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">{{ 'dashboard.profile.payment_methods'|trans }}</h3>
-                <span class="d-block">
-                    Ta sekcja będzie dostępna <br/> już niedługo.
-                </span>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.contract_type'|trans }}</h3>
+                <span class="d-block">{{ 'dashboard.profile.contract_type_available_soon'|trans }}</span>
             </div>
         </div>
     </section>
 
-    <section class="container p-3">
-        <h2 class="h4 mb-4">{{ 'dashboard.profile.accounting_details'|trans }}</h2>
+    <section class="container p-3 border rounded bg-white p-4 m-2">
+        <h2 class="h4 mb-4">{{ 'dashboard.profile.activity_history'|trans }}</h2>
         <div class="d-flex w-100">
             <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
         </div>
     </section>
 
-    <section class="container p-3">
+    <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 mb-4 text-danger">{{ 'dashboard.profile.management'|trans }}</h2>
         <div class="card border-danger w-100">
             <ul class="list-group list-group-flush">

@@ -3,12 +3,15 @@
 {% block body %}
     <div class="container">
         <div class="d-flex flex-row mt-3" style="min-height: calc(100vh - 24px); width: 100%">
-            <div class="d-block me-5 sticky-top align-items-start" style="min-width: 250px; max-width: 250px; height: 0">
                 {% include '_partials/_navbar.html.twig' %}
-            </div>
-            <div class="p-3 w-100">
+            <div class="w-100">
                 {% block dashboard_body %}{% endblock %}
             </div>
         </div>
+    </div>
+
+    <div class="text-secondary" style="position: absolute; left: 15px; bottom: 15px; font-size: 0.7em">
+        <span class="d-block fw-bold">AT Cloud SSO</span>
+        <span class="d-block">Created with ❤️ in Poland</span>
     </div>
 {% endblock %}
