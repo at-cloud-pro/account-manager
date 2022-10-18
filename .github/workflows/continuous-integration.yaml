@@ -24,13 +24,16 @@ jobs:
       - { name: "Prepare test environment", run: bash bin/ci/prepare-test-env }
       - { name: "Run functional tests", run: docker-compose exec -T app composer run-functional-tests }
   audit:
-    # Checkout repository
-    - { name: "Clone git repository", uses: actions/checkout@v2 }
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      # Checkout repository
+      - { name: "Clone git repository", uses: actions/checkout@v2 }
 
-    # Build containers using minimal configuration created for CI
-    - { name: "Load CI configuration", run: ln -s ./.github/docker-compose.override.yml . }
-    - { name: "Build Docker images", run: docker-compose build }
-    - { name: "Run Docker containers", run: docker-compose up --detach }
-      
-    # Perform security audit
-    - { name: "Run functional tests", run: docker-compose exec -T app composer audit }
+      # Build containers using minimal configuration created for CI
+      - { name: "Load CI configuration", run: ln -s ./.github/docker-compose.override.yml . }
+      - { name: "Build Docker images", run: docker-compose build }
+      - { name: "Run Docker containers", run: docker-compose up --detach }
+
+      # Perform security audit
+      - { name: "Run functional tests", run: docker-compose exec -T app composer audit }
