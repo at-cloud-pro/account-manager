@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\UI\Controller\Gui;
+
+use App\Common\UI\Controller\AbstractCommandBusAwareController;
+use App\User\Application\Command\UnmarkUser\UnmarkUserCommand;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Uid\Uuid;
+
+final class UnmarkUserAction extends AbstractCommandBusAwareController
+{
+    #[Route('account/unmark/{userId}', name: 'app.account.unmark')]
+    #[IsGranted('ROLE_ADMIN')]
+    public function __invoke(Uuid $userId): Response
+    {
+        $command = new UnmarkUserCommand($userId);
+        $this->do($command);
+
+        return $this->redirectToRoute('app.account.list');
+    }
+}

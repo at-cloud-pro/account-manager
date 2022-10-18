@@ -2,9 +2,17 @@
 {% trans_default_domain 'dashboard' %}
 
 {% block dashboard_body %}
-    <section class="container p-3">
+    {% if is_granted('ROLE_ACCOUNT_FOR_REMOVAL') %}
+        <section class="container p-3 border border-danger rounded bg-white p-4 m-2 d-flex align-items-center">
+            <span class="bi bi-trash text-danger h3 m-1 me-3"></span>
+            <span class="text-danger">
+                Twoje konto oczekuje na usunięcie przez administratora.
+            </span>
+        </section>
+{% endif %}
+    <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 mb-6">{{ 'dashboard.profile.basic_info'|trans }}</h2>
-        <div class="d-flex w-100 p-4">
+        <div class="d-flex w-100 my-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.email'|trans }}</h3>
                 {% if is_granted('ROLE_EMAIL_VERIFIED') %}
@@ -44,9 +52,9 @@
         </div>
     </section>
 
-    <section class="container p-3">
+    <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 my-6">{{ 'dashboard.profile.accounting_details'|trans }}</h2>
-        <div class="d-flex w-100 p-4">
+        <div class="d-flex w-100 my-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.address'|trans }}</h3>
                 {% if app.user.billingAddress is not null %}
@@ -80,22 +88,20 @@
                 </span>
             </div>
             <div style="width: 33.3%">
-                <h3 class="h6 text-secondary">{{ 'dashboard.profile.payment_methods'|trans }}</h3>
-                <span class="d-block">
-                    Ta sekcja będzie dostępna <br/> już niedługo.
-                </span>
+                <h3 class="h6 text-secondary">{{ 'dashboard.profile.contract_type'|trans }}</h3>
+                <span class="d-block">{{ 'dashboard.profile.contract_type_available_soon'|trans }}</span>
             </div>
         </div>
     </section>
 
-    <section class="container p-3">
-        <h2 class="h4 mb-4">{{ 'dashboard.profile.accounting_details'|trans }}</h2>
+    <section class="container p-3 border rounded bg-white p-4 m-2">
+        <h2 class="h4 mb-4">{{ 'dashboard.profile.activity_history'|trans }}</h2>
         <div class="d-flex w-100">
             <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
         </div>
     </section>
 
-    <section class="container p-3">
+    <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 mb-4 text-danger">{{ 'dashboard.profile.management'|trans }}</h2>
         <div class="card border-danger w-100">
             <ul class="list-group list-group-flush">
@@ -109,8 +115,22 @@
                         <span class="px-1">{{ 'dashboard.profile.update_billing_data_button'|trans }}</span>
                     </a>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
+                <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                    <span class="w-50">
+                        {{ 'dashboard.profile.mark_account_for_removal_text'|trans }}
+                    </span>
+                    {% if is_granted('ROLE_ACCOUNT_FOR_REMOVAL') %}
+                        <span class="btn btn-outline-danger d-flex align-items-center justify-content-between disabled">
+                            <span class="px-1 bi bi-person-x"></span>
+                            <span class="px-1">{{ 'dashboard.profile.mark_account_for_removal_button'|trans }}</span>
+                        </span>
+                    {% else %}
+                        <a href="{{ path('app.account.mark_for_removal') }}"
+                           class="btn btn-outline-danger d-flex align-items-center justify-content-between">
+                            <span class="px-1 bi bi-person-x"></span>
+                            <span class="px-1">{{ 'dashboard.profile.mark_account_for_removal_button'|trans }}</span>
+                        </a>
+                    {% endif %}
                 </li>
             </ul>
         </div>

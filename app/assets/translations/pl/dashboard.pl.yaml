@@ -19,7 +19,8 @@ dashboard:
     court_registry_id: "KRS:"
     not_added: "nie dodano"
     invoice_details: "Dane do faktur VAT"
-    payment_methods: "Metody płatności"
+    contract_type: "Licencja"
+    contract_type_available_soon: "Niedługo tutaj zobaczysz informację o swojej licencji."
     activity_history: "Historia aktywności"
     management: "Zarządzanie"
     section_available_soon: "Ta sekcja będzie dostępna już niedługo."
@@ -28,3 +29,7 @@ dashboard:
     update_billing_data_button: 'Aktualizuj dane rozliczeniowe'
     update_billing_data_text: 'Jeżeli Twoje dane rozliczeniowe, takie jak adres, osoba lub nazwa firmy uległy zmianie,
     możesz w każdym momencie je zmienić. Pamiętaj - zmiana dotyczyć będzie tylko przyszłych dokumentów.'
+    mark_account_for_removal_text: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu
+    przejrzy rozliczenia i jeżeli wszystko będzie w porządku - konto oraz wszystkie dane z nim powiązane zostaną 
+    usunięte z systemu.'
+    mark_account_for_removal_button: 'Zgłoś konto do usunięcia'

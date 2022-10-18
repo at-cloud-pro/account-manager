@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\Gui\Dashboard\Service\Environment;
+namespace App\Tests\functional\Gui\Service\Environment;
 
 use App\Common\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use App\Common\Infrastructure\Symfony\Security\Firewall;

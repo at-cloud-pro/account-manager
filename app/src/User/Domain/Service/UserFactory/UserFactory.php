@@ -42,7 +42,7 @@ final class UserFactory implements UserFactoryInterface
 
         $user->setRegistrationSource($source->value);
 
-        $diff = array_diff($roles, User::AVAILABLE_ROLES);
+        $diff = array_diff($roles, User::ROLES_AVAILABLE_DURING_CREATION);
 
         if (0 !== count($diff)) {
             throw new \RuntimeException('Attempted to create new account with not recognized role.');

@@ -45,13 +45,11 @@ RUN rm \
   redis \
   sodium
 
-# Install Composer
+# Install Composer and git
 RUN apt-get update && apt-get install --yes --no-install-recommends git
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN php -r 'copy("https://getcomposer.org/installer", "/usr/local/bin/composer-installer");' \
-&& php /usr/local/bin/composer-installer --install-dir=/usr/local/bin --filename=composer \
-&& rm /usr/local/bin/composer-installer
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 # Caddy configuration
 COPY ./etc/Caddyfile /etc/caddy/Caddyfile

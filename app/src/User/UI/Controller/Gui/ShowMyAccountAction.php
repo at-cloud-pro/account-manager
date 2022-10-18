@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Controller\Gui\Dashboard\Account;
+namespace App\User\UI\Controller\Gui;
 
 use App\User\Infrastructure\Doctrine\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
@@ -16,6 +16,6 @@ final class ShowMyAccountAction extends AbstractController
     #[Route('/dashboard', name: 'app.dashboard.show_my_account')]
     public function __invoke(): Response
     {
-        return $this->render('domain/dashboard/account/show_my_account.html.twig');
+        return $this->render('pages/account/show_my_account.html.twig');
     }
 }

@@ -17,7 +17,7 @@ jobs:
 
       # Bump application version, create entries in changelog
       - { name: "Install NPM modules", working-directory: ./.semver, run: npm ci }
-      - { name: "Bump version (release)", working-directory: ./.semver, run: npm run release -- --release-as='patch' }
+      - { name: "Bump version (release)", working-directory: ./.semver, run: npm run release }
 
       # Build containers using minimal configuration created for CI
       - { name: "Load CI env configuration", run: ln -s ./.github/docker-compose.override.yml . }
