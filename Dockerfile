@@ -105,7 +105,7 @@ ENV XDEBUG_OUTPUT_DIR="/tmp"
 
 FROM sdk AS app
 
-ENV VERSION="2.0.1"
+ENV VERSION="2.0.2"
 
 COPY ./app /app
 RUN composer install
