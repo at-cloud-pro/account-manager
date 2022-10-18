@@ -60,6 +60,6 @@ final class CreateNewAccountAction extends AbstractController
         $event = new UserWasCreated($user->getId(), $user->getName(), $user->getEmail(), $user->getCreatedAt());
         $this->eventDispatcher->dispatch($event, $event::class);
 
-        return $this->redirectToRoute('app.dashboard.show_account_list');
+        return $this->redirectToRoute('app.account.list');
     }
 }

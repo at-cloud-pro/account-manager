@@ -16,7 +16,7 @@
     <hr class="w-75 mx-auto"/>
     <ul class="nav flex-column">
         <li class="nav-item">
-            {% if url('app.dashboard.show_my_account') is same as app.request.uri %}
+            {% if app.request.uri is same as url('app.dashboard.show_my_account') %}
                 <a class="nav-link active bg-primary text-white rounded" href="{{ url('app.dashboard.show_my_account') }}">
                     <span class="bi bi-person-circle pe-1"></span>
                     {{ 'dashboard.navbar.manage_your_account'|trans }}
@@ -34,20 +34,20 @@
         <hr class="w-75 mx-auto"/>
         <ul class="nav flex-column">
             <li class="nav-item">
-                {% if url('app.dashboard.show_account_list') is same as app.request.uri %}
-                    <a class="nav-link active bg-primary text-white rounded" href="{{ url('app.dashboard.show_account_list') }}">
+                {% if app.request.uri starts with url('app.account.list') %}
+                    <a class="nav-link active bg-primary text-white rounded" href="{{ url('app.account.list') }}">
                         <span class="bi bi-people-fill pe-1"></span>
                         {{ 'dashboard.navbar.manage_all_accounts'|trans }}
                     </a>
                 {% else %}
-                    <a class="nav-link" href="{{ url('app.dashboard.show_account_list') }}">
+                    <a class="nav-link" href="{{ url('app.account.list') }}">
                         <span class="bi bi-people-fill pe-1"></span>
                         {{ 'dashboard.navbar.manage_all_accounts'|trans }}
                     </a>
                 {% endif %}
             </li>
             <li class="nav-item">
-                {% if url('app.dashboard.service.show_services_list') is same as app.request.uri %}
+                {% if app.request.uri starts with url('app.dashboard.service.show_services_list') %}
                     <a class="nav-link active bg-primary text-white rounded" href="{{ url('app.dashboard.service.show_services_list') }}">
                         <span class="bi bi-code-square pe-1"></span>
                         {{ 'dashboard.navbar.manage_services'|trans }}

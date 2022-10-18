@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\Gui\Dashboard\Account;
+namespace App\Tests\functional\Gui\Account;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Dashboard\Account\ShowAccountListAction
+ * @covers \App\User\UI\Controller\Gui\ListAccountsAction
  */
 final class ShowAccountListActionTest extends WebTestCase
 {

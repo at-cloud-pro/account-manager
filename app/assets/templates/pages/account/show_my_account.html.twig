@@ -2,6 +2,14 @@
 {% trans_default_domain 'dashboard' %}
 
 {% block dashboard_body %}
+    {% if is_granted('ROLE_ACCOUNT_FOR_REMOVAL') %}
+        <section class="container p-3 border border-danger rounded bg-white p-4 m-2 d-flex align-items-center">
+            <span class="bi bi-trash text-danger h3 m-1 me-3"></span>
+            <span class="text-danger">
+                Twoje konto oczekuje na usunięcie przez administratora.
+            </span>
+        </section>
+{% endif %}
     <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 mb-6">{{ 'dashboard.profile.basic_info'|trans }}</h2>
         <div class="d-flex w-100 my-4">
@@ -111,11 +119,18 @@
                     <span class="w-50">
                         {{ 'dashboard.profile.mark_account_for_removal_text'|trans }}
                     </span>
-                    <a href="{{ path('app.account.mark_for_removal') }}"
-                       class="btn btn-outline-danger d-flex align-items-center justify-content-between">
-                        <span class="px-1 bi bi-person-x"></span>
-                        <span class="px-1">{{ 'dashboard.profile.mark_account_for_removal_button'|trans }}</span>
-                    </a>
+                    {% if is_granted('ROLE_ACCOUNT_FOR_REMOVAL') %}
+                        <span class="btn btn-outline-danger d-flex align-items-center justify-content-between disabled">
+                            <span class="px-1 bi bi-person-x"></span>
+                            <span class="px-1">{{ 'dashboard.profile.mark_account_for_removal_button'|trans }}</span>
+                        </span>
+                    {% else %}
+                        <a href="{{ path('app.account.mark_for_removal') }}"
+                           class="btn btn-outline-danger d-flex align-items-center justify-content-between">
+                            <span class="px-1 bi bi-person-x"></span>
+                            <span class="px-1">{{ 'dashboard.profile.mark_account_for_removal_button'|trans }}</span>
+                        </a>
+                    {% endif %}
                 </li>
             </ul>
         </div>

@@ -19,7 +19,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public const ROLE_USER = 'ROLE_USER';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
     public const ROLE_EMAIL_VERIFIED = 'ROLE_EMAIL_VERIFIED';
-    public const ROLE_ACCOUNT_FOR_REMOVAL= 'ROLE_ACCOUNT_FOR_REMOVAL';
+    public const ROLE_ACCOUNT_FOR_REMOVAL = 'ROLE_ACCOUNT_FOR_REMOVAL';
     public const ROLES_AVAILABLE_DURING_CREATION = [self::ROLE_USER, self::ROLE_ADMIN];
 
     #[ORM\Id]
@@ -106,11 +106,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->password;
     }
 
-    public function setPassword(string $password): void
-    {
-        $this->password = $password;
-    }
-
     public function eraseCredentials(): void
     {
     }
@@ -143,11 +138,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRegistrationSource(string $registrationSource): void
     {
         $this->registrationSource = $registrationSource;
-    }
-
-    public function confirmEmailIsVerified(): void
-    {
-        $this->roles = array_merge($this->roles, [self::ROLE_EMAIL_VERIFIED]);
     }
 
     public function getPasswordLastChange(): ?DateTimeImmutable
@@ -204,5 +194,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function markAccountForRemoval(): void
     {
         $this->roles = array_merge($this->roles, [self::ROLE_ACCOUNT_FOR_REMOVAL]);
+    }
+
+    public function unmark(): void
+    {
+        $this->roles = array_diff($this->roles, [self::ROLE_ACCOUNT_FOR_REMOVAL]);
+    }
+
+    public function verifyEmail(): void
+    {
+        $this->roles = array_merge($this->roles, [self::ROLE_EMAIL_VERIFIED]);
     }
 }

@@ -38,4 +38,10 @@ trait AccountForTestTrait
 
         return $user;
     }
+
+    public function storeUser(User $user): void
+    {
+        $userRepository = $this->getContainer()->get(UserRepository::class);
+        $userRepository->store($user);
+    }
 }

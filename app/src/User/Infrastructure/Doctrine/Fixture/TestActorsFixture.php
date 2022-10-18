@@ -6,12 +6,11 @@ namespace App\User\Infrastructure\Doctrine\Fixture;
 
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
-use App\User\Infrastructure\Doctrine\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
 
-final class UserFixture extends Fixture
+final class TestActorsFixture extends Fixture
 {
     private readonly UserFactoryInterface $userFactory;
 
@@ -40,7 +39,7 @@ final class UserFixture extends Fixture
             UserRegistrationSource::FROM_APP_FIXTURES
         );
 
-        $alice->setRoles([...$alice->getRoles(), User::ROLE_EMAIL_VERIFIED]);
+        $alice->verifyEmail();
 
         $manager->persist($john);
         $manager->persist($alice);

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\Gui\Dashboard\EmailVerification;
+namespace App\Tests\functional\Gui\Account;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\User\Infrastructure\Doctrine\Entity\User;
-use App\User\Infrastructure\Doctrine\Fixture\UserFixture;
+use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -26,7 +26,7 @@ final class VerifyEmailActionTest extends WebTestCase
         $client = self::createClient();
 
         /**
-         * @see UserFixture alice has not verified her email
+         * @see TestActorsFixture alice has not verified her email
          *
          * @var \App\User\Infrastructure\Doctrine\Entity\User $user
          */
@@ -72,7 +72,7 @@ final class VerifyEmailActionTest extends WebTestCase
         $client = self::createClient();
 
         /**
-         * @see UserFixture alice has not verified her email
+         * @see TestActorsFixture alice has not verified her email
          *
          * @var User $user
          */

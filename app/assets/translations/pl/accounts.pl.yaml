@@ -12,6 +12,8 @@ accounts:
     created_at: 'Data utworzenia'
     actions: 'Akcje'
     action_edit: 'Edytuj'
+    action_unmark: 'Odznacz i nie usuwaj'
+    action_remove: 'Usuń bezpowrotnie'
 
   creating_new:
     header: 'Tworzenie nowego konta'
@@ -21,8 +23,8 @@ accounts:
       email_help: 'Na ten adres e-mail będzie wysłana wiadomość z linkiem aktywacyjnym. Upewnij się że wpisany adres
       jest poprawny, w przeciwnym wypadku zalogowanie się do nowego konta będzie niemożliwe.'
       password_one: 'Hasło'
-      password_one_help: 'Hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
-          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, 
+      password_one_help: 'Hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej
+          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł,
           zwiększy to bezpieczeństwo Twojego konta.'
       password_repeat: 'Powtórz hasło'
       privileges: 'Uprawnienia użytkownika'
@@ -34,8 +36,8 @@ accounts:
     fields:
       current_password: 'Obecne hasło'
       password_one: 'Nowe hasło'
-      password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej 
-          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, 
+      password_one_help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej
+          dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł,
           zwiększy to bezpieczeństwo Twojego konta.'
       password_repeat: 'Powtórz nowe hasło'
     submit: 'Zmień hasło'
@@ -49,7 +51,7 @@ accounts:
     fields:
       code:
         label: "Wpisz kod otrzymany w wiadomości e-mail"
-        help: "Jeżeli nie otrzymałeś wiadomości e-mail, sprawdź folder zawierający spam. Jeżeli minęło kilka minut i 
+        help: "Jeżeli nie otrzymałeś wiadomości e-mail, sprawdź folder zawierający spam. Jeżeli minęło kilka minut i
         nadal nie otrzymałeś wiadomości - śmiało kliknij link poniżej, wyślemy ją jeszcze raz."
       save: "Weryfikuj adres e-mail"
     skip_button: "Pomiń weryfikację adresu email"

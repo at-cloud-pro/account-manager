@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\Gui\Dashboard\Service;
+namespace App\Tests\functional\Gui\Account;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
@@ -11,9 +11,9 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Dashboard\Service\ShowServiceListAction
+ * @covers \App\Common\UI\Controller\Gui\Dashboard\Account\CreateNewAccountAction
  */
-final class ShowServiceListActionTest extends WebTestCase
+final class CreateNewAccountActionTest extends WebTestCase
 {
     use AccountForTestTrait;
 
@@ -23,7 +23,7 @@ final class ShowServiceListActionTest extends WebTestCase
 
         $client->loginUser($this->getPreparedAdminUser(), Firewall::NAME_GUI);
 
-        $client->request('GET', '/dashboard/services');
+        $client->request('GET', '/dashboard/accounts/create');
         self::assertResponseIsSuccessful();
     }
 
@@ -33,7 +33,7 @@ final class ShowServiceListActionTest extends WebTestCase
 
         $client->loginUser($this->getPreparedBaseUser(), Firewall::NAME_GUI);
 
-        $client->request('GET', '/dashboard/services');
+        $client->request('GET', '/dashboard/accounts/create');
         self::assertResponseStatusCodeSame(403);
     }
 
@@ -41,7 +41,7 @@ final class ShowServiceListActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $client->request('GET', '/dashboard/services');
+        $client->request('GET', '/dashboard/accounts/create');
         self::assertResponseRedirects('http://localhost/authorize');
     }
 }

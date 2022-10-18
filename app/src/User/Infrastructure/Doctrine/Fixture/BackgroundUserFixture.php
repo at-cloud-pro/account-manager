@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\Infrastructure\Doctrine\Fixture;
+
+use App\User\Domain\Service\UserFactory\UserFactoryInterface;
+use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Persistence\ObjectManager;
+use Faker\Factory;
+use Symfony\Component\Uid\Uuid;
+
+final class BackgroundUserFixture extends Fixture
+{
+    private readonly UserFactoryInterface $userFactory;
+
+    public function __construct(UserFactoryInterface $userFactory)
+    {
+        $this->userFactory = $userFactory;
+    }
+
+    /** @throws \Exception */
+    public function load(ObjectManager $manager): void
+    {
+        $faker = Factory::create();
+
+        foreach (range(0, 9) as $i) {
+            $user = $this->userFactory->createNew(
+                Uuid::v4(),
+                $faker->name(),
+                $faker->unique()->email(),
+                $faker->password(),
+                ['ROLE_USER'],
+                UserRegistrationSource::FROM_APP_FIXTURES
+            );
+
+            if (0 === random_int(0, 1)) {
+                $user->verifyEmail();
+            }
+
+            $manager->persist($user);
+
+            $faker->unique(true);
+        }
+        $manager->flush();
+    }
+}

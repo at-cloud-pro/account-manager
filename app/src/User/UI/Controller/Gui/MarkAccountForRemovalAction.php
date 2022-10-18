@@ -10,6 +10,7 @@ use App\User\Infrastructure\Doctrine\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+
 final class MarkAccountForRemovalAction extends AbstractCommandBusAwareController
 {
     #[Route('dashboard/account/mark-for-removal', name: 'app.account.mark_for_removal')]
@@ -18,10 +19,10 @@ final class MarkAccountForRemovalAction extends AbstractCommandBusAwareControlle
     {
         /** @var User $currentUser */
         $currentUser = $this->getUser();
-        
+
         $command = MarkAccountForRemovalCommand::fromUser($currentUser);
         $this->do($command);
-        
+
         return $this->redirectToRoute('app.dashboard.show_my_account');
     }
 }

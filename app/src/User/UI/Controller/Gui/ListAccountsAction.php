@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Controller\Gui\Dashboard\Account;
+namespace App\User\UI\Controller\Gui;
 
 use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-final class ShowAccountListAction extends AbstractController
+final class ListAccountsAction extends AbstractController
 {
     private UserRepository $userRepository;
 
@@ -21,7 +21,7 @@ final class ShowAccountListAction extends AbstractController
     }
 
     #[IsGranted(User::ROLE_ADMIN)]
-    #[Route('/dashboard/accounts', name: 'app.dashboard.show_account_list')]
+    #[Route('/dashboard/accounts', name: 'app.account.list')]
     public function __invoke(): Response
     {
         $accounts = $this->userRepository->findAll();
