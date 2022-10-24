@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Controller\Gui\Security;
+namespace App\User\UI\Controller\Gui\Security;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
@@ -46,7 +46,7 @@ final class LoginScreenAction extends AbstractController
 
         $error = $authenticationUtils->getLastAuthenticationError();
 
-        return $this->render('domain/login/sign_in_form.html.twig', [
+        return $this->render('pages/security/sign_in_form.html.twig', [
             'form' => $form->createView(),
             'error' => $error,
             'service_name' => $serviceName,
