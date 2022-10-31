@@ -7,9 +7,9 @@ namespace App\User\UI\Controller\Gui\Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Annotation\Route;
 
-final class LogoutAction extends AbstractController
+final class SignOutAction extends AbstractController
 {
-    #[Route('/logout', name: 'app_logout')]
+    #[Route('/sign-out', name: 'app.sign_out')]
     public function __invoke(): never
     {
         throw new \RuntimeException('This method never runs.');

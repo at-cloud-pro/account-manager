@@ -8,7 +8,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-final class LoginErrorAction extends AbstractController
+final class SignInErrorAction extends AbstractController
 {
     #[Route('/error/{errorKey}', name: 'app_error', methods: ['GET', 'POST'])]
     public function __invoke(string $errorKey): Response

@@ -28,13 +28,13 @@ final class AfterExternalServiceLoginActionTest extends WebTestCase
 
         $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service_1']);
 
-        $submitButtonNode = $crawler->selectButton('login_form[save]');
+        $submitButtonNode = $crawler->selectButton('sign_in_form[save]');
         $form = $submitButtonNode->form();
 
         $data = [
-            'login_form[email]' => 'john.doe@example.com',
-            'login_form[password]' => 'awesomejoe',
-            'login_form[shouldUserBeRemembered]' => true,
+            'sign_in_form[email]' => 'john.doe@example.com',
+            'sign_in_form[password]' => 'awesomejoe',
+            'sign_in_form[shouldUserBeRemembered]' => true,
         ];
 
         $crawler = $client->submit($form, $data);
@@ -58,15 +58,15 @@ final class AfterExternalServiceLoginActionTest extends WebTestCase
         $profile = new Profile($user, $service, 'id', Uuid::v4()->toRfc4122());
         $profileRepository->add($profile, true);
 
-        $crawler = $client->request('GET', '/authorize', ['service' => 'mock_service_1']);
+        $crawler = $client->request('GET', '/authorize?service=mock_service_1&show_sign_in_form=1');
 
-        $submitButtonNode = $crawler->selectButton('login_form[save]');
+        $submitButtonNode = $crawler->selectButton('sign_in_form[save]');
         $form = $submitButtonNode->form();
 
         $data = [
-            'login_form[email]' => 'alice.doe@example.com',
-            'login_form[password]' => 'awesomealice',
-            'login_form[shouldUserBeRemembered]' => true,
+            'sign_in_form[email]' => 'alice.doe@example.com',
+            'sign_in_form[password]' => 'awesomealice',
+            'sign_in_form[shouldUserBeRemembered]' => true,
         ];
 
         $crawler = $client->submit($form, $data);
