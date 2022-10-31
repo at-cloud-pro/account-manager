@@ -6,7 +6,7 @@ namespace App\User\UI\Form\LoginForm;
 
 use Symfony\Component\Validator\Constraints as Assert;
 
-final class LoginFormData
+final class SignInFormData
 {
     #[Assert\NotBlank]
     #[Assert\Email]

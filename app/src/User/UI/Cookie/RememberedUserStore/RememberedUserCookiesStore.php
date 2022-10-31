@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\UI\Cookie\RememberedUserStore;
+
+use App\Common\UI\Cookie\CookieKey;
+use App\User\Infrastructure\Doctrine\Entity\User;
+use Symfony\Component\HttpFoundation\Cookie;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Serializer\SerializerInterface;
+
+final class RememberedUserCookiesStore implements RememberedUserStoreInterface
+{
+    private readonly SerializerInterface $serializer;
+
+    public function __construct(SerializerInterface $serializer)
+    {
+        $this->serializer = $serializer;
+    }
+
+    public function rememberUserInResponse(User $user, Request $request, Response $response): Response
+    {
+        $rememberedUsers = $this->getRememberedUsersFromRequest($request);
+
+        $userAlreadyInArray = array_walk($rememberedUsers, fn (RememberedUserCookieFlyweight $cookieUser) => $cookieUser->email === $user->getEmail());
+
+        if ($userAlreadyInArray) {
+            return $response;
+        }
+
+        $rememberedUsers[] = new RememberedUserCookieFlyweight($user->getName(), $user->getEmail());
+
+        $json = $this->serializer->serialize($rememberedUsers, 'json');
+
+        $cookie = new Cookie(CookieKey::REMEMBERED_USERS, $json);
+        $response->headers->setCookie($cookie);
+
+        return $response;
+    }
+
+    public function getRememberedUsersFromRequest(Request $request): array
+    {
+        $currentlyRememberedUsersJson = $request->cookies->get(CookieKey::REMEMBERED_USERS, '[]');
+
+        $type = RememberedUserCookieFlyweight::class.'[]';
+
+        return $this->serializer->deserialize($currentlyRememberedUsersJson, $type, 'json');
+    }
+}

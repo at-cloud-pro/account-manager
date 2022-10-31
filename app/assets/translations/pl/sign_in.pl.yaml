@@ -1,14 +1,16 @@
-login:
-  sign_in_form:
-    page_title: 'AT Cloud | Zaloguj się'
-    header: 'Zaloguj się'
-    redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi [%service_name%].'
+sign_in:
+  page_title: 'AT Cloud | Zaloguj się'
+  header: 'Zaloguj się'
+  form:
     fields:
       email: 'Adres e-mail'
       password: 'Hasło'
       remember_me: 'Zapamiętaj mnie'
-      button: 'Zaloguj się'
-    sign_up_proposition: 'Nie masz konta? [Zarejestruj się].'
+    submit_button: 'Zaloguj się'
+  redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi [%service_name%].'
+  sign_up_proposition: 'Nie masz konta? [Zarejestruj się]'
+  select_account: 'Wybierz konto'
+
   gather_user_id:
     page_title: 'AT Cloud | Wybierz identyfikator dla zewnętrznej usługi'
     success_logged_in: 'Cześć [%user_name%], zalogowano pomyślnie.'
