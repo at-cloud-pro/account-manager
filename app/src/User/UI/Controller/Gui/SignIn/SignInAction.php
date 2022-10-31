@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui\Security;
+namespace App\User\UI\Controller\Gui\SignIn;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;

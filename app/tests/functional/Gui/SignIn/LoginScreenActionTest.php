@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\Gui\Security;
+namespace App\Tests\functional\Gui\SignIn;
 
 use App\Tests\helper\AccountForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\User\UI\Controller\Gui\Security\SignInAction
+ * @covers \App\User\UI\Controller\Gui\SignIn\SignInAction
  */
 final class LoginScreenActionTest extends WebTestCase
 {

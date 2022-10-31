@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\Gui\Security;
+namespace App\Tests\functional\Gui\SignIn;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 

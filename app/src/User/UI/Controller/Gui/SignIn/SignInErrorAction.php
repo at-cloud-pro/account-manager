@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui\Security;
+namespace App\User\UI\Controller\Gui\SignIn;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
