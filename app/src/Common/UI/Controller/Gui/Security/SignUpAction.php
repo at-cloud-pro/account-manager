@@ -57,6 +57,6 @@ final class SignUpAction extends AbstractController
         $event = new UserWasCreated($id, $formData->name, $formData->email, $user->getCreatedAt());
         $this->eventDispatcher->dispatch($event);
 
-        return $this->redirectToRoute('app_login');
+        return $this->redirectToRoute('app.sign_in');
     }
 }

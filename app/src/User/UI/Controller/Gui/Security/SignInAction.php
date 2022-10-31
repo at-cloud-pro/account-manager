@@ -27,7 +27,7 @@ final class SignInAction extends AbstractController
         $this->rememberedUserStore = $rememberedUserStore;
     }
 
-    #[Route('/authorize', name: 'app_login', methods: ['GET', 'POST'])]
+    #[Route('/authorize', name: 'app.sign_in', methods: ['GET', 'POST'])]
     public function __invoke(AuthenticationUtils $authenticationUtils, Request $request): Response
     {
         try {
