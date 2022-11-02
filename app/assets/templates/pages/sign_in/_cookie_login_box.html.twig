@@ -10,7 +10,7 @@
         {% else %}
             {% set redirect_url = url('app.dashboard.show_my_account') %}
         {% endif %}
-        <a href="{{ redirect_url }}" class="btn btn-light border d-flex d-block m-2 p-3">
+        <a href="{{ redirect_url }}" class="btn btn-light border d-flex d-block m-2 p-3" data-phpunit-hook="current-user">
             <div class="bg-secondary rounded-circle me-3"
                  style="width: 40px; height: 40px; display: flex; justify-content: center; align-items: center">
                      <span style="color: #F8F9FA; font-weight: bold; font-size: 1.2em;">
@@ -37,7 +37,7 @@
     {% if (users_from_session_filtered is not empty) %}
         {% for user in users_from_session_filtered %}
             <a href="{{ url('app.sign_in', {fill_with_email: user.email, show_sign_in_form: true}) }}"
-               class="btn btn-light border d-flex d-block m-2 p-3">
+               class="btn btn-light border d-flex d-block m-2 p-3" data-phpunit-hook="remembered-cookie-user">
                 <div class="bg-secondary rounded-circle me-3"
                      style="width: 40px; height: 40px; display: flex; justify-content: center; align-items: center">
                      <span style="color: #F8F9FA; font-weight: bold; font-size: 1.2em;">
@@ -59,6 +59,6 @@
 
     <p class="text-secondary text-center w-100 mt-4 mb-2">
         <span>Nie widzisz swojego konta? </span>
-        <a class="d-block" href="{{ url('app.sign_in', {show_sign_in_form: true}) }}">Zaloguj się innym kontem</a>
+        <a data-phpunit-hook="skip-to-form" class="d-block" href="{{ url('app.sign_in', {show_sign_in_form: true}) }}">Zaloguj się innym kontem</a>
     </p>
 </div>

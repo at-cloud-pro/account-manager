@@ -24,9 +24,9 @@ final class RememberedUserCookiesStore implements RememberedUserStoreInterface
     {
         $rememberedUsers = $this->getRememberedUsersFromRequest($request);
 
-        $userAlreadyInArray = array_walk($rememberedUsers, fn (RememberedUserCookieFlyweight $cookieUser) => $cookieUser->email === $user->getEmail());
+        $usersWithSameEmail = array_filter($rememberedUsers, fn (RememberedUserCookieFlyweight $cookieUser) => $cookieUser->email === $user->getEmail());
 
-        if ($userAlreadyInArray) {
+        if (0 !== count($usersWithSameEmail)) {
             return $response;
         }
 
