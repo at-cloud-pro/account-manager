@@ -153,7 +153,7 @@ final class SignInActionTest extends WebTestCase
     /**
      * Scenario steps:
      * __Given__ user is logged in as normal user
-     * __Given__ browser has remembered user by cookie
+     * __Given__ browser has remembered user by cookie.
      *
      * __When__ user is directed to login page by admin panel
      * __Then__ user will initially see the fast login button
@@ -190,7 +190,6 @@ final class SignInActionTest extends WebTestCase
         self::assertSelectorExists('[data-phpunit-hook=sign-up-box]');
         $signUpBox = $crawler->filter('[data-phpunit-hook=sign-up-box]');
         self::assertSelectorLinkDirectsTo($signUpBox->filter('a'), 'http://localhost/sign_up');
-
 
         // Case #2
         $crawler = $browser->request('GET', '/authorize?service=mock_service_1');
@@ -259,7 +258,7 @@ final class SignInActionTest extends WebTestCase
     /**
      * Scenario steps:
      * __Given__ user is logged in as normal user
-     * __Given__ browser has remembered other user by cookie
+     * __Given__ browser has remembered other user by cookie.
      *
      * __When__ user is directed to login page
      * __Then__ user will see fast login for currently logged in account

@@ -1,0 +1,17 @@
+gather_user_id_type:
+  page_title: 'AT Cloud | Wybierz identyfikator dla zewnętrznej usługi'
+  success_logged_in: 'Cześć [%user_name%], zalogowano pomyślnie.'
+  header: 'Wybierz identyfikator dla usługi'
+  context: 'Logujesz się do tej usługi pierwszy raz, teraz możesz wybrać sposób, w jaki usługa będzie Cię
+            identyfikować. Do wyboru masz dwie opcje. Unikalny identyfikator gwarantuje większą anonimowość, natomiast
+            adres e-mail może być wygodniejszy, jeżeli chcesz, aby administrator usługi mógł się z Tobą kontaktować.'
+  form:
+    fields:
+      type:
+        label: 'Rodzaj identyfikatora'
+        help: 'Jeżeli wybierzesz adres e-mail, usługodawca będzie mógł kontaktować się z Tobą za jego pośrednictwem.
+            Jeżeli wybierzesz unikalny identyfikator - usługa nie będzie mieć takiej możliwości.'
+        values:
+          id: 'Unikalny identyfikator'
+          email: 'Adres e-mail'
+    save: 'Utwórz profil z wybranym identyfikatorem'

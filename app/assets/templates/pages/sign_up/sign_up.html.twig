@@ -1,18 +1,18 @@
 {% extends 'form.html.twig' %}
-{% trans_default_domain 'login' %}
+{% trans_default_domain 'sign_up' %}
 
-{% block title %}{{ 'login.sign_up_form.page_title'|trans }}{% endblock %}
+{% block title %}{{ 'sign_up.page_title'|trans }}{% endblock %}
 
 {% block form_body %}
     <div class="w-50 mx-auto" style="padding-top: 200px">
-        <h1 class="mb-4 d-block text-secondary fw-bold text-center">{{ 'login.sign_up_form.header'|trans }}</h1>
+        <h1 class="mb-4 d-block text-secondary fw-bold text-center">{{ 'sign_up.header'|trans }}</h1>
         <div class="mb-4 mx-auto">
             {{ form(form) }}
         </div>
     </div>
 
     <p class="w-50 mt-4 mx-auto text-muted">
-        {{ 'login.sign_up_form.sign_in_proposition'|trans|replace({
+        {{ 'sign_up.sign_in_proposition'|trans|replace({
             '[': '<a class="text-primary" href="'~url('app.sign_in')~'">',
             ']': '</a>'
         })|raw }}

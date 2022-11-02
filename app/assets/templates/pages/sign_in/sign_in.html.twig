@@ -5,7 +5,7 @@
 
 {% block form_body %}
 
-    {% include 'pages/sign_in/_app_name_header.html.twig' %}
+    {% include 'common/_app_name_header.html.twig' %}
 
     {% if error is defined and error and error.messageKey is same as 'Invalid credentials.' %}
         {%  include 'pages/sign_in/_invalid_credentials_box.html.twig' %}

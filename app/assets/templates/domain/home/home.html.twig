@@ -4,8 +4,8 @@
 {% block title %}{{ 'home.page_title'|trans }}{% endblock %}
 
 {% block form_body %}
-    {% include '_partials/_heading.html.twig' %}
-    <div class="card p-4 d-block w-25 mx-auto">
+    {% include 'common/_app_name_header.html.twig' %}
+    <div class="mx-auto bg-white rounded border p-3 mb-2" style="width: 23rem;">
         <p>{{ 'home.home_text'|trans }}</p>
         <p>{{ 'home.follow_text'|trans }}</p>
         <ul>

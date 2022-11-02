@@ -51,14 +51,18 @@
 
                 <div class="text-start">
                     <span class="d-block lh-sm fw-bold">{{ user.name }}</span>
-                    <span class="d-block text-secondary lh-sm fst-italic" style="font-size: 0.8em;">(wylogowano)</span>
+                    <span class="d-block text-secondary lh-sm fst-italic" style="font-size: 0.8em;">
+                        ({{ 'sign_in.user_logged_out'|trans }})
+                    </span>
                 </div>
             </a>
         {% endfor %}
     {% endif %}
 
     <p class="text-secondary text-center w-100 mt-4 mb-2">
-        <span>Nie widzisz swojego konta? </span>
-        <a data-phpunit-hook="skip-to-form" class="d-block" href="{{ url('app.sign_in', {show_sign_in_form: true}) }}">Zaloguj się innym kontem</a>
+        {{ 'sign_in.use_another_account'|trans|replace({
+            '[': '<a class="text-primary d-block" href="'~url('app.sign_in', {show_sign_in_form: true})~'">',
+            ']': '</a>'
+        })|raw }}
     </p>
 </div>
