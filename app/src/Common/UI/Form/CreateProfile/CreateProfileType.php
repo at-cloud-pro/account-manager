@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Common\UI\Form\CreateProfile;
 
+use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -33,7 +34,7 @@ final class CreateProfileType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => CreateProfileData::class,
-            'translation_domain' => 'gather_user_id_type',
+            'translation_domain' => TranslationDomain::GATHER_USER_ID_TYPE,
         ]);
     }
 }
