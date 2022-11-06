@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.3.0 (2022-11-06)
+### Features
+- implemented new UI look with borders and different background and module colors
+- user can be remembered on sign in screen
+- user can use fast sign in screen when authenticating to external service
+
 ## 2.2.0 (2022-10-19)
 ### Features
 - use Docker caddy image instead of building app each time from scratch
