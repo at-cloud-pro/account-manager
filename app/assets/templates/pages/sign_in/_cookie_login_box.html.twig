@@ -59,7 +59,7 @@
         {% endfor %}
     {% endif %}
 
-    <p class="text-secondary text-center w-100 mt-4 mb-2">
+    <p data-phpunit-hook="skip-to-form" class="text-secondary text-center w-100 mt-4 mb-2">
         {{ 'sign_in.use_another_account'|trans|replace({
             '[': '<a class="text-primary d-block" href="'~url('app.sign_in', {show_sign_in_form: true})~'">',
             ']': '</a>'
