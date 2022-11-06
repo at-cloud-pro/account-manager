@@ -1,0 +1,15 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'sign_in_error' %}
+
+{% block title %}{{ 'sign_in_error.page_title'|trans }}{% endblock %}
+
+{% block form_body %}
+    {% include 'common/_app_name_header.html.twig' %}
+
+    <div class="mx-auto bg-white rounded border p-3 m-2" style="width: 23rem">
+        <h1 class="mb-2 h3 d-block text-secondary text-center">{{ 'sign_in_error.header'|trans }}</h1>
+        <p class="mt-4 form-label text-secondary text-sm-start">
+            {{ ('sign_in_error.fatal.'~errorKey|replace({'-': '_'}))|trans }}
+        </p>
+    </div>
+{% endblock %}

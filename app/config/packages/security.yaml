@@ -18,13 +18,13 @@ security:
             lazy: true
             provider: app_user_provider
             logout:
-                path: app_logout
+                path: app.sign_out
                 target: /
             form_login:
-                login_path: app_login
-                check_path: app_login
-                username_parameter: 'login_form[email]'
-                password_parameter: 'login_form[password]'
+                login_path: app.sign_in
+                check_path: app.sign_in
+                username_parameter: 'sign_in_form[email]'
+                password_parameter: 'sign_in_form[password]'
     access_control:
          - { path: '^/dashboard/*', roles: ROLE_USER }
          - { path: '^/authorize', roles: PUBLIC_ACCESS }

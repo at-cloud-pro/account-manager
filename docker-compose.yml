@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: app
-    image: ghcr.io/archi-tektur/at-cloud-sso:${VERSION:-2.2.0}
+    image: ghcr.io/archi-tektur/at-cloud-sso:${VERSION:-2.3.0}
     depends_on:
       - mariadb
     environment:

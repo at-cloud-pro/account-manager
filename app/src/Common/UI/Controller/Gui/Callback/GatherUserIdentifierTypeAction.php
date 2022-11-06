@@ -34,7 +34,7 @@ final class GatherUserIdentifierTypeAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/login/gather_user_id_type.html.twig', ['form' => $form]);
+            return $this->renderForm('pages/gather_user_id_type/gather_user_id_type.html.twig', ['form' => $form]);
         }
 
         /** @var \App\Common\UI\Form\CreateProfile\CreateProfileData $formData */
