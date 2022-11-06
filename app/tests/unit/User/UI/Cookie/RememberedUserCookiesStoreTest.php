@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\User\UI\Cookie;
 
-use App\Common\UI\Cookie\CookieKey;
 use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserCookieFlyweight;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserCookiesStore;
@@ -17,7 +16,10 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 /**
  * @interal
+ *
  * @covers \App\User\UI\Cookie\RememberedUserStore\RememberedUserCookiesStore
+ *
+ * @internal
  */
 final class RememberedUserCookiesStoreTest extends TestCase
 {
@@ -34,7 +36,7 @@ final class RememberedUserCookiesStoreTest extends TestCase
             )->willReturn([] /* it does not matter */);
 
         $requestMock = $this->createMock(Request::class);
-        $requestMock->cookies = new InputBag(['remembered_users'=> '[{"name":"John Doe","email":"john.doe@example.com"}]']);
+        $requestMock->cookies = new InputBag(['remembered_users' => '[{"name":"John Doe","email":"john.doe@example.com"}]']);
 
         $sut = new RememberedUserCookiesStore($serializerMock);
         $sut->getRememberedUsersFromRequest($requestMock);
@@ -71,7 +73,8 @@ final class RememberedUserCookiesStoreTest extends TestCase
 
         $serializerMock
             ->method('deserialize')
-            ->willReturn([]);
+            ->willReturn([])
+        ;
 
         $requestMock = $this->createMock(Request::class);
         $requestMock->cookies = new InputBag();
@@ -79,10 +82,12 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('getEmail')
-            ->willReturn('john.doe@example.com');
+            ->willReturn('john.doe@example.com')
+        ;
         $userMock
             ->method('getName')
-            ->willReturn('John Doe');
+            ->willReturn('John Doe')
+        ;
 
         $responseMock = $this->createMock(Response::class);
         $inputBag = new ResponseHeaderBag();
@@ -105,7 +110,8 @@ final class RememberedUserCookiesStoreTest extends TestCase
 
         $serializerMock
             ->method('deserialize')
-            ->willReturn([new RememberedUserCookieFlyweight('John Doe', 'john.doe@example.com')]);
+            ->willReturn([new RememberedUserCookieFlyweight('John Doe', 'john.doe@example.com')])
+        ;
 
         $requestMock = $this->createMock(Request::class);
         $requestMock->cookies = new InputBag();
@@ -113,10 +119,12 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('getEmail')
-            ->willReturn('john.doe@example.com');
+            ->willReturn('john.doe@example.com')
+        ;
         $userMock
             ->method('getName')
-            ->willReturn('John Doe');
+            ->willReturn('John Doe')
+        ;
 
         $responseMock = $this->createMock(Response::class);
         $inputBag = new ResponseHeaderBag();
@@ -140,14 +148,15 @@ final class RememberedUserCookiesStoreTest extends TestCase
             ->with(
                 [
                     new RememberedUserCookieFlyweight('Alice Doe', 'alice.doe@example.com'),
-                    new RememberedUserCookieFlyweight('John Doe', 'john.doe@example.com')
+                    new RememberedUserCookieFlyweight('John Doe', 'john.doe@example.com'),
                 ],
                 'json'
             )->willReturn('[{"name":"John Doe","email":"john.doe@example.com"},{"name":"Alice Doe","email":"alice.doe@example.com"}]');
 
         $serializerMock
             ->method('deserialize')
-            ->willReturn([new RememberedUserCookieFlyweight('Alice Doe', 'alice.doe@example.com')]);
+            ->willReturn([new RememberedUserCookieFlyweight('Alice Doe', 'alice.doe@example.com')])
+        ;
 
         $requestMock = $this->createMock(Request::class);
         $requestMock->cookies = new InputBag();
@@ -155,10 +164,12 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('getEmail')
-            ->willReturn('john.doe@example.com');
+            ->willReturn('john.doe@example.com')
+        ;
         $userMock
             ->method('getName')
-            ->willReturn('John Doe');
+            ->willReturn('John Doe')
+        ;
 
         $responseMock = $this->createMock(Response::class);
         $inputBag = new ResponseHeaderBag();
