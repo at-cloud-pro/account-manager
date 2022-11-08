@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Entity;
 
+use App\User\Domain\Event\UserConfirmedEmailEvent;
+use App\User\Domain\Event\UserPasswordWasChangedEvent;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use DateTimeImmutable;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -60,6 +64,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private string|null $billingCourtRegistryIdentifier = null;
 
+    #[ORM\OneToMany(
+        mappedBy: 'user',
+        targetEntity: UserEvent::class,
+        cascade: ['persist'],
+        orphanRemoval: true
+    )]
+    private Collection $events;
+
+    public function __construct()
+    {
+        $this->events = new ArrayCollection();
+    }
+
     public function getId(): Uuid
     {
         return $this->id;
@@ -82,14 +99,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getUserIdentifier(): string
     {
-        return (string) $this->email;
+        return $this->email;
     }
 
     /** @return string[] */
     public function getRoles(): array
     {
         $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
         $roles[] = 'ROLE_USER';
 
         return array_unique($roles);
@@ -145,10 +161,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->passwordLastChange;
     }
 
-    public function changePassword(string $newHashedPassword, DateTimeImmutable $passwordLastChange): void
+    public function changePassword(string $newHashedPassword): void
     {
+        $now = new DateTimeImmutable();
+
+        $event = new UserPasswordWasChangedEvent($this, $now);
+        $this->record($event);
+
         $this->password = $newHashedPassword;
-        $this->passwordLastChange = $passwordLastChange;
+        $this->passwordLastChange = $now;
     }
 
     public function getBillingAddress(): string|null
@@ -191,7 +212,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->billingCourtRegistryIdentifier = $billingCourtRegistryIdentifier;
     }
 
-    public function markAccountForRemoval(): void
+    public function markAccountForRemoval(User $initiator): void
     {
         $this->roles = array_merge($this->roles, [self::ROLE_ACCOUNT_FOR_REMOVAL]);
     }
@@ -201,8 +222,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->roles = array_diff($this->roles, [self::ROLE_ACCOUNT_FOR_REMOVAL]);
     }
 
-    public function verifyEmail(): void
+    public function verifyEmail(DateTimeImmutable $occurredOn): void
     {
+        $event = new UserConfirmedEmailEvent($this, $occurredOn);
+        $this->record($event);
+
         $this->roles = array_merge($this->roles, [self::ROLE_EMAIL_VERIFIED]);
+    }
+
+    /** @return Collection<UserEvent> */
+    public function getUserEvents(): Collection
+    {
+        return $this->events;
+    }
+
+    private function record(UserEvent $event): void
+    {
+        $this->events->add($event);
     }
 }

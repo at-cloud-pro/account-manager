@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Symfony\Listener;
 
-use App\User\Domain\Events\UserWasCreated;
+use App\User\Application\Event\UserWasCreated;
 use App\User\Domain\Service\EmailVerification\ConfirmationEmailSenderInterface;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;

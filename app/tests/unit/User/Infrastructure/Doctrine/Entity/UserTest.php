@@ -19,7 +19,7 @@ final class UserTest extends TestCase
         $sut = new User();
         $sut->setRoles([User::ROLE_USER]);
 
-        $sut->verifyEmail();
+        $sut->verifyEmail(new \DateTimeImmutable());
 
         $roles = $sut->getRoles();
 
@@ -29,10 +29,12 @@ final class UserTest extends TestCase
 
     public function testMarkingUserToRemoval(): void
     {
+        $initiator = $this->createMock(User::class);
+
         $sut = new User();
         $sut->setRoles([User::ROLE_USER]);
 
-        $sut->markAccountForRemoval();
+        $sut->markAccountForRemoval($initiator);
 
         $roles = $sut->getRoles();
 

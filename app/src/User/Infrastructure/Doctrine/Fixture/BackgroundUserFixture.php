@@ -36,7 +36,7 @@ final class BackgroundUserFixture extends Fixture
             );
 
             if (0 === random_int(0, 1)) {
-                $user->verifyEmail();
+                $user->verifyEmail(new \DateTimeImmutable());
             }
 
             $manager->persist($user);

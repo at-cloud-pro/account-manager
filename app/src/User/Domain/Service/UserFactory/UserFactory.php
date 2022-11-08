@@ -38,7 +38,7 @@ final class UserFactory implements UserFactoryInterface
         $user->setName($name);
 
         $hashedPassword = $this->hasher->hashPassword($user, $plainPassword);
-        $user->changePassword($hashedPassword, $now);
+        $user->changePassword($hashedPassword);
 
         $user->setRegistrationSource($source->value);
 

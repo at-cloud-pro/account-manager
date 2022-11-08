@@ -39,7 +39,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FROM_APP_FIXTURES
         );
 
-        $alice->verifyEmail();
+        $alice->verifyEmail(new \DateTimeImmutable());
 
         $manager->persist($john);
         $manager->persist($alice);

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Common\UI\Controller\Gui\Dashboard\Account;
 
-use App\User\Domain\Events\UserWasCreated;
+use App\User\Application\Event\UserWasCreated;
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Infrastructure\Doctrine\Entity\User;
