@@ -6,7 +6,7 @@ namespace App\Tests\unit\User\Application\Command\UpdateBillingData;
 
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataHandler;
-use App\User\Domain\UserStoreInterface;
+use App\User\Domain\Store\UserStoreInterface;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
