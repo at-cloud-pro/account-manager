@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\Domain;
+
+enum UserRole: string
+{
+    public const ROLE_USER = 'ROLE_USER';
+    public const ROLE_ADMIN = 'ROLE_ADMIN';
+    public const ROLE_EMAIL_VERIFIED = 'ROLE_EMAIL_VERIFIED';
+    public const ROLE_ACCOUNT_FOR_REMOVAL = 'ROLE_ACCOUNT_FOR_REMOVAL';
+
+    public const ROLES_AVAILABLE_DURING_CREATION = [self::ROLE_USER, self::ROLE_ADMIN];
+
+    case User = self::ROLE_USER;
+
+    case Administrator = self::ROLE_ADMIN;
+
+    case UserWithVerifiedEmail = self::ROLE_EMAIL_VERIFIED;
+
+    case UserToBeRemoved = self::ROLE_ACCOUNT_FOR_REMOVAL;
+}

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Domain\Service\EmailVerification;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 
 interface ConfirmationEmailSenderInterface
 {

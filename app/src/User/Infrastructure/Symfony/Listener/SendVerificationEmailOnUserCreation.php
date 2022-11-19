@@ -23,7 +23,7 @@ final class SendVerificationEmailOnUserCreation
 
     public function whenUserWasCreated(UserWasCreated $event): void
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User $user */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
         $user = $this->userRepository->find($event->id);
         $this->emailSender->sendVerificationEmail($user);
     }

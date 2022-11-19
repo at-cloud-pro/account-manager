@@ -7,7 +7,7 @@ namespace App\Common\Infrastructure\Symfony\Validator;
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\Common\Infrastructure\Symfony\Validator\Constraints\EmailVerificationCodeIsCorrect;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;

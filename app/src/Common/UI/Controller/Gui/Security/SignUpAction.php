@@ -7,6 +7,7 @@ namespace App\Common\UI\Controller\Gui\Security;
 use App\User\Application\Event\UserWasCreated;
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use App\User\UI\Form\SignUpForm\SignUpFormType;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -48,7 +49,7 @@ final class SignUpAction extends AbstractController
             $formData->name,
             $formData->email,
             $formData->password,
-            ['ROLE_USER'],
+            [UserRole::User],
             UserRegistrationSource::FROM_SELF_REGISTRATION
         );
 

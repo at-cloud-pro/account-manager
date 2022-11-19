@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\User\Domain\Service\UserPasswordChanger;
 
 use App\User\Application\Event\UserPasswordWasChangedEvent;
-use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use DateTimeImmutable;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -33,7 +32,7 @@ final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInte
 
     public function changePassword(string $newPassword): void
     {
-        /** @var User $account */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $account */
         $account = $this->security->getUser();
         $hashed = $this->hasher->hashPassword($account, $newPassword);
 

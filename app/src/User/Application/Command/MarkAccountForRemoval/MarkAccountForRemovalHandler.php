@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Application\Command\MarkAccountForRemoval;
 
-use App\User\Domain\UserStoreInterface;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Domain\Store\UserStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Security\Core\Security;
 
@@ -23,7 +22,7 @@ final class MarkAccountForRemovalHandler
 
     public function __invoke(MarkAccountForRemovalCommand $command): void
     {
-        /** @var User $initiator not null because this command runs only for logged in users */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $initiator not null because this command runs only for logged in users */
         $initiator = $this->security->getUser();
 
         $user = $this->userStore->get($command->userId);

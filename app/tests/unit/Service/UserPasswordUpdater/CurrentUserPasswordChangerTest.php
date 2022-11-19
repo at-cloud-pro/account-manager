@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\UserPasswordUpdater;
 
+use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use PHPUnit\Framework\Constraint\IsInstanceOf;
 use PHPUnit\Framework\TestCase;
@@ -23,8 +25,7 @@ final class CurrentUserPasswordChangerTest extends TestCase
 {
     public function testPasswordIsChangingCorrectly(): void
     {
-        $userMock = new User();
-        $userMock->setId(Uuid::fromString('00000000-0000-0001-0000-000000000000'));
+        $userMock = new User(Uuid::fromString('00000000-0000-0001-0000-000000000000'), 'Test', 'test@example.com', [UserRole::User], UserRegistrationSource::FROM_APP_FIXTURES);
         $userMock->changePassword('initial_raw_password');
 
         $securityMock = $this->createMock(Security::class);

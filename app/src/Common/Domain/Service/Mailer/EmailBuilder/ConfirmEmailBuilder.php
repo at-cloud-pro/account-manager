@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Common\Domain\Service\Mailer\EmailBuilder;
 
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumber;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 
 final class ConfirmEmailBuilder extends AbstractEmailBuilder

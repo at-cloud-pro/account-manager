@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\unit\Entity;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -17,7 +18,7 @@ final class VerifyEmailCodeTest extends TestCase
 {
     public function testMarkingUserAsEmailVerified(): void
     {
-        $userMock = $this->createMock(\App\User\Infrastructure\Doctrine\Entity\User::class);
+        $userMock = $this->createMock(User::class);
 
         $sut = new VerifyEmailCode('123456', $userMock, new DateTimeImmutable('2022-01-01 10:00'));
         self::assertNull($sut->getUsedAt());

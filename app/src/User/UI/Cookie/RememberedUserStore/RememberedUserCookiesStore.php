@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\User\UI\Cookie\RememberedUserStore;
 
 use App\Common\UI\Cookie\CookieKey;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

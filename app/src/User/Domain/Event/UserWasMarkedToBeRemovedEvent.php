@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\User\Domain\Event;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
-use App\User\Infrastructure\Doctrine\Entity\UserEvent;
+use App\User\Infrastructure\Doctrine\Entity\Event\UserEvent;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use DateTimeImmutable;
+use Doctrine\ORM\Mapping as ORM;
 
+#[ORM\Entity]
 final class UserWasMarkedToBeRemovedEvent extends UserEvent
 {
-    public function __construct(User $userToBeMarked, User $initiator, DateTimeImmutable $changedAt)
+    public function __construct(User $user, User $initiator, DateTimeImmutable $changedAt)
     {
         $initiator = [
             'name' => $initiator->getName(),
@@ -21,6 +23,6 @@ final class UserWasMarkedToBeRemovedEvent extends UserEvent
             'initiator' => $initiator,
         ];
 
-        parent::__construct($userToBeMarked, $payload, $changedAt);
+        parent::__construct($user, $payload, $changedAt);
     }
 }

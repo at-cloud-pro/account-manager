@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\User\UI\Listener;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserStoreInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent as SignInSuccessEvent;
@@ -36,7 +35,7 @@ final class AddRememberedUserToSession
             return;
         }
 
-        /** @var User $user */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
         $user = $event->getUser();
         $modifiedResponse = $this->rememberedUserStore->rememberUserInResponse($user, $request, $response);
 

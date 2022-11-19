@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Common\Domain\Service\Mailer\EmailBuilder;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use DateTimeImmutable;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mime\Address;

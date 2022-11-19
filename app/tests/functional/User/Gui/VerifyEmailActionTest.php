@@ -8,7 +8,7 @@ use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -28,7 +28,7 @@ final class VerifyEmailActionTest extends WebTestCase
         /**
          * @see TestActorsFixture alice has not verified her email
          *
-         * @var \App\User\Infrastructure\Doctrine\Entity\User $user
+         * @var \App\User\Infrastructure\Doctrine\Entity\User\User $user
          */
         $user = $this->getAuthUserByEmail('alice.doe@example.com');
 

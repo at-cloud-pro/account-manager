@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Application\Command\MarkAccountForRemoval;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Uid\Uuid;
 
 final class MarkAccountForRemovalCommand

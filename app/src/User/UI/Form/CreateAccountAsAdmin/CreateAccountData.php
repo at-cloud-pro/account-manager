@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\User\UI\Form\CreateAccountAsAdmin;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\Common\Infrastructure\Symfony\Validator\Constraints\UniqueEntityField;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final class CreateAccountData
@@ -14,7 +16,7 @@ final class CreateAccountData
 
     #[Assert\NotBlank]
     #[Assert\Email]
-    #[\App\Common\Infrastructure\Symfony\Validator\Constraints\UniqueEntityField(User::class, 'email')]
+    #[UniqueEntityField(User::class, 'email')]
     public string $email;
 
     #[Assert\NotBlank]
@@ -22,6 +24,6 @@ final class CreateAccountData
 
     /** @var string[] */
     #[Assert\NotBlank]
-    #[Assert\All([new Assert\Choice(User::ROLES_AVAILABLE_DURING_CREATION)])]
+    #[Assert\All([new Assert\Choice(UserRole::ROLES_AVAILABLE_DURING_CREATION)])]
     public array $privileges = ['ROLE_USER'];
 }

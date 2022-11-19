@@ -1,0 +1,231 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\Infrastructure\Doctrine\Entity\User;
+
+use App\User\Domain\Event\{UserConfirmedEmailEvent,
+    UserPasswordWasChangedEvent,
+    UserWasCreatedEvent,
+    UserWasMarkedToBeRemovedEvent};
+use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\Event\UserEvent;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
+use DateTimeImmutable;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Uid\Uuid;
+
+#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[UniqueEntity('email')]
+class User implements UserInterface, PasswordAuthenticatedUserInterface
+{
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid', unique: true)]
+    private Uuid $id;
+
+    #[ORM\Column(length: 180, unique: true)]
+    private string $email;
+
+    #[ORM\Column(length: 255)]
+    private string $name;
+
+    /** @var string[] */
+    #[ORM\Column(type: 'json')]
+    private array $roles;
+
+    #[ORM\Column]
+    private string $password;
+
+    #[ORM\Column]
+    private DateTimeImmutable $createdAt;
+
+    #[ORM\Column(length: 255)]
+    private string $registrationSource;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $passwordLastChange = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingAddress = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingCompanyName = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingTaxIdentifier = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingCourtRegistryIdentifier = null;
+
+    #[ORM\OneToMany(
+        mappedBy: 'user',
+        targetEntity: UserEvent::class,
+        cascade: ['persist'],
+        orphanRemoval: true
+    )]
+    private Collection $events;
+
+    /** @param UserRole[] $roles */
+    public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
+    {
+        $now = new DateTimeImmutable();
+
+        // initialize events
+        $this->events = new ArrayCollection();
+
+        // initialize roles
+        $this->roles = [];
+        $this->addRole(UserRole::User);
+
+        // launch creation event
+        $event = new UserWasCreatedEvent($this, $email, $registrationSource, $now);
+        $this->record($event);
+
+        $this->id = $id;
+        $this->name = $name;
+        $this->email = $email;
+        $this->registrationSource = $registrationSource->value;
+
+        foreach ($roles as $role){
+            $this->addRole($role);
+        }
+
+        $this->createdAt = $now;
+    }
+
+    public function eraseCredentials(): void
+    {
+    }
+
+    public function changePassword(string $newHashedPassword): void
+    {
+        $now = new DateTimeImmutable();
+
+        $event = new UserPasswordWasChangedEvent($this, $now);
+        $this->record($event);
+
+        $this->password = $newHashedPassword;
+        $this->passwordLastChange = $now;
+    }
+
+    public function markAccountForRemoval(User $initiator): void
+    {
+        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new DateTimeImmutable());
+        $this->record($event);
+
+        $this->addRole(UserRole::UserToBeRemoved);
+    }
+
+    public function unmark(User $initiator): void
+    {
+        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new DateTimeImmutable());
+        $this->record($event);
+
+        $this->removeRole(UserRole::UserToBeRemoved);
+    }
+
+    public function verifyEmail(DateTimeImmutable $occurredOn): void
+    {
+        $event = new UserConfirmedEmailEvent($this, $occurredOn);
+        $this->record($event);
+
+        $this->addRole(UserRole::UserWithVerifiedEmail);
+    }
+
+    public function updateBillingData(UserBillingData $billingData): void
+    {
+        $this->billingAddress = $billingData->address;
+        $this->billingCompanyName = $billingData->companyName;
+        $this->billingTaxIdentifier = $billingData->taxIdentifier;
+        $this->billingCourtRegistryIdentifier = $billingData->courtRegistryIdentifier;
+    }
+
+    public function getBillingData(): UserBillingData
+    {
+        return new UserBillingData(
+            $this->billingAddress,
+            $this->billingCompanyName,
+            $this->billingTaxIdentifier,
+            $this->billingCourtRegistryIdentifier
+        );
+    }
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    /** @return Collection<UserEvent> */
+    public function getUserEvents(): Collection
+    {
+        return $this->events;
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /** @return string[] */
+    public function getRoles(): array
+    {
+        return $this->getRoles();
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return $this->email;
+    }
+
+    /** @return UserRole[] */
+    public function listRoles(): array
+    {
+        return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function getRegistrationSource(): string
+    {
+        return $this->registrationSource;
+    }
+
+    public function getPasswordLastChange(): ?DateTimeImmutable
+    {
+        return $this->passwordLastChange;
+    }
+
+    private function record(UserEvent $event): void
+    {
+        $this->events->add($event);
+    }
+
+    private function addRole(UserRole $role): void
+    {
+        $this->roles = array_unique([...$this->getRoles(), $role->value]);
+    }
+
+    private function removeRole(UserRole $role): void
+    {
+        $this->roles = array_diff($this->roles, [$role->value]);
+    }
+}

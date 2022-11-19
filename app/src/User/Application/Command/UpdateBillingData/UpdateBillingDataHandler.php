@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\User\Application\Command\UpdateBillingData;
 
-use App\User\Domain\UserStoreInterface;
+use App\User\Domain\Store\UserStoreInterface;
+use App\User\Infrastructure\Doctrine\Entity\User\UserBillingData;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
@@ -21,11 +22,14 @@ final class UpdateBillingDataHandler
     {
         $user = $this->userStore->get($command->userId);
 
-        $user->setBillingAddress($command->address);
-        $user->setBillingCompanyName($command->companyName);
-        $user->setBillingTaxIdentifier($command->taxIdentifier);
-        $user->setBillingCourtRegistryIdentifier($command->courtRegistryIdentifier);
+        $billingData = new UserBillingData(
+            $command->address,
+            $command->companyName,
+            $command->taxIdentifier,
+            $command->courtRegistryIdentifier
+        );
 
+        $user->updateBillingData($billingData);
         $this->userStore->store($user);
     }
 }

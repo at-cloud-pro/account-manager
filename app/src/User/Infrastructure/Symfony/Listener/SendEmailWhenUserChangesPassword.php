@@ -6,7 +6,7 @@ namespace App\User\Infrastructure\Symfony\Listener;
 
 use App\Common\Domain\Service\Mailer\EmailBuilder\PasswordChangedEmailBuilder;
 use App\User\Application\Event\UserPasswordWasChangedEvent;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;

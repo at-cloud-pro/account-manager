@@ -6,6 +6,7 @@ namespace App\User\Infrastructure\Doctrine\Fixture;
 
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\UserRole;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
@@ -26,7 +27,7 @@ final class TestActorsFixture extends Fixture
             'John Doe',
             'john.doe@example.com',
             'awesomejoe',
-            ['ROLE_USER', 'ROLE_ADMIN'],
+            [UserRole::User, UserRole::Administrator],
             UserRegistrationSource::FROM_APP_FIXTURES
         );
 
@@ -35,7 +36,7 @@ final class TestActorsFixture extends Fixture
             'Alice Doe',
             'alice.doe@example.com',
             'awesomealice',
-            ['ROLE_USER'],
+            [UserRole::User],
             UserRegistrationSource::FROM_APP_FIXTURES
         );
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Application\Command\RemoveMarkedUser;
 
-use App\User\Domain\UserStoreInterface;
+use App\User\Domain\Store\UserStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

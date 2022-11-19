@@ -7,7 +7,7 @@ namespace App\Tests\functional\User\Gui;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\TestDatabaseWalkerTrait;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -24,9 +24,13 @@ final class RemoveMarkedUserActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        /** @var User $john */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $john */
         $john = $this->getDatabaseEntity(User::class, ['email' => 'john.doe@example.com']);
-        $john->setRoles([...$john->getRoles(), 'ROLE_ACCOUNT_FOR_REMOVAL']);
+
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $alice */
+        $alice = $this->getDatabaseEntity(User::class, ['email' => 'alice.doe@example.com']);
+
+        $john->markAccountForRemoval($alice);
         $this->storeUser($john);
 
         $client->loginUser($john, Firewall::NAME_GUI);

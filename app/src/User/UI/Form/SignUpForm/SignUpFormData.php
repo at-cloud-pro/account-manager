@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Form\SignUpForm;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final class SignUpFormData
