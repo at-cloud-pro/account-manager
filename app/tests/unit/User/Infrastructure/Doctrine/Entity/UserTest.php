@@ -6,7 +6,6 @@ namespace App\Tests\unit\User\Infrastructure\Doctrine\Entity;
 
 use App\Tests\helper\mock\MockUserFactory;
 use App\User\Domain\Event\UserWasMarkedToBeRemovedEvent;
-use Faker\Extension\UuidExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -32,6 +31,5 @@ final class UserTest extends TestCase
         self::assertInstanceOf(UserWasMarkedToBeRemovedEvent::class, $event);
         self::assertEquals(Uuid::fromString('00000000-0000-0002-0000-000000000000'), $event->getPayload()['initiator']['id']);
         self::assertEquals('Mock test user 2', $event->getPayload()['initiator']['name']);
-
     }
 }

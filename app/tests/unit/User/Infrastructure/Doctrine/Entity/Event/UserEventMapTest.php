@@ -12,6 +12,11 @@ use App\User\Domain\Event\UserWasUnmarkedToBeRemovedEvent;
 use App\User\Infrastructure\Doctrine\Entity\Event\UserEventMap;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @covers UserEventMap
+ */
 final class UserEventMapTest extends TestCase
 {
     public function testUserEventMapValuesAreCorrect(): void

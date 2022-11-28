@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\User\Infrastructure\Doctrine\Entity\User;
 
-use App\Tests\unit\User\Infrastructure\Doctrine\Entity\User;
-use App\Tests\unit\User\Infrastructure\Doctrine\Entity\UserR;
-use App\User\Domain\UserRole;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -16,5 +13,4 @@ use PHPUnit\Framework\TestCase;
  */
 final class UserTest extends TestCase
 {
-
 }

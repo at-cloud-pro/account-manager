@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.4.0 (2022-11-28)
+### Features
+- implement user events store
+### Refactor
+- further refactored user classes: changed API to be much more persistent
+### Fixes
+- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on MacOS
+
 ## 2.3.0 (2022-11-06)
 ### Features
 - implemented new UI look with borders and different background and module colors
