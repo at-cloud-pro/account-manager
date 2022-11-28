@@ -52,7 +52,7 @@ final class CreateNewAccountAction extends AbstractController
             $formData->email,
             $formData->password,
             UserRole::fromStringArrayToCollection($formData->privileges),
-            UserRegistrationSource::FROM_ADMIN_ADMISSION
+            UserRegistrationSource::CreatedByAdmin
         );
 
         $this->userRepository->add($user, true);

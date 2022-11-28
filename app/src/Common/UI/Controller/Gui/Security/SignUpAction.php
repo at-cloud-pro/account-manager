@@ -50,7 +50,7 @@ final class SignUpAction extends AbstractController
             $formData->email,
             $formData->password,
             [UserRole::User],
-            UserRegistrationSource::FROM_SELF_REGISTRATION
+            UserRegistrationSource::FromSelfRegistration
         );
 
         $this->userRepository->add($user, true);

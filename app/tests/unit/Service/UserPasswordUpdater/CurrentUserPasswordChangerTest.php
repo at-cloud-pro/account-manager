@@ -30,7 +30,7 @@ final class CurrentUserPasswordChangerTest extends TestCase
             'Test User',
             'test.user@example.com',
             [],
-            UserRegistrationSource::FROM_APP_FIXTURES
+            UserRegistrationSource::FromAppFixtures
         );
         $userMock->changePassword('initial_raw_password');
 

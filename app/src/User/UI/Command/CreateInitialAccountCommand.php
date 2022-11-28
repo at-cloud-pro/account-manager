@@ -48,7 +48,7 @@ final class CreateInitialAccountCommand extends Command
             $userEmail,
             $userPassword->toRfc4122(),
             [UserRole::User, UserRole::Administrator],
-            UserRegistrationSource::INITIAL_ACCOUNT
+            UserRegistrationSource::InitialAccount
         );
 
         $account->verifyEmail(new \DateTimeImmutable());

@@ -28,7 +28,7 @@ final class TestActorsFixture extends Fixture
             'john.doe@example.com',
             'awesomejoe',
             [UserRole::User, UserRole::Administrator],
-            UserRegistrationSource::FROM_APP_FIXTURES
+            UserRegistrationSource::FromAppFixtures
         );
 
         $alice = $this->userFactory->createNew(
@@ -37,7 +37,7 @@ final class TestActorsFixture extends Fixture
             'alice.doe@example.com',
             'awesomealice',
             [UserRole::User],
-            UserRegistrationSource::FROM_APP_FIXTURES
+            UserRegistrationSource::FromAppFixtures
         );
 
         $alice->verifyEmail(new \DateTimeImmutable());

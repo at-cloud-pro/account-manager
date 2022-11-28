@@ -55,4 +55,10 @@ class UserEvent
     {
         return $this->occurredOn;
     }
+
+    /** @return mixed[] */
+    public function getPayload(): array
+    {
+        return $this->payload;
+    }
 }

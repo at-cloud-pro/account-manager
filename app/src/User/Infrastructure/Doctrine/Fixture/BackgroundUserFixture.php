@@ -33,7 +33,7 @@ final class BackgroundUserFixture extends Fixture
                 $faker->unique()->email(),
                 $faker->password(),
                 [UserRole::User],
-                UserRegistrationSource::FROM_APP_FIXTURES
+                UserRegistrationSource::FromAppFixtures
             );
 
             if (0 === random_int(0, 1)) {
