@@ -40,7 +40,7 @@ final class GatherUserIdentifierTypeAction extends AbstractController
         /** @var \App\Common\UI\Form\CreateProfile\CreateProfileData $formData */
         $formData = $form->getData();
 
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User $user */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
         $user = $this->getUser();
 
         /** @var \App\Common\Infrastructure\Doctrine\Entity\ExternalService $externalService */

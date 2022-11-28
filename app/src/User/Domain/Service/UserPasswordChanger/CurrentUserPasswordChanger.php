@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\User\Domain\Service\UserPasswordChanger;
 
-use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
-use App\User\Domain\Events\UserPasswordChanged;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Application\Event\UserPasswordWasChangedEvent;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -18,20 +17,17 @@ final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInte
     private UserPasswordHasherInterface $hasher;
     private UserRepository $userRepository;
     private EventDispatcherInterface $eventDispatcher;
-    private DateTimeFactoryInterface $dateTimeFactory;
 
     public function __construct(
         Security $security,
         UserPasswordHasherInterface $hasher,
         UserRepository $userRepository,
-        EventDispatcherInterface $eventDispatcher,
-        DateTimeFactoryInterface $dateTimeFactory
+        EventDispatcherInterface $eventDispatcher
     ) {
         $this->security = $security;
         $this->hasher = $hasher;
         $this->userRepository = $userRepository;
         $this->eventDispatcher = $eventDispatcher;
-        $this->dateTimeFactory = $dateTimeFactory;
     }
 
     public function changePassword(string $newPassword): void
@@ -40,12 +36,10 @@ final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInte
         $account = $this->security->getUser();
         $hashed = $this->hasher->hashPassword($account, $newPassword);
 
-        $now = $this->dateTimeFactory->now();
-
-        $account->changePassword($hashed, $now);
+        $account->changePassword($hashed);
         $this->userRepository->add($account, true);
 
-        $event = new UserPasswordChanged($account->getId(), $now);
+        $event = new UserPasswordWasChangedEvent($account->getId(), new \DateTimeImmutable());
         $this->eventDispatcher->dispatch($event);
     }
 }

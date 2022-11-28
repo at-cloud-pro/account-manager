@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Repository;
 
-use App\User\Domain\UserStoreInterface;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Domain\Store\UserStoreInterface;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
@@ -52,7 +52,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             throw new UnsupportedUserException(sprintf('Instances of "%s" are not supported.', \get_class($user)));
         }
 
-        $user->changePassword($newHashedPassword, new \DateTimeImmutable());
+        $user->changePassword($newHashedPassword);
 
         $this->add($user, true);
     }

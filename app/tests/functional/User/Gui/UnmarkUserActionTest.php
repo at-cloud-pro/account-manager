@@ -22,9 +22,9 @@ final class UnmarkUserActionTest extends WebTestCase
         $client = self::createClient();
 
         $john = $this->getPreparedAdminUser();
-        $john->setRoles([...$john->getRoles(), 'ROLE_ACCOUNT_FOR_REMOVAL']);
+        $alice = $this->getPreparedBaseUser();
+        $john->markAccountForRemoval($alice);
         $this->storeUser($john);
-        // todo: add database repository saver helper
 
         $client->loginUser($john, Firewall::NAME_GUI);
 

@@ -31,7 +31,7 @@ final class VerifyEmailAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            /** @var \App\User\Infrastructure\Doctrine\Entity\User $currentUser */
+            /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
             $currentUser = $this->getUser();
             $allowSendNextEmail = $this->emailSender->canSendNextEmail($currentUser);
 
@@ -44,7 +44,7 @@ final class VerifyEmailAction extends AbstractController
         /** @var VerifyUserEmailData $formData */
         $formData = $form->getData();
 
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User $currentUser */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
         $currentUser = $this->getUser();
         $this->emailVerifier->markCodeCorrect($currentUser, $formData->code);
 

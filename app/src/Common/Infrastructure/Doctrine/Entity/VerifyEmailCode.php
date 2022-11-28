@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Common\Infrastructure\Doctrine\Entity;
 
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
-use App\User\Infrastructure\Doctrine\Entity\User;
-use DateTimeImmutable;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: VerifyEmailCodeRepository::class)]
@@ -30,7 +29,7 @@ class VerifyEmailCode
     #[ORM\Column(nullable: true)]
     private \DateTimeImmutable|null $usedAt = null;
 
-    public function __construct(string $code, User $user, DateTimeImmutable $createdAt)
+    public function __construct(string $code, User $user, \DateTimeImmutable $createdAt)
     {
         $this->code = $code;
         $this->user = $user;
@@ -52,17 +51,17 @@ class VerifyEmailCode
         return $this->user;
     }
 
-    public function getCreatedAt(): DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function getUsedAt(): DateTimeImmutable|null
+    public function getUsedAt(): \DateTimeImmutable|null
     {
         return $this->usedAt;
     }
 
-    public function markUsed(DateTimeImmutable $now): void
+    public function markUsed(\DateTimeImmutable $now): void
     {
         $this->usedAt = $now;
     }

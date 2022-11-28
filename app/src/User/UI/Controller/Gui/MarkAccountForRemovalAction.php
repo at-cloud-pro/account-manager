@@ -6,7 +6,6 @@ namespace App\User\UI\Controller\Gui;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\MarkAccountForRemoval\MarkAccountForRemovalCommand;
-use App\User\Infrastructure\Doctrine\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -17,7 +16,7 @@ final class MarkAccountForRemovalAction extends AbstractCommandBusAwareControlle
     #[IsGranted('ROLE_USER')]
     public function __invoke(): Response
     {
-        /** @var User $currentUser */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
         $currentUser = $this->getUser();
 
         $command = MarkAccountForRemovalCommand::fromUser($currentUser);

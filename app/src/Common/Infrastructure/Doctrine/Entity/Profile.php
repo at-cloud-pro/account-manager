@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Common\Infrastructure\Doctrine\Entity;
 
 use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 

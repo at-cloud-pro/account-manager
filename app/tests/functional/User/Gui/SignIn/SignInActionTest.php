@@ -8,7 +8,7 @@ use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Common\UI\Cookie\CookieKey;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\TestDatabaseWalkerTrait;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\BrowserKit\CookieJar;
@@ -270,7 +270,7 @@ final class SignInActionTest extends WebTestCase
     {
         $browser = self::createClient();
 
-        /** @var User $user */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
         $user = $this->getDatabaseEntity(User::class, ['email' => 'alice.doe@example.com']);
 
         $cookieJar = $browser->getCookieJar();

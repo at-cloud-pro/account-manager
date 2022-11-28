@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\UserPasswordUpdater;
 
-use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
-use App\User\Domain\Events\UserPasswordChanged;
+use App\User\Application\Event\UserPasswordWasChangedEvent;
+use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
+use PHPUnit\Framework\Constraint\IsInstanceOf;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -24,9 +25,14 @@ final class CurrentUserPasswordChangerTest extends TestCase
 {
     public function testPasswordIsChangingCorrectly(): void
     {
-        $userMock = new User();
-        $userMock->setId(Uuid::fromString('00000000-0000-0001-0000-000000000000'));
-        $userMock->changePassword('initial_raw_password', new \DateTimeImmutable('2022-01-01 12:00'));
+        $userMock = new User(
+            Uuid::fromString('00000000-0000-0001-0000-000000000000'),
+            'Test User',
+            'test.user@example.com',
+            [],
+            UserRegistrationSource::FromAppFixtures
+        );
+        $userMock->changePassword('initial_raw_password');
 
         $securityMock = $this->createMock(Security::class);
         $securityMock
@@ -49,28 +55,17 @@ final class CurrentUserPasswordChangerTest extends TestCase
             ->with($userMock)
         ;
 
-        $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
-        $dateTimeFactoryMock
-            ->method('now')
-            ->willReturn(new \DateTimeImmutable('2022-01-01 12:00'))
-        ;
-
-        $desiredEvent = new UserPasswordChanged(
-            Uuid::fromString('00000000-0000-0001-0000-000000000000'),
-            new \DateTimeImmutable('2022-01-01 12:00')
-        );
-
         $eventDispatcherMock = $this->createMock(EventDispatcherInterface::class);
         $eventDispatcherMock
             ->expects(self::once())
             ->method('dispatch')
-            ->with($desiredEvent)
+            ->with(new IsInstanceOf(UserPasswordWasChangedEvent::class))
         ;
 
-        $sut = new CurrentUserPasswordChanger($securityMock, $hasherMock, $userRepositoryMock, $eventDispatcherMock, $dateTimeFactoryMock);
+        $sut = new CurrentUserPasswordChanger($securityMock, $hasherMock, $userRepositoryMock, $eventDispatcherMock);
         $sut->changePassword('my-brand-new-password');
 
         self::assertSame('my-new-hashed-password', $userMock->getPassword());
-        self::assertEquals(new \DateTimeImmutable('2022-01-01 12:00'), $userMock->getPasswordLastChange());
+        self::assertInstanceOf(\DateTimeImmutable::class, $userMock->getPasswordLastChange());
     }
 }

@@ -7,7 +7,7 @@ namespace App\User\Domain\Service\EmailVerification;
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
@@ -43,7 +43,7 @@ final class EmailVerifier implements EmailVerifierInterface
             throw new \RuntimeException('Code is not correct or already used.');
         }
 
-        $user->verifyEmail();
+        $user->verifyEmail(new \DateTimeImmutable());
         $codeEntity->markUsed($this->dateTimeFactory->now());
 
         $this->userRepository->add($user, true);

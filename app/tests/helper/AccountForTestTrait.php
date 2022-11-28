@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\helper;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 
 /** @method getContainer() */

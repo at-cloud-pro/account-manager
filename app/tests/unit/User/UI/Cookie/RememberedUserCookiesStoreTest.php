@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\User\UI\Cookie;
 
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserCookieFlyweight;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserCookiesStore;
 use PHPUnit\Framework\TestCase;

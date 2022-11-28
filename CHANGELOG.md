@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.4.0 (2022-11-28)
+### Added
+- implement user events store
+### Refactored
+- further refactored user classes: changed API to be much more persistent
+### Fixed
+- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on MacOS
+### Removed
+- support for automatic image bumping with semver
+
 ## 2.3.0 (2022-11-06)
 ### Features
 - implemented new UI look with borders and different background and module colors
@@ -9,27 +19,27 @@ All notable changes to this project will be documented in this file. See [standa
 - user can use fast sign in screen when authenticating to external service
 
 ## 2.2.0 (2022-10-19)
-### Features
+### Added
 - use Docker caddy image instead of building app each time from scratch
-### Fixes
+### Fixed
 - switch to manually build image with correct tag
 - update used gh actions
 
 ## 2.1.0 (2022-10-18)
-### Features
+### Added
 - user can mark his account to be removed
 - admin can proceed or reject user account deletion
 - navbar shows current tab selected
-### Refactor
+### Refactored
 - new ui with better contrast
 
 ## 2.0.0 (2022-10-10)
-### Features
+### Added
 - allow user to enter and update their billing data
 - user can update his billing data directly from ui
-### Refactor
+### Refactored
 - move independent user domain parts to ddd structure
-### Fixes
+### Fixed
 - update composer dependencies
 
 ## 1.0.0 (2022-09-27)

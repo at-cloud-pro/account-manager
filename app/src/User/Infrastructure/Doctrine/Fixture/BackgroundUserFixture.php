@@ -6,6 +6,7 @@ namespace App\User\Infrastructure\Doctrine\Fixture;
 
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\UserRole;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
@@ -31,12 +32,12 @@ final class BackgroundUserFixture extends Fixture
                 $faker->name(),
                 $faker->unique()->email(),
                 $faker->password(),
-                ['ROLE_USER'],
-                UserRegistrationSource::FROM_APP_FIXTURES
+                [UserRole::User],
+                UserRegistrationSource::FromAppFixtures
             );
 
             if (0 === random_int(0, 1)) {
-                $user->verifyEmail();
+                $user->verifyEmail(new \DateTimeImmutable());
             }
 
             $manager->persist($user);

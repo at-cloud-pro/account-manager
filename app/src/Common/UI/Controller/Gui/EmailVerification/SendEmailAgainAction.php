@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Common\UI\Controller\Gui\EmailVerification;
 
 use App\User\Domain\Service\EmailVerification\Exception\EmailAlreadySentException;
-use App\User\Infrastructure\Doctrine\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;
@@ -22,7 +21,7 @@ final class SendEmailAgainAction extends AbstractController
     #[Route('/dashboard/accounts/resend_verification_email', name: 'app.dashboard.send_again_verification_email')]
     public function __invoke(): RedirectResponse
     {
-        /** @var User $user */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
         $user = $this->getUser();
 
         try {

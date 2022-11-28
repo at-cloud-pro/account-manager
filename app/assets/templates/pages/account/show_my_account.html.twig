@@ -57,8 +57,8 @@
         <div class="d-flex w-100 my-4">
             <div style="width: 33.3%">
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.address'|trans }}</h3>
-                {% if app.user.billingAddress is not null %}
-                    <p>{{ app.user.billingAddress|nl2br }}</p>
+                {% if app.user.billingData.address is not null %}
+                    <p>{{ app.user.billingData.address|nl2br }}</p>
                 {% else %}
                     <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
                 {% endif %}
@@ -67,8 +67,8 @@
                 <h3 class="h6 text-secondary">{{ 'dashboard.profile.invoice_details'|trans }}</h3>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.company_name'|trans }}</span>
-                    {% if app.user.billingCompanyName is not null %}
-                        <span>{{ app.user.billingCompanyName }}</span>
+                    {% if app.user.billingData.companyName is not null %}
+                        <span>{{ app.user.billingData.companyName }}</span>
                     {% else %}
                         <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
                     {% endif %}
@@ -76,8 +76,8 @@
                 </span>
                 <span class="d-block">
                     <span class="fw-bold">{{ 'dashboard.profile.tax_id'|trans }}</span>
-                    {% if app.user.billingTaxIdentifier is not null %}
-                        <span>{{ app.user.billingTaxIdentifier }}</span>
+                    {% if app.user.billingData.taxIdentifier is not null %}
+                        <span>{{ app.user.billingData.taxIdentifier }}</span>
                     {% else %}
                         <span class="fst-italic">{{ 'dashboard.profile.not_added'|trans }}</span>
                     {% endif %}

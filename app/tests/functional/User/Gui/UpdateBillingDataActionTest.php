@@ -45,10 +45,10 @@ final class UpdateBillingDataActionTest extends WebTestCase
 
         $alice = $this->getPreparedBaseUser();
 
-        self::assertSame("My test Street \rMy test City", $alice->getBillingAddress());
-        self::assertSame('My test company', $alice->getBillingCompanyName());
-        self::assertSame('12345678901', $alice->getBillingTaxIdentifier());
-        self::assertSame('1234567890', $alice->getBillingCourtRegistryIdentifier());
+        self::assertSame("My test Street \rMy test City", $alice->getBillingData()->address);
+        self::assertSame('My test company', $alice->getBillingData()->companyName);
+        self::assertSame('12345678901', $alice->getBillingData()->taxIdentifier);
+        self::assertSame('1234567890', $alice->getBillingData()->courtRegistryIdentifier);
     }
 
     public function testAccessAsUnauthorized(): void

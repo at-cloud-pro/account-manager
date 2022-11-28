@@ -10,7 +10,7 @@ use App\Common\Domain\Service\RandomNumberGenerator\RandomNumberGeneratorInterfa
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\User\Domain\Service\EmailVerification\ConfirmationEmailSender;
-use App\User\Infrastructure\Doctrine\Entity\User;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
