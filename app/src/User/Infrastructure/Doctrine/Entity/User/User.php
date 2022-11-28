@@ -12,7 +12,6 @@ use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
-use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -43,7 +42,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private string $password;
 
     #[ORM\Column]
-    private DateTimeImmutable $createdAt;
+    private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(length: 255)]
     private string $registrationSource;
@@ -74,7 +73,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /** @param UserRole[] $roles */
     public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
     {
-        $now = new DateTimeImmutable();
+        $now = new \DateTimeImmutable();
 
         // initialize events
         $this->events = new ArrayCollection();
@@ -105,7 +104,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function changePassword(string $newHashedPassword): void
     {
-        $now = new DateTimeImmutable();
+        $now = new \DateTimeImmutable();
 
         $event = new UserPasswordWasChangedEvent($this, $now);
         $this->record($event);
@@ -116,7 +115,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function markAccountForRemoval(User $initiator): void
     {
-        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new DateTimeImmutable());
+        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new \DateTimeImmutable());
         $this->record($event);
 
         $this->addRole(UserRole::UserToBeRemoved);
@@ -124,13 +123,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function unmark(User $initiator): void
     {
-        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new DateTimeImmutable());
+        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new \DateTimeImmutable());
         $this->record($event);
 
         $this->removeRole(UserRole::UserToBeRemoved);
     }
 
-    public function verifyEmail(DateTimeImmutable $occurredOn): void
+    public function verifyEmail(\DateTimeImmutable $occurredOn): void
     {
         $event = new UserConfirmedEmailEvent($this, $occurredOn);
         $this->record($event);
@@ -156,7 +155,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         );
     }
 
-    public function getCreatedAt(): DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }
@@ -209,7 +208,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->registrationSource;
     }
 
-    public function getPasswordLastChange(): ?DateTimeImmutable
+    public function getPasswordLastChange(): ?\DateTimeImmutable
     {
         return $this->passwordLastChange;
     }

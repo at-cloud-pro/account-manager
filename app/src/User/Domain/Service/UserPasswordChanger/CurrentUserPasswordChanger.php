@@ -7,7 +7,6 @@ namespace App\User\Domain\Service\UserPasswordChanger;
 use App\User\Application\Event\UserPasswordWasChangedEvent;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
-use DateTimeImmutable;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Security;
@@ -40,7 +39,7 @@ final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInte
         $account->changePassword($hashed);
         $this->userRepository->add($account, true);
 
-        $event = new UserPasswordWasChangedEvent($account->getId(), new DateTimeImmutable());
+        $event = new UserPasswordWasChangedEvent($account->getId(), new \DateTimeImmutable());
         $this->eventDispatcher->dispatch($event);
     }
 }

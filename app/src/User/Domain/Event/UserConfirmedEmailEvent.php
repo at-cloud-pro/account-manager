@@ -6,13 +6,12 @@ namespace App\User\Domain\Event;
 
 use App\User\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 final class UserConfirmedEmailEvent extends UserEvent
 {
-    public function __construct(User $user, DateTimeImmutable $occurredOn)
+    public function __construct(User $user, \DateTimeImmutable $occurredOn)
     {
         parent::__construct($user, [], $occurredOn);
     }

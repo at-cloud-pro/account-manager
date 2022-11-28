@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace App\Common\Domain\Service\Mailer\EmailBuilder;
 
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use DateTimeImmutable;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mime\Address;
 
 final class PasswordChangedEmailBuilder
 {
-    public static function buildEmail(User $user, DateTimeImmutable $changedAt): TemplatedEmail
+    public static function buildEmail(User $user, \DateTimeImmutable $changedAt): TemplatedEmail
     {
         $email = new TemplatedEmail();
 

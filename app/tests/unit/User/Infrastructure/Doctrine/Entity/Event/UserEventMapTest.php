@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * @internal
  *
- * @covers UserEventMap
+ * @covers \UserEventMap
  */
 final class UserEventMapTest extends TestCase
 {

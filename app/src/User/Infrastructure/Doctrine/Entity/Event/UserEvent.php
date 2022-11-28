@@ -6,7 +6,6 @@ namespace App\User\Infrastructure\Doctrine\Entity\Event;
 
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserEventRepository;
-use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
@@ -30,10 +29,10 @@ class UserEvent
     protected array $payload;
 
     #[ORM\Column(type: 'datetime_immutable')]
-    private readonly DateTimeImmutable $occurredOn;
+    private readonly \DateTimeImmutable $occurredOn;
 
     /** @param mixed[] $payload */
-    public function __construct(User $userToBeMarked, array $payload, DateTimeImmutable $occurredOn)
+    public function __construct(User $userToBeMarked, array $payload, \DateTimeImmutable $occurredOn)
     {
         $this->id = Uuid::v4();
         $this->user = $userToBeMarked;
@@ -51,7 +50,7 @@ class UserEvent
         return $this->user;
     }
 
-    public function getOccurredOn(): DateTimeImmutable
+    public function getOccurredOn(): \DateTimeImmutable
     {
         return $this->occurredOn;
     }

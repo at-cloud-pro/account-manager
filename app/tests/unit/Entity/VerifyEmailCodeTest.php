@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\unit\Entity;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
-use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -19,10 +18,10 @@ final class VerifyEmailCodeTest extends TestCase
     {
         $userMock = $this->createMock(\App\User\Infrastructure\Doctrine\Entity\User\User::class);
 
-        $sut = new VerifyEmailCode('123456', $userMock, new DateTimeImmutable('2022-01-01 10:00'));
+        $sut = new VerifyEmailCode('123456', $userMock, new \DateTimeImmutable('2022-01-01 10:00'));
         self::assertNull($sut->getUsedAt());
 
-        $sut->markUsed(new DateTimeImmutable('2022-01-01 12:00'));
-        self::assertEquals(new DateTimeImmutable('2022-01-01 12:00'), $sut->getUsedAt());
+        $sut->markUsed(new \DateTimeImmutable('2022-01-01 12:00'));
+        self::assertEquals(new \DateTimeImmutable('2022-01-01 12:00'), $sut->getUsedAt());
     }
 }
