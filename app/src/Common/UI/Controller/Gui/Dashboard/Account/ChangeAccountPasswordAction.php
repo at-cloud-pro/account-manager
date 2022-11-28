@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Common\UI\Controller\Gui\Dashboard\Account;
 
 use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChangerInterface;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Form\ChangeAccountPassword\ChangeAccountPasswordType;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
@@ -22,7 +23,7 @@ final class ChangeAccountPasswordAction extends AbstractController
         $this->userPasswordChanger = $userPasswordChanger;
     }
 
-    #[IsGranted(User::ROLE_USER)]
+    #[IsGranted(UserRole::ROLE_USER)]
     #[Route('/dashboard/account/change-password', name: 'app.dashboard.account.password_change')]
     public function __invoke(Request $request): Response
     {
