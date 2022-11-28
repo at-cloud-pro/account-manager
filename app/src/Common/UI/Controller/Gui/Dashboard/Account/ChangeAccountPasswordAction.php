@@ -6,7 +6,6 @@ namespace App\Common\UI\Controller\Gui\Dashboard\Account;
 
 use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChangerInterface;
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Form\ChangeAccountPassword\ChangeAccountPasswordType;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

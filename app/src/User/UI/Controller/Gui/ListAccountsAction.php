@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\User\UI\Controller\Gui;
 
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

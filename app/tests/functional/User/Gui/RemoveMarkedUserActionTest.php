@@ -24,10 +24,10 @@ final class RemoveMarkedUserActionTest extends WebTestCase
     {
         $client = self::createClient();
 
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $john */
+        /** @var User $john */
         $john = $this->getDatabaseEntity(User::class, ['email' => 'john.doe@example.com']);
 
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $alice */
+        /** @var User $alice */
         $alice = $this->getDatabaseEntity(User::class, ['email' => 'alice.doe@example.com']);
 
         $john->markAccountForRemoval($alice);

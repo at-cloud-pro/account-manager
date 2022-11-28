@@ -20,4 +20,20 @@ enum UserRole: string
     case UserWithVerifiedEmail = self::ROLE_EMAIL_VERIFIED;
 
     case UserToBeRemoved = self::ROLE_ACCOUNT_FOR_REMOVAL;
+
+    /**
+     * @param string[] $rolesAsArrayOfStrings
+     *
+     * @return self[]
+     */
+    public static function fromStringArrayToCollection(array $rolesAsArrayOfStrings): array
+    {
+        $roles = [];
+
+        foreach ($rolesAsArrayOfStrings as $each) {
+            $roles[] = self::from($each);
+        }
+
+        return $roles;
+    }
 }

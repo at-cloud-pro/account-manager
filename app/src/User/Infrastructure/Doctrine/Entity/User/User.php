@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Entity\User;
 
-use App\User\Domain\Event\{UserConfirmedEmailEvent,
-    UserPasswordWasChangedEvent,
-    UserWasCreatedEvent,
-    UserWasMarkedToBeRemovedEvent};
+use App\User\Domain\Event\UserConfirmedEmailEvent;
+use App\User\Domain\Event\UserPasswordWasChangedEvent;
+use App\User\Domain\Event\UserWasCreatedEvent;
+use App\User\Domain\Event\UserWasMarkedToBeRemovedEvent;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\Event\UserEvent;
@@ -92,7 +92,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->email = $email;
         $this->registrationSource = $registrationSource->value;
 
-        foreach ($roles as $role){
+        foreach ($roles as $role) {
             $this->addRole($role);
         }
 
@@ -185,7 +185,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /** @return string[] */
     public function getRoles(): array
     {
-        return $this->getRoles();
+        return $this->roles;
     }
 
     public function getUserIdentifier(): string

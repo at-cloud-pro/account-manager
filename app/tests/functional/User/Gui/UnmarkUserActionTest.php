@@ -6,8 +6,6 @@ namespace App\Tests\functional\User\Gui;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\helper\AccountForTestTrait;
-use App\Tests\helper\TestDatabaseWalkerTrait;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -18,18 +16,13 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 final class UnmarkUserActionTest extends WebTestCase
 {
     use AccountForTestTrait;
-    use TestDatabaseWalkerTrait;
 
     public function testHappyPath(): void
     {
         $client = self::createClient();
 
-        /** @var User $john */
-        $john = $this->getDatabaseEntity(User::class, ['email' => 'john.doe@example.com']);
-
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $alice */
-        $alice = $this->getDatabaseEntity(User::class, ['email' => 'alice.doe@example.com']);
-
+        $john = $this->getPreparedAdminUser();
+        $alice = $this->getPreparedBaseUser();
         $john->markAccountForRemoval($alice);
         $this->storeUser($john);
 

@@ -8,7 +8,6 @@ use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceEnvironmentRepo
 use App\Common\UI\Form\EditEnvironment\EditEnvironmentData;
 use App\Common\UI\Form\EditEnvironment\EditEnvironmentType;
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\User\Application\Command\UnmarkUser;
 
 use App\User\Domain\Store\UserStoreInterface;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Security\Core\Security;
 
@@ -22,12 +23,12 @@ final class UnmarkUserHandler
 
     public function __invoke(UnmarkUserCommand $command): void
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
+        /** @var User $currentUser */
         $currentUser = $this->security->getUser();
 
-        $userToBeUnmarked = $this->userStore->get($command->userId);
-        $userToBeUnmarked->unmark($currentUser);
+        $user = $this->userStore->get($command->userId);
+        $user->unmark($currentUser);
 
-        $this->userStore->store($userToBeUnmarked);
+        $this->userStore->store($user);
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Service\UserPasswordUpdater;
 
+use App\User\Application\Event\UserPasswordWasChangedEvent;
+use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
@@ -23,8 +25,13 @@ final class CurrentUserPasswordChangerTest extends TestCase
 {
     public function testPasswordIsChangingCorrectly(): void
     {
-        $userMock = new User();
-        $userMock->setId(Uuid::fromString('00000000-0000-0001-0000-000000000000'));
+        $userMock = new User(
+            Uuid::fromString('00000000-0000-0001-0000-000000000000'),
+            'Test User',
+            'test.user@example.com',
+            [],
+            UserRegistrationSource::FROM_APP_FIXTURES
+        );
         $userMock->changePassword('initial_raw_password');
 
         $securityMock = $this->createMock(Security::class);
@@ -52,7 +59,7 @@ final class CurrentUserPasswordChangerTest extends TestCase
         $eventDispatcherMock
             ->expects(self::once())
             ->method('dispatch')
-            ->with(new IsInstanceOf(\App\User\Application\Event\UserPasswordWasChangedEvent::class))
+            ->with(new IsInstanceOf(UserPasswordWasChangedEvent::class))
         ;
 
         $sut = new CurrentUserPasswordChanger($securityMock, $hasherMock, $userRepositoryMock, $eventDispatcherMock);

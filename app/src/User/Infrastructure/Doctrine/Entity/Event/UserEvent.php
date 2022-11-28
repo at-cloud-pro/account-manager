@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Entity\Event;
 
-use App\User\Domain\Event\UserConfirmedEmailEvent;
-use App\User\Domain\Event\UserPasswordWasChangedEvent;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserEventRepository;
 use DateTimeImmutable;
@@ -16,14 +14,9 @@ use Symfony\Component\Uid\Uuid;
 #[ORM\Entity(repositoryClass: UserEventRepository::class)]
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'type', type: Types::STRING)]
-#[ORM\DiscriminatorMap(self::USER_EVENT_MAP)]
+#[ORM\DiscriminatorMap(UserEventMap::USER_EVENT_MAP)]
 class UserEvent
 {
-    public const USER_EVENT_MAP = [
-        'user_confirmed_email' => UserConfirmedEmailEvent::class,
-        'user_password_changed' => UserPasswordWasChangedEvent::class,
-    ];
-
     #[ORM\Id]
     #[ORM\Column(type: 'uuid', unique: true)]
     private Uuid $id;

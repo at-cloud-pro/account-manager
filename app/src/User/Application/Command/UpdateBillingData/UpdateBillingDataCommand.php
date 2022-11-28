@@ -23,7 +23,6 @@ final class UpdateBillingDataCommand
     public static function fromUser(User $user): UpdateBillingDataCommand
     {
         $self = new self($user->getId());
-
         $self->address = $user->getBillingData()->address;
         $self->companyName = $user->getBillingData()->companyName;
         $self->taxIdentifier = $user->getBillingData()->taxIdentifier;

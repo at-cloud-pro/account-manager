@@ -8,7 +8,6 @@ use App\User\Application\Event\UserWasCreated;
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountData;
 use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountType;
@@ -52,7 +51,7 @@ final class CreateNewAccountAction extends AbstractController
             $formData->name,
             $formData->email,
             $formData->password,
-            $formData->privileges,
+            UserRole::fromStringArrayToCollection($formData->privileges),
             UserRegistrationSource::FROM_ADMIN_ADMISSION
         );
 

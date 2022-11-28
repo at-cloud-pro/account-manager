@@ -6,7 +6,6 @@ namespace App\Common\UI\Controller\Gui\Dashboard\Service;
 
 use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
