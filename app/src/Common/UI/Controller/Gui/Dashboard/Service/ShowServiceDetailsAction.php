@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Common\UI\Controller\Gui\Dashboard\Service;
 
 use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,7 +22,7 @@ final class ShowServiceDetailsAction extends AbstractController
         $this->serviceRepository = $serviceRepository;
     }
 
-    #[IsGranted(User::ROLE_ADMIN)]
+    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route('/dashboard/services/{serviceId}', name: 'app.dashboard.service.show_service_details')]
     public function __invoke(Uuid $serviceId): Response
     {

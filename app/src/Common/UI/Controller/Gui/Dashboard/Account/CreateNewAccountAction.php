@@ -7,6 +7,7 @@ namespace App\Common\UI\Controller\Gui\Dashboard\Account;
 use App\User\Application\Event\UserWasCreated;
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountData;
@@ -32,7 +33,7 @@ final class CreateNewAccountAction extends AbstractController
         $this->eventDispatcher = $eventDispatcher;
     }
 
-    #[IsGranted(User::ROLE_ADMIN)]
+    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route('/dashboard/accounts/create', name: 'app.dashboard.create_new_account')]
     public function __invoke(Request $request): Response
     {

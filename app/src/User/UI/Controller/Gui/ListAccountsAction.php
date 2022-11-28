@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Controller\Gui;
 
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
@@ -20,7 +21,7 @@ final class ListAccountsAction extends AbstractController
         $this->userRepository = $userRepository;
     }
 
-    #[IsGranted(User::ROLE_ADMIN)]
+    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route('/dashboard/accounts', name: 'app.account.list')]
     public function __invoke(): Response
     {

@@ -6,6 +6,7 @@ namespace App\Common\UI\Controller\Gui\Dashboard\Service\Environment;
 
 use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceEnvironmentRepository;
 use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -25,7 +26,7 @@ final class RemoveEnvironmentAction extends AbstractController
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 
-    #[IsGranted(User::ROLE_ADMIN)]
+    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route('/dashboard/services/{serviceId}/remove_environment/{environmentId}', name: 'app.dashboard.service.remove_environment')]
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\User\Domain\Service\UserFactory;
 
 use App\Common\Domain\Service\DateTime\DateTimeFactory;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Uid\Uuid;
@@ -42,7 +43,7 @@ final class UserFactory implements UserFactoryInterface
 
         $user->setRegistrationSource($source->value);
 
-        $diff = array_diff($roles, User::ROLES_AVAILABLE_DURING_CREATION);
+        $diff = array_diff($roles, UserRole::ROLES_AVAILABLE_DURING_CREATION);
 
         if (0 !== count($diff)) {
             throw new \RuntimeException('Attempted to create new account with not recognized role.');

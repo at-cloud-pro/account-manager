@@ -7,6 +7,7 @@ namespace App\Common\Infrastructure\Symfony\Listener\Request\RedirectOnLogin;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -48,7 +49,7 @@ final class RedirectToDashboardListener
         $path = $this->router->generate($action->getRedirectRoute());
 
         // if user has not verified their email, redirect them to do this
-        if (!$this->security->isGranted(User::ROLE_EMAIL_VERIFIED)) {
+        if (!$this->security->isGranted(UserRole::ROLE_EMAIL_VERIFIED)) {
             $path = $this->router->generate('app.dashboard.verify_email');
         }
 
