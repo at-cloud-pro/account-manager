@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Listener;
 
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserStoreInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent as SignInSuccessEvent;

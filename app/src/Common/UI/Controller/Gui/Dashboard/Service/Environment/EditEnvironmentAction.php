@@ -7,7 +7,7 @@ namespace App\Common\UI\Controller\Gui\Dashboard\Service\Environment;
 use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceEnvironmentRepository;
 use App\Common\UI\Form\EditEnvironment\EditEnvironmentData;
 use App\Common\UI\Form\EditEnvironment\EditEnvironmentType;
-use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ final class EditEnvironmentAction extends AbstractController
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
+    #[IsGranted(User::ROLE_ADMIN)]
     #[Route(
         path: '/dashboard/services/{serviceId}/environment/{environmentId}/edit',
         name: 'app.dashboard.services.edit_environment'

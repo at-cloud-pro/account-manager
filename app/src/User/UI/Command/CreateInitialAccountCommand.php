@@ -6,7 +6,7 @@ namespace App\User\UI\Command;
 
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
-use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -47,11 +47,11 @@ final class CreateInitialAccountCommand extends Command
             'Initial Admin Account',
             $userEmail,
             $userPassword->toRfc4122(),
-            [UserRole::User, UserRole::Administrator],
+            ['ROLE_USER', 'ROLE_ADMIN'],
             UserRegistrationSource::INITIAL_ACCOUNT
         );
 
-        $account->verifyEmail(new \DateTimeImmutable());
+        $account->setRoles([...$account->getRoles(), User::ROLE_EMAIL_VERIFIED]);
 
         $this->userRepository->add($account, true);
 

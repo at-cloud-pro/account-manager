@@ -6,6 +6,7 @@ namespace App\User\UI\Controller\Gui;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Form\UpdateBillingDataForm;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

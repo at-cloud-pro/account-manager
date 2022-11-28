@@ -17,7 +17,7 @@ final class MarkAccountForRemovalAction extends AbstractCommandBusAwareControlle
     #[IsGranted('ROLE_USER')]
     public function __invoke(): Response
     {
-        /** @var User $currentUser */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
         $currentUser = $this->getUser();
 
         $command = MarkAccountForRemovalCommand::fromUser($currentUser);

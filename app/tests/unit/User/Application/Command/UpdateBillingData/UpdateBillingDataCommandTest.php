@@ -6,9 +6,8 @@ namespace App\Tests\unit\User\Application\Command\UpdateBillingData;
 
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataHandler;
-use App\User\Domain\Store\UserStoreInterface;
+use App\User\Domain\UserStoreInterface;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\Infrastructure\Doctrine\Entity\User\UserBillingData;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -23,18 +22,26 @@ final class UpdateBillingDataCommandTest extends TestCase
     {
         $id = Uuid::v4();
 
-        $billingDataMock = new UserBillingData(
-            "Test Street \nTest City \nTestCountry",
-            'Test Company Name',
-            'testTaxID',
-            'testCourtID',
-        );
-
         $userMock = $this->createMock(User::class);
         $userMock
             ->expects(self::once())
-            ->method('updateBillingData')
-            ->with($billingDataMock);
+            ->method('setBillingAddress')
+            ->with("Test Street \nTest City \nTestCountry")
+        ;
+        $userMock
+            ->expects(self::once())
+            ->method('setBillingTaxIdentifier')
+            ->with('testTaxID')
+        ;
+        $userMock
+            ->expects(self::once())
+            ->method('setBillingCompanyName')
+            ->with('Test Company Name')
+        ;
+        $userMock
+            ->expects(self::once())
+            ->method('setBillingCourtRegistryIdentifier')
+            ->with('testCourtID')
         ;
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);

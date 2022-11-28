@@ -27,7 +27,7 @@ final class SendEmailWhenUserChangesPassword
     /** @throws TransportExceptionInterface */
     public function onUserPasswordChanged(UserPasswordWasChangedEvent $event): void
     {
-        /** @var User $account */
+        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $account */
         $account = $this->repository->find($event->userId);
         $message = PasswordChangedEmailBuilder::buildEmail($account, $event->occurredOn);
 

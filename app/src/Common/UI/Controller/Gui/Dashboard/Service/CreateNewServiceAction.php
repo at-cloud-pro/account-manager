@@ -8,7 +8,7 @@ use App\Common\Infrastructure\Doctrine\Entity\ExternalService;
 use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\Common\UI\Form\CreateNewService\CreateNewServiceData;
 use App\Common\UI\Form\CreateNewService\CreateNewServiceType;
-use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ final class CreateNewServiceAction extends AbstractController
         $this->serviceRepository = $serviceRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
+    #[IsGranted(User::ROLE_ADMIN)]
     #[Route('/dashboard/services/create_new_service', name: 'app.dashboard.service.create_new_service')]
     public function __invoke(Request $request): Response
     {
