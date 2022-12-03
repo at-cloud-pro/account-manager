@@ -160,8 +160,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->createdAt;
     }
 
+    /**
+     * @param Collection $events
+     */
+    public function setEvents(Collection $events): void
+    {
+        $this->events = $events;
+    }
+
     /** @return Collection<UserEvent> */
-    public function getUserEvents(): Collection
+    public function getEvents(): Collection
     {
         return $this->events;
     }

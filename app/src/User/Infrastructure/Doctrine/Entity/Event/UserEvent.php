@@ -60,4 +60,12 @@ class UserEvent
     {
         return $this->payload;
     }
+
+    public function getType(): string
+    {
+        $registeredEvents = UserEventMap::USER_EVENT_MAP;
+        $className = static::class;
+
+        return array_search($className, $registeredEvents, true);
+    }
 }

@@ -94,12 +94,7 @@
         </div>
     </section>
 
-    <section class="container p-3 border rounded bg-white p-4 m-2">
-        <h2 class="h4 mb-4">{{ 'dashboard.profile.activity_history'|trans }}</h2>
-        <div class="d-flex w-100">
-            <span class="text-secondary">{{ 'dashboard.profile.section_available_soon'|trans }}</span>
-        </div>
-    </section>
+    {{ include('pages/account/_activity_history.html.twig') }}
 
     <section class="container p-3 border rounded bg-white p-4 m-2">
         <h2 class="h4 mb-4 text-danger">{{ 'dashboard.profile.management'|trans }}</h2>
