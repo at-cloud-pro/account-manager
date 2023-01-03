@@ -6,9 +6,9 @@ namespace App\User\UI\Controller\Gui;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\RemoveMarkedUser\RemoveMarkedUserCommand;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 final class RemoveMarkedUserAction extends AbstractCommandBusAwareController

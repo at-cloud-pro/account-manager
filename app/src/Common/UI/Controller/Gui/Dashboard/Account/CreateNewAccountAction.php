@@ -11,12 +11,12 @@ use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountData;
 use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountType;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 final class CreateNewAccountAction extends AbstractController
