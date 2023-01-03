@@ -1,22 +1,19 @@
 parameters:
-    sendgrid_api_key: '%env(resolve:SENDGRID_API_KEY)%'
-    env(SENDGRID_API_DSN): 'sendgrid://%sendgrid_api_key%@default'
+  sendgrid_api_key: '%env(resolve:SENDGRID_API_KEY)%'
+  env(SENDGRID_API_DSN): 'sendgrid://%sendgrid_api_key%@default'
 services:
-    _defaults:
-        autowire: true
-        autoconfigure: true
-    App\:
-        resource: '../src/'
-        exclude:
-            - '../src/DependencyInjection/'
-            - '../src/Entity/'
-            - '../src/Migrations/'
-            - '../src/Kernel.php'
-
-    App\User\Infrastructure\Doctrine\Repository\UserRepository:
-        # required for tests to work
-        public: true
-
-    App\Common\Infrastructure\Symfony\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:
-        arguments:
-            $firewallMap: '@security.firewall.map'
+  _defaults:
+    autowire: true
+    autoconfigure: true
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Entity/'
+      - '../src/Kernel.php'
+  App\User\Infrastructure\Doctrine\Repository\UserRepository:
+    # required for tests to work
+    public: true
+  App\Common\Infrastructure\Symfony\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:
+    arguments:
+      $firewallMap: '@security.firewall.map'
