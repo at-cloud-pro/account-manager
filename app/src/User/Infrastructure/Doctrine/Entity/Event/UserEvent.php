@@ -66,6 +66,9 @@ class UserEvent
         $registeredEvents = UserEventMap::USER_EVENT_MAP;
         $className = static::class;
 
-        return array_search($className, $registeredEvents, true);
+        /** @var string $type must be string because registered events list is always containing a children */
+        $type = array_search($className, $registeredEvents, true);
+
+        return $type;
     }
 }

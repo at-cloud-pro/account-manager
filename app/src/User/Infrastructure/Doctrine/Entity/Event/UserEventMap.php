@@ -18,4 +18,5 @@ interface UserEventMap
         'user_password_changed' => UserPasswordWasChangedEvent::class,
         'user_was_marked_to_be_removed' => UserWasMarkedToBeRemovedEvent::class,
         'user_was_unmarked_to_be_removed' => UserWasUnmarkedToBeRemovedEvent::class,
-    ];}
+    ];
+}
