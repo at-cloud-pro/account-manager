@@ -1,10 +1,10 @@
 dashboard:
   navbar:
-    manage_your_account: 'Zarządzaj swoim kontem'
-    manage_all_accounts: 'Zarządzanie kontami'
-    manage_services: 'Zarządzanie usługami'
-    see_api_docs: 'Dokumentacja API'
-    sign_out: 'Wyloguj się'
+    manage_your_account: "Zarządzaj swoim kontem"
+    manage_all_accounts: "Zarządzanie kontami"
+    manage_services: "Zarządzanie usługami"
+    see_api_docs: "Dokumentacja API"
+    sign_out: "Wyloguj się"
   profile:
     basic_info: "Podstawowe informacje"
     email: "Adres e-mail"
@@ -24,12 +24,18 @@ dashboard:
     activity_history: "Historia aktywności"
     management: "Zarządzanie"
     section_available_soon: "Ta sekcja będzie dostępna już niedługo."
-    email_verify: 'Zweryfikuj adres e-mail'
-    password_last_update: 'Hasło zmienione'
-    update_billing_data_button: 'Aktualizuj dane rozliczeniowe'
-    update_billing_data_text: 'Jeżeli Twoje dane rozliczeniowe, takie jak adres, osoba lub nazwa firmy uległy zmianie,
-    możesz w każdym momencie je zmienić. Pamiętaj - zmiana dotyczyć będzie tylko przyszłych dokumentów.'
-    mark_account_for_removal_text: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu
+    email_verify: "Zweryfikuj adres e-mail"
+    password_last_update: "Hasło zmienione"
+    update_billing_data_button: "Aktualizuj dane rozliczeniowe"
+    update_billing_data_text: "Jeżeli Twoje dane rozliczeniowe, takie jak adres, osoba lub nazwa firmy uległy zmianie,
+    możesz w każdym momencie je zmienić. Pamiętaj - zmiana dotyczyć będzie tylko przyszłych dokumentów."
+    mark_account_for_removal_text: "Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu
     przejrzy rozliczenia i jeżeli wszystko będzie w porządku - konto oraz wszystkie dane z nim powiązane zostaną
-    usunięte z systemu.'
-    mark_account_for_removal_button: 'Zgłoś konto do usunięcia'
+    usunięte z systemu."
+    mark_account_for_removal_button: "Zgłoś konto do usunięcia"
+  history:
+    user_was_created: "Konto zostało utworzone"
+    user_password_changed: "Hasło użytkownika zostało zmienione"
+    user_confirmed_email: "Adres email został potwierdzony"
+    date: 'Data'
+    event_name: 'Aktywność'

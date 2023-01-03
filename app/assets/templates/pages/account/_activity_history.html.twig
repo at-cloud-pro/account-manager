@@ -3,8 +3,16 @@
 <section class="container p-3 border rounded bg-white p-4 m-2">
     <h2 class="h4 mb-4">{{ 'dashboard.profile.activity_history'|trans }}</h2>
     <div class="d-flex w-100">
-        <span class="text-secondary">
-            {% for event in app.user.events %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col"></th>
+                <th scope="col">{{ 'dashboard.history.event_name'|trans }}</th>
+                <th scope="col">{{ 'dashboard.history.date'|trans }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for event in app.user.events|sort((a,b) => a.occurredOn < b.occurredOn) %}
                 {{ include(
                     'pages/account/_events/_'~ event.type ~'.html.twig',
                     { event: event },
@@ -12,6 +20,11 @@
                     ignore_missing = true
                 ) }}
             {% endfor %}
-        </span>
+            </tbody>
+        </table>
+        <ul class="list-group list-group-flush">
+
+        </ul>
+
     </div>
 </section>
