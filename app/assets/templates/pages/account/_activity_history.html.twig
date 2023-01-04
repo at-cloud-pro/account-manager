@@ -12,7 +12,7 @@
             </tr>
             </thead>
             <tbody>
-            {% for event in app.user.events|sort((a,b) => a.occurredOn <= b.occurredOn) %}
+            {% for event in app.user.events|sort((a,b) => a.occurredOn.timestamp <=> b.occurredOn.timestamp) %}
                 {{ include(
                     'pages/account/_events/_'~ event.type ~'.html.twig',
                     { event: event },
