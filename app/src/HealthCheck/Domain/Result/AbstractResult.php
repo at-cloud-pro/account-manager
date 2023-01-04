@@ -20,6 +20,7 @@ abstract class AbstractResult
     private function parseClassName(CheckerInterface $checker): string
     {
         $reflection = new \ReflectionClass($checker);
-                return $reflection->getShortName();
+
+        return $reflection->getShortName();
     }
 }
