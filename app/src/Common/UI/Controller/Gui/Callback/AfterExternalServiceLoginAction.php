@@ -7,10 +7,10 @@ namespace App\Common\UI\Controller\Gui\Callback;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class AfterExternalServiceLoginAction extends AbstractController
 {

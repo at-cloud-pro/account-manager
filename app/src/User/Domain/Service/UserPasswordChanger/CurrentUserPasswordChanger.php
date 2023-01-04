@@ -8,8 +8,8 @@ use App\User\Application\Event\UserPasswordWasChangedEvent;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\Security\Core\Security;
 
 final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInterface
 {

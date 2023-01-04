@@ -6,8 +6,8 @@ namespace App\User\Application\Command\MarkAccountForRemoval;
 
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Security\Core\Security;
 
 #[AsMessageHandler]
 final class MarkAccountForRemovalHandler

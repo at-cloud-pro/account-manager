@@ -8,12 +8,11 @@ use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\RouterInterface;
-use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
 #[AsEventListener(event: LoginSuccessEvent::class, method: 'onLoginSuccess')]

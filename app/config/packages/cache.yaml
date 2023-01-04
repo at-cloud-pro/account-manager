@@ -1,2 +1,3 @@
 framework:
-    cache:
+  cache:
+    prefix_seed: archi-tektur/at-cloud-sso

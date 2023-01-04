@@ -1,0 +1,14 @@
+{% trans_default_domain 'dashboard' %}
+
+
+<tr>
+    <th scope="row">
+        <i class="bi bi-stars text-primary"></i>
+    </th>
+    <td>{{ "dashboard.history.user_was_created"|trans }}</td>
+
+    <td class="text-secondary">
+        {{ event.occurredOn.format('d-m-Y H:i') }}
+        ({{ event.occurredOn|ago }})
+    </td>
+</tr>

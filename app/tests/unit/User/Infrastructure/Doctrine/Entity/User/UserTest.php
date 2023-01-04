@@ -21,10 +21,10 @@ final class UserTest extends TestCase
         $user = MockUserFactory::getFirst();
         $user2 = MockUserFactory::getSecond();
 
-        self::assertCount(1, $user->getUserEvents());
+        self::assertCount(1, $user->getEvents());
         $user->markAccountForRemoval($user2);
 
-        $events = $user->getUserEvents();
+        $events = $user->getEvents();
         self::assertCount(2, $events);
 
         $event = $events[1];
