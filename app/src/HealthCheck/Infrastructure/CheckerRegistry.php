@@ -9,7 +9,7 @@ use App\HealthCheck\Domain\Checker\CheckerInterface;
 final class CheckerRegistry
 {
     /** @var CheckerInterface[] */
-    private iterable $checkers;
+    private readonly iterable $checkers;
 
     public function __construct(CheckerInterface ...$checkers)
     {

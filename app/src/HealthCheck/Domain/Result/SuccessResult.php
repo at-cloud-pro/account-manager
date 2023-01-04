@@ -10,6 +10,6 @@ final class SuccessResult extends AbstractResult
 {
     public function __construct(CheckerInterface $checker)
     {
-        parent::__construct($checker::class, true);
+        parent::__construct($checker, true);
     }
 }

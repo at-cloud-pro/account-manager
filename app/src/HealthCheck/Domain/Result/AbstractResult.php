@@ -4,20 +4,22 @@ declare(strict_types=1);
 
 namespace App\HealthCheck\Domain\Result;
 
+use App\HealthCheck\Domain\Checker\CheckerInterface;
+
 abstract class AbstractResult
 {
     public readonly string $checkerClassName;
     public readonly bool $isServiceHealthy;
 
-    public function __construct(string $checkerClassName, bool $isServiceHealthy)
+    public function __construct(CheckerInterface $checker, bool $isServiceHealthy)
     {
-        $this->checkerClassName = $this->parseClassName($checkerClassName);
+        $this->checkerClassName = $this->parseClassName($checker);
         $this->isServiceHealthy = $isServiceHealthy;
     }
 
-    private function parseClassName(string $fqcn): string
+    private function parseClassName(CheckerInterface $checker): string
     {
-        $elements = explode('\\', $fqcn);
-        return end($elements);
+        $reflection = new \ReflectionClass($checker);
+                return $reflection->getShortName();
     }
 }
