@@ -15,3 +15,15 @@ services:
   App\Common\Infrastructure\Symfony\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:
     arguments:
       $firewallMap: '@security.firewall.map'
+
+  # Health
+  App\HealthCheck\Infrastructure\Checker\AppChecker: ~
+  App\HealthCheck\Infrastructure\Checker\DbalChecker: ~
+  App\HealthCheck\Infrastructure\Checker\ApiDocChecker: ~
+  App\HealthCheck\Infrastructure\CheckerRegistry:
+    arguments:
+      - '@App\HealthCheck\Infrastructure\Checker\AppChecker'
+      - '@App\HealthCheck\Infrastructure\Checker\DbalChecker'
+      - '@App\HealthCheck\Infrastructure\Checker\ApiDocChecker'
+
+
