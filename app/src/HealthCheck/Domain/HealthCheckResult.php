@@ -4,24 +4,30 @@ declare(strict_types=1);
 
 namespace App\HealthCheck\Domain;
 
+use App\HealthCheck\Domain\Result\AbstractResult;
+
 final class HealthCheckResult
 {
     private bool $isAppHealthy;
-    private array $report;
 
-    public function __construct(bool $isAppHealthy, array $report)
+    /** @var AbstractResult[] */
+    private array $checkerResults;
+
+    /** @param AbstractResult[] $checkerResults */
+    public function __construct(bool $isAppHealthy, array $checkerResults)
     {
         $this->isAppHealthy = $isAppHealthy;
-        $this->report = $report;
+        $this->checkerResults = $checkerResults;
     }
+
     public function isAppHealthy(): bool
     {
         return $this->isAppHealthy;
     }
 
-    /** @return <string, bool> */
-    public function getReport(): array
+    /** @return AbstractResult[] */
+    public function getCheckerResults(): array
     {
-        return $this->report;
+        return $this->checkerResults;
     }
 }

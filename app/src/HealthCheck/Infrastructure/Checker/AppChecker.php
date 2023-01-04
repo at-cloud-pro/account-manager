@@ -4,17 +4,27 @@ declare(strict_types=1);
 
 namespace App\HealthCheck\Infrastructure\Checker;
 
-use App\HealthCheck\Domain\Checker\CheckerInterface;
+use App\HealthCheck\Domain\Result;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-final class AppChecker implements CheckerInterface
+final class AppChecker extends AbstractChecker
 {
-    public function getServiceName(): string
+    private readonly HttpClientInterface $httpClient;
+
+    public function __construct(HttpClientInterface $httpClient)
     {
-        return 'App homepage';
+        $this->httpClient = $httpClient;
     }
 
-    public function getCheckResult(): bool
+    public function getCheckResult(): Result\AbstractResult
     {
-        return true;
+        try {
+            $this->httpClient->request('GET', 'http://localhost');
+
+            return $this->success();
+        } catch (TransportExceptionInterface) {
+            return $this->fail();
+        }
     }
 }

@@ -23,7 +23,7 @@ final class HealthCheckService implements HealthCheckServiceInterface
         $resultBuilder = new HealthCheckResultBuilder();
 
         foreach ($this->registry->all() as $checker) {
-            $resultBuilder->report($checker->getCheckResult(), $checker->getServiceName());
+            $resultBuilder->applyCheckResult($checker->getCheckResult());
         }
 
         return $resultBuilder->build();

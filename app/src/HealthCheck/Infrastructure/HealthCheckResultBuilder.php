@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace App\HealthCheck\Infrastructure;
 
 use App\HealthCheck\Domain\HealthCheckResult;
+use App\HealthCheck\Domain\Result\AbstractResult;
 
 final class HealthCheckResultBuilder
 {
     private bool $isAppHealthy = true;
+
+    /** @var AbstractResult[] */
     private array $report = [];
 
-    public function report(bool $isServiceHealthy, string $serviceName): void
+    public function applyCheckResult(AbstractResult $result): void
     {
-        $this->isAppHealthy = $this->isAppHealthy && $isServiceHealthy;
-        $this->report[$serviceName] = $isServiceHealthy;
+        $this->isAppHealthy = $this->isAppHealthy && $result->isServiceHealthy;
+        $this->report[] = $result;
     }
 
     public function build(): HealthCheckResult

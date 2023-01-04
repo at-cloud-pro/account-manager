@@ -31,11 +31,11 @@ final class HealthCheckCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $result = $this->healthCheckService->check();
-        if(!$result->isAppHealthy()) {
-           $io->error('At least one of app components is DOWN. Check list below for details:');
-           $this->printServicesTable($io, $result);
+        if (!$result->isAppHealthy()) {
+            $io->error('At least one of app components is DOWN. Check list below for details:');
+            $this->printServicesTable($io, $result);
 
-           return Command::FAILURE;
+            return Command::FAILURE;
         }
 
         $io->success('All app components are live! Check list below for details:');
@@ -48,8 +48,8 @@ final class HealthCheckCommand extends Command
     {
         $rows = [];
 
-        foreach ($result->getReport() as $serviceName => $serviceHealth) {
-            $rows[] = [$serviceName, $serviceHealth ? 'UP': 'DOWN'];
+        foreach ($result->getCheckerResults() as $result) {
+            $rows[] = [$result->checkerClassName, $result->isServiceHealthy ? 'UP' : 'DOWN'];
         }
 
         $io->table(['Service name', 'status'], $rows);

@@ -4,18 +4,29 @@ declare(strict_types=1);
 
 namespace App\HealthCheck\Infrastructure\Checker;
 
-use App\HealthCheck\Domain\Checker\CheckerInterface;
-use App\HealthCheck\Domain\HealthCheckResult;
+use App\HealthCheck\Domain\Result;
+use Doctrine\DBAL\Exception;
+use Doctrine\ORM\EntityManagerInterface;
 
-final class DbalChecker implements CheckerInterface
+final class DbalChecker extends AbstractChecker
 {
-    public function getServiceName(): string
+    private EntityManagerInterface $entityManager;
+
+    public function __construct(EntityManagerInterface $entityManager)
     {
-        return 'Database via Doctrine';
+        $this->entityManager = $entityManager;
     }
 
-    public function getCheckResult(): bool
+    public function getCheckResult(): Result\AbstractResult
     {
-        return true;
+        $connection = $this->entityManager->getConnection();
+
+        try {
+            $connection->connect();
+
+            return $this->success();
+        } catch (Exception) {
+            return $this->fail();
+        }
     }
 }

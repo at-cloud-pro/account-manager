@@ -1,12 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\HealthCheck\Domain\Checker;
 
-use App\HealthCheck\Domain\HealthCheckResult;
+use App\HealthCheck\Domain\Result\AbstractResult;
 
 interface CheckerInterface
 {
-    public function getServiceName(): string;
-
-    public function getCheckResult(): bool;
+    public function getCheckResult(): AbstractResult;
 }
