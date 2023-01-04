@@ -11,7 +11,13 @@ abstract class AbstractResult
 
     public function __construct(string $checkerClassName, bool $isServiceHealthy)
     {
-        $this->checkerClassName = $checkerClassName;
+        $this->checkerClassName = $this->parseClassName($checkerClassName);
         $this->isServiceHealthy = $isServiceHealthy;
+    }
+
+    private function parseClassName(string $fqcn): string
+    {
+        $elements = explode('\\', $fqcn);
+        return end($elements);
     }
 }
