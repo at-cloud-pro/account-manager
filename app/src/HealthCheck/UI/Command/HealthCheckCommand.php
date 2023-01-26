@@ -31,7 +31,7 @@ final class HealthCheckCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
 
-        $result = $this->healthCheckService->check();
+        $result = $this->healthCheckService->getSummarizedResult();
         if (!$result->isAppHealthy) {
             $io->error('At least one of app components is DOWN. Check list below for details:');
             $this->printServicesTable($io, $result);

@@ -20,7 +20,7 @@ final class HealthCheckService implements HealthCheckServiceInterface
         $this->checkers = new ArrayCollection($checkers);
     }
 
-    public function check(): HealthCheckResult
+    public function getSummarizedResult(): HealthCheckResult
     {
         $resultBuilder = new HealthCheckResultBuilder();
 

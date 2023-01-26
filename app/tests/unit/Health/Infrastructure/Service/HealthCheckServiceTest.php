@@ -21,7 +21,7 @@ final class HealthCheckServiceTest extends TestCase
     public function testAllSuccessServiceUse(): void
     {
         $sut = new HealthCheckService(new TestChecker(true), new TestChecker(true));
-        $result = $sut->check();
+        $result = $sut->getSummarizedResult();
 
         self::assertTrue($result->isAppHealthy);
         self::assertEquals(new ArrayCollection([
@@ -33,7 +33,7 @@ final class HealthCheckServiceTest extends TestCase
     public function testAtLeasOneServiceFails(): void
     {
         $sut = new HealthCheckService(new TestChecker(true), new TestChecker(false));
-        $result = $sut->check();
+        $result = $sut->getSummarizedResult();
 
         self::assertFalse($result->isAppHealthy);
         self::assertEquals(new ArrayCollection([

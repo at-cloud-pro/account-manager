@@ -48,6 +48,7 @@ final class FailApiRequestWhenHeaderNotSet
         $excludedUrls = [
             '/api/doc',
             '/api/doc.json',
+            '/api/health',
         ];
 
         if (in_array($request->getRequestUri(), $excludedUrls)) {

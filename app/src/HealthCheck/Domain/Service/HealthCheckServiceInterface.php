@@ -8,5 +8,5 @@ use App\HealthCheck\Domain\HealthCheckResult;
 
 interface HealthCheckServiceInterface
 {
-    public function check(): HealthCheckResult;
+    public function getSummarizedResult(): HealthCheckResult;
 }
