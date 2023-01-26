@@ -6,21 +6,28 @@ namespace App\HealthCheck\Infrastructure;
 
 use App\HealthCheck\Domain\HealthCheckResult;
 use App\HealthCheck\Domain\Result\AbstractResult;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class HealthCheckResultBuilder
 {
     private bool $isAppHealthy = true;
 
-    /** @var AbstractResult[] */
-    private array $report = [];
+    /** @var Collection<AbstractResult> */
+    private Collection $report;
+
+    public function __construct()
+    {
+        $this->report = new ArrayCollection();
+    }
 
     public function applyCheckResult(AbstractResult $result): void
     {
         $this->isAppHealthy = $this->isAppHealthy && $result->isServiceHealthy;
-        $this->report[] = $result;
+        $this->report->add($result);
     }
 
-    public function build(): HealthCheckResult
+    public function buildSummarizedResult(): HealthCheckResult
     {
         return new HealthCheckResult($this->isAppHealthy, $this->report);
     }

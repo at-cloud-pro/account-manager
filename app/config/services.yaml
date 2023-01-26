@@ -20,7 +20,7 @@ services:
   App\HealthCheck\Infrastructure\Checker\AppChecker: ~
   App\HealthCheck\Infrastructure\Checker\DbalChecker: ~
   App\HealthCheck\Infrastructure\Checker\ApiDocChecker: ~
-  App\HealthCheck\Infrastructure\CheckerRegistry:
+  App\HealthCheck\Infrastructure\Service\HealthCheckService:
     arguments:
       - '@App\HealthCheck\Infrastructure\Checker\AppChecker'
       - '@App\HealthCheck\Infrastructure\Checker\DbalChecker'

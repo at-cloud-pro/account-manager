@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\HealthCheck\UI\Command;
 
 use App\HealthCheck\Domain\HealthCheckResult;
+use App\HealthCheck\Domain\Result\AbstractResult;
 use App\HealthCheck\Infrastructure\Service\HealthCheckService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -31,7 +32,7 @@ final class HealthCheckCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $result = $this->healthCheckService->check();
-        if (!$result->isAppHealthy()) {
+        if (!$result->isAppHealthy) {
             $io->error('At least one of app components is DOWN. Check list below for details:');
             $this->printServicesTable($io, $result);
 
@@ -46,12 +47,11 @@ final class HealthCheckCommand extends Command
 
     private function printServicesTable(SymfonyStyle $io, HealthCheckResult $result): void
     {
-        $rows = [];
+        $rows = $result->checkerResults->map(fn (AbstractResult $result) => [
+            $result->checkerClassName,
+            $result->isServiceHealthy ? 'UP' : 'DOWN',
+        ]);
 
-        foreach ($result->getCheckerResults() as $result) {
-            $rows[] = [$result->checkerClassName, $result->isServiceHealthy ? 'UP' : 'DOWN'];
-        }
-
-        $io->table(['Service name', 'status'], $rows);
+        $io->table(['Service name', 'status'], $rows->getValues());
     }
 }
