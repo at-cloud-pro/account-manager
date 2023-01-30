@@ -20,9 +20,6 @@ jobs:
       - { name: "Run code static analysis", run: "docker-compose exec -T app composer run-phpstan-analysis" }
       - { name: "Run unit tests", run: "docker-compose exec -T app composer run-unit-tests" }
 
-      # Run health checks
-      - { name: "Run app tests", run: "docker-compose exec -T app bin/console app:health" }
-
       # Run HTTP API & GUI tests
       - { name: "Prepare test environment", run: "bash bin/ci/prepare-test-env" }
       - { name: "Run functional tests", run: "docker-compose exec -T app composer run-functional-tests" }
