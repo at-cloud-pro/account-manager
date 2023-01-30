@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file. See [standa
 ## 2.6.0 (2023-01-26)
 ### Added
 - health checks via CLI and http api
+### Updated
+- updated composer dependencies
 
 ## 2.5.0 (2023-12-22)
 ### Added
