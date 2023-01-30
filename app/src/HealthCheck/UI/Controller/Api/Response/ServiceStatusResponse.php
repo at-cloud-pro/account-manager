@@ -12,7 +12,7 @@ final class ServiceStatusResponse
     #[OA\Property(description: 'Used Checker name', type: 'string')]
     public readonly string $name;
 
-    #[OA\Property(description: 'Reported checker status', type: 'string{"UP"|"DOWN"}', enum: ['UP', 'DOWN'] )]
+    #[OA\Property(description: 'Reported checker status', type: 'string{"UP"|"DOWN"}', enum: ['UP', 'DOWN'])]
     public readonly string $status;
     public readonly \DateTimeImmutable $lastCheckedAt;
 
