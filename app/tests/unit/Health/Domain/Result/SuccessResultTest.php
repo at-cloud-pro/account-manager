@@ -6,10 +6,9 @@ namespace App\Tests\unit\Health\Domain\Result;
 
 use App\HealthCheck\Domain\Result\SuccessResult;
 use App\Tests\unit\Health\Infrastructure\Checker\TestChecker;
+use PHPUnit\Framework\TestCase;
 
 use function PHPUnit\Framework\assertEquals;
-
-use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
