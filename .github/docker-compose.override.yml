@@ -4,6 +4,7 @@ services:
       PHP_OPCACHE_ENABLE: "false"
       APP_ENV: "test"
       JWT_PASSPHRASE: "NotSoSafe"
+      PHP_CS_FIXER_IGNORE_ENV: "true"
     ports:
       - "48080:80"
     volumes:
