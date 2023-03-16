@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * @internal
  *
- * @coversNothing
+ * @covers \App\HealthCheck\Domain\Result\FailureResult
  */
 final class FailureResultTest extends TestCase
 {

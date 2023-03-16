@@ -8,12 +8,10 @@ use App\HealthCheck\Domain\Result\SuccessResult;
 use App\Tests\unit\Health\Infrastructure\Checker\TestChecker;
 use PHPUnit\Framework\TestCase;
 
-use function PHPUnit\Framework\assertEquals;
-
 /**
  * @internal
  *
- * @coversNothing
+ * @covers \App\HealthCheck\Domain\Result\SuccessResult
  */
 final class SuccessResultTest extends TestCase
 {
@@ -22,7 +20,7 @@ final class SuccessResultTest extends TestCase
         $checker = new TestChecker(true);
         $sut = new SuccessResult($checker);
 
-        assertEquals('TestChecker', $sut->checkerClassName);
-        assertEquals(true, $sut->isServiceHealthy);
+        $this->assertEquals('TestChecker', $sut->checkerClassName);
+        $this->assertEquals(true, $sut->isServiceHealthy);
     }
 }
