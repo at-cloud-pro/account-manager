@@ -7,10 +7,10 @@ namespace App\HealthCheck\UI\Controller\Api;
 use App\HealthCheck\Infrastructure\Service\HealthCheckService;
 use App\HealthCheck\UI\Controller\Api\Response\HealthCheckResponse;
 use Nelmio\ApiDocBundle\Annotation\Model;
+use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Annotation\Route;
-use OpenApi\Attributes as OA;
 
 final class GetHealthCheckReportAction extends AbstractController
 {
@@ -22,7 +22,7 @@ final class GetHealthCheckReportAction extends AbstractController
     }
 
     /**
-     * Check status of application and its submodules
+     * Check status of application and its submodules.
      */
     #[OA\Response(
         response: 200,
