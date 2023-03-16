@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file. See [standa
 ## 2.6.0 (2023-01-26)
 ### Added
 - health checks via CLI and http api
+- make docs in OpenApi json format public available at `api/doc.json`
 ### Updated
 - updated composer dependencies
 
