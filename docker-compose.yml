@@ -22,4 +22,3 @@ services:
       MYSQL_DATABASE: "at-cloud-sso"
       MYSQL_USER: "user"
       MYSQL_PASSWORD: "password"
-      PHP_CS_FIXER_IGNORE_ENV: "true"

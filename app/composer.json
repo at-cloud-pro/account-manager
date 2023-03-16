@@ -10,7 +10,7 @@
         "ext-ctype": "*",
         "ext-curl": "*",
         "ext-iconv": "*",
-        "doctrine/annotations": "^1.14",
+        "doctrine/annotations": "^2.0.1",
         "doctrine/doctrine-bundle": "^2.8",
         "doctrine/doctrine-fixtures-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^3.2",
@@ -114,7 +114,7 @@
     "require-dev": {
         "dama/doctrine-test-bundle": "^7.1",
         "fakerphp/faker": "^1.21",
-        "friendsofphp/php-cs-fixer": "^3.14",
+        "friendsofphp/php-cs-fixer": "^v3.15.1",
         "phpstan/extension-installer": "^1.2",
         "phpstan/phpstan": "^1.9",
         "phpstan/phpstan-phpunit": "^1.3",
