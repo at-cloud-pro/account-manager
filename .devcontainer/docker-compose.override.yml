@@ -40,4 +40,3 @@ volumes:
   composer_cache:
     driver: local
     name: global_composer_cache
-    

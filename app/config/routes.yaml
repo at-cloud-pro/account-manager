@@ -8,3 +8,8 @@ user:
     path: ../src/User/UI/Controller
     namespace: App\User\UI\Controller
   type: attribute
+health:
+  resource:
+    path: ../src/HealthCheck/UI/Controller
+    namespace: App\HealthCheck\UI\Controller
+  type: attribute

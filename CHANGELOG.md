@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.6.0 (2023-03-16)
+### Added
+- health checks via CLI and http api
+- make docs in OpenApi json format public available at `api/doc.json`
+### Updated
+- updated composer dependencies
+
+## 2.5.0 (2023-12-22)
+### Added
+- user can now see lifetime events such as account creation, password reset and few more
+### Fixed
+- removed deprecations
+
 ## 2.4.0 (2022-11-28)
 ### Added
 - implement user events store

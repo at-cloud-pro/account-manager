@@ -2,8 +2,7 @@ services:
   app:
     environment:
       PHP_OPCACHE_ENABLE: "false"
-      APP_ENV: test
-    ports:
-      - "80"
+      APP_ENV: "test"
+      JWT_PASSPHRASE: "NotSoSafe"
   mariadb:
     ports: ["3306"]

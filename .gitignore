@@ -12,43 +12,30 @@ thumbs.db
 #############################
 ### IDE
 #############################
+# PhpStorm
 /.idea
 
 #############################
 ### Docker
 #############################
+# Currently used profile
 /docker-compose.override.yml
 
-#############################
-### Version Bumper
-#############################
-.semver/node_modules
-.semver/husky
-npm-debug.log
+# Certs
+app/config/jwt/*.pem
 
 #############################
-### Database
+### PHP / Symfony
 #############################
-.database
-!/.database/.gitkeep
-
-#############################
-### PHP
-#############################
+# Vendors
 app/vendor
+
+# Cache and logs
 app/var
 
-#############################
-### Tools
-#############################
+# Code quality tools cache files
 /app/.phpunit.result.cache
 /app/.php-cs-fixer.cache
 
-#############################
-### Application
-#############################
-/app/log/*
-!app/var/log/.gitkeep
-app/config/jwt/*.pem
-
+# Front-end bundles
 app/public/bundles
