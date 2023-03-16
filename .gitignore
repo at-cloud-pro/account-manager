@@ -33,14 +33,6 @@ app/vendor
 # Cache and logs
 app/var
 
-# Keep logs folder
-!app/var/log/.gitkeep
-
-# Keep cache folders
-!app/var/cache/dev/.gitkeep
-!app/var/cache/test/.gitkeep
-!app/var/cache/prod/.gitkeep
-
 # Code quality tools cache files
 /app/.phpunit.result.cache
 /app/.php-cs-fixer.cache
