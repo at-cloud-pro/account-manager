@@ -29,7 +29,7 @@ security:
     - { path: '^/dashboard/*', roles: ROLE_USER }
     - { path: '^/authorize', roles: PUBLIC_ACCESS }
     - { path: '^/api/health', roles: PUBLIC_ACCESS }
-    - { path: '^/api(?!/doc$)', roles: IS_AUTHENTICATED_FULLY }
+    - { path: '^/api(?!/doc|doc.json$)', roles: IS_AUTHENTICATED_FULLY }
 
 
 when@test:
