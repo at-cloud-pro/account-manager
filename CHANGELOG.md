@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## 2.6.0 (2023-01-26)
+## 2.6.0 (2023-03-16)
 ### Added
 - health checks via CLI and http api
 - make docs in OpenApi json format public available at `api/doc.json`
