@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.6.1 (2023-03-19)
+### Updated
+- updated project structure and the way how project is built
+- vastly improved the initial documentation in `./docs` folder and `./README.md`
+
 ## 2.6.0 (2023-03-16)
 ### Added
 - health checks via CLI and http api
