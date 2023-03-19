@@ -1,6 +1,6 @@
 {
-    "version": "2.6.0",
-    "description": "Single sign-on server and account manager for internal projects.",
+    "version": "2.6.1",
+    "description": "The single sign-on server and identity access management service for AT Cloud services",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
