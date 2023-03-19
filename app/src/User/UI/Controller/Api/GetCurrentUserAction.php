@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\User\UI\Controller\Api;
 
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
-use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Common\UI\Response\SimpleGenericResponse;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\UI\Controller\Api\Response\CurrentUserData;
 use App\User\UI\Controller\Api\Response\UserIdentifier;
 use Nelmio\ApiDocBundle\Annotation\Model;

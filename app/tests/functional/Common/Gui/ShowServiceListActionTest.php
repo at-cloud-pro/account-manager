@@ -11,7 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Dashboard\Service\ShowServiceListAction
+ * @covers \App\ExternalService\UI\Controller\Gui\Service\ShowServiceListAction
  */
 final class ShowServiceListActionTest extends WebTestCase
 {

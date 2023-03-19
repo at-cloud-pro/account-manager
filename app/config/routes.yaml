@@ -8,6 +8,16 @@ user:
     path: ../src/User/UI/Controller
     namespace: App\User\UI\Controller
   type: attribute
+profile:
+  resource:
+    path: ../src/Profile/UI/Controller
+    namespace: App\Profile\UI\Controller
+  type: attribute
+external_service:
+  resource:
+    path: ../src/ExternalService/UI/Controller
+    namespace: App\ExternalService\UI\Controller
+  type: attribute
 health:
   resource:
     path: ../src/HealthCheck/UI/Controller

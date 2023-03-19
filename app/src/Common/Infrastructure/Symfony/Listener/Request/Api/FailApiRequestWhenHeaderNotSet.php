@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Common\Infrastructure\Symfony\Listener\Request\Api;
 
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Common\UI\Response\SimpleGenericResponse;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Symfony\Bundle\SecurityBundle\Security\FirewallMap;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;

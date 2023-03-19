@@ -6,7 +6,7 @@ namespace App\Tests\unit\Service\CallbackHandler;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStore;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Monolog\Test\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

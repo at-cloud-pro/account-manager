@@ -10,9 +10,9 @@ use App\Common\Domain\Service\CallbackHandler\RedirectAction\CallbackActionInter
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\RedirectToExternalServiceCallbackAction;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver;
-use App\Common\Infrastructure\Doctrine\Entity\ExternalService;
-use App\Common\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\User\Gui;
 
-use App\Common\Infrastructure\Doctrine\Entity\Profile;
-use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
+use App\Profile\Infrastructure\Doctrine\Entity\Profile;
+use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -14,7 +14,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Callback\AfterExternalServiceLoginAction
+ * @covers \App\ExternalService\UI\Controller\Gui\Callback\AfterExternalServiceLoginAction
  */
 final class AfterExternalServiceLoginActionTest extends WebTestCase
 {
@@ -53,7 +53,7 @@ final class AfterExternalServiceLoginActionTest extends WebTestCase
 
         $container = $this->getContainer();
 
-        /** @var \App\Common\Infrastructure\Doctrine\Repository\ProfileRepository $profileRepository */
+        /** @var \App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository $profileRepository */
         $profileRepository = $container->get(ProfileRepository::class);
         $profile = new Profile($user, $service, 'id', Uuid::v4()->toRfc4122());
         $profileRepository->add($profile, true);

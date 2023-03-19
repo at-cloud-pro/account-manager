@@ -12,7 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Dashboard\Service\CreateNewServiceAction
+ * @covers \App\ExternalService\UI\Controller\Gui\Service\CreateNewServiceAction
  */
 final class CreateNewServiceActionTest extends WebTestCase
 {

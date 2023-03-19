@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\Common\Gui;
 
-use App\Common\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceEnvironmentForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
@@ -15,7 +15,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\Common\UI\Controller\Gui\Dashboard\Service\Environment\RemoveEnvironmentAction
+ * @covers \App\ExternalService\UI\Controller\Gui\Environment\RemoveEnvironmentAction
  */
 final class RemoveEnvironmentActionTest extends WebTestCase
 {
