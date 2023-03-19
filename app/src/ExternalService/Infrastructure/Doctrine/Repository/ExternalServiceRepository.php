@@ -17,14 +17,14 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method ExternalService[]    findAll()
  * @method ExternalService[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ExternalServiceRepository extends ServiceEntityRepository
+final class ExternalServiceRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, ExternalService::class);
     }
 
-    public function add(ExternalService $entity, bool $flush = false): void
+    public function save(ExternalService $entity, bool $flush = false): void
     {
         $this->getEntityManager()->persist($entity);
 

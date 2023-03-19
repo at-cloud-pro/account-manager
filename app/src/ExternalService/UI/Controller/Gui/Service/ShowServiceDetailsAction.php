@@ -22,7 +22,7 @@ final class ShowServiceDetailsAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/{serviceId}', name: 'app.dashboard.service.show_service_details')]
+    #[Route('/dashboard/services/{serviceId}', name: 'app.service.details')]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->serviceRepository->find($serviceId);

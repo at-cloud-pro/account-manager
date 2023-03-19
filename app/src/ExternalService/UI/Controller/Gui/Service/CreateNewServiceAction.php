@@ -39,7 +39,7 @@ final class CreateNewServiceAction extends AbstractController
         $formData = $form->getData();
 
         $service = new ExternalService($formData->friendlyName, $formData->canonicalName);
-        $this->serviceRepository->add($service, true);
+        $this->serviceRepository->save($service, true);
 
         return $this->redirectToRoute('app.dashboard.service.show_services_list');
     }

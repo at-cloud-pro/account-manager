@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Infrastructure\Doctrine\Entity;
 
+use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -23,6 +24,9 @@ class ExternalService
     #[ORM\Column(length: 255, unique: true)]
     private string $canonicalName;
 
+    #[ORM\Column(type: 'boolean')]
+    private bool $status;
+
     #[ORM\OneToMany(
         mappedBy: 'externalService',
         targetEntity: ExternalServiceEnvironment::class,
@@ -36,6 +40,9 @@ class ExternalService
         $this->id = Uuid::v4();
         $this->friendlyName = $friendlyName;
         $this->canonicalName = $canonicalName;
+
+        $status = ExternalServiceStatus::active();
+        $this->status = $status->isActive();
 
         $this->environments = new ArrayCollection();
     }
@@ -93,5 +100,15 @@ class ExternalService
         }
 
         return $this;
+    }
+
+    public function updateStatus(ExternalServiceStatus $status): void
+    {
+        $this->status = $status->isActive();
+    }
+
+    public function getStatus(): ExternalServiceStatus
+    {
+        return new ExternalServiceStatus($this->status);
     }
 }

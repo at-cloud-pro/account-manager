@@ -59,8 +59,8 @@ final class CreateNewEnvironmentAction extends AbstractController
         );
 
         $service->addEnvironment($environment);
-        $this->serviceRepository->add($service, true);
+        $this->serviceRepository->save($service, true);
 
-        return $this->redirectToRoute('app.dashboard.service.show_service_details', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.details', ['serviceId' => $serviceId]);
     }
 }
