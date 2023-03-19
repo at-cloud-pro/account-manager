@@ -16,7 +16,7 @@ jobs:
       - { name: "Clone git repository", uses: actions/checkout@v3 }
 
       # Build containers using minimal configuration created for CI
-      - { name: "Load CI env configuration", run: ln -s ./etc/docker-compose.ci.yml . && mv docker-compose.ci.yml docker-compose.override.yml }
+      - { name: "Load CI env configuration", run: ln -s ./etc/envs/docker-compose.ci.yaml . && mv docker-compose.ci.yaml docker-compose.override.yaml }
       - { name: "Build app docker image", run: "docker build -t ${{ env.PACKAGE_NAME }}:${{ env.PACKAGE_VERSION }} ." }
 
       # Push images to production if this is final push
