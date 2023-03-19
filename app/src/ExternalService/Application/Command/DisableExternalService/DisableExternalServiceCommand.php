@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Application\Command\DisableExternalService;
 
-
 use Symfony\Component\Uid\Uuid;
 
 final readonly class DisableExternalServiceCommand

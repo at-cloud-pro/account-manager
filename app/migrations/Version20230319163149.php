@@ -16,7 +16,7 @@ final class Version20230319163149 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE external_service ADD status TINYINT(1) NOT NULL');
+        $this->addSql('ALTER TABLE external_service ADD status TINYINT(1) NOT NULL DEFAULT 1');
     }
 
     public function down(Schema $schema): void

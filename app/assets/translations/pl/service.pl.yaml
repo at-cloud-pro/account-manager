@@ -8,6 +8,10 @@ service:
     go_to_details: "Przejdź do szczegółów"
     register_new_environment: "Dodaj nowe środowisko"
     back_to_details: "Wróć do zarządzania usługą"
+    status: "Stan"
+    status_enabled: "włączona"
+    status_disabled: "wyłączona"
+    no_environments: "brak środowisk"
   creating_new_service:
     header: "Rejestracja nowej usługi"
     fields:
@@ -18,7 +22,7 @@ service:
         label: "Nazwa systemowa"
         help: "Systemowa nazwa to identyfikator, który będzie widoczny dla końcowego użytkownika. Twoja usługa będzie
         przekierowywać Twojego użytkownika na nasz ekran logowania, z parametrem którego wartość tutaj podasz. W ten
-        sposób będziemy wiedzieć gdzie przekierować użytkownika. Parametr ten zawierać może tylko małe litery, myślnik 
+        sposób będziemy wiedzieć gdzie przekierować użytkownika. Parametr ten zawierać może tylko małe litery, myślnik
         (-) oraz podkreślenie (_). Długość nazwy systemowej musi mieścić się w przedziale od 8 do 64 znaków."
       save: "Rejestruj nową usługę"
   details:
@@ -28,7 +32,7 @@ service:
       help: "Na podstawie tej nazwy będziemy wiedzieli, żeby użytkownika przekierować do Twojej aplikacji."
     id:
       label: 'Unikalny identyfikator usługi'
-      help: 'Jeżeli chcesz uzyskać dane użytkownika który się zalogował do Twojej usługi musisz umieścić ten 
+      help: 'Jeżeli chcesz uzyskać dane użytkownika który się zalogował do Twojej usługi musisz umieścić ten
       identyfikator w nagłówku HTTP każdego zapytania pod kluczem "X-Sso-External-Service-Id".'
     redirections:
       heading: "Podsumowanie przekierowań"
@@ -52,26 +56,32 @@ service:
       none_found: "Nie znaleziono obecnie żadnego środowiska. Nowe środowisko możesz dodać używając przycisku powyżej."
     management:
       heading: "Zarządzanie"
-      feature_avail_soon: "Ta funkcja będzie dostępna już wkrótce."
-      turn_off: "Tymczasowo wyłącz usługę"
+      disable_label: "Jeżeli potrzebujesz chwilowo zablokować dostęp do usługi - możesz ją wyłączyć. Tą akcję można
+      cofnąć w każdym momencie umożliwiając ponowne zalogowanie się użytkownika."
+      disable_button: "Wyłącz usługę"
+      enable_label: "Dostęp do usługi jest obecnie zablokowany. Jeżeli chcesz umożliwić użytkownikom ponowną możliwość
+      zalogowania się do usługi - włącz ją."
+      enable_button: "Włącz usługę"
       remove_label: "Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
                 powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane
                 statystyki."
       remove_button: "Bezpowrotnie usuń usługę"
+    status_disabled: 'Ta usługa jest {wyłączona}, użytkownicy nie będą mogli się do niej zalogować. Możesz włączyć usługę
+    poniżej.'
   creating_new_environment:
     header: "Dodawanie nowego środowiska"
     fields:
       name:
         label: "Krótka nazwa środowiska"
-        help: "Krótka nazwa dzięki której będziesz mógł rozróżnić swoje środowiska. Nazwa środowiska powinna być pisana 
-        z użyciem wyłącznie małych liter, nazwa nie może się powtarzać wewnątrz jednej usługi. Przykłady: prod, dev, 
+        help: "Krótka nazwa dzięki której będziesz mógł rozróżnić swoje środowiska. Nazwa środowiska powinna być pisana
+        z użyciem wyłącznie małych liter, nazwa nie może się powtarzać wewnątrz jednej usługi. Przykłady: prod, dev,
         stage."
       host:
         label: "Adres serwera WWW"
         help: "Adres IP lub nazwa domeny. Przykłady: https://www.example.com, http://127.0.0.1:8080."
       url:
         label: "Adres URL przekierowania"
-        help: "Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania 
+        help: "Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania
         własnych parametrów GET zapytania. Przykład: /after-login."
       save: "Stwórz nowe środowisko"
   edit_environment:

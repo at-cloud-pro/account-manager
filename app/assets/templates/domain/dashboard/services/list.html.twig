@@ -14,6 +14,7 @@
             <thead>
             <tr>
                 <th scope="col">{{ 'service.list.friendly_name'|trans }}</th>
+                <th scope="col">{{ 'service.list.status'|trans }}</th>
                 <th scope="col">{{ 'service.list.environments'|trans }}</th>
                 <th scope="col"></th>
             </tr>
@@ -27,9 +28,24 @@
                         <span class="text-secondary fw-light" style="font-size: 0.8em">{{ service.canonicalName }}</span>
                     </td>
                     <td class="align-middle">
-                        {% for environment in service.environments %}
-                            <span class="badge bg-secondary">{{ environment.name }}</span>
-                        {% endfor %}
+                        {% if service.status.isActive %}
+                            <span class="badge text-bg-success">
+                                {{ 'service.list.status_enabled'|trans }}
+                            </span>
+                        {% else %}
+                            <span class="badge text-bg-danger">
+                                {{ 'service.list.status_disabled'|trans }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="align-middle">
+                        {% if service.environments is not empty %}
+                            {% for environment in service.environments %}
+                                <span class="badge bg-secondary">{{ environment.name }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="fst-italic text-muted">{{ 'service.list.no_environments'|trans }}</span>
+                        {% endif %}
                     </td>
                     <td class="align-middle">
                         <a href="{{ url('app.service.details', {'serviceId': service.id}) }}"
