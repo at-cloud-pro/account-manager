@@ -30,8 +30,8 @@ thumbs.db
 
 .dockerignore
 Dockerfile
-docker-compose.*.yml
-docker-compose.yaml
+compose.*.yml
+compose.yaml
 
 #############################
 ### Node.js

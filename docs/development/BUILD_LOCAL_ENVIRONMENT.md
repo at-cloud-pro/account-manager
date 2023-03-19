@@ -17,8 +17,8 @@ First things first you have to copy the development environment template. It' lo
 to leave it there and create a symbolic link.
 
 ```shell
-ln -s ./etc/envs/docker-compose.dev.yaml .
-mv docker-compose.dev.yaml docker-compose.override.yaml
+ln -s ./etc/envs/compose.dev.yaml .
+mv compose.dev.yaml compose.override.yaml
 ```
 
 Now we'll use `docker` to build our image locally, with local architecture:

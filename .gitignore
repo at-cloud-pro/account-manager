@@ -19,7 +19,7 @@ thumbs.db
 ### Docker
 #############################
 # Currently used profile
-/docker-compose.override.yml
+/compose.override.yml
 
 # Certs
 app/config/jwt/*.pem

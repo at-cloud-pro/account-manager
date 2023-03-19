@@ -11,7 +11,7 @@ jobs:
       - { name: "Clone git repository", uses: actions/checkout@v3 }
 
       # Build containers using minimal configuration created for CI
-      - { name: "Load CI configuration", run: ln -s ./etc/envs/docker-compose.ci.yaml . && mv docker-compose.ci.yaml docker-compose.override.yml }
+      - { name: "Load CI configuration", run: ln -s ./etc/envs/compose.ci.yaml . && mv compose.ci.yaml compose.override.yml }
       - { name: "Build Docker images", run: docker-compose build }
       - { name: "Run Docker containers", run: docker-compose up --detach }
 
@@ -31,7 +31,7 @@ jobs:
       - { name: "Clone git repository", uses: actions/checkout@v3 }
 
       # Build containers using minimal configuration created for CI
-      - { name: "Load CI configuration", run: ln -s ./etc/envs/docker-compose.ci.yaml . && mv docker-compose.ci.yaml docker-compose.override.yml }
+      - { name: "Load CI configuration", run: ln -s ./etc/envs/compose.ci.yaml . && mv compose.ci.yaml docker-compose.override.yml }
       - { name: "Build Docker images", run: docker-compose build }
       - { name: "Run Docker containers", run: docker-compose up --detach }
 
