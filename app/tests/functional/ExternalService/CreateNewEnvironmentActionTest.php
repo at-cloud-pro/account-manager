@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\functional\ExternalService;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -46,7 +47,7 @@ final class CreateNewEnvironmentActionTest extends WebTestCase
         // fixtures has 2 envs, so we expect 3
         self::assertCount(3, $service->getEnvironments());
 
-        /** @var \App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment $env */
+        /** @var ExternalServiceEnvironment $env */
         $env = $service->getEnvironments()->last();
         self::assertSame('http://www.test.example.com', $env->getHost());
         self::assertSame('/after_login_test', $env->getUrl());

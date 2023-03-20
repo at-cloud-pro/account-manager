@@ -12,7 +12,7 @@ trait ExternalServiceForTestTrait
 {
     public function getServiceByCanonicalName(string $canonicalName): ExternalService|null
     {
-        /** @var \App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository $serviceRepository */
+        /** @var ExternalServiceRepository $serviceRepository */
         $serviceRepository = $this->getContainer()->get(ExternalServiceRepository::class);
 
         return $serviceRepository->findOneBy(['canonicalName' => $canonicalName]);
