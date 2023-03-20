@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\functional\User\Gui;
+namespace App\Tests\functional\Profile\Gui;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
@@ -14,7 +14,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @coversNothing
+ * @covers \App\Profile\UI\Controller\Gui\GatherUserIdentifierTypeAction
  */
 final class GatherUserIdentifierTypeActionTest extends WebTestCase
 {
@@ -78,7 +78,7 @@ final class GatherUserIdentifierTypeActionTest extends WebTestCase
 
         $container = $this->getContainer();
 
-        /** @var \App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository $profileRepository */
+        /** @var ProfileRepository $profileRepository */
         $profileRepository = $container->get(ProfileRepository::class);
 
         $user = $this->getPreparedBaseUser();
