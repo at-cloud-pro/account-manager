@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\User\UI\Controller\Api;
 
 use App\Common\UI\Response\SimpleGenericResponse;
-use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\UI\Controller\Api\Response\CurrentUserData;
 use App\User\UI\Controller\Api\Response\UserIdentifier;
@@ -20,12 +20,12 @@ use Symfony\Component\Routing\Annotation\Route;
 final class GetCurrentUserAction extends AbstractController
 {
     private ProfileRepository $profileRepository;
-    private ExternalServiceRepository $externalServiceRepository;
+    private ExternalServiceStoreInterface $externalServiceStore;
 
-    public function __construct(ProfileRepository $profileRepository, ExternalServiceRepository $externalServiceRepository)
+    public function __construct(ProfileRepository $profileRepository, ExternalServiceStoreInterface $externalServiceStore)
     {
         $this->profileRepository = $profileRepository;
-        $this->externalServiceRepository = $externalServiceRepository;
+        $this->externalServiceStore = $externalServiceStore;
     }
 
     /**
@@ -63,7 +63,7 @@ final class GetCurrentUserAction extends AbstractController
 
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
 
-        $service = $this->externalServiceRepository->find($externalServiceId);
+        $service = $this->externalServiceStore->find($externalServiceId);
 
         $profile = $this->profileRepository->findOneBy([
             'user' => $user,

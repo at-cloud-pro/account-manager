@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Infrastructure\Doctrine\Repository;
 
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -17,7 +18,7 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method ExternalService[]    findAll()
  * @method ExternalService[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-final class ExternalServiceRepository extends ServiceEntityRepository
+final class ExternalServiceRepository extends ServiceEntityRepository implements ExternalServiceStoreInterface
 {
     public function __construct(ManagerRegistry $registry)
     {

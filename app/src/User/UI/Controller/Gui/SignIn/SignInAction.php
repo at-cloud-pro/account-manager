@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\User\UI\Controller\Gui\SignIn;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
+use App\Common\Domain\Service\CallbackHandler\Exception\AbstractCallbackHandlerException;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackServiceNotRecognizedException;
+use App\Common\Domain\Service\CallbackHandler\Exception\ExternalServiceIsDisabledException;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserStoreInterface;
 use App\User\UI\Form\LoginForm\SignInFormData;
 use App\User\UI\Form\LoginForm\SignInFormType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -32,14 +35,10 @@ final class SignInAction extends AbstractController
     {
         try {
             $this->callbackSessionStore->initWithRequestData($request);
-        } catch (CallbackServiceNotRecognizedException) {
+        } catch (AbstractCallbackHandlerException $exception) {
             $this->callbackSessionStore->clearSessionState();
 
-            return $this->redirectToRoute('app_error', ['errorKey' => 'service-not-recognized']);
-        } catch (CallbackParamsNotFoundException) {
-            $this->callbackSessionStore->clearSessionState();
-
-            return $this->redirectToRoute('app_error', ['errorKey' => 'no-callback-params']);
+            return $this->redirectToErrorPage($exception->getErrorKey());
         }
 
         $lastEnteredUsername = $request->query->get('fill_with_email', $authenticationUtils->getLastUsername());
@@ -74,5 +73,10 @@ final class SignInAction extends AbstractController
         }
 
         return true;
+    }
+
+    private function redirectToErrorPage(string $errorKey): RedirectResponse
+    {
+        return $this->redirectToRoute('app.generic_error_page', ['errorKey' => $errorKey]);
     }
 }

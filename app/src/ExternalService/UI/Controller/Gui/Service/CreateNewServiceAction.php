@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ExternalService\UI\Controller\Gui\Service;
 
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
-use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceData;
 use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceType;
 use App\User\Domain\UserRole;
@@ -17,11 +17,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class CreateNewServiceAction extends AbstractController
 {
-    private ExternalServiceRepository $serviceRepository;
+    private ExternalServiceStoreInterface $externalServiceStore;
 
-    public function __construct(ExternalServiceRepository $serviceRepository)
+    public function __construct(ExternalServiceStoreInterface $externalServiceStore)
     {
-        $this->serviceRepository = $serviceRepository;
+        $this->externalServiceStore = $externalServiceStore;
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
@@ -39,7 +39,7 @@ final class CreateNewServiceAction extends AbstractController
         $formData = $form->getData();
 
         $service = new ExternalService($formData->friendlyName, $formData->canonicalName);
-        $this->serviceRepository->save($service, true);
+        $this->externalServiceStore->save($service, true);
 
         return $this->redirectToRoute('app.dashboard.service.show_services_list');
     }

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ExternalService\UI\Controller\Gui\Environment;
 
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceEnvironmentRepository;
-use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,12 +16,12 @@ use Symfony\Component\Uid\Uuid;
 
 final class RemoveEnvironmentAction extends AbstractController
 {
-    private ExternalServiceRepository $serviceRepository;
+    private ExternalServiceStoreInterface $serviceRepository;
     private ExternalServiceEnvironmentRepository $serviceEnvironmentRepository;
 
-    public function __construct(ExternalServiceRepository $serviceRepository, ExternalServiceEnvironmentRepository $serviceEnvironmentRepository)
+    public function __construct(ExternalServiceStoreInterface $externalServiceStore, ExternalServiceEnvironmentRepository $serviceEnvironmentRepository)
     {
-        $this->serviceRepository = $serviceRepository;
+        $this->serviceRepository = $externalServiceStore;
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 

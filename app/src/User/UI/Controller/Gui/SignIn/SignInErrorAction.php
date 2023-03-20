@@ -10,10 +10,14 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class SignInErrorAction extends AbstractController
 {
-    #[Route('/error/{errorKey}', name: 'app_error', methods: ['GET', 'POST'])]
+    #[Route('/error/{errorKey}', name: 'app.generic_error_page', methods: ['GET', 'POST'])]
     public function __invoke(string $errorKey): Response
     {
-        $allowedErrorKeys = ['no-callback-params', 'service-not-recognized'];
+        $allowedErrorKeys = [
+            'no-callback-params',
+            'service-not-recognized',
+            'external-service-disabled'
+        ];
 
         if (!in_array($errorKey, $allowedErrorKeys)) {
             throw $this->createNotFoundException();

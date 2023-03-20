@@ -6,13 +6,14 @@ namespace App\Common\Domain\Service\CallbackHandler;
 
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackServiceNotRecognizedException;
+use App\Common\Domain\Service\CallbackHandler\Exception\ExternalServiceIsDisabledException;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\CallbackActionInterface;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\RedirectToExternalServiceCallbackAction;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver;
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
-use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -24,13 +25,13 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
 
     private const SSO_SERVICE_NAME = 'sso';
 
-    private RequestStack $requestStack;
-    private ExternalServiceRepository $serviceRepository;
+    private readonly RequestStack $requestStack;
+    private readonly ExternalServiceStoreInterface $externalServiceStore;
 
-    public function __construct(RequestStack $requestStack, ExternalServiceRepository $serviceRepository)
+    public function __construct(RequestStack $requestStack, ExternalServiceStoreInterface $externalServiceStore)
     {
         $this->requestStack = $requestStack;
-        $this->serviceRepository = $serviceRepository;
+        $this->externalServiceStore = $externalServiceStore;
     }
 
     /**
@@ -63,8 +64,16 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
 
         $serviceRequest = ServiceRequestResolver::fromString($serviceNameFromRequest);
 
-        if (!$this->serviceRepository->exists($serviceRequest->serviceName, $serviceRequest->environmentName)) {
+        $environment = $this->externalServiceStore->findOneByCanonicalNameAndEnvironmentName(
+            $serviceRequest->serviceName, $serviceRequest->environmentName
+        );
+
+        if (!$environment instanceof ExternalServiceEnvironment) {
             throw new CallbackServiceNotRecognizedException();
+        }
+
+        if(!$environment->getExternalService()->getStatus()->isActive()) {
+            throw new ExternalServiceIsDisabledException();
         }
 
         $session->set(self::IS_SSO_SESSION_KEY, false);
@@ -83,15 +92,15 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
         $serviceCanonicalName = $session->get(self::SERVICE_NAME_SESSION_KEY);
         $envName = $session->get(self::ENVIRONMENT_NAME_SESSION_KEY);
 
-        $environmentAwareService = $this->serviceRepository->findOneByCanonicalNameAndEnvironmentName($serviceCanonicalName, $envName);
+        $environment = $this->externalServiceStore->findOneByCanonicalNameAndEnvironmentName($serviceCanonicalName, $envName);
 
-        if (!$environmentAwareService instanceof ExternalServiceEnvironment) {
+        if (!$environment instanceof ExternalServiceEnvironment) {
             throw new \RuntimeException('You cannot log into this service no more.');
         }
 
         return new RedirectToExternalServiceCallbackAction(
-            $environmentAwareService->getHost(),
-            $environmentAwareService->getUrl()
+            $environment->getHost(),
+            $environment->getUrl()
         );
     }
 
@@ -105,7 +114,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
 
         $serviceCanonicalName = $session->get(self::SERVICE_NAME_SESSION_KEY);
 
-        return $this->serviceRepository->findOneBy(['canonicalName' => $serviceCanonicalName]);
+        return $this->externalServiceStore->findOneBy(['canonicalName' => $serviceCanonicalName]);
     }
 
     public function clearSessionState(): void
