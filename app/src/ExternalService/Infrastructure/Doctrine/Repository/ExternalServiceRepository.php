@@ -60,11 +60,4 @@ final class ExternalServiceRepository extends ServiceEntityRepository implements
 
         return $matchingEnvs->getValues()[0];
     }
-
-    public function exists(string $canonicalName, string $environmentName): bool
-    {
-        $service = $this->findOneByCanonicalNameAndEnvironmentName($canonicalName, $environmentName);
-
-        return $service instanceof ExternalServiceEnvironment;
-    }
 }

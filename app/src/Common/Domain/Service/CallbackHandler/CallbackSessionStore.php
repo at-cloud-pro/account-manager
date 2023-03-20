@@ -65,14 +65,15 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
         $serviceRequest = ServiceRequestResolver::fromString($serviceNameFromRequest);
 
         $environment = $this->externalServiceStore->findOneByCanonicalNameAndEnvironmentName(
-            $serviceRequest->serviceName, $serviceRequest->environmentName
+            $serviceRequest->serviceName,
+            $serviceRequest->environmentName
         );
 
         if (!$environment instanceof ExternalServiceEnvironment) {
             throw new CallbackServiceNotRecognizedException();
         }
 
-        if(!$environment->getExternalService()->getStatus()->isActive()) {
+        if (!$environment->getExternalService()->getStatus()->isActive()) {
             throw new ExternalServiceIsDisabledException();
         }
 

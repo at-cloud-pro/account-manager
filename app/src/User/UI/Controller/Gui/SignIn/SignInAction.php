@@ -6,9 +6,6 @@ namespace App\User\UI\Controller\Gui\SignIn;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\Exception\AbstractCallbackHandlerException;
-use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
-use App\Common\Domain\Service\CallbackHandler\Exception\CallbackServiceNotRecognizedException;
-use App\Common\Domain\Service\CallbackHandler\Exception\ExternalServiceIsDisabledException;
 use App\User\UI\Cookie\RememberedUserStore\RememberedUserStoreInterface;
 use App\User\UI\Form\LoginForm\SignInFormData;
 use App\User\UI\Form\LoginForm\SignInFormType;

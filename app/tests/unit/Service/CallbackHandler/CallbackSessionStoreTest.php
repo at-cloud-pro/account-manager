@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorage;
 /**
  * @internal
  *
- * @covers CallbackSessionStore
+ * @covers \CallbackSessionStore
  */
 final class CallbackSessionStoreTest extends TestCase
 {
@@ -36,7 +36,8 @@ final class CallbackSessionStoreTest extends TestCase
         $externalServiceMock = $this->createMock(ExternalService::class);
         $externalServiceMock
             ->method('getStatus')
-            ->willReturn(ExternalServiceStatus::active());
+            ->willReturn(ExternalServiceStatus::active())
+        ;
 
         $environmentMock = $this->createMock(ExternalServiceEnvironment::class);
         $environmentMock
@@ -111,7 +112,8 @@ final class CallbackSessionStoreTest extends TestCase
         $externalServiceMock = $this->createMock(ExternalService::class);
         $externalServiceMock
             ->method('getStatus')
-            ->willReturn(ExternalServiceStatus::active());
+            ->willReturn(ExternalServiceStatus::active())
+        ;
 
         $environmentMock = $this->createMock(ExternalServiceEnvironment::class);
         $environmentMock
