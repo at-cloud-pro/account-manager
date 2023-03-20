@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Added
 - external service can be now disabled and enabled again in settings by an admin user
 - if the external service is disabled, user cannot sign in
-- administrator user will see exact app (eg. 2.7.0) version in footer with `atc_debug` param in query
+- administrator user will see exact app (e.g. 2.7.0) version in footer with `atc_debug` param in query
 ### Updated
 - moved functional tests to separate folders
 - updated composer dependencies
@@ -36,7 +36,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Refactored
 - further refactored user classes: changed API to be much more persistent
 ### Fixed
-- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on MacOS
+- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on macOS
 ### Removed
 - support for automatic image bumping with semver
 

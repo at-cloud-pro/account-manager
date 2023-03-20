@@ -4,6 +4,8 @@ twig:
   paths:
     '%kernel.project_dir%/assets/styles': styles
     '%kernel.project_dir%/assets/templates': ~
+  globals:
+    app_version: '%app_version%'
 
 when@test:
   twig:
