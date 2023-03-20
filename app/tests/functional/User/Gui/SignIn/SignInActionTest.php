@@ -6,7 +6,10 @@ namespace App\Tests\functional\User\Gui\SignIn;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Common\UI\Cookie\CookieKey;
+use App\ExternalService\Domain\ExternalServiceStatus;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\Tests\helper\AccountForTestTrait;
+use App\Tests\helper\ExternalServiceForTestTrait;
 use App\Tests\helper\TestDatabaseWalkerTrait;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -23,6 +26,7 @@ final class SignInActionTest extends WebTestCase
 {
     use AccountForTestTrait;
     use TestDatabaseWalkerTrait;
+    use ExternalServiceForTestTrait;
 
     public function testEntryWithoutCallbackUrl(): void
     {
@@ -270,7 +274,7 @@ final class SignInActionTest extends WebTestCase
     {
         $browser = self::createClient();
 
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
+        /** @var User $user */
         $user = $this->getDatabaseEntity(User::class, ['email' => 'alice.doe@example.com']);
 
         $cookieJar = $browser->getCookieJar();
@@ -348,6 +352,24 @@ final class SignInActionTest extends WebTestCase
         self::assertSelectorExists('[data-phpunit-hook=sign-up-box]');
         $signUpBox = $crawler->filter('[data-phpunit-hook=sign-up-box]');
         self::assertSelectorLinkDirectsTo($signUpBox->filter('a'), 'http://localhost/sign_up');
+    }
+
+    public function testUserWillSeeAnErrorPageWhenServiceIsDisabled(): void
+    {
+        $client = self::createClient();
+
+        $serviceName = 'mock_service_1';
+        $service = $this->getServiceByCanonicalName($serviceName);
+
+        /** @var ExternalServiceRepository $serviceRepository */
+        $serviceRepository = $this->getContainer()->get(ExternalServiceRepository::class);
+        $service->updateStatus(ExternalServiceStatus::inactive());
+
+        $serviceRepository->save($service, true);
+
+        $client->request('GET', '/authorize', ['service' => $service->getCanonicalName()]);
+
+        self::assertResponseRedirects('/error/external-service-disabled');
     }
 
     private static function assertSelectorLinkDirectsTo(Crawler $link, string $expectedUrl): void
