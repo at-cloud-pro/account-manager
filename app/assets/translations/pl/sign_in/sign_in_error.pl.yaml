@@ -7,3 +7,4 @@ sign_in_error:
   fatal:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
     service_not_recognized: 'Host zwrotny nie został rozpoznany.'
+    external_service_disabled: 'Dostęp do usługi, do której próbujesz się zalogować został wyłączony przez jej administratora.'

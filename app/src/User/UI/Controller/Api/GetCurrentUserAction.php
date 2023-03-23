@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\User\UI\Controller\Api;
 
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
-use App\Common\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Common\UI\Response\SimpleGenericResponse;
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
+use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Controller\Api\Response\CurrentUserData;
 use App\User\UI\Controller\Api\Response\UserIdentifier;
@@ -21,12 +21,12 @@ use Symfony\Component\Routing\Annotation\Route;
 final class GetCurrentUserAction extends AbstractController
 {
     private ProfileRepository $profileRepository;
-    private ExternalServiceRepository $externalServiceRepository;
+    private ExternalServiceStoreInterface $externalServiceStore;
 
-    public function __construct(ProfileRepository $profileRepository, ExternalServiceRepository $externalServiceRepository)
+    public function __construct(ProfileRepository $profileRepository, ExternalServiceStoreInterface $externalServiceStore)
     {
         $this->profileRepository = $profileRepository;
-        $this->externalServiceRepository = $externalServiceRepository;
+        $this->externalServiceStore = $externalServiceStore;
     }
 
     /**
@@ -59,12 +59,12 @@ final class GetCurrentUserAction extends AbstractController
     #[Security(name: 'Bearer')]
     public function __invoke(Request $request): JsonResponse
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
+        /** @var User $user */
         $user = $this->getUser();
 
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
 
-        $service = $this->externalServiceRepository->find($externalServiceId);
+        $service = $this->externalServiceStore->find($externalServiceId);
 
         $profile = $this->profileRepository->findOneBy([
             'user' => $user,

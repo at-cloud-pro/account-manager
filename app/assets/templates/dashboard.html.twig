@@ -11,7 +11,12 @@
     </div>
 
     <div class="text-secondary" style="position: absolute; left: 15px; bottom: 15px; font-size: 0.7em">
-        <span class="d-block fw-bold">AT Cloud SSO</span>
+        <span class="d-block">
+            <span class="fw-bold">AT Cloud SSO</span>
+            {% if is_granted('ROLE_ADMIN') and (app.debug or app.request.query.has('atc_debug')) %}
+                <span>v{{ app_version }}-{{ app.environment }}</span>
+            {% endif %}
+        </span>
         <span class="d-block">Created with ❤️ in Poland</span>
     </div>
 {% endblock %}

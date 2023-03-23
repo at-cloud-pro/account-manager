@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\helper;
 
-use App\Common\Infrastructure\Doctrine\Entity\ExternalService;
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 
 /** @method getContainer() */
 trait ExternalServiceForTestTrait
 {
     public function getServiceByCanonicalName(string $canonicalName): ExternalService|null
     {
-        /** @var \App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository $serviceRepository */
+        /** @var ExternalServiceRepository $serviceRepository */
         $serviceRepository = $this->getContainer()->get(ExternalServiceRepository::class);
 
         return $serviceRepository->findOneBy(['canonicalName' => $canonicalName]);

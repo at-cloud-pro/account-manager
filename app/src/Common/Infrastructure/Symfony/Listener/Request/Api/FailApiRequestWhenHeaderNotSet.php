@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Common\Infrastructure\Symfony\Listener\Request\Api;
 
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Common\UI\Response\SimpleGenericResponse;
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use Symfony\Bundle\SecurityBundle\Security\FirewallMap;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -18,12 +18,12 @@ use Symfony\Component\Uid\Uuid;
 #[AsEventListener(event: RequestEvent::class, method: 'onRequest')]
 final class FailApiRequestWhenHeaderNotSet
 {
-    private ExternalServiceRepository $externalServiceRepository;
+    private ExternalServiceStoreInterface $externalServiceStore;
     private FirewallMap $firewallMap;
 
-    public function __construct(ExternalServiceRepository $externalServiceRepository, FirewallMap $firewallMap)
+    public function __construct(ExternalServiceStoreInterface $externalServiceStore, FirewallMap $firewallMap)
     {
-        $this->externalServiceRepository = $externalServiceRepository;
+        $this->externalServiceStore = $externalServiceStore;
         $this->firewallMap = $firewallMap;
     }
 
@@ -69,7 +69,7 @@ final class FailApiRequestWhenHeaderNotSet
             return;
         }
 
-        $service = $this->externalServiceRepository->find(Uuid::fromString($externalServiceId));
+        $service = $this->externalServiceStore->find(Uuid::fromString($externalServiceId));
 
         if (null !== $service) {
             return;

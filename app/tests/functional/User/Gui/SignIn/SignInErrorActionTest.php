@@ -29,6 +29,14 @@ final class SignInErrorActionTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    public function testServiceIsDisabled(): void
+    {
+        $client = self::createClient();
+
+        $client->request('GET', '/error/external-service-disabled');
+        self::assertResponseIsSuccessful();
+    }
+
     public function testOtherScreenThrows404(): void
     {
         $client = self::createClient();

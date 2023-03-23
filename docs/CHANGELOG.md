@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.7.0 (2023-03-23)
+### Added
+- external service can be now disabled and enabled again in settings by an admin user
+- if the external service is disabled, user cannot sign in
+- administrator user will see exact app (e.g. 2.7.0) version in footer with `atc_debug` param in query
+### Updated
+- moved functional tests to separate folders
+- updated composer dependencies
+
 ## 2.6.1 (2023-03-19)
 ### Updated
 - updated project structure and the way how project is built
@@ -27,7 +36,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Refactored
 - further refactored user classes: changed API to be much more persistent
 ### Fixed
-- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on MacOS
+- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on macOS
 ### Removed
 - support for automatic image bumping with semver
 

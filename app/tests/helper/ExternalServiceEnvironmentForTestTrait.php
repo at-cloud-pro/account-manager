@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\helper;
 
-use App\Common\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceEnvironmentRepository;
-use App\Common\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceEnvironmentRepository;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use Symfony\Component\Uid\Uuid;
 
 /** @method getContainer() */

@@ -1,4 +1,5 @@
 parameters:
+  app_version: '%env(resolve:APP_VERSION)%'
   sendgrid_api_key: '%env(resolve:SENDGRID_API_KEY)%'
   env(SENDGRID_API_DSN): 'sendgrid://%sendgrid_api_key%@default'
 services:
