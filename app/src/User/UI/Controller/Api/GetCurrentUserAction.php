@@ -7,6 +7,7 @@ namespace App\User\UI\Controller\Api;
 use App\Common\UI\Response\SimpleGenericResponse;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Controller\Api\Response\CurrentUserData;
 use App\User\UI\Controller\Api\Response\UserIdentifier;
 use Nelmio\ApiDocBundle\Annotation\Model;
@@ -58,7 +59,7 @@ final class GetCurrentUserAction extends AbstractController
     #[Security(name: 'Bearer')]
     public function __invoke(Request $request): JsonResponse
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
+        /** @var User $user */
         $user = $this->getUser();
 
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');

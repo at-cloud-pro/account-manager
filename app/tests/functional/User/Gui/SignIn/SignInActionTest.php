@@ -7,6 +7,7 @@ namespace App\Tests\functional\User\Gui\SignIn;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Common\UI\Cookie\CookieKey;
 use App\ExternalService\Domain\ExternalServiceStatus;
+use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\Tests\helper\AccountForTestTrait;
 use App\Tests\helper\ExternalServiceForTestTrait;
@@ -359,6 +360,8 @@ final class SignInActionTest extends WebTestCase
         $client = self::createClient();
 
         $serviceName = 'mock_service_1';
+
+        /** @var ExternalService $service */
         $service = $this->getServiceByCanonicalName($serviceName);
 
         /** @var ExternalServiceRepository $serviceRepository */

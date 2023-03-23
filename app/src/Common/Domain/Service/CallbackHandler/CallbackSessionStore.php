@@ -73,7 +73,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
             throw new CallbackServiceNotRecognizedException();
         }
 
-        if (!$environment->getExternalService()->getStatus()->isActive()) {
+        if (!$environment->getExternalService()?->getStatus()->isActive()) {
             throw new ExternalServiceIsDisabledException();
         }
 
