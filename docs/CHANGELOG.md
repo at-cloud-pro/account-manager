@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## 2.7.0 (2023-03-21)
+## 2.7.0 (2023-03-23)
 ### Added
 - external service can be now disabled and enabled again in settings by an admin user
 - if the external service is disabled, user cannot sign in
