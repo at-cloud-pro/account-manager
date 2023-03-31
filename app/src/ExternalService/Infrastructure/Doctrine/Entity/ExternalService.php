@@ -35,9 +35,9 @@ class ExternalService
     )]
     private Collection $environments;
 
-    public function __construct(string $friendlyName, string $canonicalName)
+    public function __construct(Uuid $id, string $friendlyName, string $canonicalName)
     {
-        $this->id = Uuid::v4();
+        $this->id = $id;
         $this->friendlyName = $friendlyName;
         $this->canonicalName = $canonicalName;
 

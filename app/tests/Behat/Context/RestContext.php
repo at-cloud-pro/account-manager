@@ -30,6 +30,12 @@ final class RestContext implements Context
         $this->authenticate($user, Firewall::NAME_API);
     }
 
+    #[Given('I set up HTTP header :name with value :value')]
+    public function iSetupHeader(string $name, string $value): void
+    {
+        $this->setUpHeader($name, $value);
+    }
+
     #[When('I send a :method request to :url')]
     public function iSendRequest(string $method, string $url): void
     {
@@ -96,5 +102,15 @@ final class RestContext implements Context
     public function iWantTheResponseStatusCodeToBe(int $code): void
     {
         Assert::same($code, $this->getResponseStatusCode());
+    }
+
+    #[Then('I want the response to be:')]
+    public function iWantTheResponseToBe(PyStringNode $body): void
+    {
+        $expected = $this->getResponseContentAsArray();
+        $actual = json_decode($body->getRaw(), true);
+
+        Assert::same(JSON_ERROR_NONE, json_last_error());
+        Assert::eq($actual, $expected);
     }
 }

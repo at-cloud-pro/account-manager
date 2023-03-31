@@ -17,6 +17,8 @@ trait RestClientTrait
 
     private Response|null $response = null;
 
+    private array $headers = [];
+
     #[Required]
     public function setBrowser(KernelBrowser $browser): void
     {
@@ -25,7 +27,7 @@ trait RestClientTrait
 
     public function request(HttpMethod $method, string $url): void
     {
-        $this->browser->request($method->value, $url);
+        $this->browser->request($method->value, $url, server:  $this->headers);
         $this->response = $this->browser->getResponse();
     }
 
@@ -50,5 +52,10 @@ trait RestClientTrait
     public function authenticate(User $user, string $firewallName): void
     {
         $this->browser->loginUser($user, $firewallName);
+    }
+
+    public function setUpHeader(string $name, string $value): void
+    {
+        $this->headers["HTTP_{$name}"] = $value;
     }
 }

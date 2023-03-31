@@ -8,12 +8,14 @@ use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\Uid\Uuid;
 
 final class ExternalServiceFixture extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
         $service1 = new ExternalService(
+            Uuid::fromString('942374d2-57d5-4deb-80c6-68713b3dbcd9'),
             'Mock MockService 1',
             'mock_service_1'
         );
@@ -36,6 +38,7 @@ final class ExternalServiceFixture extends Fixture
         $manager->persist($service1);
 
         $service2 = new ExternalService(
+            Uuid::fromString('e01ab6f5-782d-4af2-a188-56d14958d986'),
             'Mock MockService 2',
             'mock_service_2',
         );
