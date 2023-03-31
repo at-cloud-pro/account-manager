@@ -1,20 +1,24 @@
 Feature:
-    As an API user
+    As an unauthorized API user
     I want to get health check report
 
     Scenario: I see health check report
-        When I send a "POST" request to "/api/health"
-        And I want the response status code to be 200
-        And I want body to be
+        When I send a "GET" request to "/api/health"
+        Then I want the response status code to be 200
+        And I want the path "isAppHealthy" in the response to be boolean true
+        And I want the path "services.[].{name, status}" in the response to be:
         """
-        {
-          "isAppHealthy": true,
-          "services": [
+        [   {
+                "name": "AppChecker",
+                "status": "UP"
+            },
             {
-              "name": "string",
-              "status": "UP",
-              "lastCheckedAt": "2023-03-23T20:34:41.417Z"
+                "name": "DbalChecker",
+                "status": "UP"
+            },
+            {
+                "name": "ApiDocChecker",
+                "status": "UP"
             }
-          ]
-        }
+        ]
         """
