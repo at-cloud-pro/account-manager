@@ -13,7 +13,7 @@ use Webmozart\Assert\Assert;
 
 trait BrowserTrait
 {
-    private readonly KernelBrowser $browser;
+    private KernelBrowser $browser;
 
     private Response|null $response = null;
 
@@ -27,17 +27,6 @@ trait BrowserTrait
     {
         $this->browser->request($method->value, $url);
         $this->response = $this->browser->getResponse();
-    }
-
-    public function getResponseContentAsArray(): array
-    {
-        Assert::notNull($this->response);
-        Assert::notNull($this->response->getContent());
-
-        $content = json_decode($this->response->getContent(), true);
-        Assert::same(JSON_ERROR_NONE, json_last_error());
-
-        return $content;
     }
 
     public function getResponseStatusCode(): int

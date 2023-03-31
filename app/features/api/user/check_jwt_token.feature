@@ -17,12 +17,12 @@ Feature:
     Scenario: I check the JWT token when being logged in
         Given I am authenticated as "john.doe@example.com"
         When I send a "GET" request to "/api/security/check-token"
-        And I want the response status code to be 403
+        And I want the response status code to be 400
         And I want the response to be:
         """
         {
-            "code": 403,
-            "message": "Forbidden",
+            "code": 400,
+            "message": "Bad Request",
             "details": "No service ID provided in header."
         }
         """

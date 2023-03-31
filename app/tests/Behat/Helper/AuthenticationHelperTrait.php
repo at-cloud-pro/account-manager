@@ -10,7 +10,7 @@ use Symfony\Contracts\Service\Attribute\Required;
 
 trait AuthenticationHelperTrait
 {
-    private readonly UserRepository $userRepository;
+    private UserRepository $userRepository;
 
     #[Required]
     public function setUserRepository(UserRepository $userRepository): void

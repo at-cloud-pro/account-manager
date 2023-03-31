@@ -36,6 +36,7 @@ final class ExternalServiceFixture extends Fixture
         $service1->addEnvironment($env2);
 
         $manager->persist($service1);
+        $this->addReference($service1->getId()->toRfc4122(), $service1);
 
         $service2 = new ExternalService(
             Uuid::fromString('e01ab6f5-782d-4af2-a188-56d14958d986'),
@@ -65,6 +66,7 @@ final class ExternalServiceFixture extends Fixture
         $service2->addEnvironment($env5);
 
         $manager->persist($service2);
+        $this->addReference($service2->getId()->toRfc4122(), $service2);
 
         $manager->flush();
     }

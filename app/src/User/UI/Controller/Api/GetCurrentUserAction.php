@@ -16,6 +16,7 @@ use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class GetCurrentUserAction extends AbstractController
@@ -42,8 +43,13 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 200,
-        description: 'Successful response',
+        description: 'Successful response with current user data.',
         content: new OA\JsonContent(ref: new Model(type: CurrentUserData::class))
+    )]
+    #[OA\Response(
+        response: 400,
+        description: 'Most probably external service identifier is not set, check the `details` key.',
+        content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Response(
         response: 401,
@@ -52,7 +58,12 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 403,
-        description: 'Access denied error, see the `details` key for more detailed description.',
+        description: 'User did not created the profile, redirect him to the SSO.',
+        content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
+    )]
+    #[OA\Response(
+        response: 404,
+        description: 'External service was not found by the identifier provided in header.',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Tag(name: 'Security')]
@@ -63,7 +74,6 @@ final class GetCurrentUserAction extends AbstractController
         $user = $this->getUser();
 
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
-
         $service = $this->externalServiceStore->find($externalServiceId);
 
         $profile = $this->profileRepository->findOneBy([
@@ -72,7 +82,12 @@ final class GetCurrentUserAction extends AbstractController
         ]);
 
         if (null === $profile) {
-            throw $this->createAccessDeniedException('This user never logged in to your application.');
+            $response = new SimpleGenericResponse(
+                Response::HTTP_FORBIDDEN,
+                'This user never logged in to your application.'
+            );
+
+            return $this->json($response, Response::HTTP_FORBIDDEN);
         }
 
         $identifier = new UserIdentifier($profile->getIdentifierType(), $profile->getIdentifierValue());

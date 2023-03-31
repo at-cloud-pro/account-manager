@@ -9,6 +9,11 @@ use Webmozart\Assert\Assert;
 
 trait JsonTraverseTrait
 {
+    /**
+     * @param array<mixed> $subject
+     *
+     * @return array<mixed>|bool|int|string
+     */
     public function traverse(array $subject, StructureTraversePath $path): mixed
     {
         if ($path->isProperty()) {
@@ -19,6 +24,8 @@ trait JsonTraverseTrait
 
         $currentScope = $subject;
         foreach ($elements as $element) {
+            Assert::string($element);
+
             // foreach element detected
             if ('[]' === $element) {
                 next($elements);
@@ -27,6 +34,7 @@ trait JsonTraverseTrait
                 $nextElement = current($elements);
 
                 // only the filter syntax is allowed after forEach "[]" call
+                Assert::string($nextElement);
                 Assert::true(str_starts_with($nextElement, '{'));
                 Assert::true(str_ends_with($nextElement, '}'));
 
@@ -75,6 +83,12 @@ trait JsonTraverseTrait
         return $trimmedFields;
     }
 
+    /**
+     * @param array<mixed> $input
+     * @param string[]     $fieldList
+     *
+     * @return array<mixed>
+     */
     private function formatByFieldList(array $input, array $fieldList = []): array
     {
         // treat empty field list as none

@@ -7,7 +7,7 @@ namespace App\Tests\Behat\Helper\Module;
 final class StructureTraversePath
 {
     /** @var string[] */
-    private iterable $elements;
+    private array $elements;
 
     private function __construct(string ...$elements)
     {

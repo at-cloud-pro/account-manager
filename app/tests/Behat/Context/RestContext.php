@@ -7,12 +7,14 @@ namespace App\Tests\Behat\Context;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\Behat\Helper\AuthenticationHelperTrait;
 use App\Tests\Behat\Helper\JsonTraverseTrait;
-use App\Tests\Behat\Helper\RestClientTrait;
 use App\Tests\Behat\Helper\Module\HttpMethod;
 use App\Tests\Behat\Helper\Module\StructureTraversePath;
+use App\Tests\Behat\Helper\RestClientTrait;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
-use Behat\Step\{Given, Then, When};
+use Behat\Step\Given;
+use Behat\Step\Then;
+use Behat\Step\When;
 use Webmozart\Assert\Assert;
 
 final class RestContext implements Context
@@ -45,14 +47,15 @@ final class RestContext implements Context
     #[Then('I dump the response')]
     public function iDumpTheResponse(): void
     {
-        $responseBody = $this->getResponseContentAsArray();
-        dump($responseBody);
+        $this->dumpResponse();
     }
 
     #[Then('I want the path :path in the response to be type :type')]
     public function iWantThePathInTheResponseToBeType(string $path, string $expectedType): void
     {
         $response = $this->getResponseContentAsArray();
+        Assert::notNull($response);
+
         $value = $this->traverse($response, StructureTraversePath::fromString($path));
 
         switch ($expectedType) {
@@ -72,24 +75,29 @@ final class RestContext implements Context
     public function iWantThePathInTheResponseToBeBoolean(string $path, bool $expectedBooleanValue): void
     {
         $response = $this->getResponseContentAsArray();
+        Assert::notNull($response);
+
         $actualValue = $this->traverse($response, StructureTraversePath::fromString($path));
 
         Assert::same($actualValue, $expectedBooleanValue);
     }
 
     #[Then('I want the path :path in the response to have value :expectedValue')]
-    public function iWantThePathInTheResponseToHaveValue(string $path, mixed $expectedValue)
+    public function iWantThePathInTheResponseToHaveValue(string $path, mixed $expectedValue): void
     {
         $response = $this->getResponseContentAsArray();
+        Assert::notNull($response);
+
         $actualValue = $this->traverse($response, StructureTraversePath::fromString($path));
 
         Assert::same($actualValue, $expectedValue);
     }
 
     #[Then('I want the path :path in the response to be:')]
-    public function iWantThePathInTheResponseToBe($path, PyStringNode $content)
+    public function iWantThePathInTheResponseToBe(string $path, PyStringNode $content): void
     {
         $response = $this->getResponseContentAsArray();
+        Assert::notNull($response);
 
         $actualValue = $this->traverse($response, StructureTraversePath::fromString($path));
         $expectedValue = json_decode($content->getRaw(), true);
