@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.8.0
+### Added
+- app switched from phpunit to behat tests
+- now fixtures contain the profile for `Mock Service 1` and `John Doe` user to better test the API
+
 ## 2.7.0 (2023-03-23)
 ### Added
 - external service can be now disabled and enabled again in settings by an admin user
