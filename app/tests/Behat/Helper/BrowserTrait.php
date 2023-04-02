@@ -7,6 +7,7 @@ namespace App\Tests\Behat\Helper;
 use App\Tests\Behat\Helper\Module\HttpMethod;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Webmozart\Assert\Assert;
@@ -14,6 +15,8 @@ use Webmozart\Assert\Assert;
 trait BrowserTrait
 {
     private KernelBrowser $browser;
+
+    private Crawler $crawler;
 
     private Response|null $response = null;
 
@@ -23,10 +26,17 @@ trait BrowserTrait
         $this->browser = $browser;
     }
 
-    public function request(HttpMethod $method, string $url): void
+    public function followRedirects(): void
     {
-        $this->browser->request($method->value, $url);
+        $this->browser->followRedirects();
+    }
+
+    public function request(HttpMethod $method, string $url): Crawler
+    {
+        $crawler = $this->browser->request($method->value, $url);
         $this->response = $this->browser->getResponse();
+
+        return $crawler;
     }
 
     public function getResponseStatusCode(): int
@@ -43,10 +53,48 @@ trait BrowserTrait
 
     public function getRedirectionUrl(): string
     {
-        Assert::notNull($this->response);
+        Assert::notNull($this->response, 'No response found.');
         $locationHeaderContent = $this->response->headers->get('Location');
-        Assert::notNull($locationHeaderContent);
+        Assert::notNull($locationHeaderContent, 'No location header found.');
 
-        return str_replace('http://localhost', '', $locationHeaderContent);
+        return $this->removeHostFromUrl($locationHeaderContent);
+    }
+
+    public function getCurrentUrl(): string
+    {
+        Assert::notNull($this->response, 'No response found.');
+        $currentUrl = $this->browser->getHistory()->current()->getUri();
+        Assert::notNull($currentUrl, 'Cannot determine current url.');
+
+        return $this->removeHostFromUrl($currentUrl);
+    }
+
+    public function removeHostFromUrl(string $url): string
+    {
+        return str_replace('http://localhost', '', $url);
+    }
+
+    protected function getCrawler(): Crawler
+    {
+        return $this->crawler;
+    }
+
+    public function getBrowser(): KernelBrowser
+    {
+        return $this->browser;
+    }
+
+    public function click(string $name): void
+    {
+        $this->browser->followRedirects();
+        $this->crawler = $this->browser->clickLink($name);
+
+    }
+
+    public function submitForm(string $formName, array $values): void
+    {
+        $this->browser->followRedirects();
+        $crawler = $this->browser->submitForm("{$formName}[save]", $values);
+        $this->crawler = $crawler;
     }
 }
