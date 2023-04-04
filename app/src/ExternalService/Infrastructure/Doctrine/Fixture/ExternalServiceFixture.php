@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Infrastructure\Doctrine\Fixture;
 
+use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -72,6 +73,24 @@ final class ExternalServiceFixture extends Fixture
 
         $manager->persist($service2);
         $this->addReference($service2->getId()->toRfc4122(), $service2);
+
+        $service3 = new ExternalService(
+            Uuid::fromString('f855f0dc-cca5-41b6-abe7-3510acbca887'),
+            'Mock MockService 3',
+            'mock_service_3',
+        );
+
+        $env6 = new ExternalServiceEnvironment(
+            Uuid::fromString('fab3a954-8c71-42c2-972f-127dd2e9d788'),
+            'https://mock-domain-3.com',
+            '/mock-url-6',
+            'dev'
+        );
+
+        $service3->addEnvironment($env6);
+        $service3->updateStatus(ExternalServiceStatus::inactive());
+        $manager->persist($service3);
+        $this->addReference($service3->getId()->toRfc4122(), $service3);
 
         $manager->flush();
     }
