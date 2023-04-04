@@ -67,11 +67,7 @@ final class BrowserContext implements Context
         $rows = $table->getRows();
 
         $formData = [];
-        foreach ($rows as $index => $row) {
-            if ($index === 0) {
-                continue;
-            }
-
+        foreach ($rows as $row) {
             $key = $this->parseFormFieldName($formName, $row[0]);
             $formData[$key] = $row[1];
         }

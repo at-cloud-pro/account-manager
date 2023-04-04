@@ -91,6 +91,11 @@ trait BrowserTrait
 
     }
 
+    /**
+     * @param string $formName
+     * @param mixed[] $values
+     * @return void
+     */
     public function submitForm(string $formName, array $values): void
     {
         $this->browser->followRedirects();

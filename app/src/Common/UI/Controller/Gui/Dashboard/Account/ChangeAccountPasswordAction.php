@@ -30,7 +30,10 @@ final class ChangeAccountPasswordAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/dashboard/account/password_change_form.html.twig', ['form' => $form]);
+            return $this->render(
+                'domain/dashboard/account/password_change_form.html.twig',
+                ['form' => $form->createView()]
+            );
         }
 
         /** @var \App\User\UI\Form\ChangeAccountPassword\ChangeAccountPasswordData $formData */

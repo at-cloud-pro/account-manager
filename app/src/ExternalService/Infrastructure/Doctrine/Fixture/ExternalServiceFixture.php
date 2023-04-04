@@ -21,12 +21,14 @@ final class ExternalServiceFixture extends Fixture
         );
 
         $env1 = new ExternalServiceEnvironment(
+            Uuid::fromString('4958ec02-a358-415a-b423-8ec6bc13fa33'),
             'http://dev.mock-domain-1.com',
             '/mock-url-1',
             'dev'
         );
 
         $env2 = new ExternalServiceEnvironment(
+            Uuid::fromString('a0c2c599-6f8c-481c-8f7b-1c4a2c64da24'),
             'https://mock-domain-1.com',
             '/mock-url-2',
             'prod',
@@ -45,17 +47,20 @@ final class ExternalServiceFixture extends Fixture
         );
 
         $env3 = new ExternalServiceEnvironment(
+            Uuid::fromString('bbf6febb-2276-450b-989d-c7322fd93f2a'),
             'http://localhost',
             '/mock-url-3',
             'dev'
         );
         $env4 = new ExternalServiceEnvironment(
+            Uuid::fromString('9a3d5c2c-6d92-48fe-a97c-83ce6cb08f26'),
             'http://stage.mock-domain-2.com',
             '/mock-url-4',
             'stage'
         );
 
         $env5 = new ExternalServiceEnvironment(
+            Uuid::fromString('33e3cc2f-a5fb-4b1b-a48c-7a194f131359'),
             'https://mock-domain-3.com',
             '/mock-url-5',
             'prod'

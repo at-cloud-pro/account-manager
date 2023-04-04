@@ -28,10 +28,9 @@ class ExternalServiceEnvironment
     #[ORM\JoinColumn(nullable: false)]
     private ?ExternalService $externalService = null;
 
-    public function __construct(string $host, string $url, string $name)
+    public function __construct(Uuid $id, string $host, string $url, string $name)
     {
-        $this->id = Uuid::v4();
-
+        $this->id = $id;
         $this->host = $host;
         $this->url = $url;
         $this->name = $name;
