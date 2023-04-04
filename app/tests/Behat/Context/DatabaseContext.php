@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Behat\Context;
 
+use App\Tests\Behat\Helper\Map\EntityFqcnMap;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Step\Then;
@@ -22,7 +23,8 @@ final class DatabaseContext implements Context
     #[Then('I see entity :entityName in the database:')]
     public function iSeeInDatabaseTable(string $entityName, PyStringNode $entityData): void
     {
-        $repository = $this->entityManager->getRepository($entityName);
+        $entityFqcn = EntityFqcnMap::getByName($entityName);
+        $repository = $this->entityManager->getRepository($entityFqcn);
 
         $criteria = json_decode($entityData->getRaw(), true);
         $entity = $repository->findOneBy($criteria);
@@ -41,7 +43,8 @@ final class DatabaseContext implements Context
     #[Then('I do not see :entityName with ID :id in the database')]
     public function iDoNotSeeEntityWithIdInTheDatabase(string $entityName, string $id): void
     {
-        $repository = $this->entityManager->getRepository($entityName);
+        $entityFqcn = EntityFqcnMap::getByName($entityName);
+        $repository = $this->entityManager->getRepository($entityFqcn);
         $entity = $repository->find($id);
 
         $message = sprintf('Entity %s with id %s was found in the database', $entityName, $id);

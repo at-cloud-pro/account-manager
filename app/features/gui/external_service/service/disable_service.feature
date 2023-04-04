@@ -6,7 +6,7 @@ Feature:
         Given I am logged as "john.doe@example.com"
         When I go to "/dashboard/services/f855f0dc-cca5-41b6-abe7-3510acbca887/disable"
         Then I want to be redirected to "/dashboard/services/f855f0dc-cca5-41b6-abe7-3510acbca887"
-        And I see entity "App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService" in the database:
+        And I see entity "ExternalService" in the database:
         """
         {
             "id": "f855f0dc-cca5-41b6-abe7-3510acbca887",

@@ -12,7 +12,7 @@ Feature:
             | url  | /after_login_test |
             | name | new_test_env |
         Then I should be on "/dashboard/services/942374d2-57d5-4deb-80c6-68713b3dbcd9"
-        Then I see entity "App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment" in the database:
+        Then I see entity "ExternalServiceEnvironment" in the database:
         """
         {
             "host": "http://www.test.example.com",
