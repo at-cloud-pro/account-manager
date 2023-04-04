@@ -30,7 +30,7 @@ class ExternalService
     #[ORM\OneToMany(
         mappedBy: 'externalService',
         targetEntity: ExternalServiceEnvironment::class,
-        cascade: ['persist'],
+        cascade: ['persist', 'remove'],
         orphanRemoval: true
     )]
     private Collection $environments;
