@@ -23,7 +23,7 @@ final class TestActorsFixture extends Fixture
     public function load(ObjectManager $manager): void
     {
         $john = $this->userFactory->createNew(
-            Uuid::v4(),
+            Uuid::fromString('44ac01e2-25bd-4ca4-b709-cd09ff584d73'),
             'John Doe',
             'john.doe@example.com',
             'awesomejoe',
@@ -35,7 +35,7 @@ final class TestActorsFixture extends Fixture
         $this->setReference($john->getEmail(), $john);
 
         $alice = $this->userFactory->createNew(
-            Uuid::v4(),
+            Uuid::fromString('c8200823-04a2-4bb7-b0e1-563e02bb9dda'),
             'Alice Doe',
             'alice.doe@example.com',
             'awesomealice',

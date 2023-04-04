@@ -16,3 +16,4 @@ default:
   extensions:
     FriendsOfBehat\SymfonyExtension:
       bootstrap: tests/bootstrap.php
+    DAMA\DoctrineTestBundle\Behat\ServiceContainer\DoctrineExtension: ~

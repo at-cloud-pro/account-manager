@@ -83,12 +83,11 @@ final class BrowserContext implements Context
 
     private function parseFormFieldName(string $name, string $field): string
     {
-        if(str_contains($field, '.')){
+        if (str_contains($field, '.')) {
             $elements = explode('.', $field);
 
             $converted = $name;
-            foreach ($elements as $element)
-            {
+            foreach ($elements as $element) {
                 $converted .= "[{$element}]";
             }
 

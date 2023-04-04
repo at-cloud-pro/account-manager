@@ -88,13 +88,10 @@ trait BrowserTrait
     {
         $this->browser->followRedirects();
         $this->crawler = $this->browser->clickLink($name);
-
     }
 
     /**
-     * @param string $formName
      * @param mixed[] $values
-     * @return void
      */
     public function submitForm(string $formName, array $values): void
     {

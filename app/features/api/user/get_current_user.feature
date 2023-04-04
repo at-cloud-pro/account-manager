@@ -51,7 +51,7 @@ Feature:
             "name": "John Doe",
             "identifier": {
                 "type": "id",
-                "value": "e759243c-5ee2-41c3-b029-cc87075cd623"
+                "value": "44ac01e2-25bd-4ca4-b709-cd09ff584d73"
             }
         }
         """
