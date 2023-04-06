@@ -14,6 +14,7 @@ use Behat\Step\Given;
 use Behat\Step\Then;
 use Behat\Step\When;
 use PHPUnit\Framework\Assert;
+use Symfony\Component\Mailer\DataCollector\MessageDataCollector;
 
 final class BrowserContext implements Context
 {
@@ -33,6 +34,18 @@ final class BrowserContext implements Context
     public function iWillFollowRedirects(): void
     {
         $this->followRedirects();
+    }
+
+    #[Given('I follow redirect')]
+    public function iFollowRedirect(): void
+    {
+        $this->followRedirect();
+    }
+
+    #[Given('I collect request profile')]
+    public function iProfileRequest(): void
+    {
+        $this->enableProfiler();
     }
 
     #[When('I go to :url')]
@@ -95,5 +108,17 @@ final class BrowserContext implements Context
         }
 
         return "{$name}[{$field}]";
+    }
+
+    #[Then('I want :amount email to be sent')]
+    public function iWantEmailToBeSent(int $amount): void
+    {
+        $profile = $this->getProfile();
+        Assert::assertNotNull($profile, 'Request profile is null. Did you enabled profiling?');
+
+        /** @var MessageDataCollector $emailCollector */
+        $emailCollector = $profile->getCollector('mailer');
+        $messageEvents = $emailCollector->getEvents();
+        Assert::assertCount($amount * 2, $messageEvents->getMessages());
     }
 }

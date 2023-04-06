@@ -31,6 +31,21 @@ trait BrowserTrait
         $this->browser->followRedirects();
     }
 
+    public function followRedirect(): void
+    {
+        $this->browser->followRedirect();
+    }
+
+    public function enableProfiler(): void
+    {
+        $this->browser->enableProfiler();
+    }
+
+    public function getProfile(): \Symfony\Component\HttpKernel\Profiler\Profile|false|null
+    {
+        return $this->browser->getProfile();
+    }
+
     public function request(HttpMethod $method, string $url): Crawler
     {
         $crawler = $this->browser->request($method->value, $url);
