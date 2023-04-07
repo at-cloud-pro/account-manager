@@ -291,6 +291,7 @@ final class SignInActionTest extends WebTestCase
 
         self::assertSelectorExists('[data-phpunit-hook=current-user]');
         $link = $crawler->filter('[data-phpunit-hook=current-user]');
+
         self::assertSelectorLinkDirectsTo($link, 'http://localhost/dashboard');
         self::assertSelectorExists('[data-phpunit-hook=skip-to-form]');
 

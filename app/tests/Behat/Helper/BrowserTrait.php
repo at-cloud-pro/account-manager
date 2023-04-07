@@ -79,6 +79,7 @@ trait BrowserTrait
     {
         Assert::notNull($this->response, 'No response found.');
         $currentUrl = $this->browser->getHistory()->current()->getUri();
+
         Assert::notNull($currentUrl, 'Cannot determine current url.');
 
         return $this->removeHostFromUrl($currentUrl);

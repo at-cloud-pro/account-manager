@@ -9,12 +9,14 @@ use App\Tests\Behat\Helper\AuthenticationHelperTrait;
 use App\Tests\Behat\Helper\BrowserTrait;
 use App\Tests\Behat\Helper\Module\HttpMethod;
 use Behat\Behat\Context\Context;
+use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Gherkin\Node\TableNode;
 use Behat\Step\Given;
 use Behat\Step\Then;
 use Behat\Step\When;
 use PHPUnit\Framework\Assert;
+use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\Mailer\DataCollector\MessageDataCollector;
 
 final class BrowserContext implements Context
@@ -65,8 +67,13 @@ final class BrowserContext implements Context
     #[Then('I should be on :url')]
     public function iShouldBeOn(string $url): void
     {
-        $uri = $this->browser->getHistory()->current()->getUri();
-        Assert::assertSame($this->removeHostFromUrl($uri), $this->getCurrentUrl());
+        Assert::assertSame($url, $this->getCurrentUrl());
+    }
+
+    #[Then('I should be on url starting with :url')]
+    public function iShouldBeOnUrlStartingWith(string $url): void
+    {
+        Assert::assertStringStartsWith($url, $this->getCurrentUrl());
     }
 
     #[Then('I want the response status code to be :code')]
@@ -141,8 +148,19 @@ final class BrowserContext implements Context
         $cookieJar = $this->browser->getCookieJar();
         $cookies = $cookieJar->all();
 
-
         // symfony mock session id cookie will be always
         Assert::assertCount(1, $cookies);
+    }
+
+    /**
+     * @Given /^I have :name cookie with content:/
+     */
+    #[Given('I have :name cookie with content:')]
+    public function iHaveCookieWithContent(string $name, PyStringNode $content)
+    {
+        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
+
+        $cookieJar = $this->browser->getCookieJar();
+        $cookieJar->set(new Cookie($name, $minimizedJson));
     }
 }
