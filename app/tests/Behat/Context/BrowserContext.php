@@ -67,7 +67,6 @@ final class BrowserContext implements Context
     #[Then('I should be on :url')]
     public function iShouldBeOn(string $url): void
     {
-        dd($this->browser->getRequest()->request);
         Assert::assertSame($url, $this->getCurrentUrl());
     }
 
