@@ -27,7 +27,7 @@ Feature:
         When I go to "/dashboard/services/942374d2-57d5-4deb-80c6-68713b3dbcd9/create_environment"
         Then I want the response status code to be 200
         Then I click link named "Wróć do zarządzania usługą"
-        Then I should be on "/dashboard/accounts"
+        Then I should be on "/dashboard/services/942374d2-57d5-4deb-80c6-68713b3dbcd9"
 
     Scenario: As an admin user I try to create new environment for non-existing service
         Given I am logged as "john.doe@example.com"

@@ -28,7 +28,7 @@ Feature:
         When I go to "/dashboard/services/942374d2-57d5-4deb-80c6-68713b3dbcd9/environment/4958ec02-a358-415a-b423-8ec6bc13fa33/edit"
         Then I want the response status code to be 200
         Then I click link named "Wróć do zarządzania usługą"
-        Then I should be on "/dashboard/accounts"
+        Then I should be on "/dashboard/services/942374d2-57d5-4deb-80c6-68713b3dbcd9"
 
     Scenario: As an admin user I edit environment for non-existing service and non-existing environment
         Given I am logged as "john.doe@example.com"

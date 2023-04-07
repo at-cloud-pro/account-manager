@@ -11,7 +11,7 @@ Feature:
             | currentPassword    | awesomealice  |
             | newPassword.first  | AwesomeAlice2 |
             | newPassword.second | AwesomeAlice2 |
-        Then I should be on "/dashboard"
+        Then I should be on "/dashboard/account/change-password"
 
     Scenario: I can easily withdraw from the form
         Given I am logged as "john.doe@example.com"
