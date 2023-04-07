@@ -9,7 +9,7 @@ Feature:
         When I go to "/dashboard/accounts/verify_email"
         Then I want the response status code to be 200
         Then I want to submit the "verify_user_email" form with data:
-        | code | 123456 |
+            | code | 123456 |
         Then I should be on "/dashboard"
 
     Scenario: As a user I can postpone email verification

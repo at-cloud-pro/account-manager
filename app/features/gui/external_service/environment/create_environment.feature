@@ -9,8 +9,8 @@ Feature:
         Then I want the response status code to be 200
         When I want to submit the "create_new_environment" form with data:
             | host | http://www.test.example.com |
-            | url  | /after_login_test |
-            | name | new_test_env |
+            | url  | /after_login_test           |
+            | name | new_test_env                |
         Then I should be on "/dashboard/services/942374d2-57d5-4deb-80c6-68713b3dbcd9"
         Then I see entity "ExternalServiceEnvironment" in the database:
         """

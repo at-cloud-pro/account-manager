@@ -9,6 +9,7 @@ use App\Tests\Behat\Helper\AuthenticationHelperTrait;
 use App\Tests\Behat\Helper\BrowserTrait;
 use App\Tests\Behat\Helper\Module\HttpMethod;
 use Behat\Behat\Context\Context;
+use Behat\Gherkin\Node\PyStringNode;
 use Behat\Gherkin\Node\TableNode;
 use Behat\Step\Given;
 use Behat\Step\Then;
@@ -120,5 +121,28 @@ final class BrowserContext implements Context
         $emailCollector = $profile->getCollector('mailer');
         $messageEvents = $emailCollector->getEvents();
         Assert::assertCount($amount * 2, $messageEvents->getMessages());
+    }
+
+    #[Then('I want to have :name cookie with content:')]
+    public function iHaveCookie(string $name, PyStringNode $content): void
+    {
+        $cookieJar = $this->browser->getCookieJar();
+        $cookie = $cookieJar->get($name);
+
+        Assert::assertNotNull($cookie);
+
+        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
+        Assert::assertSame($minimizedJson, $cookie->getValue());
+    }
+
+    #[Then('I do not want to have cookies')]
+    public function iDontWantToHaveCookies(): void
+    {
+        $cookieJar = $this->browser->getCookieJar();
+        $cookies = $cookieJar->all();
+
+
+        // symfony mock session id cookie will be always
+        Assert::assertCount(1, $cookies);
     }
 }
