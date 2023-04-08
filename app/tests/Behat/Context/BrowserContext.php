@@ -152,15 +152,28 @@ final class BrowserContext implements Context
         Assert::assertCount(1, $cookies);
     }
 
-    /**
-     * @Given /^I have :name cookie with content:/
-     */
     #[Given('I have :name cookie with content:')]
-    public function iHaveCookieWithContent(string $name, PyStringNode $content)
+    public function iHaveCookieWithContent(string $name, PyStringNode $content): void
     {
         $minimizedJson = json_encode(json_decode($content->getRaw(), true));
 
         $cookieJar = $this->browser->getCookieJar();
         $cookieJar->set(new Cookie($name, $minimizedJson));
+    }
+
+    #[Then(':name selector exists')]
+    public function selectorExists(string $name): void
+    {
+        $selector = $this->crawler->filter($name);
+
+        Assert::assertCount(1, $selector);
+    }
+
+    #[Then('I want :name input to be :value')]
+    public function iWantInputToBe(string $name, string $value)
+    {
+        $emailField = $this->crawler->filter($name);
+
+        Assert::assertSame($value, $emailField->attr('value'));
     }
 }

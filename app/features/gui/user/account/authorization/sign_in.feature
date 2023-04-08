@@ -124,3 +124,36 @@ Feature:
         When I go to "/authorize?service=mock_service_1"
         And I click link named "John Doe"
         Then I should be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
+
+    Scenario: User can force login with form
+        Given I will follow redirects
+        Given I have "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"Alice Doe",
+                "email":"alice.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=mock_service_1&show_sign_in_form=1"
+        Then "[data-phpunit-hook=sign-in-form]" selector exists
+
+    Scenario: User can force login with form and have email field filled
+        Given I will follow redirects
+        Given I have "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"Alice Doe",
+                "email":"alice.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=mock_service_1&fill_with_email=alice.doe@example.com&show_sign_in_form=1"
+        Then I want "#sign_in_form_email" input to be "alice.doe@example.com"
+
+    Scenario: User can force login with form and have email field filled udpa
+        Given I will follow redirects
+        When I go to "/authorize?service=mock_service_3"
+        Then I should be on "/error/external-service-disabled"

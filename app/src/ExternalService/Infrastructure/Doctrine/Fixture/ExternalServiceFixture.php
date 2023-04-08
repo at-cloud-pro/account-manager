@@ -84,7 +84,7 @@ final class ExternalServiceFixture extends Fixture
             Uuid::fromString('fab3a954-8c71-42c2-972f-127dd2e9d788'),
             'https://mock-domain-3.com',
             '/mock-url-6',
-            'dev'
+            'prod'
         );
 
         $service3->addEnvironment($env6);
