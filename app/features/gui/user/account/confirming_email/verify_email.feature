@@ -17,7 +17,7 @@ Feature:
         Given I will follow redirects
         When I go to "/dashboard/accounts/verify_email"
         Then I want the response status code to be 200
-        And I click link named "Pomiń weryfikację adresu email"
+        And I click "Pomiń weryfikację adresu email"
         And I should be on "/dashboard"
 
 

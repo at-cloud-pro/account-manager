@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Behat\Context;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
-use App\Tests\Behat\Helper\Map\EntityFqcnMap;
+use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\Tests\Behat\Helper\EntityFqcnMap;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Step\Given;
@@ -23,10 +25,15 @@ final class DatabaseContext implements Context
     #[Given('I have in a database the verification code :code for user :user_email')]
     public function iHaveInDatabaseVerificationCode(string $code, string $userEmail): void
     {
+        /** @var UserRepository $userRepository */
         $userRepository = $this->entityManager->getRepository(User::class);
+
+        /** @var VerifyEmailCodeRepository $verifyEmailCodeRepository */
         $verifyEmailCodeRepository = $this->entityManager->getRepository(VerifyEmailCode::class);
 
         $user = $userRepository->findOneBy(['email' => $userEmail]);
+        Assert::assertNotNull($user);
+
         $verifyEmailCode = new VerifyEmailCode($code, $user, new \DateTimeImmutable());
         $verifyEmailCodeRepository->add($verifyEmailCode);
     }

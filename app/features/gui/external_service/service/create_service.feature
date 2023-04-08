@@ -25,7 +25,7 @@ Feature:
         Given I will follow redirects
         When I go to "/dashboard/services/create_new_service"
         Then I want the response status code to be 200
-        Then I click link named "Wróć do listy usług"
+        Then I click "Wróć do listy usług"
         Then I should be on "/dashboard/services"
 
     Scenario: As a normal user I create new service

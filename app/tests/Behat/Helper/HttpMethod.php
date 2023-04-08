@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Behat\Helper\Module;
+namespace App\Tests\Behat\Helper;
 
 enum HttpMethod: string
 {

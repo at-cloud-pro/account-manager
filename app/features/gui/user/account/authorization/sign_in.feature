@@ -76,7 +76,7 @@ Feature:
         ]
         """
         When I go to "/authorize?service=sso"
-        And I click link named "Alice Doe"
+        And I click "Alice Doe"
         Then I should be on "/dashboard"
 
     Scenario: User can skip login form once logged in and will be redirected
@@ -92,7 +92,7 @@ Feature:
         ]
         """
         When I go to "/authorize?service=sso"
-        And I click link named "Alice Doe"
+        And I click "Alice Doe"
         Then I should be on "/dashboard"
 
     Scenario: User is logged out but remembered from cookie in sso service
@@ -107,7 +107,7 @@ Feature:
         ]
         """
         When I go to "/authorize?service=sso"
-        And I click link named "John Doe"
+        And I click "John Doe"
         Then I should be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
 
     Scenario: User is logged out but remembered from cookie in external service
@@ -122,7 +122,7 @@ Feature:
         ]
         """
         When I go to "/authorize?service=mock_service_1"
-        And I click link named "John Doe"
+        And I click "John Doe"
         Then I should be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
 
     Scenario: User can force login with form

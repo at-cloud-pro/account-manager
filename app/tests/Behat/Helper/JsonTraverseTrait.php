@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Behat\Helper;
 
-use App\Tests\Behat\Helper\Module\StructureTraversePath;
 use Webmozart\Assert\Assert;
 
 trait JsonTraverseTrait

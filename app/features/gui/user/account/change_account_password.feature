@@ -18,5 +18,5 @@ Feature:
         Given I will follow redirects
         When I go to "/dashboard/account/change-password"
         Then I want the response status code to be 200
-        When I click link named "Wróć do swojego konta"
+        When I click "Wróć do swojego konta"
         Then I should be on "/dashboard/accounts"

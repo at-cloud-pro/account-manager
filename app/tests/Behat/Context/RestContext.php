@@ -5,49 +5,66 @@ declare(strict_types=1);
 namespace App\Tests\Behat\Context;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
-use App\Tests\Behat\Helper\AuthenticationHelperTrait;
 use App\Tests\Behat\Helper\JsonTraverseTrait;
-use App\Tests\Behat\Helper\Module\HttpMethod;
-use App\Tests\Behat\Helper\Module\StructureTraversePath;
-use App\Tests\Behat\Helper\RestClientTrait;
+use App\Tests\Behat\Helper\StructureTraversePath;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Step\Given;
 use Behat\Step\Then;
 use Behat\Step\When;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
 final class RestContext implements Context
 {
-    use RestClientTrait;
     use JsonTraverseTrait;
-    use AuthenticationHelperTrait;
+
+    private readonly KernelBrowser $browser;
+    private readonly UserRepository $userRepository;
+
+    private Response|null $response = null;
+
+    /** @var array<string, string> */
+    private array $headers = [];
+
+    public function __construct(KernelBrowser $browser, UserRepository $userRepository)
+    {
+        $this->browser = $browser;
+        $this->userRepository = $userRepository;
+    }
 
     #[Given('I am authenticated as :email')]
     public function iAmAuthenticatedAs(string $email): void
     {
-        $user = $this->getUserByEmail($email);
+        $user = $this->userRepository->findOneBy(['email' => $email]);
         Assert::notNull($user);
 
-        $this->authenticate($user, Firewall::NAME_API);
+        $this->browser->loginUser($user, Firewall::NAME_API);
     }
 
     #[Given('I set up HTTP header :name with value :value')]
     public function iSetupHeader(string $name, string $value): void
     {
-        $this->setUpHeader($name, $value);
+        $this->headers["HTTP_{$name}"] = $value;
     }
 
     #[When('I send a :method request to :url')]
     public function iSendRequest(string $method, string $url): void
     {
-        $this->request(HttpMethod::from($method), $url);
+        $this->browser->request($method, $url, server: $this->headers);
+        $this->response = $this->browser->getResponse();
     }
 
     #[Then('I dump the response')]
     public function iDumpTheResponse(): void
     {
-        $this->dumpResponse();
+        Assert::notNull($this->response, 'Response does not exist. Did you sent the request?');
+        Assert::notNull($this->response->getContent(), 'Response content is null.');
+        Assert::notEmpty($this->response->getContent(), 'Response content is empty. It is valid only for 204 HTTP response.');
+
+        dump($this->response->getContent());
     }
 
     #[Then('I want the path :path in the response to be type :type')]
@@ -109,7 +126,8 @@ final class RestContext implements Context
     #[Then('I want the response status code to be :code')]
     public function iWantTheResponseStatusCodeToBe(int $code): void
     {
-        Assert::same($code, $this->getResponseStatusCode());
+        Assert::notNull($this->response);
+        Assert::same($code, $this->response->getStatusCode());
     }
 
     #[Then('I want the response to be:')]
@@ -120,5 +138,26 @@ final class RestContext implements Context
 
         Assert::same(JSON_ERROR_NONE, json_last_error());
         Assert::eq($actual, $expected);
+    }
+
+    /** @return null|mixed[] */
+    private function getResponseContentAsArray(): array|null
+    {
+        Assert::notNull($this->response, 'Response does not exist. Did you sent the request?');
+        Assert::notNull($this->response->getContent(), 'Response content is null.');
+        Assert::notEmpty($this->response->getContent(), 'Response content is empty. It is valid only for 204 HTTP response.');
+
+        if (Response::HTTP_NO_CONTENT === $this->response->getStatusCode()) {
+            return null;
+        }
+
+        $content = json_decode($this->response->getContent(), true);
+        Assert::same(
+            JSON_ERROR_NONE,
+            json_last_error(),
+            'Failed decoding the response content from JSON. Is the response showing the HTML instead of JSON?'
+        );
+
+        return $content;
     }
 }
