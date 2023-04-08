@@ -32,14 +32,14 @@ final class CheckJwtTokenAction extends AbstractController
         content: null
     )]
     #[OA\Response(
+        response: 400,
+        description: 'Most probably external service identifier is not set, check the `details` key.',
+        content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
+    )]
+    #[OA\Response(
         response: 401,
         description: 'Token is not set or is expired.',
         content: null
-    )]
-    #[OA\Response(
-        response: 403,
-        description: 'Access denied error, see the `details` key for more detailed description.',
-        content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Tag(name: 'Security')]
     #[Security(name: 'Bearer')]

@@ -1,0 +1,218 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Behat\Context;
+
+use App\Common\Infrastructure\Symfony\Security\Firewall;
+use App\Tests\Behat\Helper\HttpMethod;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
+use Behat\Behat\Context\Context;
+use Behat\Gherkin\Node\PyStringNode;
+use Behat\Gherkin\Node\TableNode;
+use Behat\Step\Given;
+use Behat\Step\Then;
+use Behat\Step\When;
+use PHPUnit\Framework\Assert;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\BrowserKit\Cookie;
+use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\DataCollector\MessageDataCollector;
+
+final class BrowserContext implements Context
+{
+    private readonly KernelBrowser $browser;
+    private readonly UserRepository $userRepository;
+
+    private Response|null $response = null;
+    private Crawler|null $crawler = null;
+
+    public function __construct(KernelBrowser $browser, UserRepository $userRepository)
+    {
+        $this->browser = $browser;
+        $this->userRepository = $userRepository;
+    }
+
+    #[Given('I am signed in as :email')]
+    public function iAmSignedInAs(string $email): void
+    {
+        $user = $this->userRepository->findOneBy(['email' => $email]);
+        Assert::assertInstanceOf(User::class, $user, 'User with this email was not found.');
+
+        $this->browser->loginUser($user, Firewall::NAME_GUI);
+    }
+
+    #[Given('I follow redirects')]
+    public function iFollowRedirects(): void
+    {
+        $this->browser->followRedirects();
+    }
+
+    #[Given('I follow redirect')]
+    public function iFollowRedirect(): void
+    {
+        $this->browser->followRedirect();
+    }
+
+    #[Given('I collect request profile')]
+    public function iCollectRequestProfile(): void
+    {
+        $this->browser->enableProfiler();
+    }
+
+    #[When('I go to :url')]
+    public function iGoTo(string $url): void
+    {
+        $this->crawler = $this->browser->request(HttpMethod::GET->value, $url);
+        $this->response = $this->browser->getResponse();
+    }
+
+    #[Then('I expect redirect to :url')]
+    public function iExpectRedirectTo(string $url): void
+    {
+        \Webmozart\Assert\Assert::notNull($this->response, 'No response found.');
+        $locationHeaderContent = $this->response->headers->get('Location');
+        Assert::assertNotNull($locationHeaderContent, 'No location header found.');
+
+        $hostLessUrl = str_replace('http://localhost', '', $locationHeaderContent);
+        Assert::assertSame($url, $hostLessUrl);
+    }
+
+    #[Then('I expect to be on :url')]
+    public function iExpectToBeOn(string $url): void
+    {
+        Assert::assertNotNull($this->response, 'No response found.');
+
+        $currentUrl = $this->browser->getHistory()->current()->getUri();
+        Assert::assertNotNull($currentUrl, 'Cannot determine current url.');
+
+        $hostLessUrl = str_replace('http://localhost', '', $currentUrl);
+        Assert::assertSame($url, $hostLessUrl);
+    }
+
+    #[Then('I expect to be on url starting with :url')]
+    public function iExpectToBeOnUrlStartingWith(string $url): void
+    {
+        Assert::assertNotNull($this->response, 'No response found.');
+
+        $currentUrl = $this->browser->getHistory()->current()->getUri();
+        Assert::assertNotNull($currentUrl, 'Cannot determine current url.');
+
+        $hostLessUrl = str_replace('http://localhost', '', $currentUrl);
+        Assert::assertStringStartsWith($url, $hostLessUrl);
+    }
+
+    #[Then('I expect response status code to be :code')]
+    public function iExpectResponseStatusCodeToBe(int $code): void
+    {
+        Assert::assertNotNull($this->response);
+        Assert::assertSame($code, $this->response->getStatusCode());
+    }
+
+    #[Then('I submit the :form_name form with:')]
+    public function iSubmitTheFormWith(string $formName, TableNode $table): void
+    {
+        $rows = $table->getRows();
+
+        $formData = [];
+        foreach ($rows as $row) {
+            $key = $this->parseFormFieldName($formName, $row[0]);
+            $formData[$key] = $row[1];
+        }
+
+        $this->browser->followRedirects();
+        $crawler = $this->browser->submitForm("{$formName}[save]", $formData);
+        $this->crawler = $crawler;
+    }
+
+    #[Then('I click :name')]
+    public function iClickLink(string $name): void
+    {
+        $this->browser->followRedirects();
+        $this->crawler = $this->browser->clickLink($name);
+    }
+
+    #[Then('I expect :amount email is sent')]
+    public function iExpectEmailIsSent(int $amount): void
+    {
+        $profile = $this->browser->getProfile();
+        Assert::assertNotFalse($profile);
+        Assert::assertNotNull($profile, 'Request profile is null. Did you enabled profiling?');
+
+        /** @var MessageDataCollector $emailCollector */
+        $emailCollector = $profile->getCollector('mailer');
+        $messageEvents = $emailCollector->getEvents();
+
+        // Symfony produces two events for each email message
+        Assert::assertCount($amount * 2, $messageEvents->getMessages());
+    }
+
+    #[Then('I expect cookie :name is sent with content:')]
+    public function iHaveCookie(string $name, PyStringNode $content): void
+    {
+        $cookieJar = $this->browser->getCookieJar();
+        $cookie = $cookieJar->get($name);
+
+        Assert::assertNotNull($cookie);
+
+        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
+        Assert::assertSame($minimizedJson, $cookie->getValue());
+    }
+
+    #[Then('I expect not having any cookies')]
+    public function iExpectNotHavingAnyCookies(): void
+    {
+        $cookieJar = $this->browser->getCookieJar();
+        $cookies = $cookieJar->all();
+
+        // symfony mock session id cookie will be always
+        Assert::assertCount(1, $cookies);
+    }
+
+    #[Given('I set :name cookie with content:')]
+    public function iSetCookieWithContent(string $name, PyStringNode $content): void
+    {
+        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
+
+        Assert::assertIsString($minimizedJson);
+
+        $cookieJar = $this->browser->getCookieJar();
+        $cookieJar->set(new Cookie($name, $minimizedJson));
+    }
+
+    #[Then('I expect :name selector is present')]
+    public function iExpectSelectorIsPresent(string $name): void
+    {
+        Assert::assertNotNull($this->crawler);
+        $selector = $this->crawler->filter($name);
+
+        Assert::assertCount(1, $selector);
+    }
+
+    #[Then('I expect :name input to be :value')]
+    public function iExpectInputToBe(string $name, string $value): void
+    {
+        Assert::assertNotNull($this->crawler);
+        $emailField = $this->crawler->filter($name);
+
+        Assert::assertSame($value, $emailField->attr('value'));
+    }
+
+    private function parseFormFieldName(string $name, string $field): string
+    {
+        if (str_contains($field, '.')) {
+            $elements = explode('.', $field);
+
+            $converted = $name;
+            foreach ($elements as $element) {
+                $converted .= "[{$element}]";
+            }
+
+            return $converted;
+        }
+
+        return "{$name}[{$field}]";
+    }
+}

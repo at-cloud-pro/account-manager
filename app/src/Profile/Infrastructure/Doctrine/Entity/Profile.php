@@ -22,7 +22,7 @@ class Profile
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(cascade: ['remove'])]
     #[ORM\JoinColumn(nullable: false)]
     private ExternalService $externalService;
 
@@ -32,10 +32,9 @@ class Profile
     #[ORM\Column(length: 255)]
     private string $identifierValue;
 
-    public function __construct(User $user, ExternalService $service, string $identifierType, string $identifierValue)
+    public function __construct(Uuid $id, User $user, ExternalService $service, string $identifierType, string $identifierValue)
     {
-        $this->id = Uuid::v4();
-
+        $this->id = $id;
         $this->user = $user;
         $this->externalService = $service;
         $this->identifierType = $identifierType;

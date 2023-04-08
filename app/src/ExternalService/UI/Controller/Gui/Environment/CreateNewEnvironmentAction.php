@@ -53,6 +53,7 @@ final class CreateNewEnvironmentAction extends AbstractController
         $formData = $form->getData();
 
         $environment = new ExternalServiceEnvironment(
+            Uuid::v4(),
             $formData->host,
             $formData->url,
             $formData->name

@@ -1,5 +1,5 @@
 {
-    "version": "2.7.0",
+    "version": "2.8.0",
     "description": "The single sign-on server and identity access management service for AT Cloud services",
     "type": "project",
     "license": "proprietary",
@@ -114,6 +114,9 @@
     "require-dev": {
         "dama/doctrine-test-bundle": "^7.1",
         "fakerphp/faker": "^1.21",
+        "friends-of-behat/mink-browserkit-driver": "*",
+        "friends-of-behat/mink-extension": "*",
+        "friends-of-behat/symfony-extension": "*",
         "friendsofphp/php-cs-fixer": "^v3.15.1",
         "phpstan/extension-installer": "^1.2",
         "phpstan/phpstan": "^1.9",

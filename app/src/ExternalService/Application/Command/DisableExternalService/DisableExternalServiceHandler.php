@@ -6,7 +6,6 @@ namespace App\ExternalService\Application\Command\DisableExternalService;
 
 use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
@@ -21,8 +20,12 @@ final readonly class DisableExternalServiceHandler
 
     public function __invoke(DisableExternalServiceCommand $command): void
     {
-        /** @var ExternalService $externalService */
         $externalService = $this->externalServiceStore->find($command->externalServiceId);
+
+        if (null === $externalService) {
+            return;
+        }
+
         $externalService->updateStatus(ExternalServiceStatus::inactive());
 
         $this->externalServiceStore->save($externalService, true);

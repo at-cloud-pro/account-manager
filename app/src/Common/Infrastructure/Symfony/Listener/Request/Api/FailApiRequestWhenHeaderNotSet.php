@@ -58,13 +58,13 @@ final class FailApiRequestWhenHeaderNotSet
         $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
 
         if (null === $externalServiceId) {
-            $this->setFailResponse($event, 'No service ID provided in header.');
+            $this->setFailResponse($event, Response::HTTP_BAD_REQUEST, 'No service ID provided in header.');
 
             return;
         }
 
         if (!Uuid::isValid($externalServiceId)) {
-            $this->setFailResponse($event, 'Service ID in header is malformed.');
+            $this->setFailResponse($event, Response::HTTP_BAD_REQUEST, 'Service ID in header is malformed.');
 
             return;
         }
@@ -75,13 +75,13 @@ final class FailApiRequestWhenHeaderNotSet
             return;
         }
 
-        $this->setFailResponse($event, 'Service with ID provided in header does not exist.');
+        $this->setFailResponse($event, Response::HTTP_NOT_FOUND, 'Service with ID provided in header does not exist.');
     }
 
-    private function setFailResponse(RequestEvent $event, string $details): void
+    private function setFailResponse(RequestEvent $event, int $code, string $details): void
     {
-        $response = new SimpleGenericResponse(Response::HTTP_FORBIDDEN, $details);
-        $jsonResponse = new JsonResponse($response, Response::HTTP_FORBIDDEN);
+        $response = new SimpleGenericResponse($code, $details);
+        $jsonResponse = new JsonResponse($response, $code);
 
         $event->setResponse($jsonResponse);
     }

@@ -49,7 +49,7 @@ final class GatherUserIdentifierTypeAction extends AbstractController
         $identifierType = $formData->type;
         $identifierValue = 'id' === $identifierType ? Uuid::v4()->toRfc4122() : $user->getEmail();
 
-        $profile = new Profile($user, $externalService, $identifierType, $identifierValue);
+        $profile = new Profile(Uuid::v4(), $user, $externalService, $identifierType, $identifierValue);
         $this->profileRepository->add($profile, true);
 
         return $this->redirectToRoute('app.callback.redirect_to_external_service');

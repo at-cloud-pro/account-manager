@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Uid\Uuid;
 
 final class CreateNewServiceAction extends AbstractController
 {
@@ -38,7 +39,11 @@ final class CreateNewServiceAction extends AbstractController
         /** @var CreateNewServiceData $formData */
         $formData = $form->getData();
 
-        $service = new ExternalService($formData->friendlyName, $formData->canonicalName);
+        $service = new ExternalService(
+            Uuid::v4(),
+            $formData->friendlyName,
+            $formData->canonicalName
+        );
         $this->externalServiceStore->save($service, true);
 
         return $this->redirectToRoute('app.dashboard.service.show_services_list');

@@ -1,0 +1,159 @@
+Feature:
+    As a user
+    I want to sign in
+
+    Scenario: User tries to login without callback url
+        When I go to "/authorize"
+        Then I expect response status code to be 302
+        Then I expect redirect to "/error/no-callback-params"
+
+    Scenario: User login with correct data and remember me feature
+        Given I follow redirects
+        When I go to "/authorize?service=mock_service_1"
+        Then I submit the "sign_in_form" form with:
+        | email                  | john.doe@example.com |
+        | password               | awesomejoe           |
+        | shouldUserBeRemembered | 1                    |
+        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        And I expect cookie "remembered_users" is sent with content:
+        """
+        [
+            {
+                "name":"John Doe",
+                "email":"john.doe@example.com"
+            }
+        ]
+        """
+
+    Scenario: User login with correct data without remember me feature
+        Given I follow redirects
+        When I go to "/authorize?service=mock_service_1"
+        Then I submit the "sign_in_form" form with:
+            | email                  | john.doe@example.com |
+            | password               | awesomejoe           |
+        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        And I expect not having any cookies
+
+    Scenario: User login once with wrong data than with correct data
+        Given I follow redirects
+        When I go to "/authorize?service=mock_service_1"
+        Then I submit the "sign_in_form" form with:
+            | email                  | john.doe@example.com |
+            | password               | wrongPassword           |
+        Then I expect to be on "/authorize"
+        Then I submit the "sign_in_form" form with:
+            | email                  | john.doe@example.com |
+            | password               | awesomejoe           |
+        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+
+
+    Scenario: User login to sso and is redirected to verify email
+        Given I follow redirects
+        When I go to "/authorize?service=sso"
+        Then I submit the "sign_in_form" form with:
+            | email                  | john.doe@example.com |
+            | password               | awesomejoe           |
+        Then I expect to be on "/dashboard/accounts/verify_email"
+
+    Scenario: User login to soo and is redirected to dashboard
+        Given I follow redirects
+        When I go to "/authorize?service=sso"
+        Then I submit the "sign_in_form" form with:
+            | email                  | alice.doe@example.com |
+            | password               | awesomealice          |
+        Then I expect to be on "/dashboard"
+
+    Scenario: User can skip login to sso form once logged in
+        Given I follow redirects
+        Given I am signed in as "alice.doe@example.com"
+        Given I set "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"Alice Doe",
+                "email":"alice.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=sso"
+        And I click "Alice Doe"
+        Then I expect to be on "/dashboard"
+
+    Scenario: User can skip login form once logged in and will be redirected
+        Given I follow redirects
+        Given I am signed in as "alice.doe@example.com"
+        Given I set "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"Alice Doe",
+                "email":"alice.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=sso"
+        And I click "Alice Doe"
+        Then I expect to be on "/dashboard"
+
+    Scenario: User is logged out but remembered from cookie in sso service
+        Given I follow redirects
+        Given I set "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"John Doe",
+                "email":"john.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=sso"
+        And I click "John Doe"
+        Then I expect to be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
+
+    Scenario: User is logged out but remembered from cookie in external service
+        Given I follow redirects
+        Given I set "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"John Doe",
+                "email":"john.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=mock_service_1"
+        And I click "John Doe"
+        Then I expect to be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
+
+    Scenario: User can force login with form
+        Given I follow redirects
+        Given I set "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"Alice Doe",
+                "email":"alice.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=mock_service_1&show_sign_in_form=1"
+        Then I expect "[data-phpunit-hook=sign-in-form]" selector is present
+
+    Scenario: User can force login with form and have email field filled
+        Given I follow redirects
+        Given I set "remembered_users" cookie with content:
+        """
+        [
+            {
+                "name":"Alice Doe",
+                "email":"alice.doe@example.com"
+            }
+        ]
+        """
+        When I go to "/authorize?service=mock_service_1&fill_with_email=alice.doe@example.com&show_sign_in_form=1"
+        Then I expect "#sign_in_form_email" input to be "alice.doe@example.com"
+
+    Scenario: User can force login with form and have email field filled udpa
+        Given I follow redirects
+        When I go to "/authorize?service=mock_service_3"
+        Then I expect to be on "/error/external-service-disabled"

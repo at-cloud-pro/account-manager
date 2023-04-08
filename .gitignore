@@ -39,3 +39,6 @@ app/var
 
 # Front-end bundles
 app/public/bundles
+
+# Behat configuration file
+/behat.yml

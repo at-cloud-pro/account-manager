@@ -23,7 +23,7 @@ final class TestActorsFixture extends Fixture
     public function load(ObjectManager $manager): void
     {
         $john = $this->userFactory->createNew(
-            Uuid::v4(),
+            Uuid::fromString('44ac01e2-25bd-4ca4-b709-cd09ff584d73'),
             'John Doe',
             'john.doe@example.com',
             'awesomejoe',
@@ -31,8 +31,11 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
+        $manager->persist($john);
+        $this->setReference($john->getEmail(), $john);
+
         $alice = $this->userFactory->createNew(
-            Uuid::v4(),
+            Uuid::fromString('c8200823-04a2-4bb7-b0e1-563e02bb9dda'),
             'Alice Doe',
             'alice.doe@example.com',
             'awesomealice',
@@ -42,8 +45,24 @@ final class TestActorsFixture extends Fixture
 
         $alice->verifyEmail(new \DateTimeImmutable());
 
-        $manager->persist($john);
         $manager->persist($alice);
+        $this->setReference($alice->getEmail(), $alice);
+
+        $rick = $this->userFactory->createNew(
+            Uuid::fromString('44a556d0-64fb-45dd-b320-082fc02ab8af'),
+            'Rick Doe',
+            'rick.doe@example.com',
+            'awesomerick',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $rick->verifyEmail(new \DateTimeImmutable());
+        $rick->markAccountForRemoval($john);
+
+        $manager->persist($rick);
+        $this->setReference($rick->getEmail(), $rick);
+
         $manager->flush();
     }
 }
