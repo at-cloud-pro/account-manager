@@ -5,8 +5,8 @@ Feature:
 
     Scenario: I check the JWT token without being logged in
         When I send a "GET" request to "/api/security/check-token"
-        Then I want the response status code to be 401
-        And I want the response to be:
+        Then I expect response status code to be 401
+        And I expect the response content to be:
         """
         {
             "code": 401,
@@ -17,8 +17,8 @@ Feature:
     Scenario: I check the JWT token when being logged in
         Given I am authenticated as "john.doe@example.com"
         When I send a "GET" request to "/api/security/check-token"
-        And I want the response status code to be 400
-        And I want the response to be:
+        And I expect response status code to be 400
+        And I expect the response content to be:
         """
         {
             "code": 400,
@@ -31,4 +31,4 @@ Feature:
         Given I am authenticated as "john.doe@example.com"
         Given I set up HTTP header "X-Sso-External-Service-Id" with value "942374d2-57d5-4deb-80c6-68713b3dbcd9"
         When I send a "GET" request to "/api/security/check-token"
-        And I want the response status code to be 204
+        And I expect response status code to be 204

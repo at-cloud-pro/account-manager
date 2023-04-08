@@ -2,12 +2,12 @@ Feature:
     As a user
     I want to see the dashboard
 
-    Scenario: As an unlogged user I want to be redirected to login page
+    Scenario: As an unlogged user I expect redirect to login page
         When I go to "/dashboard"
-        Then I want to be redirected to "/authorize"
-        And I want the response status code to be 302
+        Then I expect redirect to "/authorize"
+        And I expect response status code to be 302
 
     Scenario: As a logged in user I want to see the dashboard
-        Given I am logged as "john.doe@example.com"
+        Given I am signed in as "john.doe@example.com"
         When I go to "/dashboard"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200

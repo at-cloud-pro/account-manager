@@ -4,17 +4,17 @@ Feature:
 
     Scenario:
         When I go to "/error/no-callback-params"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200
 
     Scenario:
         When I go to "/error/service-not-recognized"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200
 
     Scenario:
         When I go to "/error/external-service-disabled"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200
 
     Scenario:
         When I go to "/error/some-undefined-error"
-        Then I want the response status code to be 404
+        Then I expect response status code to be 404
 

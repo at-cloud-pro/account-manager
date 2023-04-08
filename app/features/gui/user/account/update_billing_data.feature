@@ -3,16 +3,16 @@ Feature:
     I want to be able to update my billing data
 
     Scenario: I update my billing data
-        Given I will follow redirects
-        Given I am logged as "alice.doe@example.com"
+        Given I follow redirects
+        Given I am signed in as "alice.doe@example.com"
         When I go to "/dashboard/account/update-billing-data"
-        Then I want the response status code to be 200
-        Then I want to submit the "update_billing_data_form" form with data:
+        Then I expect response status code to be 200
+        Then I submit the "update_billing_data_form" form with:
             | address                 | My test Street \rMy test City |
             | companyName             | My test company               |
             | taxIdentifier           | 12345678901                   |
             | courtRegistryIdentifier | 1234567890                    |
-        Then I should be on "/dashboard"
+        Then I expect to be on "/dashboard"
         Then I see entity "User" in the database:
         """
         {
@@ -26,4 +26,4 @@ Feature:
 
     Scenario: I update my billing data while unauthorized
         When I go to "/dashboard/account/update-billing-data"
-        Then I want to be redirected to "/authorize"
+        Then I expect redirect to "/authorize"

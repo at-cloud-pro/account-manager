@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Behat\Context;
+namespace App\Tests\behat\Context;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
@@ -38,9 +38,6 @@ final class DatabaseContext implements Context
         $verifyEmailCodeRepository->add($verifyEmailCode);
     }
 
-    /**
-     * @param class-string $entityName
-     */
     #[Then('I see entity :entityName in the database:')]
     public function iSeeInDatabaseTable(string $entityName, PyStringNode $entityData): void
     {
@@ -58,9 +55,6 @@ final class DatabaseContext implements Context
         Assert::assertNotNull($entity, $message);
     }
 
-    /**
-     * @param class-string $entityName
-     */
     #[Then('I do not see :entityName with ID :id in the database')]
     public function iDoNotSeeEntityWithIdInTheDatabase(string $entityName, string $id): void
     {

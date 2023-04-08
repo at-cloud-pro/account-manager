@@ -4,4 +4,4 @@ Feature:
 
     Scenario: I can read API documentation GUI
         When I go to "/api/doc"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200

@@ -1,4 +1,4 @@
 Feature:
     As a user
-    I want to be redirected to origin
+    I expect redirect to origin
 

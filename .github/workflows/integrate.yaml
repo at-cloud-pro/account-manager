@@ -22,7 +22,9 @@ jobs:
 
       # Run HTTP API & GUI tests
       - { name: "Prepare test environment", run: bash bin/ci/prepare-test-env }
-      - { name: "Run functional tests", run: docker-compose exec -T app composer run-functional-tests }
+      - { name: "Run CLI functional tests", run: docker-compose exec -T app composer run-functional-tests }
+      - { name: "Run GUI functional tests", run: docker-compose exec -T app vendor/bin/behat --format progress --suite gui }
+      - { name: "Run API functional tests", run: docker-compose exec -T app vendor/bin/behat --format progress --suite api }
   audit:
     runs-on: ubuntu-22.04
     timeout-minutes: 10

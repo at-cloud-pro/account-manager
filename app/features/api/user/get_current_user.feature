@@ -4,8 +4,8 @@ Feature:
 
     Scenario: I get the user without being logged in
         When I send a "GET" request to "/api/security/me"
-        Then I want the response status code to be 401
-        And I want the response to be:
+        Then I expect response status code to be 401
+        And I expect the response content to be:
         """
         {
             "code": 401,
@@ -16,8 +16,8 @@ Feature:
     Scenario: I get the user without providing external service ID
         Given I am authenticated as "john.doe@example.com"
         When I send a "GET" request to "/api/security/me"
-        And I want the response status code to be 400
-        And I want the response to be:
+        And I expect response status code to be 400
+        And I expect the response content to be:
         """
         {
             "code": 400,
@@ -30,8 +30,8 @@ Feature:
         Given I am authenticated as "john.doe@example.com"
         Given I set up HTTP header "X-Sso-External-Service-Id" with value "ec188e62-c1ff-4300-a2b6-6fc1a53e0412"
         When I send a "GET" request to "/api/security/me"
-        And I want the response status code to be 404
-        And I want the response to be:
+        And I expect response status code to be 404
+        And I expect the response content to be:
         """
         {
             "code": 404,
@@ -44,8 +44,8 @@ Feature:
         Given I am authenticated as "john.doe@example.com"
         Given I set up HTTP header "X-Sso-External-Service-Id" with value "942374d2-57d5-4deb-80c6-68713b3dbcd9"
         When I send a "GET" request to "/api/security/me"
-        And I want the response status code to be 200
-        And I want the response to be:
+        And I expect response status code to be 200
+        And I expect the response content to be:
         """
         {
             "name": "John Doe",
@@ -60,8 +60,8 @@ Feature:
         Given I am authenticated as "john.doe@example.com"
         Given I set up HTTP header "X-Sso-External-Service-Id" with value "e01ab6f5-782d-4af2-a188-56d14958d986"
         When I send a "GET" request to "/api/security/me"
-        And I want the response status code to be 200
-        And I want the response to be:
+        And I expect response status code to be 200
+        And I expect the response content to be:
         """
         {
             "name": "John Doe",
@@ -76,8 +76,8 @@ Feature:
         Given I am authenticated as "alice.doe@example.com"
         Given I set up HTTP header "X-Sso-External-Service-Id" with value "942374d2-57d5-4deb-80c6-68713b3dbcd9"
         When I send a "GET" request to "/api/security/me"
-        And I want the response status code to be 403
-        And I want the response to be:
+        And I expect response status code to be 403
+        And I expect the response content to be:
         """
         {
             "code": 403,

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Behat\Context;
+namespace App\Tests\behat\Context;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\Behat\Helper\JsonTraverseTrait;
@@ -67,8 +67,8 @@ final class RestContext implements Context
         dump($this->response->getContent());
     }
 
-    #[Then('I want the path :path in the response to be type :type')]
-    public function iWantThePathInTheResponseToBeType(string $path, string $expectedType): void
+    #[Then('I expect the path :path in the response to be type :type')]
+    public function iExpectThePathInTheResponseToBeType(string $path, string $expectedType): void
     {
         $response = $this->getResponseContentAsArray();
         Assert::notNull($response);
@@ -88,7 +88,7 @@ final class RestContext implements Context
         }
     }
 
-    #[Then('I want the path :path in the response to be boolean :expected_boolean_value')]
+    #[Then('I expect the path :path in the response to be boolean :expected_boolean_value')]
     public function iWantThePathInTheResponseToBeBoolean(string $path, bool $expectedBooleanValue): void
     {
         $response = $this->getResponseContentAsArray();
@@ -99,8 +99,8 @@ final class RestContext implements Context
         Assert::same($actualValue, $expectedBooleanValue);
     }
 
-    #[Then('I want the path :path in the response to have value :expectedValue')]
-    public function iWantThePathInTheResponseToHaveValue(string $path, mixed $expectedValue): void
+    #[Then('I expect the path :path in the response to have value :expectedValue')]
+    public function iExpectThePathInTheResponseToHaveValue(string $path, mixed $expectedValue): void
     {
         $response = $this->getResponseContentAsArray();
         Assert::notNull($response);
@@ -110,8 +110,8 @@ final class RestContext implements Context
         Assert::same($actualValue, $expectedValue);
     }
 
-    #[Then('I want the path :path in the response to be:')]
-    public function iWantThePathInTheResponseToBe(string $path, PyStringNode $content): void
+    #[Then('I expect the path :path in the response to be:')]
+    public function iExpectThePathInTheResponseToBe(string $path, PyStringNode $content): void
     {
         $response = $this->getResponseContentAsArray();
         Assert::notNull($response);
@@ -123,15 +123,15 @@ final class RestContext implements Context
         Assert::same($actualValue, $expectedValue);
     }
 
-    #[Then('I want the response status code to be :code')]
-    public function iWantTheResponseStatusCodeToBe(int $code): void
+    #[Then('I expect response status code to be :code')]
+    public function iExpectResponseStatusCodeToBe(int $code): void
     {
         Assert::notNull($this->response);
         Assert::same($code, $this->response->getStatusCode());
     }
 
-    #[Then('I want the response to be:')]
-    public function iWantTheResponseToBe(PyStringNode $body): void
+    #[Then('I expect the response content to be:')]
+    public function iExpectTheResponseContentToBe(PyStringNode $body): void
     {
         $expected = $this->getResponseContentAsArray();
         $actual = json_decode($body->getRaw(), true);

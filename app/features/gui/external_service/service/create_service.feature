@@ -3,14 +3,14 @@ Feature:
     I want to create new service
 
     Scenario: As an admin user I create new service
-        Given I am logged as "john.doe@example.com"
-        Given I will follow redirects
+        Given I am signed in as "john.doe@example.com"
+        Given I follow redirects
         When I go to "/dashboard/services/create_new_service"
-        Then I want the response status code to be 200
-        When I want to submit the "create_new_service" form with data:
+        Then I expect response status code to be 200
+        When I submit the "create_new_service" form with:
             | friendlyName   | New Test Service |
             | canonicalName  | new_test_service |
-        Then I should be on "/dashboard/services"
+        Then I expect to be on "/dashboard/services"
         Then I see entity "ExternalService" in the database:
         """
         {
@@ -21,18 +21,18 @@ Feature:
         """
 
     Scenario: As an admin user I can easily withdraw from the form
-        Given I am logged as "john.doe@example.com"
-        Given I will follow redirects
+        Given I am signed in as "john.doe@example.com"
+        Given I follow redirects
         When I go to "/dashboard/services/create_new_service"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200
         Then I click "Wróć do listy usług"
-        Then I should be on "/dashboard/services"
+        Then I expect to be on "/dashboard/services"
 
     Scenario: As a normal user I create new service
-        Given I am logged as "alice.doe@example.com"
+        Given I am signed in as "alice.doe@example.com"
         When I go to "/dashboard/services/create_new_service"
-        Then I want the response status code to be 403
+        Then I expect response status code to be 403
 
     Scenario: As an unauthorized user I create new service
         Given I go to "/dashboard/services/create_new_service"
-        Then I want to be redirected to "/authorize"
+        Then I expect redirect to "/authorize"

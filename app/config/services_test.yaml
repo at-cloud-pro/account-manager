@@ -3,5 +3,5 @@ services:
         autowire: true
         autoconfigure: true
 
-    App\Tests\Behat\:
+    App\Tests\behat\:
         resource: '../tests/Behat/*'

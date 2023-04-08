@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Behat\Context;
+namespace App\Tests\behat\Context;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\Behat\Helper\HttpMethod;
@@ -35,8 +35,8 @@ final class BrowserContext implements Context
         $this->userRepository = $userRepository;
     }
 
-    #[Given('I am logged as :email')]
-    public function iAmLoggedAs(string $email): void
+    #[Given('I am signed in as :email')]
+    public function iAmSignedInAs(string $email): void
     {
         $user = $this->userRepository->findOneBy(['email' => $email]);
         Assert::assertInstanceOf(User::class, $user, 'User with this email was not found.');
@@ -44,8 +44,8 @@ final class BrowserContext implements Context
         $this->browser->loginUser($user, Firewall::NAME_GUI);
     }
 
-    #[Given('I will follow redirects')]
-    public function iWillFollowRedirects(): void
+    #[Given('I follow redirects')]
+    public function iFollowRedirects(): void
     {
         $this->browser->followRedirects();
     }
@@ -57,7 +57,7 @@ final class BrowserContext implements Context
     }
 
     #[Given('I collect request profile')]
-    public function iProfileRequest(): void
+    public function iCollectRequestProfile(): void
     {
         $this->browser->enableProfiler();
     }
@@ -69,8 +69,8 @@ final class BrowserContext implements Context
         $this->response = $this->browser->getResponse();
     }
 
-    #[Then('I want to be redirected to :url')]
-    public function iWantToBeRedirectedTo(string $url): void
+    #[Then('I expect redirect to :url')]
+    public function iExpectRedirectTo(string $url): void
     {
         \Webmozart\Assert\Assert::notNull($this->response, 'No response found.');
         $locationHeaderContent = $this->response->headers->get('Location');
@@ -80,8 +80,8 @@ final class BrowserContext implements Context
         Assert::assertSame($url, $hostLessUrl);
     }
 
-    #[Then('I should be on :url')]
-    public function iShouldBeOn(string $url): void
+    #[Then('I expect to be on :url')]
+    public function iExpectToBeOn(string $url): void
     {
         Assert::assertNotNull($this->response, 'No response found.');
 
@@ -92,8 +92,8 @@ final class BrowserContext implements Context
         Assert::assertSame($url, $hostLessUrl);
     }
 
-    #[Then('I should be on url starting with :url')]
-    public function iShouldBeOnUrlStartingWith(string $url): void
+    #[Then('I expect to be on url starting with :url')]
+    public function iExpectToBeOnUrlStartingWith(string $url): void
     {
         Assert::assertNotNull($this->response, 'No response found.');
 
@@ -104,15 +104,15 @@ final class BrowserContext implements Context
         Assert::assertStringStartsWith($url, $hostLessUrl);
     }
 
-    #[Then('I want the response status code to be :code')]
-    public function iWantTheResponseStatusCodeToBe(int $code): void
+    #[Then('I expect response status code to be :code')]
+    public function iExpectResponseStatusCodeToBe(int $code): void
     {
         Assert::assertNotNull($this->response);
         Assert::assertSame($code, $this->response->getStatusCode());
     }
 
-    #[Then('I want to submit the :form_name form with data:')]
-    public function iWantToSubmitForm(string $formName, TableNode $table): void
+    #[Then('I submit the :form_name form with:')]
+    public function iSubmitTheFormWith(string $formName, TableNode $table): void
     {
         $rows = $table->getRows();
 
@@ -134,6 +134,72 @@ final class BrowserContext implements Context
         $this->crawler = $this->browser->clickLink($name);
     }
 
+    #[Then('I expect :amount email is sent')]
+    public function iExpectEmailIsSent(int $amount): void
+    {
+        $profile = $this->browser->getProfile();
+        Assert::assertNotFalse($profile);
+        Assert::assertNotNull($profile, 'Request profile is null. Did you enabled profiling?');
+
+        /** @var MessageDataCollector $emailCollector */
+        $emailCollector = $profile->getCollector('mailer');
+        $messageEvents = $emailCollector->getEvents();
+
+        // Symfony produces two events for each email message
+        Assert::assertCount($amount * 2, $messageEvents->getMessages());
+    }
+
+    #[Then('I expect cookie :name is sent with content:')]
+    public function iHaveCookie(string $name, PyStringNode $content): void
+    {
+        $cookieJar = $this->browser->getCookieJar();
+        $cookie = $cookieJar->get($name);
+
+        Assert::assertNotNull($cookie);
+
+        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
+        Assert::assertSame($minimizedJson, $cookie->getValue());
+    }
+
+    #[Then('I expect not having any cookies')]
+    public function iExpectNotHavingAnyCookies(): void
+    {
+        $cookieJar = $this->browser->getCookieJar();
+        $cookies = $cookieJar->all();
+
+        // symfony mock session id cookie will be always
+        Assert::assertCount(1, $cookies);
+    }
+
+    #[Given('I set :name cookie with content:')]
+    public function iSetCookieWithContent(string $name, PyStringNode $content): void
+    {
+        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
+
+        Assert::assertIsString($minimizedJson);
+
+        $cookieJar = $this->browser->getCookieJar();
+        $cookieJar->set(new Cookie($name, $minimizedJson));
+    }
+
+    #[Then('I expect :name selector is present')]
+    public function iExpectSelectorIsPresent(string $name): void
+    {
+        Assert::assertNotNull($this->crawler);
+        $selector = $this->crawler->filter($name);
+
+        Assert::assertCount(1, $selector);
+    }
+
+    #[Then('I expect :name input to be :value')]
+    public function iExpectInputToBe(string $name, string $value): void
+    {
+        Assert::assertNotNull($this->crawler);
+        $emailField = $this->crawler->filter($name);
+
+        Assert::assertSame($value, $emailField->attr('value'));
+    }
+
     private function parseFormFieldName(string $name, string $field): string
     {
         if (str_contains($field, '.')) {
@@ -148,71 +214,5 @@ final class BrowserContext implements Context
         }
 
         return "{$name}[{$field}]";
-    }
-
-    #[Then('I want :amount email to be sent')]
-    public function iWantEmailToBeSent(int $amount): void
-    {
-        $profile = $this->browser->getProfile();
-        Assert::assertNotFalse($profile);
-        Assert::assertNotNull($profile, 'Request profile is null. Did you enabled profiling?');
-
-        /** @var MessageDataCollector $emailCollector */
-        $emailCollector = $profile->getCollector('mailer');
-        $messageEvents = $emailCollector->getEvents();
-
-        // Symfony produces two events for each email message
-        Assert::assertCount($amount * 2, $messageEvents->getMessages());
-    }
-
-    #[Then('I want to have :name cookie with content:')]
-    public function iHaveCookie(string $name, PyStringNode $content): void
-    {
-        $cookieJar = $this->browser->getCookieJar();
-        $cookie = $cookieJar->get($name);
-
-        Assert::assertNotNull($cookie);
-
-        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
-        Assert::assertSame($minimizedJson, $cookie->getValue());
-    }
-
-    #[Then('I do not want to have cookies')]
-    public function iDontWantToHaveCookies(): void
-    {
-        $cookieJar = $this->browser->getCookieJar();
-        $cookies = $cookieJar->all();
-
-        // symfony mock session id cookie will be always
-        Assert::assertCount(1, $cookies);
-    }
-
-    #[Given('I have :name cookie with content:')]
-    public function iHaveCookieWithContent(string $name, PyStringNode $content): void
-    {
-        $minimizedJson = json_encode(json_decode($content->getRaw(), true));
-
-        Assert::assertIsString($minimizedJson);
-
-        $cookieJar = $this->browser->getCookieJar();
-        $cookieJar->set(new Cookie($name, $minimizedJson));
-    }
-
-    #[Then(':name selector exists')]
-    public function selectorExists(string $name): void
-    {
-        Assert::assertNotNull($this->crawler);
-        $selector = $this->crawler->filter($name);
-
-        Assert::assertCount(1, $selector);
-    }
-
-    #[Then('I want :name input to be :value')]
-    public function iWantInputToBe(string $name, string $value): void
-    {
-        Assert::assertNotNull($this->crawler);
-        $emailField = $this->crawler->filter($name);
-
-        Assert::assertSame($value, $emailField->attr('value'));
     }
 }

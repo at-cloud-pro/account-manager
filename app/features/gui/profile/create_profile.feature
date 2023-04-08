@@ -5,24 +5,24 @@ Feature:
 
     Scenario: I create profile as an unauthorized user
         When I go to "/gather_identifier_type"
-        Then I want to be redirected to "/authorize"
+        Then I expect redirect to "/authorize"
 
     Scenario: I do not have to create profile if I have it created already
         Given I go to "/authorize?service=mock_service_1"
-        Given I want to submit the "sign_in_form" form with data:
+        Given I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
-        Then I should be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
 
     Scenario: I create profile using id
         Given I go to "/authorize?service=mock_service_1"
-        Then I want to submit the "sign_in_form" form with data:
+        Then I submit the "sign_in_form" form with:
             | email    | alice.doe@example.com |
             | password | awesomealice           |
-        And I should be on url starting with "/gather_identifier_type"
-        Then I want to submit the "create_profile" form with data:
+        And I expect to be on url starting with "/gather_identifier_type"
+        Then I submit the "create_profile" form with:
             | type | id |
-        Then I should be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
         And I see entity "Profile" in the database:
         """
         {
@@ -33,13 +33,13 @@ Feature:
 
     Scenario: I create profile using email
         When I go to "/authorize?service=mock_service_1"
-        Then I want to submit the "sign_in_form" form with data:
+        Then I submit the "sign_in_form" form with:
             | email    | alice.doe@example.com |
             | password | awesomealice           |
-        And I should be on url starting with "/gather_identifier_type"
-        Then I want to submit the "create_profile" form with data:
+        And I expect to be on url starting with "/gather_identifier_type"
+        Then I submit the "create_profile" form with:
             | type | email |
-        Then I should be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
         And I see entity "Profile" in the database:
         """
         {

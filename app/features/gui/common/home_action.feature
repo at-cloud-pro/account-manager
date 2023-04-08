@@ -4,4 +4,4 @@ Feature:
 
     Scenario: I see the home page
         When I go to "/"
-        Then I want the response status code to be 200
+        Then I expect response status code to be 200
