@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\behat\Context;
+namespace App\Tests\Behat\Context;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;

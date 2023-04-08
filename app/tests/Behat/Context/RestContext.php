@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\behat\Context;
+namespace App\Tests\Behat\Context;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\Behat\Helper\JsonTraverseTrait;

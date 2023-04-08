@@ -4,13 +4,13 @@ default:
       paths:
         - features/api
       contexts:
-        - App\Tests\behat\Context\RestContext: ~
+        - App\Tests\Behat\Context\RestContext: ~
     gui:
       paths:
         - features/gui
       contexts:
-        - App\Tests\behat\Context\BrowserContext: ~
-        - App\Tests\behat\Context\DatabaseContext: ~
+        - App\Tests\Behat\Context\BrowserContext: ~
+        - App\Tests\Behat\Context\DatabaseContext: ~
 
   extensions:
     FriendsOfBehat\SymfonyExtension:

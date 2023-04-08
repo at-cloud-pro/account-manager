@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Behat\Helper;
+namespace App\Tests\behat\Helper;
 
 use Webmozart\Assert\Assert;
 
