@@ -30,14 +30,14 @@ class ExternalService
     #[ORM\OneToMany(
         mappedBy: 'externalService',
         targetEntity: ExternalServiceEnvironment::class,
-        cascade: ['persist'],
+        cascade: ['persist', 'remove'],
         orphanRemoval: true
     )]
     private Collection $environments;
 
-    public function __construct(string $friendlyName, string $canonicalName)
+    public function __construct(Uuid $id, string $friendlyName, string $canonicalName)
     {
-        $this->id = Uuid::v4();
+        $this->id = $id;
         $this->friendlyName = $friendlyName;
         $this->canonicalName = $canonicalName;
 

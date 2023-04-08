@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Behat\Context;
+
+use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
+use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\Tests\Behat\Helper\EntityFqcnMap;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
+use Behat\Behat\Context\Context;
+use Behat\Gherkin\Node\PyStringNode;
+use Behat\Step\Given;
+use Behat\Step\Then;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Assert;
+
+final class DatabaseContext implements Context
+{
+    public function __construct(private readonly EntityManagerInterface $entityManager)
+    {
+    }
+
+    #[Given('I have in a database the verification code :code for user :user_email')]
+    public function iHaveInDatabaseVerificationCode(string $code, string $userEmail): void
+    {
+        /** @var UserRepository $userRepository */
+        $userRepository = $this->entityManager->getRepository(User::class);
+
+        /** @var VerifyEmailCodeRepository $verifyEmailCodeRepository */
+        $verifyEmailCodeRepository = $this->entityManager->getRepository(VerifyEmailCode::class);
+
+        $user = $userRepository->findOneBy(['email' => $userEmail]);
+        Assert::assertNotNull($user);
+
+        $verifyEmailCode = new VerifyEmailCode($code, $user, new \DateTimeImmutable());
+        $verifyEmailCodeRepository->add($verifyEmailCode);
+    }
+
+    #[Then('I see entity :entityName in the database:')]
+    public function iSeeInDatabaseTable(string $entityName, PyStringNode $entityData): void
+    {
+        $entityFqcn = EntityFqcnMap::getByName($entityName);
+        $repository = $this->entityManager->getRepository($entityFqcn);
+
+        $criteria = json_decode($entityData->getRaw(), true);
+        $entity = $repository->findOneBy($criteria);
+
+        $message = sprintf(
+            'Entity %s with parameters %s was not found in the database',
+            $entityName,
+            $entityData->getRaw()
+        );
+        Assert::assertNotNull($entity, $message);
+    }
+
+    #[Then('I do not see :entityName with ID :id in the database')]
+    public function iDoNotSeeEntityWithIdInTheDatabase(string $entityName, string $id): void
+    {
+        $entityFqcn = EntityFqcnMap::getByName($entityName);
+        $repository = $this->entityManager->getRepository($entityFqcn);
+        $entity = $repository->find($id);
+
+        $message = sprintf('Entity %s with id %s was found in the database', $entityName, $id);
+        Assert::assertNull($entity, $message);
+    }
+}
