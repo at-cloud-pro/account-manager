@@ -4,17 +4,190 @@
 {% block title %}{{ 'home.page_title'|trans }}{% endblock %}
 
 {% block form_body %}
-    {% include 'common/_app_name_header.html.twig' %}
-    <div class="mx-auto bg-white rounded border p-3 mb-2" style="width: 23rem;">
-        <p>{{ 'home.home_text'|trans }}</p>
-        <p>{{ 'home.follow_text'|trans }}</p>
-        <ul>
-            <li>
-                <a href="{{ url('app.sign_in', {'service': 'sso'}) }}">{{ 'home.links.log_into_admin'|trans }}</a>
-            </li>
-            <li>
-                <a href="{{ url('app.docs') }}">{{ 'home.links.go_to_docs'|trans }}</a>
-            </li>
-        </ul>
+    <style>
+        .text-brand {
+            color: #40bf7e;
+        }
+        .text-dark-brand {
+            color: #194c32;
+        }
+        .bg-brand {
+            background: #d8f2e5;
+        }
+        .bg-brand-dark {
+            background: #40bf7e;
+        }
+        .bg-gray {
+            background-color: #F8F9FA;
+        }
+    </style>
+
+    <nav class="navbar bg-body-tertiary sticky-top bg-gray border-bottom">
+        <a class="navbar-brand" href="#">
+            <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="30" height="24">
+            <span class="exo text-secondary">AT Cloud</span>
+        </a>
+
+        <div class="d-flex">
+            <div class="dropdown">
+                <button class="btn btn-sm btn-success dropdown-toggle bg-brand-dark border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span title="Change language" class="bi bi-translate"></span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">🇺🇸 English</a></li>
+                    <li><a class="dropdown-item" href="#">🇵🇱 Polski</a></li>
+                </ul>
+            </div>
+            <a class="btn btn-sm btn-success bg-brand-dark border-0 ms-2" href="{{ url('app.sign_in') }}">
+                <span>Sign in</span>
+                <span class="bi bi-arrow-right-circle-fill"></span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="px-4 pt-5 pb-md-2 py-lg-5 my-md-5 text-center text-dark-brand">
+        <img class="d-block mx-auto mb-4" src="/image/at_cloud_logo.svg" alt="" width="72" height="57">
+        <h1 class="display-5 fw-bold text-body-emphasis exo">Modern, sleek account manager</h1>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">
+                Streamline your organization's access control and authentication processes with our cutting-edge IAM and
+                SSO solutions. Our account management tools simplify user administration, empowering your team to focus
+                on driving business growth.
+            </p>
+        </div>
     </div>
+
+    <div class="row flex-md-row-reverse align-items-center g-5 pt-5 pb-md-2 py-lg-5 text-dark-brand">
+        <div class="col-12 col-md-6">
+            <img src="image/admin.jpg" class="d-block mx-auto img-fluid rounded shadow-sm" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
+        </div>
+        <div class="col-md-6">
+            <h2 class="display-5 fw-bold text-body-emphasis lh-sm mb-3 exo">
+                <span class="text-brand">Manage your users</span> like never before
+            </h2>
+            <p class="lead mb-4">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam asperiores
+                consequuntur dignissimos, eaque excepturi exercitationem explicabo id impedit ipsa minima obcaecati
+                omnis ratione sint tempora, veritatis! Iste, praesentium?
+            </p>
+        </div>
+    </div>
+
+    <div class="container text-dark-brand">
+        <div class="row row-cols-1 row-cols-lg-2 align-items-lg-center g-5 pt-5 pb-md-2 py-lg-5 mt-md-0">
+            <div class="col d-flex flex-column align-items-start gap-2 px-2 px-lg-4">
+                <h2 class="display-5 fw-bold exo">
+                    <span class="text-brand">Great things</span> are coming in pairs
+                </h2>
+                <p class="text-body-secondary">
+                    Collaborate with our skilled AT Cloud development team and leverage our expertise and cutting-edge
+                    tools. Our team can assist you in solving complex problems, allowing you to focus on strategic
+                    initiatives while leaving the basics to us.
+                </p>
+                <p class="text-body-secondary">
+                    <strong class="d-block">Sign-in page? <span class="text-brand">Ready out-of-the-box. </span></strong>
+                    <strong class="d-block">Identity and access management? <span class="text-brand">Same.</span></strong>
+                    <strong class="d-block">Third-party integrations? <span class="text-brand">Already done.</span></strong>
+                </p>
+                {#<a href="#" class="btn btn-primary btn-lg">Let's see what we can build together</a>#}
+            </div>
+
+            <div class="col px-2 px-lg-4">
+                <section class="row row-cols-1 row-cols-sm-2 g-4">
+                    <article class="col d-flex flex-column gap-2">
+                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
+                            <span class="bi bi-people-fill text-brand"></span>
+                        </span>
+                        <h3 class="fs-4 fw-bold mb-0 exo">Access management</h3>
+                        <p>
+                            Create access policies for your resources. Utilize our intuitive and straightforward user
+                            interface to configure rules. If you encounter any difficulties, our dedicated support team
+                            is readily available to assist you at any time.
+                        </p>
+                    </article>
+
+                    <article class="col d-flex flex-column gap-2">
+                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
+                            <span class="bi bi-input-cursor-text text-brand"></span>
+                        </span>
+                        <h3 class="fs-4 fw-bold mb-0 exo">Built-in single-sign-on</h3>
+                        <p>
+                            Highly customizable sign-in form for your users, promoting a seamless user experience. If
+                            you are running multiple services, a common account for all of them can significantly
+                            enhance user convenience.
+                        </p>
+                    </article>
+
+                    <article class="col d-flex flex-column gap-2">
+                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
+                            <span class="bi bi-lock-fill text-brand"></span>
+                        </span>
+                        <h3 class="fs-4 fw-bold mb-0 exo">Security</h3>
+                        <p>
+                            We prioritize the security of our clients' data and recognize its critical importance. We
+                            have implemented stringent measures to safeguard your data and ensure its integrity. Our
+                            agreement guarantees that your data will remain safe and secure.
+                        </p>
+                    </article>
+
+                    <article class="col d-flex flex-column gap-2">
+                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
+                            <span class="bi bi-shield-shaded text-brand"></span>
+                        </span>
+                        <h3 class="fs-4 fw-bold mb-0 exo">Privacy-first</h3>
+                        <p>
+                            We follow industry-standard best practices, including GDPR and SOC 2 Type II compliance, and
+                            only collect necessary data for operational purposes. Your data remains secure, and always
+                            within the European Economic Area.
+                        </p>
+                    </article>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-4 mt-5 text-center border-bottom text-dark-brand">
+        <h2 class="display-4 fw-bold text-body-emphasis exo my-3">
+            And that's <span class="text-brand">just the tip</span> of the iceberg
+        </h2>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">Quickly design and customize responsive mobile-first sites with Bootstrap, the world’s most popular front-end open source toolkit, featuring Sass variables and mixins, responsive grid system, extensive prebuilt components, and powerful JavaScript plugins.</p>
+
+        </div>
+        <div class="overflow-hidden" style="max-height: 30vh;">
+            <div class="container px-5">
+                <img src="/image/admin.jpg" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Example image" width="700" height="500" loading="lazy">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4">
+            <div class="col-md-4 d-flex align-items-center">
+                <a href="https://www.archi-tektur.pl" class="d-flex align-items-center mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none">
+                    <img src="/image/at_cloud_logo.svg" height="50" alt="Logo of AT Cloud company">
+                    <div class="ms-3 text-secondary lh-sm">
+                        <span class="pb-2 d-block"><strong>AT Cloud</strong> by Oskar Barcz</span>
+                        <span class="d-block">Ul. Adama Naruszewicza 30/98</span>
+                        <span class="pb-2 d-block">02-627 Warszawa</span>
+                        <span class="d-block">NIP/VAT-UE: PL9542811850</span>
+                    </div>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+{#    {% include 'common/_app_name_header.html.twig' %}#}
+{#    <div class="mx-auto bg-white rounded border p-3 mb-2" style="width: 23rem;">#}
+{#        <p>{{ 'home.home_text'|trans }}</p>#}
+{#        <p>{{ 'home.follow_text'|trans }}</p>#}
+{#        <ul>#}
+{#            <li>#}
+{#                <a href="{{ url('app.sign_in', {'service': 'sso'}) }}">{{ 'home.links.log_into_admin'|trans }}</a>#}
+{#            </li>#}
+{#            <li>#}
+{#                <a href="{{ url('app.docs') }}">{{ 'home.links.go_to_docs'|trans }}</a>#}
+{#            </li>#}
+{#        </ul>#}
+{#    </div>#}
 {% endblock %}
