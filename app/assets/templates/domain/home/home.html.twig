@@ -22,8 +22,8 @@
         }
     </style>
 
-    <nav class="navbar bg-body-tertiary sticky-top bg-gray border-bottom">
-        <a class="navbar-brand" href="#">
+    <nav class="navbar bg-body-tertiary sticky-top bg-gray border-bottom w-100">
+        <a class="navbar-brand" href="/">
             <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="30" height="24">
             <span class="exo text-secondary">AT Cloud</span>
         </a>
@@ -33,19 +33,18 @@
                 <button class="btn btn-sm btn-success dropdown-toggle bg-brand-dark border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <span title="Change language" class="bi bi-translate"></span>
                 </button>
-                <ul class="dropdown-menu">
+                <ul class="dropdown-menu" style="border-color: #40bf7e">
                     <li><a class="dropdown-item" href="#">🇺🇸 English</a></li>
                     <li><a class="dropdown-item" href="#">🇵🇱 Polski</a></li>
                 </ul>
             </div>
-            <a class="btn btn-sm btn-success bg-brand-dark border-0 ms-2" href="{{ url('app.sign_in') }}">
-                <span>Sign in</span>
-                <span class="bi bi-arrow-right-circle-fill"></span>
+            <a class="btn btn-sm btn-success bg-brand-dark border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
+                Sign in
             </a>
         </div>
     </nav>
 
-    <div class="px-4 pt-5 pb-md-2 py-lg-5 my-md-5 text-center text-dark-brand">
+    <div class="px-4 pt-5 pb-md-2 py-lg-5 my-lg-5 text-center text-dark-brand">
         <img class="d-block mx-auto mb-4" src="/image/at_cloud_logo.svg" alt="" width="72" height="57">
         <h1 class="display-5 fw-bold text-body-emphasis exo">Modern, sleek account manager</h1>
         <div class="col-lg-6 mx-auto">
@@ -57,25 +56,25 @@
         </div>
     </div>
 
-    <div class="row flex-md-row-reverse align-items-center g-5 pt-5 pb-md-2 py-lg-5 text-dark-brand">
+    <div class="row flex-md-row-reverse align-items-center g-5 mx-0 mt-5 mb-md-2 by-lg-5 text-dark-brand">
         <div class="col-12 col-md-6">
-            <img src="image/admin.jpg" class="d-block mx-auto img-fluid rounded shadow-sm" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
+            <img src="image/admin.jpg" class="d-block mx-lg-auto img-fluid rounded shadow-sm" alt="Bootstrap Themes" width="1440" height="926" loading="lazy">
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6 px-3">
             <h2 class="display-5 fw-bold text-body-emphasis lh-sm mb-3 exo">
                 <span class="text-brand">Manage your users</span> like never before
             </h2>
             <p class="lead mb-4">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam asperiores
-                consequuntur dignissimos, eaque excepturi exercitationem explicabo id impedit ipsa minima obcaecati
-                omnis ratione sint tempora, veritatis! Iste, praesentium?
+                We understand that managing user accounts and ensuring secure access is critical to business success,
+                and that's why we have designed our app to be simple to use, yet powerful enough to meet the needs of
+                the most complex organizations.
             </p>
         </div>
     </div>
 
     <div class="container text-dark-brand">
         <div class="row row-cols-1 row-cols-lg-2 align-items-lg-center g-5 pt-5 pb-md-2 py-lg-5 mt-md-0">
-            <div class="col d-flex flex-column align-items-start gap-2 px-2 px-lg-4">
+            <div class="col d-flex flex-column align-items-start gap-2">
                 <h2 class="display-5 fw-bold exo">
                     <span class="text-brand">Great things</span> are coming in pairs
                 </h2>
@@ -92,7 +91,7 @@
                 {#<a href="#" class="btn btn-primary btn-lg">Let's see what we can build together</a>#}
             </div>
 
-            <div class="col px-2 px-lg-4">
+            <div class="col">
                 <section class="row row-cols-1 row-cols-sm-2 g-4">
                     <article class="col d-flex flex-column gap-2">
                         <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
@@ -151,11 +150,17 @@
             And that's <span class="text-brand">just the tip</span> of the iceberg
         </h2>
         <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4">Quickly design and customize responsive mobile-first sites with Bootstrap, the world’s most popular front-end open source toolkit, featuring Sass variables and mixins, responsive grid system, extensive prebuilt components, and powerful JavaScript plugins.</p>
-
+            <p class="lead mb-4">
+                Our product is rapidly expanding, and we are constantly developing new features to enhance its
+                functionality and improve the user experience. We work tirelessly to stay ahead of industry trends and
+                deliver cutting-edge solutions that enable our customers to achieve, test and boost their goals.
+            </p>
+            <a href="{{ url('app.docs') }}" class="btn btn-outline-success btn-lg">
+                Explore the API docs
+            </a>
         </div>
         <div class="overflow-hidden" style="max-height: 30vh;">
-            <div class="container px-5">
+            <div class="container py-5">
                 <img src="/image/admin.jpg" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Example image" width="700" height="500" loading="lazy">
             </div>
         </div>
