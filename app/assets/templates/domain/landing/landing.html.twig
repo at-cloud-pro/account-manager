@@ -1,7 +1,7 @@
 {% extends 'form.html.twig' %}
-{% trans_default_domain 'home' %}
+{% trans_default_domain 'landing' %}
 
-{% block title %}{{ 'home.page_title'|trans }}{% endblock %}
+{% block title %}{{ 'landing.meta.page_title'|trans }}{% endblock %}
 
 {% block form_body %}
     <style>
@@ -31,43 +31,41 @@
         <div class="d-flex">
             <div class="dropdown">
                 <button class="btn btn-sm btn-success dropdown-toggle bg-brand-dark border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <span title="Change language" class="bi bi-translate"></span>
+                    <span title="Change the website language" class="bi bi-translate"></span>
                 </button>
                 <ul class="dropdown-menu" style="border-color: #40bf7e">
-                    <li><a class="dropdown-item" href="#">🇺🇸 English</a></li>
-                    <li><a class="dropdown-item" href="#">🇵🇱 Polski</a></li>
+                    <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'en'}) }}">
+                            🇺🇸 English
+                        </a></li>
+                    <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'pl'}) }}">
+                            🇵🇱 Polski
+                        </a></li>
                 </ul>
             </div>
             <a class="btn btn-sm btn-success bg-brand-dark border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
-                Sign in
+                {{ 'landing.nav.sign_in_button'|trans }}
             </a>
         </div>
     </nav>
 
     <div class="px-4 pt-5 pb-md-2 py-lg-5 my-lg-5 text-center text-dark-brand">
         <img class="d-block mx-auto mb-4" src="/image/at_cloud_logo.svg" alt="" width="72" height="57">
-        <h1 class="display-5 fw-bold text-body-emphasis exo">Modern, sleek account manager</h1>
+        <h1 class="display-5 fw-bold text-body-emphasis exo">{{ 'landing.hero.title'|trans }}</h1>
         <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4">
-                Streamline your organization's access control and authentication processes with our cutting-edge IAM and
-                SSO solutions. Our account management tools simplify user administration, empowering your team to focus
-                on driving business growth.
-            </p>
+            <p class="lead mb-4">{{ 'landing.hero.content'|trans }}</p>
         </div>
     </div>
 
     <div class="row flex-md-row-reverse align-items-center g-5 mx-0 mt-5 mb-md-2 by-lg-5 text-dark-brand">
         <div class="col-12 col-md-6">
-            <img src="image/admin.jpg" class="d-block mx-lg-auto img-fluid rounded shadow-sm" alt="Bootstrap Themes" width="1440" height="926" loading="lazy">
+            <img src="image/admin.jpg" class="d-block mx-lg-auto img-fluid rounded shadow" alt="Bootstrap Themes" width="1440" height="926" loading="lazy">
         </div>
         <div class="col-md-6 px-3">
             <h2 class="display-5 fw-bold text-body-emphasis lh-sm mb-3 exo">
-                <span class="text-brand">Manage your users</span> like never before
+                {{ 'landing.management.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
             </h2>
             <p class="lead mb-4">
-                We understand that managing user accounts and ensuring secure access is critical to business success,
-                and that's why we have designed our app to be simple to use, yet powerful enough to meet the needs of
-                the most complex organizations.
+                {{ 'landing.management.content'|trans }}
             </p>
         </div>
     </div>
@@ -76,17 +74,22 @@
         <div class="row row-cols-1 row-cols-lg-2 align-items-lg-center g-5 pt-5 pb-md-2 py-lg-5 mt-md-0">
             <div class="col d-flex flex-column align-items-start gap-2">
                 <h2 class="display-5 fw-bold exo">
-                    <span class="text-brand">Great things</span> are coming in pairs
+                    {{ 'landing.collaborate.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
                 </h2>
+                <p class="text-body-secondary">{{ 'landing.collaborate.content'|trans }}</p>
                 <p class="text-body-secondary">
-                    Collaborate with our skilled AT Cloud development team and leverage our expertise and cutting-edge
-                    tools. Our team can assist you in solving complex problems, allowing you to focus on strategic
-                    initiatives while leaving the basics to us.
-                </p>
-                <p class="text-body-secondary">
-                    <strong class="d-block">Sign-in page? <span class="text-brand">Ready out-of-the-box. </span></strong>
-                    <strong class="d-block">Identity and access management? <span class="text-brand">Same.</span></strong>
-                    <strong class="d-block">Third-party integrations? <span class="text-brand">Already done.</span></strong>
+                    <strong class="d-block">
+                        {{ 'landing.collaborate.quotes.sso.question'|trans }}
+                        <span class="text-brand">{{ 'landing.collaborate.quotes.sso.answer'|trans }}</span>
+                    </strong>
+                    <strong class="d-block">
+                        {{ 'landing.collaborate.quotes.iam.question'|trans }}
+                        <span class="text-brand">{{ 'landing.collaborate.quotes.iam.answer'|trans }}</span>
+                    </strong>
+                    <strong class="d-block">
+                        {{ 'landing.collaborate.quotes.third_party.question'|trans }}
+                        <span class="text-brand">{{ 'landing.collaborate.quotes.third_party.answer'|trans }}</span>
+                    </strong>
                 </p>
                 {#<a href="#" class="btn btn-primary btn-lg">Let's see what we can build together</a>#}
             </div>
@@ -97,48 +100,32 @@
                         <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
                             <span class="bi bi-people-fill text-brand"></span>
                         </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">Access management</h3>
-                        <p>
-                            Create access policies for your resources. Utilize our intuitive and straightforward user
-                            interface to configure rules. If you encounter any difficulties, our dedicated support team
-                            is readily available to assist you at any time.
-                        </p>
+                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.access_management.title'|trans }}</h3>
+                        <p>{{ 'landing.collaborate.uvp.access_management.content'|trans }}</p>
                     </article>
 
                     <article class="col d-flex flex-column gap-2">
                         <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
                             <span class="bi bi-input-cursor-text text-brand"></span>
                         </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">Built-in single-sign-on</h3>
-                        <p>
-                            Highly customizable sign-in form for your users, promoting a seamless user experience. If
-                            you are running multiple services, a common account for all of them can significantly
-                            enhance user convenience.
-                        </p>
+                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.sso.title'|trans }}</h3>
+                        <p>{{ 'landing.collaborate.uvp.sso.content'|trans }}</p>
                     </article>
 
                     <article class="col d-flex flex-column gap-2">
                         <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
                             <span class="bi bi-lock-fill text-brand"></span>
                         </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">Security</h3>
-                        <p>
-                            We prioritize the security of our clients' data and recognize its critical importance. We
-                            have implemented stringent measures to safeguard your data and ensure its integrity. Our
-                            agreement guarantees that your data will remain safe and secure.
-                        </p>
+                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.security.title'|trans }}</h3>
+                        <p>{{ 'landing.collaborate.uvp.security.content'|trans }}</p>
                     </article>
 
                     <article class="col d-flex flex-column gap-2">
                         <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
                             <span class="bi bi-shield-shaded text-brand"></span>
                         </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">Privacy-first</h3>
-                        <p>
-                            We follow industry-standard best practices, including GDPR and SOC 2 Type II compliance, and
-                            only collect necessary data for operational purposes. Your data remains secure, and always
-                            within the European Economic Area.
-                        </p>
+                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.privacy.title'|trans }}</h3>
+                        <p>{{ 'landing.collaborate.uvp.privacy.content'|trans }}</p>
                     </article>
                 </section>
             </div>
@@ -147,21 +134,17 @@
 
     <div class="px-4 mt-5 text-center border-bottom text-dark-brand">
         <h2 class="display-4 fw-bold text-body-emphasis exo my-3">
-            And that's <span class="text-brand">just the tip</span> of the iceberg
+            {{ 'landing.expansion.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
         </h2>
         <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4">
-                Our product is rapidly expanding, and we are constantly developing new features to enhance its
-                functionality and improve the user experience. We work tirelessly to stay ahead of industry trends and
-                deliver cutting-edge solutions that enable our customers to achieve, test and boost their goals.
-            </p>
+            <p>{{ 'landing.expansion.content'|trans }}</p>
             <a href="{{ url('app.docs') }}" class="btn btn-outline-success btn-lg">
-                Explore the API docs
+                {{ 'landing.expansion.explore_the_docs_button'|trans }}
             </a>
         </div>
         <div class="overflow-hidden" style="max-height: 30vh;">
             <div class="container py-5">
-                <img src="/image/admin.jpg" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Example image" width="700" height="500" loading="lazy">
+                <img src="/image/admin.jpg" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Example image" width="1440" height="926" loading="lazy">
             </div>
         </div>
     </div>
@@ -181,18 +164,4 @@
             </div>
         </footer>
     </div>
-
-{#    {% include 'common/_app_name_header.html.twig' %}#}
-{#    <div class="mx-auto bg-white rounded border p-3 mb-2" style="width: 23rem;">#}
-{#        <p>{{ 'home.home_text'|trans }}</p>#}
-{#        <p>{{ 'home.follow_text'|trans }}</p>#}
-{#        <ul>#}
-{#            <li>#}
-{#                <a href="{{ url('app.sign_in', {'service': 'sso'}) }}">{{ 'home.links.log_into_admin'|trans }}</a>#}
-{#            </li>#}
-{#            <li>#}
-{#                <a href="{{ url('app.docs') }}">{{ 'home.links.go_to_docs'|trans }}</a>#}
-{#            </li>#}
-{#        </ul>#}
-{#    </div>#}
 {% endblock %}

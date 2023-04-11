@@ -10,9 +10,9 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class LandingAction extends AbstractController
 {
-    #[Route('/', name: 'app.home')]
+    #[Route('/', name: 'app.landing')]
     public function __invoke(): Response
     {
-        return $this->render('domain/home/home.html.twig');
+        return $this->render('domain/landing/landing.html.twig');
     }
 }
