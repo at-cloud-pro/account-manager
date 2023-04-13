@@ -33,7 +33,8 @@ final class RememberedUserCookiesStoreTest extends TestCase
                 '[{"name":"John Doe","email":"john.doe@example.com"}]',
                 'App\User\UI\Cookie\RememberedUserStore\RememberedUserCookieFlyweight[]',
                 'json'
-            )->willReturn([] /* it does not matter */);
+            )->willReturn([] /* it does not matter */)
+        ;
 
         $requestMock = $this->createMock(Request::class);
         $requestMock->cookies = new InputBag(['remembered_users' => '[{"name":"John Doe","email":"john.doe@example.com"}]']);
@@ -52,7 +53,8 @@ final class RememberedUserCookiesStoreTest extends TestCase
                 '[]',
                 'App\User\UI\Cookie\RememberedUserStore\RememberedUserCookieFlyweight[]',
                 'json'
-            )->willReturn([] /* it does not matter */);
+            )->willReturn([] /* it does not matter */)
+        ;
 
         $requestMock = $this->createMock(Request::class);
         $requestMock->cookies = new InputBag();
@@ -69,7 +71,8 @@ final class RememberedUserCookiesStoreTest extends TestCase
             ->with(
                 [new RememberedUserCookieFlyweight('John Doe', 'john.doe@example.com')],
                 'json'
-            )->willReturn('[{"name":"John Doe","email":"john.doe@example.com"}]');
+            )->willReturn('[{"name":"John Doe","email":"john.doe@example.com"}]')
+        ;
 
         $serializerMock
             ->method('deserialize')
@@ -151,7 +154,8 @@ final class RememberedUserCookiesStoreTest extends TestCase
                     new RememberedUserCookieFlyweight('John Doe', 'john.doe@example.com'),
                 ],
                 'json'
-            )->willReturn('[{"name":"John Doe","email":"john.doe@example.com"},{"name":"Alice Doe","email":"alice.doe@example.com"}]');
+            )->willReturn('[{"name":"John Doe","email":"john.doe@example.com"},{"name":"Alice Doe","email":"alice.doe@example.com"}]')
+        ;
 
         $serializerMock
             ->method('deserialize')
