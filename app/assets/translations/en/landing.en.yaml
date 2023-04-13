@@ -4,9 +4,9 @@ landing:
   nav:
     sign_in_button: "Sign in"
   hero:
-    title: "Modern, sleek account manager"
-    content: "Streamline your organization's access control and authentication processes with our cutting-edge IAM and
-    SSO solutions. Our account management tools simplify user administration, empowering your team to focus on driving
+    title: "Modern account management for your business"
+    content: "Streamline your organization's access control and authentication processes with our cutting-edge [IAM] and
+    [SSO] solutions. Our account management tools simplify user administration, empowering your team to focus on driving
     business growth."
   management:
     title: "[Manage your users] like never before"

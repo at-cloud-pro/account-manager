@@ -3,165 +3,17 @@
 
 {% block title %}{{ 'landing.meta.page_title'|trans }}{% endblock %}
 
-{% block form_body %}
-    <style>
-        .text-brand {
-            color: #40bf7e;
-        }
-        .text-dark-brand {
-            color: #194c32;
-        }
-        .bg-brand {
-            background: #d8f2e5;
-        }
-        .bg-brand-dark {
-            background: #40bf7e;
-        }
-        .bg-gray {
-            background-color: #F8F9FA;
-        }
-    </style>
+{% block body %}
+    {% include "domain/landing/_common/_nav.html.twig" %}
 
-    <nav class="navbar bg-body-tertiary sticky-top bg-gray border-bottom w-100">
-        <a class="navbar-brand" href="/">
-            <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="30" height="24">
-            <span class="exo text-secondary">AT Cloud</span>
-        </a>
-
-        <div class="d-flex">
-            <div class="dropdown">
-                <button class="btn btn-sm btn-success dropdown-toggle bg-brand-dark border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <span title="Change the website language" class="bi bi-translate"></span>
-                </button>
-                <ul class="dropdown-menu" style="border-color: #40bf7e">
-                    <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'en'}) }}">
-                            🇺🇸 English
-                        </a></li>
-                    <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'pl'}) }}">
-                            🇵🇱 Polski
-                        </a></li>
-                </ul>
-            </div>
-            <a class="btn btn-sm btn-success bg-brand-dark border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
-                {{ 'landing.nav.sign_in_button'|trans }}
-            </a>
+    <div class="d-flex flex-column h-100">
+        <div class="flex-shrink-0">
+            {% include "domain/landing/_sections/_hero.html.twig" %}
+            {% include "domain/landing/_sections/_management.html.twig" %}
+            {% include "domain/landing/_sections/_collaborate.html.twig" %}
+            {% include "domain/landing/_sections/_expansion.html.twig" %}
         </div>
-    </nav>
 
-    <div class="px-4 pt-5 pb-md-2 py-lg-5 my-lg-5 text-center text-dark-brand">
-        <img class="d-block mx-auto mb-4" src="/image/at_cloud_logo.svg" alt="" width="72" height="57">
-        <h1 class="display-5 fw-bold text-body-emphasis exo">{{ 'landing.hero.title'|trans }}</h1>
-        <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4">{{ 'landing.hero.content'|trans }}</p>
-        </div>
-    </div>
-
-    <div class="row flex-md-row-reverse align-items-center g-5 mx-0 mt-5 mb-md-2 by-lg-5 text-dark-brand">
-        <div class="col-12 col-md-6">
-            <img src="image/admin.jpg" class="d-block mx-lg-auto img-fluid rounded shadow" alt="Bootstrap Themes" width="1440" height="926" loading="lazy">
-        </div>
-        <div class="col-md-6 px-3">
-            <h2 class="display-5 fw-bold text-body-emphasis lh-sm mb-3 exo">
-                {{ 'landing.management.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
-            </h2>
-            <p class="lead mb-4">
-                {{ 'landing.management.content'|trans }}
-            </p>
-        </div>
-    </div>
-
-    <div class="container text-dark-brand">
-        <div class="row row-cols-1 row-cols-lg-2 align-items-lg-center g-5 pt-5 pb-md-2 py-lg-5 mt-md-0">
-            <div class="col d-flex flex-column align-items-start gap-2">
-                <h2 class="display-5 fw-bold exo">
-                    {{ 'landing.collaborate.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
-                </h2>
-                <p class="text-body-secondary">{{ 'landing.collaborate.content'|trans }}</p>
-                <p class="text-body-secondary">
-                    <strong class="d-block">
-                        {{ 'landing.collaborate.quotes.sso.question'|trans }}
-                        <span class="text-brand">{{ 'landing.collaborate.quotes.sso.answer'|trans }}</span>
-                    </strong>
-                    <strong class="d-block">
-                        {{ 'landing.collaborate.quotes.iam.question'|trans }}
-                        <span class="text-brand">{{ 'landing.collaborate.quotes.iam.answer'|trans }}</span>
-                    </strong>
-                    <strong class="d-block">
-                        {{ 'landing.collaborate.quotes.third_party.question'|trans }}
-                        <span class="text-brand">{{ 'landing.collaborate.quotes.third_party.answer'|trans }}</span>
-                    </strong>
-                </p>
-                {#<a href="#" class="btn btn-primary btn-lg">Let's see what we can build together</a>#}
-            </div>
-
-            <div class="col">
-                <section class="row row-cols-1 row-cols-sm-2 g-4">
-                    <article class="col d-flex flex-column gap-2">
-                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
-                            <span class="bi bi-people-fill text-brand"></span>
-                        </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.access_management.title'|trans }}</h3>
-                        <p>{{ 'landing.collaborate.uvp.access_management.content'|trans }}</p>
-                    </article>
-
-                    <article class="col d-flex flex-column gap-2">
-                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
-                            <span class="bi bi-input-cursor-text text-brand"></span>
-                        </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.sso.title'|trans }}</h3>
-                        <p>{{ 'landing.collaborate.uvp.sso.content'|trans }}</p>
-                    </article>
-
-                    <article class="col d-flex flex-column gap-2">
-                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
-                            <span class="bi bi-lock-fill text-brand"></span>
-                        </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.security.title'|trans }}</h3>
-                        <p>{{ 'landing.collaborate.uvp.security.content'|trans }}</p>
-                    </article>
-
-                    <article class="col d-flex flex-column gap-2">
-                        <span style="width: 3rem; height: 3rem;" class="d-inline-flex align-items-center justify-content-center bg-brand fs-3 rounded-3">
-                            <span class="bi bi-shield-shaded text-brand"></span>
-                        </span>
-                        <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.privacy.title'|trans }}</h3>
-                        <p>{{ 'landing.collaborate.uvp.privacy.content'|trans }}</p>
-                    </article>
-                </section>
-            </div>
-        </div>
-    </div>
-
-    <div class="px-4 mt-5 text-center border-bottom text-dark-brand">
-        <h2 class="display-4 fw-bold text-body-emphasis exo my-3">
-            {{ 'landing.expansion.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
-        </h2>
-        <div class="col-lg-6 mx-auto">
-            <p>{{ 'landing.expansion.content'|trans }}</p>
-            <a href="{{ url('app.docs') }}" class="btn btn-outline-success btn-lg">
-                {{ 'landing.expansion.explore_the_docs_button'|trans }}
-            </a>
-        </div>
-        <div class="overflow-hidden" style="max-height: 30vh;">
-            <div class="container py-5">
-                <img src="/image/admin.jpg" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Example image" width="1440" height="926" loading="lazy">
-            </div>
-        </div>
-    </div>
-
-    <div class="container">
-        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4">
-            <div class="col-md-4 d-flex align-items-center">
-                <a href="https://www.archi-tektur.pl" class="d-flex align-items-center mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none">
-                    <img src="/image/at_cloud_logo.svg" height="50" alt="Logo of AT Cloud company">
-                    <div class="ms-3 text-secondary lh-sm">
-                        <span class="pb-2 d-block"><strong>AT Cloud</strong> by Oskar Barcz</span>
-                        <span class="d-block">Ul. Adama Naruszewicza 30/98</span>
-                        <span class="pb-2 d-block">02-627 Warszawa</span>
-                        <span class="d-block">NIP/VAT-UE: PL9542811850</span>
-                    </div>
-                </a>
-            </div>
-        </footer>
+        {% include "domain/landing/_common/_footer.html.twig" %}
     </div>
 {% endblock %}

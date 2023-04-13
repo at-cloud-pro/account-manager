@@ -1,0 +1,18 @@
+{% trans_default_domain 'landing' %}
+
+<div class="container">
+    <div class="row flex-md-row-reverse align-items-center g-5 mx-0 mt-5 mb-md-2 by-lg-5 text-dark-brand">
+        <div class="col-12 col-md-6">
+            <img src="image/admin.jpg" class="d-block mx-lg-auto img-fluid rounded shadow" alt="Bootstrap Themes" width="1440" height="926" loading="lazy">
+        </div>
+        <div class="col-md-6 px-3">
+            <h2 class="display-5 fw-bold text-body-emphasis lh-sm mb-3 exo">
+                {{ 'landing.management.title'|trans|replace({'[': '<span class="text-brand">', ']': '</span>'})|raw }}
+            </h2>
+            <p class="lead mb-4">
+                {{ 'landing.management.content'|trans }}
+            </p>
+        </div>
+    </div>
+</div>
+

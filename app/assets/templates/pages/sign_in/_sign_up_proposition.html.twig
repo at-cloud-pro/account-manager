@@ -1,9 +1,9 @@
 {% trans_default_domain 'sign_in' %}
 
-<div data-phpunit-hook="sign-up-box" class="mx-auto bg-white rounded border d-flex align-items-center justify-content-center p-3 m-2" style="width: 23rem;">
-        <span class="text-secondary text-center">
+<div data-phpunit-hook="sign-up-box" class="mx-auto bg-white rounded shadow-sm d-flex align-items-center justify-content-center p-3 m-2" style="width: 23rem;">
+        <span class="text-dark-brand text-center">
             {{ 'sign_in.sign_up_proposition'|trans|replace({
-                '[': '<a class="text-primary d-block" href="'~url('app.sign_up')~'">',
+                '[': '<a class="text-brand d-block" href="'~url('app.sign_up')~'">',
                 ']': '</a>'
             })|raw }}
         </span>

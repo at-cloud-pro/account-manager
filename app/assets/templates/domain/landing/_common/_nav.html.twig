@@ -1,0 +1,29 @@
+{% trans_default_domain 'landing' %}
+
+<nav class="container navbar sticky-top bg-gray border-bottom w-100">
+    <a class="navbar-brand" href="/">
+        <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="30" height="24">
+        <span class="exo text-secondary">AT Cloud</span>
+    </a>
+
+    <div class="d-flex">
+        <div class="dropdown">
+            <button class="btn btn-sm btn-primary dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span title="Change the website language" class="bi bi-translate"></span>
+            </button>
+            <ul class="dropdown-menu" style="border-color: #40bf7e">
+                <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'en'}) }}">
+                        🇺🇸 English
+                    </a></li>
+                <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'pl'}) }}">
+                        🇵🇱 Polski
+                    </a></li>
+            </ul>
+        </div>
+        {% if app.request.attributes.get('_route') is not same as 'app.sign_in' %}
+            <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
+                {{ 'landing.nav.sign_in_button'|trans }}
+            </a>
+        {% endif %}
+    </div>
+</nav>

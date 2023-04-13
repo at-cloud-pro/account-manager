@@ -10,9 +10,6 @@ services:
     resource: '../src/'
     exclude:
       - '../src/Kernel.php'
-  App\User\Infrastructure\Doctrine\Repository\UserRepository:
-    # required for tests to work
-    public: true
   App\Common\Infrastructure\Symfony\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:
     arguments:
       $firewallMap: '@security.firewall.map'
