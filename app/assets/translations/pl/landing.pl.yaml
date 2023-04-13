@@ -1,0 +1,57 @@
+landing:
+  meta:
+    page_title: "Nowoczesne zarządzanie użytkownikami dla Twojego biznesu"
+  nav:
+    sign_in_button: "Zaloguj się"
+  hero:
+    title: "Nowoczesne zarządzanie dla Twojego biznesu"
+    content: "Usprawnij procesy kontroli dostępu i uwierzytelniania w Twojej organizacji dzięki naszym nowoczesnym
+    rozwiązaniom [IAM] (zarządzanie tożsamością i autoryzacją dostępu) oraz [SSO] (ujednolicony system logowania)."
+  management:
+    title: "[Zarządzaj użytkownikami] wygodnie jak nigdy wcześniej"
+    content: "Rozumiemy, że zarządzanie kontami użytkowników i zapewnienie bezpiecznego dostępu jest kluczowe dla
+    sukcesu biznesowego, dlatego nasza aplikacja została zaprojektowana tak, aby była prosta w użyciu, a jednocześnie
+    wystarczająco potężna, aby sprostać wymaganiom najbardziej skomplikowanych organizacji."
+  collaborate:
+    title: "Bo [dobre rzeczy] chodzą parami"
+    content: "Współpracuj z naszym doświadczonym zespołem deweloperów AT Cloud i wykorzystaj naszą wiedzę oraz
+    najnowocześniejsze narzędzia. Nasz zespół może pomóc Ci w rozwiązywaniu skomplikowanych problemów, umożliwiając
+    skupienie się na strategicznych inicjatywach, a podstawowe zadania zostawić nam."
+    quotes:
+      sso:
+        question: "Strona logowania?"
+        answer: "Gotowa do użycia."
+      iam:
+        question: "System zarządzania tożsamością i dostępami?"
+        answer: "Tak samo."
+      third_party:
+        question: "Integracje z zewnętrznymi serwisami?"
+        answer: "Już są."
+    uvp:
+      access_management:
+        title: "Zarządzanie dostępem"
+        content: "Twórz polityki dostępu do swoich zasobów. Wykorzystaj nasz intuicyjny i prosty interfejs użytkownika
+        do konfigurowania reguł. Jeśli napotkasz jakieś trudności, nasi dedykowani specjaliści z działu wsparcia są
+        gotowi do pomocy w każdej chwili."
+      sso:
+        title: "Wbudowany jednolity ekran logowania"
+        content: "Łatwo  konfigurowalny formularz logowania dla Twoich użytkowników, zapewniający niezakłócony i
+        jednolity przebieg interakcji. Jeśli korzystasz z wielu usług, wspólne konto dla wszystkich z nich może znacznie
+         poprawić wygodę użytkowników."
+      security:
+        title: "Bezpieczeństwo"
+        content: "Priorytetowo traktujemy bezpieczeństwo danych naszych klientów i rozumiemy, jak ważne jest ich
+        zachowanie w pełni bezpiecznym. Wdrożyliśmy rygorystyczne środki ochrony, aby zapewnić integralność Twoich
+        danych i ich bezpieczeństwo. Nasza umowa gwarantuje, że Twoje dane będą pozostawać bezpieczne i zabezpieczone."
+      privacy:
+        title: "Prywatność na pierwszym miejscu"
+        content: "Stosujemy najlepsze praktyki branżowe, w tym zgodność z wymogami RODO (GDPR) i SOC 2 typu II. Zbieramy
+         tylko te dane, których wymaga od nas prawo. Twoje dane pozostają bezpieczne i zawsze są przetwarzane w
+         Europejskim Obszarze Współpracy Gospodarczej (EEA)."
+  expansion:
+    title: "A to [tylko wierzchołek] góry lodowej"
+    content: "Nasz produkt dynamicznie się rozwija, nieustannie wprowadzamy nowe funkcjonalności, aby usprawniać jego
+    działanie i zwiększyć wygodę użytkowania. Pracujemy bez przerwy, aby być na bieżąco z trendami branżowymi i
+    dostarczać najnowocześniejsze rozwiązania, które umożliwiają naszym klientom osiąganie, testowanie i walidację
+    swoich celów."
+    explore_the_docs_button: "Zapoznaj się z dokumentacją API"

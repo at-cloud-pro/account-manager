@@ -8,11 +8,11 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-final class HomeAction extends AbstractController
+final class LandingAction extends AbstractController
 {
-    #[Route('/', name: 'app_home')]
+    #[Route('/', name: 'app.landing')]
     public function __invoke(): Response
     {
-        return $this->render('domain/home/home.html.twig');
+        return $this->render('domain/landing/landing.html.twig');
     }
 }

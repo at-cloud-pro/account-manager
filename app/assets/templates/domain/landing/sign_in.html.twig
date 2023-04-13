@@ -1,0 +1,31 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'sign_in' %}
+
+{% block title %}{{ 'sign_in.page_title'|trans }}{% endblock %}
+
+{% block body %}
+    {% include 'domain/landing/_common/_nav.html.twig' %}
+
+    <div class="container py-5">
+        {% if show_sign_in_form %}
+            <div class="mx-auto bg-white rounded p-3 mt-5 mb-2 shadow-sm" style="width: 23rem;" data-phpunit-hook="sign-in-form">
+                <h1 class="h1 mb-4 text-center exo fw-bold text-dark-brand">{{ 'sign_in.header'|trans }}</h1>
+                <div class="p-2 mx-auto">
+                    {{ form(form) }}
+                </div>
+            </div>
+        {% else %}
+            {% include 'domain/landing/_boxes/_cookie_login_box.html.twig' %}
+        {% endif %}
+
+        {% if error is defined and error and error.messageKey is same as 'Invalid credentials.' %}
+            {% include 'domain/landing/_boxes/_invalid_credentials_box.html.twig' %}
+        {% endif %}
+
+        {% if service_name is not null %}
+            {% include 'domain/landing/_boxes/_redirection_notice_box.html.twig' %}
+        {% endif %}
+        {% include 'domain/landing/_boxes/_sign_up_proposition.html.twig' %}
+
+    </div>
+{% endblock %}

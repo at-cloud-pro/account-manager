@@ -1,0 +1,51 @@
+/* General colors */
+.text-brand {
+    color: #40bf7e;
+}
+.text-dark-brand {
+    color: #194c32;
+}
+.bg-brand {
+    background: #d8f2e5;
+}
+.bg-brand-dark {
+    background: #40bf7e;
+}
+.bg-gray {
+    background-color: #F8F9FA;
+}
+
+a.text-brand {
+    color: #40bf7e;
+}
+a.text-brand:hover {
+    color: #339864;
+}
+a.text-brand:active, a.text-brand:checked {
+    color: #26724b;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #40bf7e;
+    border-color: #40bf7e;
+}
+.btn-primary:hover {
+    background-color: #339864;
+    border-color: #339864;
+}
+.btn-check:checked+.btn, .btn.active, .btn.show, .btn:first-child:active, :not(.btn-check)+.btn:active {
+    background-color: #26724b;
+    border-color: #26724b;
+}
+
+/* Form control */
+.form-control:focus {
+    border-color: #40bf7e;
+    box-shadow: 0 0 0 .25rem rgba(64, 191, 126,.25);
+}
+
+.form-check-input:checked {
+    background-color: #40bf7e;
+    border-color: #40bf7e;
+}

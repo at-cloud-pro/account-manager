@@ -1,0 +1,19 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'landing' %}
+
+{% block title %}{{ 'landing.meta.page_title'|trans }}{% endblock %}
+
+{% block body %}
+    {% include "domain/landing/_common/_nav.html.twig" %}
+
+    <div class="d-flex flex-column h-100">
+        <div class="flex-shrink-0">
+            {% include "domain/landing/_sections/_hero.html.twig" %}
+            {% include "domain/landing/_sections/_management.html.twig" %}
+            {% include "domain/landing/_sections/_collaborate.html.twig" %}
+            {% include "domain/landing/_sections/_expansion.html.twig" %}
+        </div>
+
+        {% include "domain/landing/_common/_footer.html.twig" %}
+    </div>
+{% endblock %}

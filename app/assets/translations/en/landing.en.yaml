@@ -1,0 +1,56 @@
+landing:
+  meta:
+    page_title: "Modern, sleek account manager"
+  nav:
+    sign_in_button: "Sign in"
+  hero:
+    title: "Modern account management for your business"
+    content: "Streamline your organization's access control and authentication processes with our cutting-edge [IAM] and
+    [SSO] solutions. Our account management tools simplify user administration, empowering your team to focus on driving
+    business growth."
+  management:
+    title: "[Manage your users] like never before"
+    content: "We understand that managing user accounts and ensuring secure access is critical to business success, and
+    that's why we have designed our app to be simple to use, yet powerful enough to meet the needs of the most complex
+    organizations."
+  collaborate:
+    title: "[Great things] are coming in pairs"
+    content: "Collaborate with our skilled AT Cloud development team and leverage our expertise and cutting-edge tools.
+    Our team can assist you in solving complex problems, allowing you to focus on strategic initiatives while leaving
+    the basics to us."
+    quotes:
+      sso:
+        question: "Sign-in page?"
+        answer: "Ready out-of-the-box."
+      iam:
+        question: "Identity and access management?"
+        answer: "Same."
+      third_party:
+        question: "Third-party integrations?"
+        answer: "Already done."
+    uvp:
+      access_management:
+        title: "Access management"
+        content: "Create access policies for your resources. Utilize our intuitive and straightforward user interface to
+         configure rules. If you encounter any difficulties, our dedicated support team is readily available to assist
+         you at any time."
+      sso:
+        title: "Built-in single-sign-on"
+        content: "Highly customizable sign-in form for your users, promoting a seamless user experience. If you are
+        running multiple services, a common account for all of them can significantly enhance user convenience."
+      security:
+        title: "Security"
+        content: "We prioritize the security of our clients' data and recognize its critical importance. We have
+        implemented stringent measures to safeguard your data and ensure its integrity. Our agreement guarantees that
+        your data will remain safe and secure."
+      privacy:
+        title: "Privacy-first"
+        content: "We follow industry-standard best practices, including GDPR and SOC 2 Type II compliance, and only
+        collect necessary data for operational purposes. Your data remains secure, and always within the European
+        Economic Area."
+  expansion:
+    title: "And that's [just the tip] of the iceberg"
+    content: "Our product is rapidly expanding, and we are constantly developing new features to enhance its
+    functionality and improve the user experience. We work tirelessly to stay ahead of industry trends and deliver
+    cutting-edge solutions that enable our customers to achieve, test and boost their goals."
+    explore_the_docs_button: "Explore the API docs"
