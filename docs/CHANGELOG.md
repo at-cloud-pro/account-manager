@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.9.0 (2023-04-13)
+### Added
+- brand-new landing page with base information about product
+- new brand theme, colors and style
+- new favicons for the website
+### Updated
+- updated composer dependencies
+### Changed
+- adjusted unauthorized view (landing, sign in, sign in error pages) to new style
+
 ## 2.8.0 (2023-04-08)
 ### Added
 - app switched from phpunit to behat and gherkin-based tests
