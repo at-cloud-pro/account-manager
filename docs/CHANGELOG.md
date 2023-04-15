@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.10.0 (2023-04-16)
+### Updated
+- email sender setting was set to new domain - atcloud.pro
+- sendgrid settings were updated to use new domain
+
 ## 2.9.0 (2023-04-13)
 ### Added
 - brand-new landing page with base information about product
