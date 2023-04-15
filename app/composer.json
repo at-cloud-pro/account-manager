@@ -1,5 +1,5 @@
 {
-    "version": "2.9.0",
+    "version": "2.10.0",
     "description": "The single sign-on server and identity access management service for AT Cloud services",
     "type": "project",
     "license": "proprietary",
