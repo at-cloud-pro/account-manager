@@ -162,6 +162,28 @@
             </div>
         {% endif %}
 
+        <h2 class="h4 my-3">Zarządzanie dostępem</h2>
+        {% if service.status.isActive %}
+            <div class="alert alert-primary shadow-sm border-0 d-flex align-items-center" role="alert">
+                <div style="width: 2rem; height: 2rem;" class="d-flex flex-shrink-0 align-items-center justify-content-center bg-brand-dark shadow-sm rounded-3 me-2">
+                    <span class="bi bi-info-circle-fill" style="color: #d8f2e5"></span>
+                </div>
+                <span>Obecnie każdy użytkownik może się zalogować do Twojej usługi.</span>
+            </div>
+        {% else %}
+            <div class="alert alert-warning shadow-sm border-0 d-flex align-items-center" role="alert">
+                <div style="width: 2rem; height: 2rem;" class="d-flex flex-shrink-0 align-items-center justify-content-center bg-warning shadow-sm rounded-3 me-2">
+                    <span class="bi bi-info-circle-fill" style="color: #fff3cd"></span>
+                </div>
+                <span>Obecnie żaden użytkownik nie będzie w stanie się zalogować do Twojej usługi ponieważ jest ona wyłączona. Możesz włączyć usługę poniżej.</span>
+            </div>
+        {% endif %}
+
+        <div class="my-5 mx-auto w-50">
+            <h3 class="h4">Nowe zarządzanie dostępem już wkrótce.</h3>
+            <p>Tworzenie ról, zarządzanie dostępem na podstawie adresu email, lokalizacji.</p>
+        </div>
+
         <h2 class="d-block h4 my-2 text-danger">{{ 'service.details.management.heading'|trans }}</h2>
         <div class="mb-5">
             {% if service.status.isActive %}
