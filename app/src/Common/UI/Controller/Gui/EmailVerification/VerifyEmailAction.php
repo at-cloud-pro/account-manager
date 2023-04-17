@@ -48,6 +48,6 @@ final class VerifyEmailAction extends AbstractController
         $currentUser = $this->getUser();
         $this->emailVerifier->markCodeCorrect($currentUser, $formData->code);
 
-        return $this->redirectToRoute('app.dashboard.show_my_account');
+        return $this->redirectToRoute('app.account.view_my_account');
     }
 }

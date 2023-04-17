@@ -100,10 +100,12 @@
                 {% for account in accounts %}
                     <tr>
                         <td class="align-middle">
-                            <span>{{ account.name }}</span>
-                            {% if account is same as app.user %}
-                                <span class="fw-bold">({{ 'accounts.fields.name_you'|trans }})</span>
-                            {% endif %}
+                            <a class="text-brand" href="{{ url('app.account.view_foreign_account', {userId: account.id}) }}">
+                                <span>{{ account.name }}</span>
+                                {% if account is same as app.user %}
+                                    <span class="fw-bold">({{ 'accounts.fields.name_you'|trans }})</span>
+                                {% endif %}
+                            </a>
                         </td>
                         <td class="align-middle">
                             <span>{{ account.email }}</span>

@@ -10,10 +10,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-final class ShowMyAccountAction extends AbstractController
+final class ViewMyAccountAction extends AbstractController
 {
     #[IsGranted(UserRole::ROLE_USER)]
-    #[Route('/dashboard', name: 'app.dashboard.show_my_account')]
+    #[Route('/dashboard', name: 'app.account.view_my_account')]
     public function __invoke(): Response
     {
         return $this->render('pages/account/show_my_account.html.twig');

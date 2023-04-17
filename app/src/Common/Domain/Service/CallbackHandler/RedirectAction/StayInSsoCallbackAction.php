@@ -8,6 +8,6 @@ final class StayInSsoCallbackAction implements CallbackActionInterface
 {
     public function getRedirectRoute(): string
     {
-        return 'app.dashboard.show_my_account';
+        return 'app.account.view_my_account';
     }
 }

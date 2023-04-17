@@ -1,0 +1,196 @@
+{% extends 'dashboard.html.twig' %}
+{% trans_default_domain 'accounts' %}
+
+{% block dashboard_body %}
+    <div class="container">
+        <div class="row py-2">
+            <div class="col">
+                <header class="p-3 d-flex align-items-center justify-content-between bg-white rounded border">
+                    <h1>Podgląd konta</h1>
+                    <a class="btn btn-primary" href="{{ url('app.account.list') }}">
+                        <span class="bi bi-person-plus"></span>
+                        <span>Wróć do listy kont</span>
+                    </a>
+                </header>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div class="col">
+                <section class="p-3 bg-white rounded border h-100">
+                    <h2 class="h4 mb-4 text-dark-brand exo">Podstawowe informacje</h2>
+                    <div class="my-2">
+                        <strong class="text-brand d-block">{{ account.id.toRfc4122 }}</strong>
+                        <span class="text-dark-brand d-block">Identyfikator systemowy</span>
+                    </div>
+                    <div class="my-2">
+                        <strong class="text-brand d-block">{{ account.name }}</strong>
+                        <span class="text-dark-brand d-block">Imię i nazwisko</span>
+                    </div>
+                    <div class="my-2">
+                        <strong class="text-brand d-block">{{ account.email }}</strong>
+                        <span class="text-dark-brand d-block">Adres e-mail</span>
+                    </div>
+                </section>
+            </div>
+            <div class="col">
+                <section class="p-3 bg-white rounded border h-100">
+                    <h2 class="h4 mb-4 text-dark-brand exo">Dane rozliczeniowe</h2>
+                    <div class="my-2">
+                        {% if account.billingData.address is not null %}
+                            <strong class="text-brand d-block">{{ account.billingData.address }}</strong>
+                        {% else %}
+                            <span class="d-block fst-italic text-secondary">brak danych</span>
+                        {% endif %}
+                        <span class="text-dark-brand d-block">Adres rozliczeniowy</span>
+
+                    </div>
+                    <div class="my-2">
+                        {% if account.billingData.companyName is not null %}
+                            <strong class="text-brand d-block">{{ account.billingData.companyName }}</strong>
+                        {% else %}
+                            <span class="d-block fst-italic text-secondary">brak danych</span>
+                        {% endif %}
+                        <span class="text-dark-brand d-block">Nazwa firmy</span>
+                    </div>
+                    <div>
+                        <div class="my-2">
+                            <span class="text-dark-brand">NIP: </span>
+                            {% if account.billingData.taxIdentifier is not null %}
+                                <strong class="text-brand">{{ account.billingData.taxIdentifier }}</strong>
+                            {% else %}
+                                <span class="fst-italic text-secondary">brak danych</span>
+                            {% endif %}
+                        </div>
+                        <div class="my-2">
+                            <span class="text-dark-brand">KRS: </span>
+                            {% if account.billingData.courtRegistryIdentifier is not null %}
+                                <strong class="text-brand">{{ account.billingData.courtRegistryIdentifier }}</strong>
+                            {% else %}
+                                <span class="fst-italic text-secondary">brak danych</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="row pt-2">
+            <div class="col">
+                <section class="p-3 bg-white rounded border h-100">
+                    <h2 class="h4 mb-4 text-dark-brand exo">Profile</h2>
+                    <p class="text-dark-brand">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid dolorum ea in molestias non
+                        nostrum placeat quod repellat totam voluptate! Eveniet iure laborum minus quas quo. Consequatur
+                        repellendus repudiandae voluptas.
+                    </p>
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <article class=card h-100">
+                                <div class="card-header">Mock Service 1</div>
+                                <div class="card-body">
+                                    <div class="my-2">
+                                        <strong class="text-brand d-block">UUIDv4</strong>
+                                        <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <small class="text-body-secondary">Utworzono dzisiaj</small>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-3">
+                            <article class=card h-100">
+                            <div class="card-header">Mock Service 1</div>
+                            <div class="card-body">
+                                <div class="my-2">
+                                    <strong class="text-brand d-block">UUIDv4</strong>
+                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-body-secondary">Utworzono dzisiaj</small>
+                            </div>
+                            </article>
+                        </div>
+                        <div class="col-3">
+                            <article class=card h-100">
+                            <div class="card-header">Mock Service 1</div>
+                            <div class="card-body">
+                                <div class="my-2">
+                                    <strong class="text-brand d-block">UUIDv4</strong>
+                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-body-secondary">Utworzono dzisiaj</small>
+                            </div>
+                            </article>
+                        </div>
+                        <div class="col-3">
+                            <article class=card h-100">
+                            <div class="card-header">Mock Service 1</div>
+                            <div class="card-body">
+                                <div class="my-2">
+                                    <strong class="text-brand d-block">UUIDv4</strong>
+                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-body-secondary">Utworzono dzisiaj</small>
+                            </div>
+                            </article>
+                        </div>
+                        <div class="col-3">
+                            <article class=card h-100">
+                            <div class="card-header">Mock Service 1</div>
+                            <div class="card-body">
+                                <div class="my-2">
+                                    <strong class="text-brand d-block">UUIDv4</strong>
+                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-body-secondary">Utworzono dzisiaj</small>
+                            </div>
+                            </article>
+                        </div>
+                        <div class="col-3">
+                            <article class=card h-100">
+                            <div class="card-header">Mock Service 1</div>
+                            <div class="card-body">
+                                <div class="my-2">
+                                    <strong class="text-brand d-block">UUIDv4</strong>
+                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-body-secondary">Utworzono dzisiaj</small>
+                            </div>
+                            </article>
+                        </div>
+                        <div class="col-3">
+                            <article class=card h-100">
+                            <div class="card-header">Mock Service 1</div>
+                            <div class="card-body">
+                                <div class="my-2">
+                                    <strong class="text-brand d-block">UUIDv4</strong>
+                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-body-secondary">Utworzono dzisiaj</small>
+                            </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="row pt-2">
+            <div class="col">
+                <section class="p-3 bg-white rounded border h-100">
+                    <h2 class="h4 mb-4 exo">Przegląd uprawnień</h2>
+                </section>
+            </div>
+        </div>
+    </div>
+{% endblock %}
