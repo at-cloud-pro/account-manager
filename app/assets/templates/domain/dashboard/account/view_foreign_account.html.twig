@@ -77,111 +77,30 @@
             <div class="col">
                 <section class="p-3 bg-white rounded border h-100">
                     <h2 class="h4 mb-4 text-dark-brand exo">Profile</h2>
-                    <p class="text-dark-brand">
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid dolorum ea in molestias non
-                        nostrum placeat quod repellat totam voluptate! Eveniet iure laborum minus quas quo. Consequatur
-                        repellendus repudiandae voluptas.
-                    </p>
-                    <div class="row g-2">
-                        <div class="col-3">
-                            <article class=card h-100">
-                                <div class="card-header">Mock Service 1</div>
-                                <div class="card-body">
-                                    <div class="my-2">
-                                        <strong class="text-brand d-block">UUIDv4</strong>
-                                        <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
-                                    </div>
-                                </div>
-                                <div class="card-footer">
-                                    <small class="text-body-secondary">Utworzono dzisiaj</small>
-                                </div>
-                            </article>
+                    {% if profiles is empty %}
+                        <div class="text-dark-brand text-center py-5 w-100">
+                            Ten użytkownik nie logował się jeszcze do żadnych zewnętrznych usług.
                         </div>
-                        <div class="col-3">
-                            <article class=card h-100">
-                            <div class="card-header">Mock Service 1</div>
-                            <div class="card-body">
-                                <div class="my-2">
-                                    <strong class="text-brand d-block">UUIDv4</strong>
-                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                    {% else %}
+                        <div class="row g-2">
+                            {% for profile in profiles  %}
+                                <div class="col-3">
+                                    <article class="card h-100">
+                                        <div class="card-header">{{ profile.externalService.friendlyName }}</div>
+                                        <div class="card-body">
+                                            <div class="my-2">
+                                                <strong class="text-brand d-block">{{ profile.identifierType }}</strong>
+                                                <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            <small class="text-body-secondary">Utworzono {{ profile.createdAt|ago }}</small>
+                                        </div>
+                                    </article>
                                 </div>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Utworzono dzisiaj</small>
-                            </div>
-                            </article>
+                            {% endfor %}
                         </div>
-                        <div class="col-3">
-                            <article class=card h-100">
-                            <div class="card-header">Mock Service 1</div>
-                            <div class="card-body">
-                                <div class="my-2">
-                                    <strong class="text-brand d-block">UUIDv4</strong>
-                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Utworzono dzisiaj</small>
-                            </div>
-                            </article>
-                        </div>
-                        <div class="col-3">
-                            <article class=card h-100">
-                            <div class="card-header">Mock Service 1</div>
-                            <div class="card-body">
-                                <div class="my-2">
-                                    <strong class="text-brand d-block">UUIDv4</strong>
-                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Utworzono dzisiaj</small>
-                            </div>
-                            </article>
-                        </div>
-                        <div class="col-3">
-                            <article class=card h-100">
-                            <div class="card-header">Mock Service 1</div>
-                            <div class="card-body">
-                                <div class="my-2">
-                                    <strong class="text-brand d-block">UUIDv4</strong>
-                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Utworzono dzisiaj</small>
-                            </div>
-                            </article>
-                        </div>
-                        <div class="col-3">
-                            <article class=card h-100">
-                            <div class="card-header">Mock Service 1</div>
-                            <div class="card-body">
-                                <div class="my-2">
-                                    <strong class="text-brand d-block">UUIDv4</strong>
-                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Utworzono dzisiaj</small>
-                            </div>
-                            </article>
-                        </div>
-                        <div class="col-3">
-                            <article class=card h-100">
-                            <div class="card-header">Mock Service 1</div>
-                            <div class="card-body">
-                                <div class="my-2">
-                                    <strong class="text-brand d-block">UUIDv4</strong>
-                                    <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Utworzono dzisiaj</small>
-                            </div>
-                            </article>
-                        </div>
-                    </div>
+                    {% endif %}
                 </section>
             </div>
         </div>

@@ -50,7 +50,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
-    /** @return string[] */
+    /** @return class-string[] */
     public function getDependencies(): array
     {
         return [

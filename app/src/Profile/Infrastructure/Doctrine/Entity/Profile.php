@@ -32,13 +32,17 @@ class Profile
     #[ORM\Column(length: 255)]
     private string $identifierValue;
 
-    public function __construct(Uuid $id, User $user, ExternalService $service, string $identifierType, string $identifierValue)
+    #[ORM\Column]
+    private readonly \DateTimeImmutable $createdAt;
+
+    public function __construct(Uuid $id, User $user, ExternalService $service, string $identifierType, string $identifierValue, \DateTimeImmutable $createdAt)
     {
         $this->id = $id;
         $this->user = $user;
         $this->externalService = $service;
         $this->identifierType = $identifierType;
         $this->identifierValue = $identifierValue;
+        $this->createdAt = $createdAt;
     }
 
     public function getId(): Uuid
@@ -64,5 +68,10 @@ class Profile
     public function getIdentifierValue(): string
     {
         return $this->identifierValue;
+    }
+
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
     }
 }

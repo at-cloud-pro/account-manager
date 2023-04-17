@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Controller\Gui;
 
+use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
@@ -18,13 +19,15 @@ use Symfony\Component\Uid\Uuid;
 final class ViewForeignAccountAction extends AbstractController
 {
     private readonly UserRepository $userRepository;
+    private readonly ProfileRepository $profileRepository;
 
-    public function __construct(UserRepository $userRepository)
+    public function __construct(UserRepository $userRepository, ProfileRepository $profileRepository)
     {
         $this->userRepository = $userRepository;
+        $this->profileRepository = $profileRepository;
     }
 
-    #[Route('/dashboard/account/view-foreign/{userId}', name:'app.account.view_foreign_account')]
+    #[Route('/dashboard/account/{userId}', name:'app.account.view_foreign_account')]
     public function __invoke(Uuid $userId): Response
     {
         $user = $this->userRepository->find($userId);
@@ -40,8 +43,11 @@ final class ViewForeignAccountAction extends AbstractController
             return $this->redirectToRoute('app.account.view_my_account');
         }
 
+        $profiles = $this->profileRepository->findBy(['user' => $user]);
+
         return $this->render('domain/dashboard/account/view_foreign_account.html.twig', [
             'account' => $user,
+            'profiles' => $profiles
         ]);
     }
 }
