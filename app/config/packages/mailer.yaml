@@ -14,4 +14,4 @@ when@dev:
 when@test:
   framework:
     mailer:
-      dsn: 'null://null'
+      dsn: 'null`://null'

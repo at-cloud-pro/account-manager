@@ -5,7 +5,7 @@
     <div class="container">
         <div class="row py-2">
             <div class="col">
-                <header class="p-3 d-flex align-items-center justify-content-between bg-white rounded border">
+                <header class="p-3 d-flex align-items-center justify-content-between bg-white rounded shadow-sm">
                     <h1>Podgląd konta</h1>
                     <a class="btn btn-primary" href="{{ url('app.account.list') }}">
                         <span class="bi bi-person-plus"></span>
@@ -16,7 +16,7 @@
         </div>
         <div class="row g-2">
             <div class="col">
-                <section class="p-3 bg-white rounded border h-100">
+                <section class="p-3 bg-white rounded shadow-sm h-100">
                     <h2 class="h4 mb-4 text-dark-brand exo">Podstawowe informacje</h2>
                     <div class="my-2">
                         <strong class="text-brand d-block">{{ account.id.toRfc4122 }}</strong>
@@ -33,7 +33,7 @@
                 </section>
             </div>
             <div class="col">
-                <section class="p-3 bg-white rounded border h-100">
+                <section class="p-3 bg-white rounded shadow-sm h-100">
                     <h2 class="h4 mb-4 text-dark-brand exo">Dane rozliczeniowe</h2>
                     <div class="my-2">
                         {% if account.billingData.address is not null %}
@@ -75,7 +75,7 @@
         </div>
         <div class="row pt-2">
             <div class="col">
-                <section class="p-3 bg-white rounded border h-100">
+                <section class="p-3 bg-white rounded shadow-sm h-100">
                     <h2 class="h4 mb-4 text-dark-brand exo">Profile</h2>
                     {% if profiles is empty %}
                         <div class="text-dark-brand text-center py-5 w-100">
@@ -106,10 +106,108 @@
         </div>
         <div class="row pt-2">
             <div class="col">
-                <section class="p-3 bg-white rounded border h-100">
-                    <h2 class="h4 mb-4 exo">Przegląd uprawnień</h2>
+                <section class="p-3 bg-white rounded shadow-sm h-100">
+                    <h2 class="h4 mb-4 exo text-dark-brand">Przegląd uprawnień</h2>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="border rounded p-3 h-100">
+                                <h3 class="h6 fw-bold text-uppercase text-dark-brand">
+                                    <span>Użytkownik</span>
+                                    <span class="bi bi-info-circle text-secondary"
+                                          data-bs-toggle="tooltip"
+                                          data-bs-placement="bottom"
+                                          data-bs-title=" Dzięki tej roli użytkownik może się zalogować do dowolnej usługi oraz zarządzać swoim kontem."></span>
+                                </h3>
+                                <div class="text-dark-brand">
+                                    Każdy użytkownik posiada tą rolę.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-3 h-100">
+                                <h3 class="h6 fw-bold text-uppercase text-dark-brand">Administrator</h3>
+                                {% if 'ROLE_ADMIN' in account.roles %}
+                                    <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#remove_administrator_modal">
+                                        <span class="bi bi-info-circle-fill"></span>
+                                        Usuń uprawnienia administratora
+                                    </button>
+                                {% else %}
+                                    <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#add_administrator_modal">
+                                        <span class="bi bi-info-circle-fill"></span>
+                                        Przyznaj uprawnienia administratora
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-3">
+                                <h3 class="h6 fw-bold text-uppercase text-dark-brand">Twórca serwisu</h3>
+                                <p class="text-muted">
+                                    Dzięki temu uprawnieniu zwykły użytkownik może dodać swoją usługę bądź usługi.
+                                </p>
+                                <span class="infobox">
+                                    <span class="bi bi-info-circle-fill"></span>
+                                    Każdy użytkownik posiada tą rolę.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="add_administrator_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Dodajesz administratora</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Dodajesz nowego administratora. Dzięki tej akcji użytkownik ten będzie mógł:
+                    <ul>
+                        <li>widzieć listy użytkowników i ich szczegóły</li>
+                        <li>zarządzać żadną usługą, poza tymi, których jest właścicielem</li>
+                    </ul>
+                    Przejęcie konta użytkownika z tą rolą stanowi największe zagrożenie.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Wróć</button>
+                    <a href="{{ url('app.account.add_role', {userId: account.id, roleName: 'admin'}) }}" type="button" class="btn btn-warning">
+                        Rozumiem, dodaj uprawnienia administratora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="remove_administrator_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Usuwasz administratora</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <p class="modal-body">
+                    Użytkownik ten nie będzie już mógł:
+                    <ul>
+                        <li>widzieć listy użytkowników i ich szczegóły</li>
+                        <li>zarządzać żadną usługą, poza tymi, których jest właścicielem</li>
+                    </ul>
+                </p>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Wróć</button>
+                    <a href="{{ url('app.account.remove_role', {userId: account.id, roleName: 'admin'}) }}" type="button" class="btn btn-warning">
+                        Rozumiem, usuń uprawnienia administratora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    </script>
 {% endblock %}

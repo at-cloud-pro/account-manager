@@ -223,12 +223,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->events->add($event);
     }
 
-    private function addRole(UserRole $role): void
+    public function addRole(UserRole $role): void
     {
         $this->roles = array_unique([...$this->getRoles(), $role->value]);
     }
 
-    private function removeRole(UserRole $role): void
+    public function removeRole(UserRole $role): void
     {
         $this->roles = array_diff($this->roles, [$role->value]);
     }
