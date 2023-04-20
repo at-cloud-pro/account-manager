@@ -5,10 +5,12 @@
     <section class="container p-3 border rounded bg-white p-4 m-2">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>{{ 'service.list.header'|trans }}</h1>
-            <a class="btn btn-primary" href="{{ url('app.service.create_new') }}">
-                <span class="bi bi-person-plus"></span>
-                <span>{{ 'service.list.register_new_service'|trans }}</span>
-            </a>
+            {% if is_granted('create', 'App\\ExternalService\\Infrastructure\\Doctrine\\Entity\\ExternalService') %}
+                <a class="btn btn-primary" href="{{ url('app.service.create') }}">
+                    <span class="bi bi-person-plus"></span>
+                    <span>{{ 'service.list.register_new_service'|trans }}</span>
+                </a>
+            {% endif %}
         </div>
         <table class="table table-responsive" style="width: 100%">
             <thead>

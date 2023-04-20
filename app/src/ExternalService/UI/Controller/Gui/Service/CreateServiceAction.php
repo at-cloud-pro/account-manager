@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\ExternalService\UI\Controller\Gui\Service;
 
+use App\Common\UI\Controller\AbstractCommandBusAwareController;
+use App\ExternalService\Application\Command\CreateService\CreateServiceCommand;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceData;
@@ -16,35 +18,29 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
-final class CreateNewServiceAction extends AbstractController
+final class CreateServiceAction extends AbstractCommandBusAwareController
 {
-    private ExternalServiceStoreInterface $externalServiceStore;
-
-    public function __construct(ExternalServiceStoreInterface $externalServiceStore)
-    {
-        $this->externalServiceStore = $externalServiceStore;
-    }
-
-    #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/create_new_service', name: 'app.service.create_new')]
+    #[Route('/service/create', name: 'app.service.create')]
     public function __invoke(Request $request): Response
     {
+        $this->denyAccessUnlessGranted('create', ExternalService::class);
+
         $form = $this->createForm(CreateNewServiceType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/dashboard/services/create_new_service.html.twig', ['form' => $form]);
+            return $this->render('domain/dashboard/services/create_new_service.html.twig', ['form' => $form->createView()]);
         }
 
         /** @var CreateNewServiceData $formData */
         $formData = $form->getData();
 
-        $service = new ExternalService(
+        $createServiceCommand = new CreateServiceCommand(
             Uuid::v4(),
             $formData->friendlyName,
             $formData->canonicalName
         );
-        $this->externalServiceStore->save($service, true);
+        $this->do($createServiceCommand);
 
         return $this->redirectToRoute('app.service.list');
     }

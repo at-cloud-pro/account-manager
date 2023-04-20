@@ -23,17 +23,17 @@ composer run-lint-check
 ## Naming conventions
 
 ### Action route name
-Controller route should follow this pattern: __x.y.z__, where:
+Controller route name should follow this pattern: __x.y.z__, where:
 
 - __x__ is equal to `app` or `api`, depending on purpose. HTML views should always be equal `app`, JSON views should be
 always equal to `api`;
 - __y__ is equal to domain the code serves, it should be one of below: `service`, `health`, `user`, `profile` - or
 something new in case new domain is created;
-- __z__ has more lighter rules. It should say in the few words possible what does this endpoint do. Avoid repeating
+- __z__ has lighter rules. It should say in the few words possible what does this endpoint do. Avoid repeating
 keywords from __x__ and __y__ unless it's absolutely necessary. Good example: `app.service.create`. Bad example:
 `app.service.create_new_service_in_app`.
 
-In case you have questions - feel free to ask code owners - maybe you have unique case and we want to name things
+In case you have questions - feel free to ask code owners - maybe you have unique case, and we want to name things
 differently.
 
 ## Exceptions

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\User\Infrastructure\Symfony\Listener;
+namespace App\User\Application\Listener;
 
 use App\Common\Domain\Service\Mailer\EmailBuilder\PasswordChangedEmailBuilder;
 use App\User\Application\Event\UserPasswordWasChangedEvent;
