@@ -11,6 +11,7 @@ use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceData;
 use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceType;
 use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,6 +26,8 @@ final class CreateServiceAction extends AbstractCommandBusAwareController
     {
         $this->denyAccessUnlessGranted('create', ExternalService::class);
 
+        /** @var User $currentUser */
+        $currentUser = $this->getUser();
         $form = $this->createForm(CreateNewServiceType::class);
         $form->handleRequest($request);
 
@@ -38,7 +41,8 @@ final class CreateServiceAction extends AbstractCommandBusAwareController
         $createServiceCommand = new CreateServiceCommand(
             Uuid::v4(),
             $formData->friendlyName,
-            $formData->canonicalName
+            $formData->canonicalName,
+            $currentUser->getId()
         );
         $this->do($createServiceCommand);
 

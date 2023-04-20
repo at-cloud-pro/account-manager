@@ -7,6 +7,8 @@ use App\Common\Internal\CurrentTimeTrait;
 use App\ExternalService\Application\Event\ServiceWasCreatedEvent;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\User\Domain\Store\UserStoreInterface;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Uid\Uuid;
@@ -18,19 +20,28 @@ final class CreateServiceHandler
 
     private ExternalServiceStoreInterface $externalServiceStore;
     private EventDispatcherInterface $eventDispatcher;
+    private UserStoreInterface $userStore;
 
-    public function __construct(ExternalServiceStoreInterface $externalServiceStore, EventDispatcherInterface $eventDispatcher)
+    public function __construct(
+        ExternalServiceStoreInterface $externalServiceStore,
+        UserStoreInterface $userStore,
+        EventDispatcherInterface $eventDispatcher
+    )
     {
         $this->externalServiceStore = $externalServiceStore;
         $this->eventDispatcher = $eventDispatcher;
+        $this->userStore = $userStore;
     }
 
     public function __invoke(CreateServiceCommand $command): void
     {
+        $user = $this->userStore->get($command->creatorId);
+
         $service = new ExternalService(
             Uuid::v4(),
             $command->friendlyName,
-            $command->canonicalName
+            $command->canonicalName,
+            $user
         );
 
         $this->externalServiceStore->save($service, true);

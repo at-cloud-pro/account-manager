@@ -30,7 +30,9 @@
 
         </li>
     </ul>
-    <hr class="w-75 mx-auto"/>
+    {% if is_granted('ROLE_ADMIN') or is_granted('create', 'App\\ExternalService\\Infrastructure\\Doctrine\\Entity\\ExternalService') %}
+        <hr class="w-75 mx-auto"/>
+    {% endif %}
     <ul class="nav flex-column">
         {% if is_granted('ROLE_ADMIN') %}
             <li class="nav-item">

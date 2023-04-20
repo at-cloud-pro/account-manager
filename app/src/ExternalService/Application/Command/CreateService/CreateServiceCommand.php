@@ -11,11 +11,13 @@ final readonly class CreateServiceCommand
     public Uuid $id;
     public string $canonicalName;
     public string $friendlyName;
+    public Uuid $creatorId;
 
-    public function __construct(Uuid $id, string $canonicalName, string $friendlyName)
+    public function __construct(Uuid $id, string $canonicalName, string $friendlyName, Uuid $creatorId)
     {
         $this->id = $id;
         $this->canonicalName = $canonicalName;
         $this->friendlyName = $friendlyName;
+        $this->creatorId = $creatorId;
     }
 }
