@@ -26,14 +26,14 @@ final class CreateNewServiceAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/create_new_service', name: 'app.dashboard.service.create_new_service')]
+    #[Route('/dashboard/services/create_new_service', name: 'app.service.create_new')]
     public function __invoke(Request $request): Response
     {
         $form = $this->createForm(CreateNewServiceType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/dashboard/services/create_new_service.html.twig', ['form' => $form]);
+            return $this->render('domain/dashboard/services/create_new_service.html.twig', ['form' => $form]);
         }
 
         /** @var CreateNewServiceData $formData */
@@ -46,6 +46,6 @@ final class CreateNewServiceAction extends AbstractController
         );
         $this->externalServiceStore->save($service, true);
 
-        return $this->redirectToRoute('app.dashboard.service.show_services_list');
+        return $this->redirectToRoute('app.service.list');
     }
 }

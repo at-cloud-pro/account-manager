@@ -34,7 +34,7 @@ final class CreateNewEnvironmentAction extends AbstractController
 
         // in case request is outdated and for example someone removed service right before
         if (!$service instanceof ExternalService) {
-            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+            return $this->redirectToRoute('app.service.list');
         }
 
         $initialData = new CreateNewEnvironmentData($service);

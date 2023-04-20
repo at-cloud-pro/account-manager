@@ -28,7 +28,7 @@ final class ShowServiceDetailsAction extends AbstractController
         $service = $this->externalServiceStore->find($serviceId);
 
         if (null === $service) {
-            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+            return $this->redirectToRoute('app.service.list');
         }
 
         return $this->render('domain/dashboard/services/details.html.twig', ['service' => $service]);
