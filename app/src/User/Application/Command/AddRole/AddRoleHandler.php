@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\User\Application\Command\AddRole;
 
+use App\User\Domain\Exception\RoleRuleException;
 use App\User\Domain\Store\UserStoreInterface;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
@@ -19,7 +22,19 @@ final class AddRoleHandler
 
     public function __invoke(AddRoleCommand $command): void
     {
+        $rolesAdminCannotHave = [
+            UserRole::ServiceCreator,
+            UserRole::LimitlessServiceCreator,
+        ];
+
         $user = $this->userStore->get($command->userId);
+
+        $userIsAdmin = in_array(UserRole::Administrator, $user->listRoles());
+
+        if($userIsAdmin and in_array($command->role, $rolesAdminCannotHave)) {
+            throw RoleRuleException::userOwningRoleCannotHaveAddedRole(UserRole::Administrator, $command->role);
+        }
+
         $user->addRole($command->role);
 
         $this->userStore->store($user);

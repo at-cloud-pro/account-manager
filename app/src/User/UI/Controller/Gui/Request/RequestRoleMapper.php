@@ -11,6 +11,8 @@ final class RequestRoleMapper
     /** @var array<string, UserRole> */
     private static array $roles = [
         'admin' => UserRole::Administrator,
+        'create_service_once' => UserRole::ServiceCreator,
+        'create_service_unlimited' => UserRole::LimitlessServiceCreator,
     ];
 
     public static function toEnum(string $roleName): UserRole

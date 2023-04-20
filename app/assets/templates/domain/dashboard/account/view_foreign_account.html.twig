@@ -127,13 +127,13 @@
                             <div class="border rounded p-3 h-100">
                                 <h3 class="h6 fw-bold text-uppercase text-dark-brand">Administrator</h3>
                                 {% if 'ROLE_ADMIN' in account.roles %}
-                                    <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#remove_administrator_modal">
-                                        <span class="bi bi-info-circle-fill"></span>
+                                    <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#remove_administrator_modal">
+                                        <span class="bi bi-person-down"></span>
                                         Usuń uprawnienia administratora
                                     </button>
                                 {% else %}
-                                    <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#add_administrator_modal">
-                                        <span class="bi bi-info-circle-fill"></span>
+                                    <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#add_administrator_modal">
+                                        <span class="bi bi-person-up"></span>
                                         Przyznaj uprawnienia administratora
                                     </button>
                                 {% endif %}
@@ -142,13 +142,43 @@
                         <div class="col-6">
                             <div class="border rounded p-3">
                                 <h3 class="h6 fw-bold text-uppercase text-dark-brand">Twórca serwisu</h3>
-                                <p class="text-muted">
-                                    Dzięki temu uprawnieniu zwykły użytkownik może dodać swoją usługę bądź usługi.
-                                </p>
-                                <span class="infobox">
-                                    <span class="bi bi-info-circle-fill"></span>
-                                    Każdy użytkownik posiada tą rolę.
-                                </span>
+
+                                {% if 'ROLE_ADMIN' in account.roles %}
+                                    <p class="text-muted">
+                                        Administrator może dodawać nowe usługi bez ograniczeń.
+                                    </p>
+                                {% else %}
+                                    {% if 'ROLE_SERVICE_CREATOR' in account.roles or 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles  %}
+                                        {% if 'ROLE_SERVICE_CREATOR' in account.roles  %}
+                                            <p class="text-muted">Użytkownik posiada obecnie rolę pozwalającą na utworzenie jednej usługi.</p>
+                                            <a href="{{ url('app.account.remove_role', {userId: account.id, roleName: 'create_service_once'}) }}" class="btn btn-warning text-start">
+                                                <span class="bi bi-dash-circle-dotted"></span>
+                                                Odbierz uprawnienia
+                                            </a>
+                                        {% endif %}
+                                        {% if 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles %}
+                                            <p class="text-muted">Użytkownik posiada obecnie rolę pozwalającą na tworzenie usług bez limitu.</p>
+                                            <a href="{{ url('app.account.remove_role', {userId: account.id, roleName: 'create_service_unlimited'}) }}" class="btn btn-warning text-start">
+                                                <span class="bi bi-dash-circle-dotted"></span>
+                                                Odbierz uprawnienia
+                                            </a>
+                                        {% endif %}
+                                    {% elseif 'ROLE_SERVICE_CREATOR' not in account.roles and 'ROLE_LIMITLESS_SERVICE_CREATOR' not in account.roles %}
+                                        <p class="text-muted">
+                                            Dzięki temu uprawnieniu zwykły użytkownik może dodać swoją usługę bądź usługi.
+                                        </p>
+                                        <div class="btn-group-vertical mt-3" role="group" aria-label="Vertical button group">
+                                            <a href="{{ url('app.account.add_role', {userId: account.id, roleName: 'create_service_once'}) }}" class="btn btn-primary text-start">
+                                                <span class="bi bi-plus-circle-dotted"></span>
+                                                Pozwól utworzyć jedną usługę
+                                            </a>
+                                            <a href="{{ url('app.account.add_role', {userId: account.id, roleName: 'create_service_unlimited'}) }}" class="btn btn-primary text-start">
+                                                <span class="bi bi-plus-circle"></span>
+                                                Pozwól utworzyć usługi bez limitu ilości
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                {% endif %}
                             </div>
                         </div>
                     </div>
