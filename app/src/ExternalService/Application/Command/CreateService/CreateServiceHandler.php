@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 namespace App\ExternalService\Application\Command\CreateService;
+
 use App\Common\Internal\CurrentTimeTrait;
 use App\ExternalService\Application\Event\ServiceWasCreatedEvent;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\User\Domain\Store\UserStoreInterface;
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Uid\Uuid;
@@ -26,8 +26,7 @@ final class CreateServiceHandler
         ExternalServiceStoreInterface $externalServiceStore,
         UserStoreInterface $userStore,
         EventDispatcherInterface $eventDispatcher
-    )
-    {
+    ) {
         $this->externalServiceStore = $externalServiceStore;
         $this->eventDispatcher = $eventDispatcher;
         $this->userStore = $userStore;

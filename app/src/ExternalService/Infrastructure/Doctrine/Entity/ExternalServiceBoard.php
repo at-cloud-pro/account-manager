@@ -6,9 +6,7 @@ namespace App\ExternalService\Infrastructure\Doctrine\Entity;
 
 use App\ExternalService\Domain\ExternalServiceBoardMemberType;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceBoardRepository;
-use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
@@ -23,7 +21,7 @@ class ExternalServiceBoard
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 
-    #[ORM\ManyToOne(cascade: ['remove'])]
+    #[ORM\ManyToOne(cascade: ['remove'], inversedBy: 'board')]
     #[ORM\JoinColumn(nullable: false)]
     private ExternalService $externalService;
 

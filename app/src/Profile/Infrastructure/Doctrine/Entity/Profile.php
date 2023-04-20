@@ -22,7 +22,7 @@ class Profile
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 
-    #[ORM\ManyToOne(cascade: ['remove'])]
+    #[ORM\ManyToOne(cascade: ['remove'], inversedBy: 'profiles')]
     #[ORM\JoinColumn(nullable: false)]
     private ExternalService $externalService;
 

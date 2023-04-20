@@ -2,17 +2,25 @@
 
 declare(strict_types=1);
 
-namespace App\ExternalService\Infrastructure\Symfony\Security\Voter;
+namespace App\ExternalService\Infrastructure\Symfony\Voter;
 
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceBoardRepository;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-final class CreateServiceVoter extends Voter
+final class ListServiceVoter extends Voter
 {
-    private const ATTRIBUTE = 'create';
+    private ExternalServiceBoardRepository $externalServiceBoardRepository;
+
+    public function __construct(ExternalServiceBoardRepository $externalServiceBoardRepository)
+    {
+        $this->externalServiceBoardRepository = $externalServiceBoardRepository;
+    }
+
+    private const ATTRIBUTE = 'list';
 
     protected function supports(string $attribute, mixed $subject): bool
     {
@@ -23,13 +31,20 @@ final class CreateServiceVoter extends Voter
     {
         $user = $token->getUser();
 
-        if(!$user instanceof User) {
+        if (!$user instanceof User) {
             return false;
         }
 
         $userIsAdmin = $user->hasRole(UserRole::Administrator);
 
-        if($userIsAdmin){
+        if ($userIsAdmin) {
+            return true;
+        }
+
+        $servicesBoards = $this->externalServiceBoardRepository->findBy(['user' => $user]);
+        $userIsPartOfServiceBoard = count($servicesBoards) > 0;
+
+        if ($userIsPartOfServiceBoard) {
             return true;
         }
 

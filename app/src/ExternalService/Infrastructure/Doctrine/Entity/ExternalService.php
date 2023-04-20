@@ -8,7 +8,6 @@ use App\ExternalService\Domain\ExternalServiceBoardMemberType;
 use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\Profile\Infrastructure\Doctrine\Entity\Profile;
-use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -65,7 +64,6 @@ class ExternalService
         $this->environments = new ArrayCollection();
         $this->profiles = new ArrayCollection();
         $this->board = new ArrayCollection();
-
 
         $owner = new ExternalServiceBoard(
             Uuid::v4(),
@@ -157,7 +155,7 @@ class ExternalService
     {
         /** @var ExternalServiceBoard $ownerBoard */
         $ownerBoard = $this->board->filter(
-            fn(ExternalServiceBoard $board) => $board->getBoardMemberType() === ExternalServiceBoardMemberType::Owner
+            fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
         )->first();
 
         return $ownerBoard->getUser();

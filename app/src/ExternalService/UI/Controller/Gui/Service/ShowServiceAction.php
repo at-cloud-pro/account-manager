@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace App\ExternalService\UI\Controller\Gui\Service;
 
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
-use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
-final class ShowServiceDetailsAction extends AbstractController
+final class ShowServiceAction extends AbstractController
 {
     private ExternalServiceStoreInterface $externalServiceStore;
 
@@ -21,11 +19,12 @@ final class ShowServiceDetailsAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route('/dashboard/services/{serviceId}', name: 'app.service.details')]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
+
+        $this->denyAccessUnlessGranted('show', $service);
 
         if (null === $service) {
             return $this->redirectToRoute('app.service.list');

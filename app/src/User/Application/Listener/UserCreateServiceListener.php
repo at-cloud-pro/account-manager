@@ -6,11 +6,9 @@ namespace App\User\Application\Listener;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\ExternalService\Application\Event\ServiceWasCreatedEvent;
-use App\User\Application\Event\UserPasswordWasChangedEvent;
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -35,7 +33,7 @@ final class UserCreateServiceListener
         /** @var User $currentUser */
         $currentUser = $this->security->getUser();
 
-        if(!$currentUser->hasRole(UserRole::ServiceCreator)){
+        if (!$currentUser->hasRole(UserRole::ServiceCreator)) {
             return;
         }
 

@@ -7,7 +7,6 @@ namespace App\User\Application\Command\AddRole;
 use App\User\Domain\Exception\RoleRuleException;
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
@@ -31,7 +30,7 @@ final class AddRoleHandler
 
         $userIsAdmin = in_array(UserRole::Administrator, $user->listRoles());
 
-        if($userIsAdmin and in_array($command->role, $rolesAdminCannotHave)) {
+        if ($userIsAdmin and in_array($command->role, $rolesAdminCannotHave)) {
             throw RoleRuleException::userOwningRoleCannotHaveAddedRole(UserRole::Administrator, $command->role);
         }
 

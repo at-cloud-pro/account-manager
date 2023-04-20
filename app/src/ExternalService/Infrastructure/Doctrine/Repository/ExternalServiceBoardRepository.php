@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Infrastructure\Doctrine\Repository;
 
-use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceBoard;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

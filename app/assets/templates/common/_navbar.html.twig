@@ -30,7 +30,7 @@
 
         </li>
     </ul>
-    {% if is_granted('ROLE_ADMIN') or is_granted('create', 'App\\ExternalService\\Infrastructure\\Doctrine\\Entity\\ExternalService') %}
+    {% if is_granted('ROLE_ADMIN') or is_granted('list', 'App\\ExternalService\\Infrastructure\\Doctrine\\Entity\\ExternalService') %}
         <hr class="w-75 mx-auto"/>
     {% endif %}
     <ul class="nav flex-column">
@@ -50,7 +50,7 @@
             </li>
         {% endif %}
 
-        {% if is_granted('create', 'App\\ExternalService\\Infrastructure\\Doctrine\\Entity\\ExternalService') %}
+        {% if is_granted('list', 'App\\ExternalService\\Infrastructure\\Doctrine\\Entity\\ExternalService') %}
             <li class="nav-item">
                 {% if app.request.uri starts with url('app.service.list') %}
                     <a class="nav-link active bg-primary text-white rounded" href="{{ url('app.service.list') }}">

@@ -7,6 +7,7 @@ namespace App\ExternalService\Infrastructure\Doctrine\Repository;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -59,5 +60,19 @@ final class ExternalServiceRepository extends ServiceEntityRepository implements
         }
 
         return $matchingEnvs->getValues()[0];
+    }
+
+    /** @return ExternalService[] */
+    public function findByUserMemberOfBoard(User $user): array
+    {
+        $queryBuilder = $this->createQueryBuilder('es');
+        $queryBuilder
+            ->join('es.board', 'esb')
+            ->join('esb.user', 'u')
+            ->where('u.id = :user_id')
+            ->setParameter('user_id', $user->getId()->toBinary())
+        ;
+
+        return $queryBuilder->getQuery()->getResult();
     }
 }
