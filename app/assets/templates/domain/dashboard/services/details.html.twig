@@ -191,13 +191,11 @@
                     Zmiana właściciela
                 </p>
                 <div class="m-3 w-25">
-                    <a class="btn btn-warning w-100"
-                       href="{{ url('app.service.disable', {externalServiceId: service.id}) }}"
-                    >
+                    <a href="{{ url('app.service.change_owner', {'serviceId': service.id}) }}" class="btn btn-warning w-100">
                         <span aria-hidden="true" class="bi bi-archive"></span>
-                        <span>Zmień właściciela</span>
+                        Zmień właściciela
                     </a>
-                    <span class="mt-2 d-block">Obecnie właścicielem jest XYZ.</span>
+                    <span class="mt-2 d-block">Obecnie właścicielem jest {{ service.owner.name }}.</span>
                 </div>
             </div>
             <hr class="mx-3">

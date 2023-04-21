@@ -151,24 +151,30 @@ class ExternalService
         return $this->board;
     }
 
-    public function getOwner(): User
+    public function getOwner(): User|null
     {
-        /** @var ExternalServiceBoard $ownerBoard */
-        $ownerBoard = $this->board->filter(
+        /** @var Collection<ExternalService> $owners */
+        $owners = $this->board->filter(
             fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
-        )->first();
+        );
 
-        return $ownerBoard->getUser();
+        if($owners->count() === 1) {
+            return $owners->first()->getUser();
+        }
+
+        return null;
     }
 
     public function changeOwner(User $newOwner): void
     {
-        /** @var ExternalServiceBoard $currentOwner */
-        $currentOwner = $this->board->filter(
+        /** @var Collection<ExternalService> $owners */
+        $owners = $this->board->filter(
             fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
-        )->first();
+        );
 
-        $this->board->removeElement($currentOwner);
+        if($owners->count() === 1) {
+            $this->board->removeElement($owners->first());
+        }
 
         $owner = new ExternalServiceBoard(
             Uuid::v4(),

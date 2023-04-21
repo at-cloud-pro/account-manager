@@ -28,5 +28,6 @@ final class ChangeServiceOwnerHandler
         $service = $this->externalServiceStore->find($command->serviceId);
 
         $service->changeOwner($newOwner);
+        $this->externalServiceStore->save($service, true);
     }
 }

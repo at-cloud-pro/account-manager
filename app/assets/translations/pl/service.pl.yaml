@@ -25,6 +25,13 @@ service:
         sposób będziemy wiedzieć gdzie przekierować użytkownika. Parametr ten zawierać może tylko małe litery, myślnik
         (-) oraz podkreślenie (_). Długość nazwy systemowej musi mieścić się w przedziale od 8 do 64 znaków."
       save: "Rejestruj nową usługę"
+  change_service_owner:
+    fields:
+      email:
+        label: "Adres e-mail nowego właściciela"
+        help: "Jeżeli adres e-mail należy do zarejestrowanego konta - rola właściciela zostanie mu przypisana na stałe."
+      save: "Zmień właściciela usługi"
+    header: "Zmiana właściciela usługi"
   details:
     back_to_list_button: "Wróć do listy usług"
     canonical_name:
