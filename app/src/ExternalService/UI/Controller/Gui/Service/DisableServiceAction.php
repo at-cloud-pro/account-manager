@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\ExternalService\UI\Controller\Gui\Service;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
-use App\ExternalService\Application\Command\DisableExternalService\DisableExternalServiceCommand;
+use App\ExternalService\Application\Command\DisableService\DisableExternalServiceCommand;
 use App\User\Domain\UserRole;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;

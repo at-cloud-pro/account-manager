@@ -160,4 +160,22 @@ class ExternalService
 
         return $ownerBoard->getUser();
     }
+
+    public function changeOwner(User $newOwner): void
+    {
+        /** @var ExternalServiceBoard $currentOwner */
+        $currentOwner = $this->board->filter(
+            fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
+        )->first();
+
+        $this->board->removeElement($currentOwner);
+
+        $owner = new ExternalServiceBoard(
+            Uuid::v4(),
+            $newOwner,
+            $this,
+            ExternalServiceBoardMemberType::Owner
+        );
+        $this->board->add($owner);
+    }
 }

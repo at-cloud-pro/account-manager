@@ -45,7 +45,11 @@ final class CreateServiceHandler
 
         $this->externalServiceStore->save($service, true);
 
-        $event = new ServiceWasCreatedEvent($service->getId(), new \DateTimeImmutable());
+        $event = new ServiceWasCreatedEvent(
+            $service->getId(),
+            $service->getOwner()->getId(),
+            new \DateTimeImmutable()
+        );
         $this->eventDispatcher->dispatch($event);
     }
 }

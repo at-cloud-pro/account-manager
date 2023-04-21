@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\ExternalService\Application\Command\DisableExternalService;
+namespace App\ExternalService\Application\Command\EnableService;
 
 use Symfony\Component\Uid\Uuid;
 
-final readonly class DisableExternalServiceCommand
+final readonly class EnableExternalServiceCommand
 {
     public Uuid $externalServiceId;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ExternalService\Application\Command\DisableExternalService;
+namespace App\ExternalService\Application\Command\DisableService;
 
 use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
