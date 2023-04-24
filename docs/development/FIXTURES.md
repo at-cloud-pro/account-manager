@@ -20,12 +20,12 @@ In this application the fixtures are stored with reference for further reuse. Ch
 ### Test actors (User)
 Fixtures are configured in this file: `./app/src/User/Infrastructure/Doctrine/Fixture/TestActorsFixture.php`
 
-| User name | User identifier (uuid v4)              | email                 | password     | roles                     | commentary |
-|-----------|----------------------------------------|-----------------------|--------------|---------------------------|------------|
-| John Doe  | `44ac01e2-25bd-4ca4-b709-cd09ff584d73` | john.doe@example.com  | awesomejoe   | `ROLE_USER`, `ROLE_ADMIN` |            |
-| Alice Doe | `c8200823-04a2-4bb7-b0e1-563e02bb9dda` | alice.doe@example.com | awesomealice | `ROLE_USER`               |            |
-| Rick Doe  | `44a556d0-64fb-45dd-b320-082fc02ab8af` | rick.doe@example.com  | awesomerick  | `ROLE_USER`               |            |
-| Susan Doe | `d18634c0-30ad-4f0a-904d-ba9347617b08` | susan.doe@example.com | awesomesusan | `ROLE_USER`               |            |
+| User name | User identifier (uuid v4)              | email                 | password     | roles                     |
+|-----------|----------------------------------------|-----------------------|--------------|---------------------------|
+| John Doe  | `44ac01e2-25bd-4ca4-b709-cd09ff584d73` | john.doe@example.com  | awesomejoe   | `ROLE_USER`, `ROLE_ADMIN` |
+| Alice Doe | `c8200823-04a2-4bb7-b0e1-563e02bb9dda` | alice.doe@example.com | awesomealice | `ROLE_USER`               |
+| Rick Doe  | `44a556d0-64fb-45dd-b320-082fc02ab8af` | rick.doe@example.com  | awesomerick  | `ROLE_USER`               |
+| Susan Doe | `d18634c0-30ad-4f0a-904d-ba9347617b08` | susan.doe@example.com | awesomesusan | `ROLE_USER`               |
 
 ### Services, environments and board
 Fixtures are configured in this file: `./app/src/User/Infrastructure/Doctrine/Fixture/TestActorsFixture.php`
