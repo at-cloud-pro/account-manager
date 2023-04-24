@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ExternalService\UI\Controller\Gui\Service;
 
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
-use App\ExternalService\UI\Form\ChangeServiceOwner\ChangeServiceOwnerType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;

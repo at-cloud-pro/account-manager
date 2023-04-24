@@ -8,6 +8,11 @@ use App\ExternalService\Application\Command\DisableService\DisableExternalServic
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @internal
+ *
+ * @covers \App\ExternalService\Application\Command\DisableService\DisableExternalServiceCommand
+ */
 final class DisableExternalServiceCommandTest extends TestCase
 {
     public function testConstructor(): void

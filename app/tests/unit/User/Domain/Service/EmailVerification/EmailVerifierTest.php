@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\EmailVerifier;
+namespace App\Tests\unit\User\Domain\Service\EmailVerification;
 
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;

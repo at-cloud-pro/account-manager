@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\CallbackHandler\ServiceRequest;
+namespace App\Tests\unit\Common\Domain\CallbackHandler\ServiceRequest;
 
 use PHPUnit\Framework\TestCase;
 

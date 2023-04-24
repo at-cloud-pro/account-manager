@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace App\ExternalService\UI\Form\ChangeServiceOwner;
 
-use App\ExternalService\UI\Form\CreateNewEnvironment\CreateNewEnvironmentData;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

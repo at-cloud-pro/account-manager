@@ -6,7 +6,6 @@ namespace App\ExternalService\Application\Query;
 
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
-use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 

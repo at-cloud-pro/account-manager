@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ExternalService\Infrastructure\Symfony\Voter;
 
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceBoard;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\CallbackHandler;
+namespace App\Tests\unit\Common\Domain\CallbackHandler;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStore;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;

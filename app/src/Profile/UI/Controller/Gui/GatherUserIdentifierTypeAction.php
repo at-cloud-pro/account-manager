@@ -11,7 +11,6 @@ use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Profile\UI\Form\CreateProfile\CreateProfileData;
 use App\Profile\UI\Form\CreateProfile\CreateProfileType;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -53,7 +52,7 @@ final class GatherUserIdentifierTypeAction extends AbstractController
         $identifierType = $formData->type;
         $identifierValue = 'id' === $identifierType ? Uuid::v4()->toRfc4122() : $user->getEmail();
 
-        $profile = new Profile(Uuid::v4(), $user, $externalService, $identifierType, $identifierValue, new DateTimeImmutable());
+        $profile = new Profile(Uuid::v4(), $user, $externalService, $identifierType, $identifierValue, new \DateTimeImmutable());
         $this->profileRepository->add($profile, true);
 
         return $this->redirectToRoute('app.callback.redirect_to_external_service');

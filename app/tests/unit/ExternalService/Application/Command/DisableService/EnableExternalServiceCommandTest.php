@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ExternalService\Application\Command\DisableService;
 
-use App\ExternalService\Application\Command\DisableService\DisableExternalServiceCommand;
 use App\ExternalService\Application\Command\EnableService\EnableExternalServiceCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @internal
+ *
+ * @covers \App\ExternalService\Application\Command\EnableService\EnableExternalServiceCommand
+ */
 final class EnableExternalServiceCommandTest extends TestCase
 {
     public function testConstructor(): void

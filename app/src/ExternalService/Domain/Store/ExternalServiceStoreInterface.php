@@ -7,7 +7,6 @@ namespace App\ExternalService\Domain\Store;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Uid\Uuid;
 
 /**

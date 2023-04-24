@@ -145,7 +145,7 @@ class ExternalService
         return $this->profiles;
     }
 
-    /** @return ExternalServiceBoard[] */
+    /** @return Collection<ExternalServiceBoard> */
     public function getBoard(): Collection
     {
         return $this->board;
@@ -158,7 +158,7 @@ class ExternalService
             fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
         );
 
-        if($owners->count() === 1) {
+        if (1 === $owners->count()) {
             return $owners->first()->getUser();
         }
 
@@ -172,7 +172,7 @@ class ExternalService
             fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
         );
 
-        if($owners->count() === 1) {
+        if (1 === $owners->count()) {
             $this->board->removeElement($owners->first());
         }
 

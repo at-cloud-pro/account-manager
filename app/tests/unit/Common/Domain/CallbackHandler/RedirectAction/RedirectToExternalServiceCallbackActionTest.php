@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\CallbackHandler\RedirectAction;
+namespace App\Tests\unit\Common\Domain\CallbackHandler\RedirectAction;
 
 use PHPUnit\Framework\TestCase;
 

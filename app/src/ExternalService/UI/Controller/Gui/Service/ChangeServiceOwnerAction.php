@@ -6,15 +6,9 @@ namespace App\ExternalService\UI\Controller\Gui\Service;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\ExternalService\Application\Command\ChangeServiceOwner\ChangeServiceOwnerCommand;
-use App\ExternalService\Application\Command\CreateService\CreateServiceCommand;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\UI\Form\ChangeServiceOwner\ChangeServiceOwnerData;
 use App\ExternalService\UI\Form\ChangeServiceOwner\ChangeServiceOwnerType;
-use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceData;
-use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceType;
-use App\User\Domain\Store\UserStoreInterface;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -44,16 +38,16 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
         if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->render('domain/dashboard/services/change_service_owner.html.twig', [
                 'service' => $service,
-                'form' => $form->createView()
+                'form' => $form->createView(),
             ]);
         }
 
         /** @var ChangeServiceOwnerData $formData */
         $formData = $form->getData();
 
-        $newServiceOwner = $this->userRepository->findOneBy(['email'=> $formData->newUserEmailAddress]);
+        $newServiceOwner = $this->userRepository->findOneBy(['email' => $formData->newUserEmailAddress]);
 
-        if($newServiceOwner === null) {
+        if (null === $newServiceOwner) {
             return $this->redirectToRoute('app.service.details', ['serviceId' => $service->getId()]);
         }
 

@@ -54,17 +54,17 @@ final class FillServiceOwnersCommand extends Command
 
         $changedServices = 0;
         foreach ($services as $service) {
-            if($service->getOwner() !== null) {
+            if (null !== $service->getOwner()) {
                 continue;
             }
 
             $service->changeOwner($user);
             $this->externalServiceRepository->save($service, true);
 
-            $changedServices++;
+            ++$changedServices;
         }
 
-        if ($changedServices === 0) {
+        if (0 === $changedServices) {
             $io->info('No services without an owner found.');
 
             return Command::SUCCESS;

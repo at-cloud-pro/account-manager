@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\UserPasswordUpdater;
+namespace App\Tests\unit\User\Domain\Service\UserPasswordChanger;
 
 use App\User\Application\Event\UserPasswordWasChangedEvent;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;

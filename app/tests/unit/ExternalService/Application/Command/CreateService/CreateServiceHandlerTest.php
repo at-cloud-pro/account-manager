@@ -11,12 +11,15 @@ use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use PHPUnit\Framework\Constraint\IsInstanceOf;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Uid\Uuid;
 
-/** @covers CreateServiceHandler */
+/**
+ * @covers \App\ExternalService\Application\Command\CreateService\CreateServiceHandler
+ *
+ * @internal
+ */
 final class CreateServiceHandlerTest extends TestCase
 {
     public function testInvoke(): void
@@ -26,13 +29,15 @@ final class CreateServiceHandlerTest extends TestCase
         $user = $this->createStub(User::class);
         $user
             ->method('getId')
-            ->willReturn(Uuid::fromString('eaed6c3f-4433-41bc-83f4-07d6bb8ac2d9'));
+            ->willReturn(Uuid::fromString('eaed6c3f-4433-41bc-83f4-07d6bb8ac2d9'))
+        ;
 
         $userStore
             ->expects($this->once())
             ->method('get')
             ->with(Uuid::fromString('eaed6c3f-4433-41bc-83f4-07d6bb8ac2d9'))
-            ->willReturn($user);
+            ->willReturn($user)
+        ;
 
         $externalServiceStore = $this->createMock(ExternalServiceStoreInterface::class);
         $externalServiceStore->expects($this->once())
@@ -47,16 +52,18 @@ final class CreateServiceHandlerTest extends TestCase
                 $this->assertCount(1, $service->getBoard());
 
                 return true;
-            }));
+            }))
+        ;
 
         $eventDispatcher = $this->createMock(EventDispatcherInterface::class);
         $eventDispatcher->expects($this->once())
             ->method('dispatch')
-            ->with(self::callback( function (ServiceWasCreatedEvent $event) {
+            ->with(self::callback(function (ServiceWasCreatedEvent $event) {
                 $this->assertSame('eaed6c3f-4433-41bc-83f4-07d6bb8ac2d9', $event->ownerId->toRfc4122());
 
                 return true;
-            }));
+            }))
+        ;
 
         $command = new CreateServiceCommand(
             Uuid::fromString('4c0651a0-03bc-4539-8cb3-d3e44bd4a900'),

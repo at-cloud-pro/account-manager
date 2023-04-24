@@ -8,6 +8,11 @@ use App\ExternalService\Application\Command\CreateService\CreateServiceCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @internal
+ *
+ * @covers \App\ExternalService\Application\Command\CreateService\CreateServiceCommand
+ */
 final class CreateServiceCommandTest extends TestCase
 {
     public function testConstructor(): void

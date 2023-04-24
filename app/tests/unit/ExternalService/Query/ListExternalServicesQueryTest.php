@@ -6,12 +6,16 @@ namespace App\Tests\unit\ExternalService\Query;
 
 use App\ExternalService\Application\Query\ListExternalServicesQuery;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ *
+ * @covers \App\ExternalService\Application\Query\ListExternalServicesQuery
+ */
 final class ListExternalServicesQueryTest extends TestCase
 {
     public function testListExternalServicesQueryForAdmin(): void
@@ -19,13 +23,15 @@ final class ListExternalServicesQueryTest extends TestCase
         $repositoryMock = $this->createMock(ExternalServiceStoreInterface::class);
         $repositoryMock
             ->expects($this->once())
-            ->method('getAll');
+            ->method('getAll')
+        ;
 
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('hasRole')
             ->with(UserRole::Administrator)
-            ->willReturn(true);
+            ->willReturn(true)
+        ;
 
         $query = new ListExternalServicesQuery($repositoryMock);
         $result = $query($userMock);
@@ -37,13 +43,15 @@ final class ListExternalServicesQueryTest extends TestCase
         $repositoryMock = $this->createMock(ExternalServiceStoreInterface::class);
         $repositoryMock
             ->expects($this->once())
-            ->method('getAllByUserMemberOfBoard');
+            ->method('getAllByUserMemberOfBoard')
+        ;
 
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('hasRole')
             ->with(UserRole::Administrator)
-            ->willReturn(false);
+            ->willReturn(false)
+        ;
 
         $query = new ListExternalServicesQuery($repositoryMock);
         $result = $query($userMock);

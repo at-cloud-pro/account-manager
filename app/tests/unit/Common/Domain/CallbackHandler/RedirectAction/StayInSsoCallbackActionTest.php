@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\CallbackHandler\RedirectAction;
+namespace App\Tests\unit\Common\Domain\CallbackHandler\RedirectAction;
 
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use PHPUnit\Framework\TestCase;

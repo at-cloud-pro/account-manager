@@ -10,7 +10,11 @@ use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/** @covers Profile */
+/**
+ * @covers \App\Profile\Infrastructure\Doctrine\Entity\Profile
+ *
+ * @internal
+ */
 final class ProfileTest extends TestCase
 {
     public function testConstructor()

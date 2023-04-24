@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Service\EmailVerifier;
+namespace App\Tests\unit\User\Domain\Service\EmailVerification;
 
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumber;
@@ -21,7 +21,7 @@ use Symfony\Component\Mime\Address;
  *
  * @covers \App\User\Domain\Service\EmailVerification\ConfirmationEmailSender
  */
-final class EmailSenderTest extends TestCase
+final class ConfirmationEmailSenderTest extends TestCase
 {
     public function testSendVerificationEmail(): void
     {
