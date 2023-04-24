@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
-#[IsGranted(UserRole::ROLE_USER)]
+#[IsGranted(UserRole::ROLE_ADMIN)]
 final class ViewForeignAccountAction extends AbstractController
 {
     private readonly UserRepository $userRepository;

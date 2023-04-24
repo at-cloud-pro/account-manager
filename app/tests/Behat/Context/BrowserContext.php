@@ -9,7 +9,6 @@ use App\Tests\Behat\Helper\HttpMethod;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
-use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Gherkin\Node\TableNode;
 use Behat\Step\Given;
@@ -234,6 +233,7 @@ final class BrowserContext implements Context
     {
         Assert::assertNotNull($this->currentUser);
         $user = $this->userRepository->find($this->currentUser->getId());
+        Assert::assertNotNull($user);
         $roles = $user->getRoles();
 
         Assert::assertTrue(in_array($role, $roles), 'Role was not found.');
@@ -244,9 +244,9 @@ final class BrowserContext implements Context
     {
         Assert::assertNotNull($this->currentUser);
         $user = $this->userRepository->find($this->currentUser->getId());
+        Assert::assertNotNull($user);
         $roles = $user->getRoles();
 
         Assert::assertFalse(in_array($role, $roles), 'Role was not found.');
-
     }
 }

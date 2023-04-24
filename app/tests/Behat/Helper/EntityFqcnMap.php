@@ -18,7 +18,7 @@ class EntityFqcnMap
         'User' => User::class,
         'ExternalService' => ExternalService::class,
         'ExternalServiceEnvironment' => ExternalServiceEnvironment::class,
-        'ExternalServiceBoard' => ExternalServiceBoard::class
+        'ExternalServiceBoard' => ExternalServiceBoard::class,
     ];
 
     /** @return class-string */
