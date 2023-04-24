@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Entity;
+namespace App\Tests\unit\Common\Infrastructure\Doctrine\Entity;
 
 use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
 use PHPUnit\Framework\TestCase;
