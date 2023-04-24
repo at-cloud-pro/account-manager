@@ -1,4 +1,4 @@
-FROM ghcr.io/archi-tektur/caddy-php:2.1.0 AS app
+FROM ghcr.io/archi-tektur/caddy-php:2.2.0 AS app
 
 ENV APP_VERSION="2.10.0"
 
