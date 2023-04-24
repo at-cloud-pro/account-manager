@@ -9,6 +9,7 @@ use App\Tests\Behat\Helper\HttpMethod;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
+use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Gherkin\Node\TableNode;
 use Behat\Step\Given;
@@ -28,6 +29,7 @@ final class BrowserContext implements Context
 
     private Response|null $response = null;
     private Crawler|null $crawler = null;
+    private User|null $currentUser = null;
 
     public function __construct(KernelBrowser $browser, UserRepository $userRepository)
     {
@@ -42,6 +44,7 @@ final class BrowserContext implements Context
         Assert::assertInstanceOf(User::class, $user, 'User with this email was not found.');
 
         $this->browser->loginUser($user, Firewall::NAME_GUI);
+        $this->currentUser = $user;
     }
 
     #[Given('I follow redirects')]
@@ -224,5 +227,26 @@ final class BrowserContext implements Context
         }
 
         return "{$name}[{$field}]";
+    }
+
+    #[Given('I expect user to have role :role')]
+    public function iExpectUserToHaveRole(string $role): void
+    {
+        Assert::assertNotNull($this->currentUser);
+        $user = $this->userRepository->find($this->currentUser->getId());
+        $roles = $user->getRoles();
+
+        Assert::assertTrue(in_array($role, $roles), 'Role was not found.');
+    }
+
+    #[Given('I expect user to not have role :role')]
+    public function iExpectUserToNotHaveRole(string $role): void
+    {
+        Assert::assertNotNull($this->currentUser);
+        $user = $this->userRepository->find($this->currentUser->getId());
+        $roles = $user->getRoles();
+
+        Assert::assertFalse(in_array($role, $roles), 'Role was not found.');
+
     }
 }

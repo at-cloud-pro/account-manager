@@ -7,6 +7,16 @@ Feature:
         When I go to "/service"
         Then I expect response status code to be 200
 
+    Scenario: As a user with one-time service creation privileges I see the services list page
+        Given I am signed in as "carl.doe@example.com"
+        When I go to "/service"
+        Then I expect response status code to be 200
+
+    Scenario: As a user with limitless service creation privileges I see the services list page
+        Given I am signed in as "carl.doe@example.com"
+        When I go to "/service"
+        Then I expect response status code to be 200
+
     Scenario: As a normal user I see the services list page
         Given I am signed in as "alice.doe@example.com"
         When I go to "/service"
