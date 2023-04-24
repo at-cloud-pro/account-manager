@@ -17,7 +17,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class ProfileTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $uuid = Uuid::v4();
         $user = $this->createStub(User::class);

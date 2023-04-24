@@ -9,6 +9,7 @@ use App\ExternalService\Application\Event\ServiceWasCreatedEvent;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\User\Domain\Store\UserStoreInterface;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Uid\Uuid;
@@ -45,9 +46,12 @@ final class CreateServiceHandler
 
         $this->externalServiceStore->save($service, true);
 
+        /** @var User $owner */
+        $owner = $service->getOwner();
+
         $event = new ServiceWasCreatedEvent(
             $service->getId(),
-            $service->getOwner()->getId(),
+            $owner->getId(),
             new \DateTimeImmutable()
         );
         $this->eventDispatcher->dispatch($event);

@@ -79,7 +79,13 @@ final class ExternalServiceRepository extends ServiceEntityRepository implements
 
     public function get(Uuid $id): ExternalService
     {
-        return $this->find($id);
+        $service = $this->find($id);
+
+        if (null === $service) {
+            throw new \RuntimeException('Service with given ID does not exist.');
+        }
+
+        return $service;
     }
 
     /** @return ExternalService[] */

@@ -38,12 +38,14 @@ class ExternalService
     )]
     private Collection $environments;
 
+    /** @var Collection<Profile> */
     #[ORM\OneToMany(
         mappedBy: 'externalService',
         targetEntity: Profile::class
     )]
     private Collection $profiles;
 
+    /** @var Collection<ExternalServiceBoard> */
     #[ORM\OneToMany(
         mappedBy: 'externalService',
         targetEntity: ExternalServiceBoard::class,
@@ -139,7 +141,7 @@ class ExternalService
         return new ExternalServiceStatus($this->status);
     }
 
-    /** @return Profile[] */
+    /** @return Collection<Profile> */
     public function getProfiles(): Collection
     {
         return $this->profiles;

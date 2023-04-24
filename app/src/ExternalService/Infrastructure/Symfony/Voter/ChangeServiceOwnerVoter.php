@@ -33,6 +33,8 @@ final class ChangeServiceOwnerVoter extends Voter
 
         /** @var ExternalService $externalService */
         $externalService = $subject;
+
+        /** @var User $currentServiceOwner */
         $currentServiceOwner = $externalService->getOwner();
 
         return $currentServiceOwner->getId()->equals($currentUser->getId());

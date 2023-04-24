@@ -9,6 +9,7 @@ use App\ExternalService\Application\Command\ChangeServiceOwner\ChangeServiceOwne
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\UI\Form\ChangeServiceOwner\ChangeServiceOwnerData;
 use App\ExternalService\UI\Form\ChangeServiceOwner\ChangeServiceOwnerType;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,7 +30,7 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
     #[Route('/service/{serviceId}/change-owner', name: 'app.service.change_owner')]
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
-        $service = $this->externalServiceStore->find($serviceId);
+        $service = $this->externalServiceStore->get($serviceId);
         $this->denyAccessUnlessGranted('change_owner', $service);
 
         $form = $this->createForm(ChangeServiceOwnerType::class);
@@ -51,9 +52,12 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
             return $this->redirectToRoute('app.service.details', ['serviceId' => $service->getId()]);
         }
 
+        /** @var User $currentServiceOwner */
+        $currentServiceOwner = $service->getOwner();
+
         $changeServiceOwnerCommand = new ChangeServiceOwnerCommand(
             $service->getId(),
-            $service->getOwner()->getId(),
+            $currentServiceOwner->getId(),
             $newServiceOwner->getId()
         );
         $this->do($changeServiceOwnerCommand);

@@ -10,7 +10,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<ExternalService>
+ * @extends ServiceEntityRepository<ExternalServiceBoard>
  *
  * @method null|ExternalService find($id, $lockMode = null, $lockVersion = null)
  * @method null|ExternalService findOneBy(array $criteria, array $orderBy = null)
