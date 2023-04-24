@@ -200,6 +200,16 @@ final class BrowserContext implements Context
         Assert::assertSame($value, $emailField->attr('value'));
     }
 
+    #[Then('I dump the response')]
+    public function iDumpTheResponse(): void
+    {
+        \Webmozart\Assert\Assert::notNull($this->response, 'Response does not exist. Did you sent the request?');
+        Assert::assertNotNull($this->response->getContent(), 'Response content is null.');
+        Assert::assertNotEmpty($this->response->getContent(), 'Response content is empty. It is valid only for 204 HTTP response.');
+
+        dump($this->response->getContent());
+    }
+
     private function parseFormFieldName(string $name, string $field): string
     {
         if (str_contains($field, '.')) {

@@ -24,11 +24,11 @@ final class ShowServiceAction extends AbstractController
     {
         $service = $this->externalServiceStore->find($serviceId);
 
-        $this->denyAccessUnlessGranted('show', $service);
-
         if (null === $service) {
             return $this->redirectToRoute('app.service.list');
         }
+
+        $this->denyAccessUnlessGranted('show', $service);
 
         return $this->render('domain/dashboard/services/details.html.twig', ['service' => $service]);
     }

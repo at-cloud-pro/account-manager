@@ -20,7 +20,12 @@ final readonly class EnableExternalServiceHandler
 
     public function __invoke(EnableExternalServiceCommand $command): void
     {
-        $externalService = $this->externalServiceStore->get($command->externalServiceId);
+        try {
+            $externalService = $this->externalServiceStore->get($command->externalServiceId);
+        } catch (\RuntimeException) {
+            return;
+        }
+
         $externalService->updateStatus(ExternalServiceStatus::active());
 
         $this->externalServiceStore->save($externalService, true);

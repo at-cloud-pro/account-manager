@@ -36,8 +36,8 @@ final class CreateServiceAction extends AbstractCommandBusAwareController
 
         $createServiceCommand = new CreateServiceCommand(
             Uuid::v4(),
-            $formData->friendlyName,
             $formData->canonicalName,
+            $formData->friendlyName,
             $currentUser->getId()
         );
         $this->do($createServiceCommand);
