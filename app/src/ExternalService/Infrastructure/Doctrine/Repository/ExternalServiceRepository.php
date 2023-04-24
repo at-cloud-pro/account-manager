@@ -10,6 +10,7 @@ use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironmen
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @extends ServiceEntityRepository<ExternalService>
@@ -63,7 +64,7 @@ final class ExternalServiceRepository extends ServiceEntityRepository implements
     }
 
     /** @return ExternalService[] */
-    public function findByUserMemberOfBoard(User $user): array
+    public function getAllByUserMemberOfBoard(User $user): array
     {
         $queryBuilder = $this->createQueryBuilder('es');
         $queryBuilder
@@ -74,5 +75,16 @@ final class ExternalServiceRepository extends ServiceEntityRepository implements
         ;
 
         return $queryBuilder->getQuery()->getResult();
+    }
+
+    public function get(Uuid $id): ExternalService
+    {
+        return $this->find($id);
+    }
+
+    /** @return ExternalService[] */
+    public function getAll(): array
+    {
+        return $this->findAll();
     }
 }

@@ -4,27 +4,28 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Application\Query;
 
+use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 
-final class ListExternalServicesQuery
+final readonly class ListExternalServicesQuery
 {
-    private ExternalServiceRepository $externalServiceRepository;
+    private ExternalServiceStoreInterface $externalServiceStore;
 
-    public function __construct(ExternalServiceRepository $externalServiceRepository)
+    public function __construct(ExternalServiceStoreInterface $serviceStore)
     {
-        $this->externalServiceRepository = $externalServiceRepository;
+        $this->externalServiceStore = $serviceStore;
     }
 
     /** @return ExternalService[] */
     public function __invoke(User $user): array
     {
         if ($user->hasRole(UserRole::Administrator)) {
-            return $this->externalServiceRepository->findAll();
+            return $this->externalServiceStore->getAll();
         }
 
-        return $this->externalServiceRepository->findByUserMemberOfBoard($user);
+        return $this->externalServiceStore->getAllByUserMemberOfBoard($user);
     }
 }

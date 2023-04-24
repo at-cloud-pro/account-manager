@@ -20,12 +20,7 @@ final readonly class DisableExternalServiceHandler
 
     public function __invoke(DisableExternalServiceCommand $command): void
     {
-        $externalService = $this->externalServiceStore->find($command->externalServiceId);
-
-        if (null === $externalService) {
-            return;
-        }
-
+        $externalService = $this->externalServiceStore->get($command->externalServiceId);
         $externalService->updateStatus(ExternalServiceStatus::inactive());
 
         $this->externalServiceStore->save($externalService, true);

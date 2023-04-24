@@ -25,7 +25,7 @@ final class ChangeServiceOwnerHandler
         $currentOwner = $this->userStore->get($command->currentOwnerId);
         $newOwner = $this->userStore->get($command->newOwnerId);
 
-        $service = $this->externalServiceStore->find($command->serviceId);
+        $service = $this->externalServiceStore->get($command->serviceId);
 
         $service->changeOwner($newOwner);
         $this->externalServiceStore->save($service, true);
