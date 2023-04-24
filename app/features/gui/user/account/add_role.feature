@@ -1,0 +1,52 @@
+Feature:
+    As a user
+    I want to add other user a role
+
+    Scenario: As an unlogged user I want to add other user an admin privileges
+        Given I am signed in as "john.doe@example.com"
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/admin"
+        Then I expect redirect to "/dashboard/account/d18634c0-30ad-4f0a-904d-ba9347617b08"
+        Given I am signed in as "susan.doe@example.com"
+        Then I expect user to have role "ROLE_ADMIN"
+
+    Scenario: As an unlogged user I want to add other user one-time service creation privileges
+        Given I am signed in as "john.doe@example.com"
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/create_service_once"
+        Then I expect redirect to "/dashboard/account/d18634c0-30ad-4f0a-904d-ba9347617b08"
+        Given I am signed in as "susan.doe@example.com"
+        Then I expect user to have role "ROLE_SERVICE_CREATOR"
+
+    Scenario: As an unlogged user I want to add other user unlimited service creation privileges
+        Given I am signed in as "john.doe@example.com"
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/create_service_unlimited"
+        Then I expect redirect to "/dashboard/account/d18634c0-30ad-4f0a-904d-ba9347617b08"
+        Given I am signed in as "susan.doe@example.com"
+        Then I expect user to have role "ROLE_LIMITLESS_SERVICE_CREATOR"
+
+    Scenario: As an unlogged user I want to add other user a role that does not exist
+        Given I am signed in as "john.doe@example.com"
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/not_existing_role"
+        #TODO: handle it better
+        Then I expect response status code to be 500
+
+    Scenario: As an unlogged user I want to add other user an admin privileges
+        Given I am signed in as "alice.doe@example.com"
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/admin"
+        Given I am signed in as "susan.doe@example.com"
+        Then I expect user to not have role "ROLE_ADMIN"
+
+    Scenario: As an unlogged user I want to add other user a role that does not exist
+        Given I am signed in as "alice.doe@example.com"
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/not_existing_role"
+        Then I expect response status code to be 403
+
+    Scenario: As an unlogged user I want to add other user an admin privileges
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/admin"
+        Then I expect redirect to "/authorize"
+        Given I am signed in as "susan.doe@example.com"
+        Then I expect user to not have role "ROLE_ADMIN"
+
+    Scenario: As an unlogged user I want to add other user a role that does not exist
+        When I go to "/account/d18634c0-30ad-4f0a-904d-ba9347617b08/add_role/not_existing_role"
+        Then I expect redirect to "/authorize"
+        Given I am signed in as "susan.doe@example.com"
