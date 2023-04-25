@@ -24,7 +24,7 @@ final class AddRoleAction extends AbstractCommandBusAwareController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/account/{userId}/add_role/{roleName}', name: 'app.account.add_role')]
+    #[Route('/account/{userId}/add-role/{roleName}', name: 'app.account.add-role')]
     public function __invoke(Uuid $userId, string $roleName): Response
     {
         $mappedRole = RequestRoleMapper::toEnum($roleName);
