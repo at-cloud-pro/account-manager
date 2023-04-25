@@ -169,13 +169,16 @@ class ExternalService
 
     public function changeOwner(User $newOwner): void
     {
-        /** @var Collection<ExternalService> $owners */
+        /** @var Collection<ExternalServiceBoard> $owners */
         $owners = $this->board->filter(
             fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
         );
 
         if (1 === $owners->count()) {
-            $this->board->removeElement($owners->first());
+            /** @var ExternalServiceBoard $currentOwner */
+            $currentOwner = $owners->first();
+
+            $this->board->removeElement($currentOwner);
         }
 
         $owner = new ExternalServiceBoard(
