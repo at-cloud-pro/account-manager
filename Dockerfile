@@ -1,6 +1,6 @@
 FROM ghcr.io/archi-tektur/caddy-php:2.2.0 AS app
 
-ENV APP_VERSION="2.10.0"
+ENV APP_VERSION="2.11.0"
 
 COPY ./app /app
 RUN composer install

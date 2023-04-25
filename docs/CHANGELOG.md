@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.11.0 (2023-04-25)
+### Added
+- admins now can see other people account in details
+- service now have owners, defaulting to namespace admin
+- service creator role is introduced
+- limitless service creator role is introduced
+- admins can now much easier make other people admins
+- admins can now change service owners
+- service owners can change their service owners to any user by providing just their email address
+- added fixtures reference and documentation
+- notice in documentation about more smooth macOS docker images settings
+- first section about naming conventions
+### Updated
+- updated composer dependencies
+- added bunch new test actors with specific roles to better test scenarios
+- updated base caddy-php image which removed formatting warning
+### Changed
+- urls for service list were changed to more REST-like pattern
+- in next few releases we will standardize our front-end URLs (without breaking semver!)
+- creating service now is going through queue
+
 ## 2.10.0 (2023-04-16)
 ### Updated
 - email sender setting was set to new domain - atcloud.pro
