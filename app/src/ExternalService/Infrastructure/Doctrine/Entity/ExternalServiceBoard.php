@@ -21,7 +21,7 @@ class ExternalServiceBoard
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 
-    #[ORM\ManyToOne(cascade: ['remove'], inversedBy: 'board')]
+    #[ORM\ManyToOne(inversedBy: 'board')]
     #[ORM\JoinColumn(nullable: false)]
     private ExternalService $externalService;
 

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 2.11.1 (2023-04-25)
+### Fixed
+- fixed service ownership change
+
 ## 2.11.0 (2023-04-25)
 ### Added
 - admins now can see other people account in details
