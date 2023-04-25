@@ -31,6 +31,6 @@ final class UpdateBillingDataAction extends AbstractCommandBusAwareController
         $command = $form->getData();
         $this->do($command);
 
-        return $this->redirectToRoute('app.dashboard.show_my_account');
+        return $this->redirectToRoute('app.account.view_my_account');
     }
 }

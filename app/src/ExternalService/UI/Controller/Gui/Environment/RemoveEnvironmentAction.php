@@ -34,7 +34,7 @@ final class RemoveEnvironmentAction extends AbstractController
 
         // in case request is outdated and for example someone removed service or environment right before
         if (null === $service || null === $environment) {
-            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+            return $this->redirectToRoute('app.service.list');
         }
 
         $service->removeEnvironment($environment);

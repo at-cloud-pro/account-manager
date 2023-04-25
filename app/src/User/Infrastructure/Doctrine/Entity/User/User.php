@@ -197,12 +197,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
-    /** @return UserRole[] */
-    public function listRoles(): array
-    {
-        return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
-    }
-
     public function getName(): string
     {
         return $this->name;
@@ -223,13 +217,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->events->add($event);
     }
 
-    private function addRole(UserRole $role): void
+    public function addRole(UserRole $role): void
     {
         $this->roles = array_unique([...$this->getRoles(), $role->value]);
     }
 
-    private function removeRole(UserRole $role): void
+    public function removeRole(UserRole $role): void
     {
         $this->roles = array_diff($this->roles, [$role->value]);
+    }
+
+    public function hasRole(UserRole $role): bool
+    {
+        return in_array($role, $this->listRoles());
+    }
+
+    /** @return UserRole[] */
+    public function listRoles(): array
+    {
+        return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
     }
 }

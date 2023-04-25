@@ -28,6 +28,7 @@ final class BrowserContext implements Context
 
     private Response|null $response = null;
     private Crawler|null $crawler = null;
+    private User|null $currentUser = null;
 
     public function __construct(KernelBrowser $browser, UserRepository $userRepository)
     {
@@ -42,6 +43,7 @@ final class BrowserContext implements Context
         Assert::assertInstanceOf(User::class, $user, 'User with this email was not found.');
 
         $this->browser->loginUser($user, Firewall::NAME_GUI);
+        $this->currentUser = $user;
     }
 
     #[Given('I follow redirects')]
@@ -200,6 +202,16 @@ final class BrowserContext implements Context
         Assert::assertSame($value, $emailField->attr('value'));
     }
 
+    #[Then('I dump the response')]
+    public function iDumpTheResponse(): void
+    {
+        \Webmozart\Assert\Assert::notNull($this->response, 'Response does not exist. Did you sent the request?');
+        Assert::assertNotNull($this->response->getContent(), 'Response content is null.');
+        Assert::assertNotEmpty($this->response->getContent(), 'Response content is empty. It is valid only for 204 HTTP response.');
+
+        dump($this->response->getContent());
+    }
+
     private function parseFormFieldName(string $name, string $field): string
     {
         if (str_contains($field, '.')) {
@@ -214,5 +226,27 @@ final class BrowserContext implements Context
         }
 
         return "{$name}[{$field}]";
+    }
+
+    #[Given('I expect user to have role :role')]
+    public function iExpectUserToHaveRole(string $role): void
+    {
+        Assert::assertNotNull($this->currentUser);
+        $user = $this->userRepository->find($this->currentUser->getId());
+        Assert::assertNotNull($user);
+        $roles = $user->getRoles();
+
+        Assert::assertTrue(in_array($role, $roles), 'Role was not found.');
+    }
+
+    #[Given('I expect user to not have role :role')]
+    public function iExpectUserToNotHaveRole(string $role): void
+    {
+        Assert::assertNotNull($this->currentUser);
+        $user = $this->userRepository->find($this->currentUser->getId());
+        Assert::assertNotNull($user);
+        $roles = $user->getRoles();
+
+        Assert::assertFalse(in_array($role, $roles), 'Role was not found.');
     }
 }

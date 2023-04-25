@@ -42,7 +42,7 @@ final class CreateNewEnvironmentData
         }
     }
 
-    #[Assert\Callback()]
+    #[Assert\Callback]
     public function testNameDoesNotExistsInService(ExecutionContextInterface $context): void
     {
         $envs = $this->service->getEnvironments();

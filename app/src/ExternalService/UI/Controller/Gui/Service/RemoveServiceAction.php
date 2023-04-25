@@ -33,7 +33,7 @@ final class RemoveServiceAction extends AbstractController
 
         // in case request is outdated and for example someone removed service or environment right before
         if (null === $service) {
-            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+            return $this->redirectToRoute('app.service.list');
         }
 
         $profiles = $this->profileRepository->findBy(['externalService' => $service]);
@@ -44,6 +44,6 @@ final class RemoveServiceAction extends AbstractController
 
         $this->externalServiceStore->remove($service, true);
 
-        return $this->redirectToRoute('app.dashboard.service.show_services_list');
+        return $this->redirectToRoute('app.service.list');
     }
 }

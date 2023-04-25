@@ -35,7 +35,7 @@ final class EditEnvironmentAction extends AbstractController
         $service = $environment?->getExternalService();
 
         if (null === $environment || null === $service) {
-            return $this->redirectToRoute('app.dashboard.service.show_services_list');
+            return $this->redirectToRoute('app.service.list');
         }
 
         $initialData = new EditEnvironmentData($environment, $service);

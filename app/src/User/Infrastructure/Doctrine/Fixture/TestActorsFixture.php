@@ -63,6 +63,65 @@ final class TestActorsFixture extends Fixture
         $manager->persist($rick);
         $this->setReference($rick->getEmail(), $rick);
 
+        $susan = $this->userFactory->createNew(
+            Uuid::fromString('d18634c0-30ad-4f0a-904d-ba9347617b08'),
+            'Susan Doe',
+            'susan.doe@example.com',
+            'awesomesusan',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $susan->verifyEmail(new \DateTimeImmutable());
+
+        $manager->persist($susan);
+        $this->setReference($susan->getEmail(), $susan);
+
+        $carl = $this->userFactory->createNew(
+            Uuid::fromString('b2f9fde9-4628-44de-aad1-de5bbd906107'),
+            'Carl Doe',
+            'carl.doe@example.com',
+            'awesomecarl',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $carl->verifyEmail(new \DateTimeImmutable());
+        $carl->addRole(UserRole::ServiceCreator);
+
+        $manager->persist($carl);
+        $this->setReference($carl->getEmail(), $carl);
+
+        $lisa = $this->userFactory->createNew(
+            Uuid::fromString('21fc8b47-30b3-4671-b979-5905247ca199'),
+            'Lisa Doe',
+            'lisa.doe@example.com',
+            'awesomelisa',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $lisa->verifyEmail(new \DateTimeImmutable());
+        $lisa->addRole(UserRole::LimitlessServiceCreator);
+
+        $manager->persist($lisa);
+        $this->setReference($lisa->getEmail(), $lisa);
+
+        $thomas = $this->userFactory->createNew(
+            Uuid::fromString('ca4eec95-1816-48a6-8714-805e289240cf'),
+            'Thomas Doe',
+            'thomas.doe@example.com',
+            'awesomethomas',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $thomas->verifyEmail(new \DateTimeImmutable());
+        $thomas->addRole(UserRole::Administrator);
+
+        $manager->persist($thomas);
+        $this->setReference($thomas->getEmail(), $thomas);
+
         $manager->flush();
     }
 }

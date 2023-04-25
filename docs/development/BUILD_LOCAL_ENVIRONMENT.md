@@ -21,6 +21,16 @@ ln -s ./etc/envs/compose.dev.yaml .
 mv compose.dev.yaml compose.override.yaml
 ```
 
+> __Note for macOS (Apple Silicon CPUs) users__
+>
+> By default `linux/amd64` image is built. Use `.compose.override.yaml` file and add there information below to build more
+> optimized image version:
+> ```yaml
+> services:
+>  app:
+>    platform: linux/arm64
+>  #rest of the file
+> ```
 Now we'll use `docker` to build our image locally, with local architecture:
 
 ```shell

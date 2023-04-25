@@ -22,7 +22,7 @@ services:
       DATABASE_URL: "mysql://user:password@mariadb:3306/at-cloud-sso"
       JWT_PASSPHRASE: "NotSoSafe"
       # External services
-      SENDGRID_API_KEY: ""
+      SENDGRID_API_KEY: "null://null"
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
     ports: ["48080:80"]

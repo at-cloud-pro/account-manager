@@ -28,6 +28,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         parent::__construct($registry, User::class);
     }
 
+    public function exists(Uuid $userId): bool
+    {
+        return 1 === $this->count(['id' => $userId]);
+    }
+
     public function add(User $entity, bool $flush = false): void
     {
         $this->getEntityManager()->persist($entity);

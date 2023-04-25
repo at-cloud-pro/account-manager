@@ -32,7 +32,7 @@ Feature:
     Scenario: As an admin user I try to create new environment for non-existing service
         Given I am signed in as "john.doe@example.com"
         When I go to "/dashboard/services/20bfd18a-c211-4956-aec1-d06a4ec336eb/create_environment"
-        Then I expect redirect to "/dashboard/services"
+        Then I expect redirect to "/service"
 
     Scenario: As a normal user I try to create new environment for existing service
         Given I am signed in as "alice.doe@example.com"

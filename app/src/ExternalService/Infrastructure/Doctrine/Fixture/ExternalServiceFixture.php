@@ -7,18 +7,25 @@ namespace App\ExternalService\Infrastructure\Doctrine\Fixture;
 use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
 
-final class ExternalServiceFixture extends Fixture
+final class ExternalServiceFixture extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
+        /** @var User $susanTheServiceOwner */
+        $susanTheServiceOwner = $this->getReference('susan.doe@example.com', User::class);
+
         $service1 = new ExternalService(
             Uuid::fromString('942374d2-57d5-4deb-80c6-68713b3dbcd9'),
             'Mock MockService 1',
-            'mock_service_1'
+            'mock_service_1',
+            $susanTheServiceOwner
         );
 
         $env1 = new ExternalServiceEnvironment(
@@ -45,6 +52,7 @@ final class ExternalServiceFixture extends Fixture
             Uuid::fromString('e01ab6f5-782d-4af2-a188-56d14958d986'),
             'Mock MockService 2',
             'mock_service_2',
+            $susanTheServiceOwner,
         );
 
         $env3 = new ExternalServiceEnvironment(
@@ -78,6 +86,7 @@ final class ExternalServiceFixture extends Fixture
             Uuid::fromString('f855f0dc-cca5-41b6-abe7-3510acbca887'),
             'Mock MockService 3',
             'mock_service_3',
+            $susanTheServiceOwner
         );
 
         $env6 = new ExternalServiceEnvironment(
@@ -93,5 +102,11 @@ final class ExternalServiceFixture extends Fixture
         $this->addReference($service3->getId()->toRfc4122(), $service3);
 
         $manager->flush();
+    }
+
+    /** @return class-string[] */
+    public function getDependencies(): array
+    {
+        return [TestActorsFixture::class];
     }
 }

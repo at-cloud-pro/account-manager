@@ -3,7 +3,7 @@
 
 {% block dashboard_body %}
     <section class="container p-3 border rounded bg-white p-4 m-2">
-        <a class="btn btn-outline-primary" href="{{ url('app.dashboard.service.show_services_list') }}">
+        <a class="btn btn-outline-primary" href="{{ url('app.service.list') }}">
             <span aria-hidden="true" class="bi bi-arrow-left px-1"></span>
             <span>{{ 'service.details.back_to_list_button'|trans }}</span>
         </a>
@@ -162,8 +162,43 @@
             </div>
         {% endif %}
 
+        <h2 class="h4 my-3">Zarządzanie dostępem</h2>
+        {% if service.status.isActive %}
+            <div class="alert alert-primary shadow-sm border-0 d-flex align-items-center" role="alert">
+                <div style="width: 2rem; height: 2rem;" class="d-flex flex-shrink-0 align-items-center justify-content-center bg-brand-dark shadow-sm rounded-3 me-2">
+                    <span class="bi bi-info-circle-fill" style="color: #d8f2e5"></span>
+                </div>
+                <span>Obecnie każdy użytkownik może się zalogować do Twojej usługi.</span>
+            </div>
+        {% else %}
+            <div class="alert alert-warning shadow-sm border-0 d-flex align-items-center" role="alert">
+                <div style="width: 2rem; height: 2rem;" class="d-flex flex-shrink-0 align-items-center justify-content-center bg-warning shadow-sm rounded-3 me-2">
+                    <span class="bi bi-info-circle-fill" style="color: #fff3cd"></span>
+                </div>
+                <span>Obecnie żaden użytkownik nie będzie w stanie się zalogować do Twojej usługi ponieważ jest ona wyłączona. Możesz włączyć usługę poniżej.</span>
+            </div>
+        {% endif %}
+
+        <div class="my-5 mx-auto w-50">
+            <h3 class="h4">Nowe zarządzanie dostępem już wkrótce.</h3>
+            <p>Tworzenie ról, zarządzanie dostępem na podstawie adresu email, lokalizacji.</p>
+        </div>
+
         <h2 class="d-block h4 my-2 text-danger">{{ 'service.details.management.heading'|trans }}</h2>
         <div class="mb-5">
+            <div class="w-100 d-flex align-items-center justify-content-between">
+                <p class="w-50 m-3 text-muted">
+                    Zmiana właściciela
+                </p>
+                <div class="m-3 w-25">
+                    <a href="{{ url('app.service.change_owner', {'serviceId': service.id}) }}" class="btn btn-warning w-100">
+                        <span aria-hidden="true" class="bi bi-archive"></span>
+                        Zmień właściciela
+                    </a>
+                    <span class="mt-2 d-block">Obecnie właścicielem jest {{ service.owner.name }}.</span>
+                </div>
+            </div>
+            <hr class="mx-3">
             {% if service.status.isActive %}
                 <div class="w-100 d-flex align-items-center justify-content-between">
                     <p class="w-50 m-3 text-muted">

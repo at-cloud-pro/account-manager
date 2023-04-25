@@ -11,7 +11,7 @@ Feature:
     Scenario: As an admin user I remove environment for non-existing service and non-existing environment
         Given I am signed in as "john.doe@example.com"
         When I go to "/dashboard/services/20bfd18a-c211-4956-aec1-d06a4ec336eb/environment/20bfd18a-c211-4956-aec1-d06a4ec336eb/edit"
-        Then I expect redirect to "/dashboard/services"
+        Then I expect redirect to "/service"
 
     Scenario: As a normal user I remove environment for existing service
         Given I am signed in as "alice.doe@example.com"

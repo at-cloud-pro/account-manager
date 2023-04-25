@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\ExternalService\Infrastructure\Doctrine\Entity;
 
+use App\ExternalService\Domain\ExternalServiceBoardMemberType;
 use App\ExternalService\Domain\ExternalServiceStatus;
 use App\ExternalService\Infrastructure\Doctrine\Repository\ExternalServiceRepository;
+use App\Profile\Infrastructure\Doctrine\Entity\Profile;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -35,7 +38,23 @@ class ExternalService
     )]
     private Collection $environments;
 
-    public function __construct(Uuid $id, string $friendlyName, string $canonicalName)
+    /** @var Collection<Profile> */
+    #[ORM\OneToMany(
+        mappedBy: 'externalService',
+        targetEntity: Profile::class
+    )]
+    private Collection $profiles;
+
+    /** @var Collection<ExternalServiceBoard> */
+    #[ORM\OneToMany(
+        mappedBy: 'externalService',
+        targetEntity: ExternalServiceBoard::class,
+        cascade: ['persist', 'remove'],
+        orphanRemoval: true
+    )]
+    private Collection $board;
+
+    public function __construct(Uuid $id, string $friendlyName, string $canonicalName, User $creator)
     {
         $this->id = $id;
         $this->friendlyName = $friendlyName;
@@ -45,6 +64,16 @@ class ExternalService
         $this->status = $status->isActive();
 
         $this->environments = new ArrayCollection();
+        $this->profiles = new ArrayCollection();
+        $this->board = new ArrayCollection();
+
+        $owner = new ExternalServiceBoard(
+            Uuid::v4(),
+            $creator,
+            $this,
+            ExternalServiceBoardMemberType::Owner
+        );
+        $this->board->add($owner);
     }
 
     public function getId(): Uuid
@@ -110,5 +139,51 @@ class ExternalService
     public function getStatus(): ExternalServiceStatus
     {
         return new ExternalServiceStatus($this->status);
+    }
+
+    /** @return Collection<Profile> */
+    public function getProfiles(): Collection
+    {
+        return $this->profiles;
+    }
+
+    /** @return Collection<ExternalServiceBoard> */
+    public function getBoard(): Collection
+    {
+        return $this->board;
+    }
+
+    public function getOwner(): User|null
+    {
+        /** @var Collection<ExternalService> $owners */
+        $owners = $this->board->filter(
+            fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
+        );
+
+        if (1 === $owners->count()) {
+            return $owners->first()->getUser();
+        }
+
+        return null;
+    }
+
+    public function changeOwner(User $newOwner): void
+    {
+        /** @var Collection<ExternalService> $owners */
+        $owners = $this->board->filter(
+            fn (ExternalServiceBoard $board) => ExternalServiceBoardMemberType::Owner === $board->getBoardMemberType()
+        );
+
+        if (1 === $owners->count()) {
+            $this->board->removeElement($owners->first());
+        }
+
+        $owner = new ExternalServiceBoard(
+            Uuid::v4(),
+            $newOwner,
+            $this,
+            ExternalServiceBoardMemberType::Owner
+        );
+        $this->board->add($owner);
     }
 }

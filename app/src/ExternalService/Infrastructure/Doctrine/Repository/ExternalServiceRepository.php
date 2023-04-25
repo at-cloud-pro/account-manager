@@ -7,8 +7,10 @@ namespace App\ExternalService\Infrastructure\Doctrine\Repository;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @extends ServiceEntityRepository<ExternalService>
@@ -59,5 +61,36 @@ final class ExternalServiceRepository extends ServiceEntityRepository implements
         }
 
         return $matchingEnvs->getValues()[0];
+    }
+
+    /** @return ExternalService[] */
+    public function getAllByUserMemberOfBoard(User $user): array
+    {
+        $queryBuilder = $this->createQueryBuilder('es');
+        $queryBuilder
+            ->join('es.board', 'esb')
+            ->join('esb.user', 'u')
+            ->where('u.id = :user_id')
+            ->setParameter('user_id', $user->getId()->toBinary())
+        ;
+
+        return $queryBuilder->getQuery()->getResult();
+    }
+
+    public function get(Uuid $id): ExternalService
+    {
+        $service = $this->find($id);
+
+        if (null === $service) {
+            throw new \RuntimeException('Service with given ID does not exist.');
+        }
+
+        return $service;
+    }
+
+    /** @return ExternalService[] */
+    public function getAll(): array
+    {
+        return $this->findAll();
     }
 }

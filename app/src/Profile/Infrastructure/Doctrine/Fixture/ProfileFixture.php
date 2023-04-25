@@ -29,7 +29,8 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
             $john,
             $mockService1,
             'id',
-            $john->getId()->toRfc4122()
+            $john->getId()->toRfc4122(),
+            new \DateTimeImmutable()
         );
 
         $manager->persist($idProfile);
@@ -42,7 +43,8 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
             $john,
             $mockService2,
             'email',
-            $john->getEmail()
+            $john->getEmail(),
+            new \DateTimeImmutable()
         );
 
         $manager->persist($emailProfile);
@@ -50,7 +52,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
-    /** @return string[] */
+    /** @return class-string[] */
     public function getDependencies(): array
     {
         return [
