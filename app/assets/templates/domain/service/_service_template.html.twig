@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="bg-light border-bottom">
+        {% include 'common/navbars/_service_navbar.html.twig' %}
+        {% include 'common/navbars/_service_second_navbar.html.twig' %}
+    </div>
+
+    <div class="container">
+        {% block service_dashboard_body %}
+        {% endblock %}
+    </div>
+
+    {% include 'common/navbars/_app_menu_offcanvas.html.twig' %}
+{% endblock %}
