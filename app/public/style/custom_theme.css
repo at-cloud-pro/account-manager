@@ -34,7 +34,7 @@ a.text-brand:active, a.text-brand:checked {
     background-color: #339864;
     border-color: #339864;
 }
-.btn-check:checked+.btn, .btn.active, .btn.show, .btn:first-child:active, :not(.btn-check)+.btn:active {
+.btn-check:checked+.btn-primary, .btn-primary.active, .btn-primary.show, .btn-primary:first-child:active, :not(.btn-check)+.btn-primary:active {
     background-color: #26724b;
     border-color: #26724b;
 }

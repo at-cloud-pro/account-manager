@@ -1,17 +1,37 @@
 <nav class="navbar pt-2 pb-0 bg-light">
     <ul class="ms-3 fs-6 navbar-nav flex-row">
-        <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
-            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
-                <span class="bi bi-house-door me-1"></span>
-                <span>Overview</span>
-            </a>
-        </li>
-        <li class="mx-1 pb-2">
-            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
-                <span class="bi bi-globe me-1"></span>
-                <span>Environments</span>
-            </a>
-        </li>
+        {% if app.current_route is same as 'app.service.overview' %}
+            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
+                <span class="btn btn-sm btn-light border-0 rounded-3">
+                    <span class="bi bi-house-door me-1"></span>
+                    <span>Overview</span>
+                </span>
+            </li>
+        {% else %}
+            <li class="mx-1 pb-2">
+                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.service.overview', {'serviceId': service.id}) }}">
+                    <span class="bi bi-house-door me-1"></span>
+                    <span>Overview</span>
+                </a>
+            </li>
+        {% endif %}
+
+        {% if app.current_route is same as 'app.service.environments' %}
+            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
+                <span class="btn btn-sm btn-light border-0 rounded-3">
+                    <span class="bi bi-globe me-1"></span>
+                    <span>Environments</span>
+                </span>
+            </li>
+        {% else %}
+            <li class="mx-1 pb-2">
+                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.service.environments', {'serviceId': service.id}) }}">
+                    <span class="bi bi-globe me-1"></span>
+                    <span>Environments</span>
+                </a>
+            </li>
+        {% endif %}
+
         <li class="mx-1 pb-2">
             <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
                 <span class="bi bi-person-gear me-1"></span>
@@ -30,11 +50,21 @@
                 <span>Insights</span>
             </a>
         </li>
-        <li class="mx-1 pb-2">
-            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
-                <span class="bi bi-gear me-1"></span>
-                <span>Settings</span>
-            </a>
-        </li>
+
+        {% if app.current_route is same as 'app.service.settings' %}
+            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
+                <span class="btn btn-sm btn-light border-0 rounded-3">
+                    <span class="bi bi-gear me-1"></span>
+                    <span>Settings</span>
+                </span>
+            </li>
+        {% else %}
+            <li class="mx-1 pb-2">
+                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.service.settings', {'serviceId': service.id}) }}">
+                    <span class="bi bi-gear me-1"></span>
+                    <span>Settings</span>
+                </a>
+            </li>
+        {% endif %}
     </ul>
 </nav>

@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="bg-light border-bottom">
+        {% include 'common/navbars/_service_navbar.html.twig' %}
+        {% include 'common/navbars/_service_second_navbar.html.twig' %}
+    </div>
+
+    <div class="container">
+        <header class="w-100 mt-4">
+            <h1 class="fs-5 fw-bold mb-0">{{ service.friendlyName }}</h1>
+            <span class="mt-0 fs-6 text-muted">{{ service.canonicalName }}</span>
+            <hr>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-9">
+                <div class="bg-brand">One of three columns</div>
+            </div>
+            <div class="col-3">
+                <div>
+                    <div class="my-2">
+                        <h2 class="fs-6 fw-bold d-flex justify-content-between">
+                            <span>About</span>
+                            <a href="#" class="bi bi-gear text-dark"></a></h2>
+                    </div>
+                    <p class="lh-sm my-4">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A commodi culpa cumque dicta, expedita
+                        explicabo iure minima molestias odio possimus quod reiciendis similique? Ab dolor id iusto, quae
+                        unde veniam.
+                    </p>
+                    <div class="my-4">
+                        <span class="fw-bold bi bi-box-arrow-up-right pe-2"></span>
+                        <a class="fw-bold text-decoration-none" href="#">www.awesome-service.com</a>
+                    </div>
+                    <div class="d-flex flex-wrap my-4">
+                        <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">tag</span>
+                        <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">new-tag</span>
+                        <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">another-tag</span>
+                        <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">service</span>
+                        <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">rocks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'common/navbars/_app_menu_offcanvas.html.twig' %}
+{% endblock %}

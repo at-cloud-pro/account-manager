@@ -58,6 +58,6 @@ final class EditEnvironmentAction extends AbstractController
 
         $this->serviceEnvironmentRepository->add($environment, true);
 
-        return $this->redirectToRoute('app.service.details', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.overview', ['serviceId' => $serviceId]);
     }
 }

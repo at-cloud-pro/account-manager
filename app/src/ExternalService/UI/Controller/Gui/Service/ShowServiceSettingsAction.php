@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Uid\Uuid;
 
-final class ShowServiceAction extends AbstractController
+final class ShowServiceSettingsAction extends AbstractController
 {
     private ExternalServiceStoreInterface $externalServiceStore;
 
@@ -19,7 +19,7 @@ final class ShowServiceAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[Route('/dashboard/services/{serviceId}', name: 'app.service.details')]
+    #[Route('/service/{serviceId}/settings', name: 'app.service.settings')]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
@@ -30,6 +30,6 @@ final class ShowServiceAction extends AbstractController
 
         $this->denyAccessUnlessGranted('show', $service);
 
-        return $this->render('domain/dashboard/services/details.html.twig', ['service' => $service]);
+        return $this->render('domain/service/settings_view.html.twig', ['service' => $service]);
     }
 }

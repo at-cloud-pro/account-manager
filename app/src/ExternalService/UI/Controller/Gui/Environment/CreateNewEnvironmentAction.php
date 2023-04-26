@@ -62,6 +62,6 @@ final class CreateNewEnvironmentAction extends AbstractController
         $service->addEnvironment($environment);
         $this->externalServiceStore->save($service, true);
 
-        return $this->redirectToRoute('app.service.details', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.overview', ['serviceId' => $serviceId]);
     }
 }

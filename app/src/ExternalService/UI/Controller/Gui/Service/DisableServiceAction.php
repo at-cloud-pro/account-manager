@@ -22,7 +22,7 @@ final class DisableServiceAction extends AbstractCommandBusAwareController
         $this->do($command);
 
         return $this->redirectToRoute(
-            'app.service.details',
+            'app.service.overview',
             ['serviceId' => $externalServiceId]
         );
     }

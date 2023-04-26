@@ -3,7 +3,7 @@
 {% block form_body %}
     <div class="w-50 mt-4 mx-auto">
         <a class="btn btn-outline-secondary btn-sm my-2"
-           href="{{ url('app.service.details', {'serviceId': service.id}) }}">
+           href="{{ url('app.service.overview', {'serviceId': service.id}) }}">
             <span class="bi bi-arrow-left"></span>
             <span>{{ 'service.list.back_to_details'|trans }}</span>
         </a>

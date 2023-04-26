@@ -49,7 +49,7 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
         $newServiceOwner = $this->userRepository->findOneBy(['email' => $formData->newUserEmailAddress]);
 
         if (null === $newServiceOwner) {
-            return $this->redirectToRoute('app.service.details', ['serviceId' => $service->getId()]);
+            return $this->redirectToRoute('app.service.overview', ['serviceId' => $service->getId()]);
         }
 
         /** @var User $currentServiceOwner */
@@ -62,6 +62,6 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
         );
         $this->do($changeServiceOwnerCommand);
 
-        return $this->redirectToRoute('app.service.details', ['serviceId' => $service->getId()]);
+        return $this->redirectToRoute('app.service.overview', ['serviceId' => $service->getId()]);
     }
 }

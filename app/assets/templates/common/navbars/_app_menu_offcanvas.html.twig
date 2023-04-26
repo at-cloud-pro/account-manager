@@ -1,31 +1,24 @@
-<div class="offcanvas offcanvas-start rounded-end" style="width: 300px" tabindex="-1" id="app-menu-offcanvas" aria-labelledby="app-menu-label">
+<div class="offcanvas offcanvas-start rounded-end-4" style="width: 300px" tabindex="-1" id="app-menu-offcanvas" aria-labelledby="app-menu-label">
     <div class="offcanvas-header">
         <div class="ms-1" id="#button-left-menu">
             <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
         </div>
         <h5 class="offcanvas-title visually-hidden" id="app-menu-label">Application navigation</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
         <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
             <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                <a class="nav-link fs-6" href="#">
+                    <span class="bi bi-house"></span>
+                    <span class="ms-2">Home</span>
+                </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">Link</a>
-            </li>
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown
+                <a class="nav-link fs-6" href="#">
+                    <span class="bi bi-window-stack"></span>
+                    <span class="ms-2">Services</span>
                 </a>
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Action</a></li>
-                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
-                    <li><a class="dropdown-item" href="#">Something else here</a></li>
-                </ul>
             </li>
         </ul>
     </div>
