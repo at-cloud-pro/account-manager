@@ -2,27 +2,14 @@
 {% trans_default_domain 'service' %}
 
 {% block service_settings_dashboard_body %}
-    <h2 class="d-block h4 my-2 text-danger">{{ 'service.details.management.heading'|trans }}</h2>
+    <h2 class="fs-5 text-danger">Danger zone</h2>
     <div class="mb-5">
-        <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 m-3 text-muted">
-                Zmiana właściciela
-            </p>
-            <div class="m-3 w-25">
-                <a href="{{ url('app.service.change_owner', {'serviceId': service.id}) }}" class="btn btn-warning w-100">
-                    <span aria-hidden="true" class="bi bi-archive"></span>
-                    Zmień właściciela
-                </a>
-                <span class="mt-2 d-block">Obecnie właścicielem jest {{ service.owner.name }}.</span>
-            </div>
-        </div>
-        <hr class="mx-3">
         {% if service.status.isActive %}
             <div class="w-100 d-flex align-items-center justify-content-between">
-                <p class="w-50 m-3 text-muted">
+                <p class="w-50 my-3 text-muted">
                     {{ 'service.details.management.disable_label'|trans }}
                 </p>
-                <a class="btn btn-warning w-25 m-3"
+                <a class="btn btn-warning w-25 my-3"
                    href="{{ url('app.service.disable', {externalServiceId: service.id}) }}"
                 >
                     <span aria-hidden="true" class="bi bi-archive"></span>
@@ -31,10 +18,10 @@
             </div>
         {% else %}
             <div class="w-100 d-flex align-items-center justify-content-between">
-                <p class="w-50 m-3 text-muted">
+                <p class="w-50 my-3 text-muted">
                     {{ 'service.details.management.enable_label'|trans }}
                 </p>
-                <a class="btn btn-success w-25 m-3"
+                <a class="btn btn-success w-25 my-3"
                    href="{{ url('app.service.enable', {externalServiceId: service.id}) }}"
                 >
                     <span aria-hidden="true" class="bi bi-archive"></span>
@@ -42,12 +29,12 @@
                 </a>
             </div>
         {% endif %}
-        <hr class="mx-3">
+        <hr>
         <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 m-3 text-muted">
+            <p class="w-50 my-3 text-muted">
                 {{ 'service.details.management.remove_label'|trans }}
             </p>
-            <a class="btn btn-danger w-25 m-3" href="{{ path('app.dashboard.service.remove_service', {
+            <a class="btn btn-danger w-25 my-3" href="{{ path('app.dashboard.service.remove_service', {
                 'serviceId': service.id
             }) }}">
                 <span aria-hidden="true" class="bi bi-trash"></span>
