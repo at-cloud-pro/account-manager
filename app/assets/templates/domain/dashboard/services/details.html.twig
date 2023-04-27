@@ -183,59 +183,5 @@
             <h3 class="h4">Nowe zarządzanie dostępem już wkrótce.</h3>
             <p>Tworzenie ról, zarządzanie dostępem na podstawie adresu email, lokalizacji.</p>
         </div>
-
-        <h2 class="d-block h4 my-2 text-danger">{{ 'service.details.management.heading'|trans }}</h2>
-        <div class="mb-5">
-            <div class="w-100 d-flex align-items-center justify-content-between">
-                <p class="w-50 m-3 text-muted">
-                    Zmiana właściciela
-                </p>
-                <div class="m-3 w-25">
-                    <a href="{{ url('app.service.change_owner', {'serviceId': service.id}) }}" class="btn btn-warning w-100">
-                        <span aria-hidden="true" class="bi bi-archive"></span>
-                        Zmień właściciela
-                    </a>
-                    <span class="mt-2 d-block">Obecnie właścicielem jest {{ service.owner.name }}.</span>
-                </div>
-            </div>
-            <hr class="mx-3">
-            {% if service.status.isActive %}
-                <div class="w-100 d-flex align-items-center justify-content-between">
-                    <p class="w-50 m-3 text-muted">
-                        {{ 'service.details.management.disable_label'|trans }}
-                    </p>
-                    <a class="btn btn-warning w-25 m-3"
-                       href="{{ url('app.service.disable', {externalServiceId: service.id}) }}"
-                    >
-                        <span aria-hidden="true" class="bi bi-archive"></span>
-                        <span>{{ 'service.details.management.disable_button'|trans }}</span>
-                    </a>
-                </div>
-                {% else %}
-                    <div class="w-100 d-flex align-items-center justify-content-between">
-                        <p class="w-50 m-3 text-muted">
-                            {{ 'service.details.management.enable_label'|trans }}
-                        </p>
-                        <a class="btn btn-success w-25 m-3"
-                           href="{{ url('app.service.enable', {externalServiceId: service.id}) }}"
-                        >
-                            <span aria-hidden="true" class="bi bi-archive"></span>
-                            <span>{{ 'service.details.management.enable_button'|trans }}</span>
-                        </a>
-                    </div>
-            {% endif %}
-            <hr class="mx-3">
-            <div class="w-100 d-flex align-items-center justify-content-between">
-                <p class="w-50 m-3 text-muted">
-                    {{ 'service.details.management.remove_label'|trans }}
-                </p>
-                <a class="btn btn-danger w-25 m-3" href="{{ path('app.dashboard.service.remove_service', {
-                    'serviceId': service.id
-                }) }}">
-                    <span aria-hidden="true" class="bi bi-trash"></span>
-                    <span>{{ 'service.details.management.remove_button'|trans }}</span>
-                </a>
-            </div>
-        </div>
     </section>
 {% endblock %}

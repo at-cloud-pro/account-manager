@@ -1,40 +1,58 @@
 {% extends 'domain/service/_service_template.html.twig' %}
+{% trans_default_domain 'service' %}
 
 {% block service_dashboard_body %}
-    <header class="w-100 mt-4">
-        <h1 class="fs-5 fw-bold mb-0">{{ service.friendlyName }}</h1>
-        <span class="mt-0 fs-6 text-muted">{{ service.canonicalName }}</span>
-        <hr>
-    </header>
-
-    <div class="row g-4">
-        <div class="col-9">
-            <div class="bg-brand">Settings</div>
-        </div>
-        <div class="col-3">
-            <div>
-                <div class="my-2">
-                    <h2 class="fs-6 fw-bold d-flex justify-content-between">
-                        <span>About</span>
-                        <a href="#" class="bi bi-gear text-dark"></a></h2>
-                </div>
-                <p class="lh-sm my-4">
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. A commodi culpa cumque dicta, expedita
-                    explicabo iure minima molestias odio possimus quod reiciendis similique? Ab dolor id iusto, quae
-                    unde veniam.
-                </p>
-                <div class="my-4">
-                    <span class="fw-bold bi bi-box-arrow-up-right pe-2"></span>
-                    <a class="fw-bold text-decoration-none" href="#">www.awesome-service.com</a>
-                </div>
-                <div class="d-flex flex-wrap my-4">
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">tag</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">new-tag</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">another-tag</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">service</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">rocks</span>
-                </div>
+    <h2 class="d-block h4 my-2 text-danger">{{ 'service.details.management.heading'|trans }}</h2>
+    <div class="mb-5">
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 m-3 text-muted">
+                Zmiana właściciela
+            </p>
+            <div class="m-3 w-25">
+                <a href="{{ url('app.service.change_owner', {'serviceId': service.id}) }}" class="btn btn-warning w-100">
+                    <span aria-hidden="true" class="bi bi-archive"></span>
+                    Zmień właściciela
+                </a>
+                <span class="mt-2 d-block">Obecnie właścicielem jest {{ service.owner.name }}.</span>
             </div>
+        </div>
+        <hr class="mx-3">
+        {% if service.status.isActive %}
+            <div class="w-100 d-flex align-items-center justify-content-between">
+                <p class="w-50 m-3 text-muted">
+                    {{ 'service.details.management.disable_label'|trans }}
+                </p>
+                <a class="btn btn-warning w-25 m-3"
+                   href="{{ url('app.service.disable', {externalServiceId: service.id}) }}"
+                >
+                    <span aria-hidden="true" class="bi bi-archive"></span>
+                    <span>{{ 'service.details.management.disable_button'|trans }}</span>
+                </a>
+            </div>
+        {% else %}
+            <div class="w-100 d-flex align-items-center justify-content-between">
+                <p class="w-50 m-3 text-muted">
+                    {{ 'service.details.management.enable_label'|trans }}
+                </p>
+                <a class="btn btn-success w-25 m-3"
+                   href="{{ url('app.service.enable', {externalServiceId: service.id}) }}"
+                >
+                    <span aria-hidden="true" class="bi bi-archive"></span>
+                    <span>{{ 'service.details.management.enable_button'|trans }}</span>
+                </a>
+            </div>
+        {% endif %}
+        <hr class="mx-3">
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 m-3 text-muted">
+                {{ 'service.details.management.remove_label'|trans }}
+            </p>
+            <a class="btn btn-danger w-25 m-3" href="{{ path('app.dashboard.service.remove_service', {
+                'serviceId': service.id
+            }) }}">
+                <span aria-hidden="true" class="bi bi-trash"></span>
+                <span>{{ 'service.details.management.remove_button'|trans }}</span>
+            </a>
         </div>
     </div>
 {% endblock %}

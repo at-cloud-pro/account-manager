@@ -17,7 +17,7 @@
         {% for environment in service.environments  %}
                 <div class="d-flex align-items-center py-3 px-4{% if environment is not same as service.environments.last %} border-bottom{% endif %}">
                 <div class="me-4">
-                    <a href="#" class="d-block fw-bold text-decoration-none">{{ environment.name }}</a>
+                    <a href="{{ url('app.service.environment_details', {'serviceId': service.id, 'environmentId': environment.id}) }}" class="d-block fw-bold text-decoration-none">{{ environment.name }}</a>
                     <span style="font-size: 0.8em;" class="d-block text-muted">{{ environment.host }}</span>
                 </div>
             </div>
