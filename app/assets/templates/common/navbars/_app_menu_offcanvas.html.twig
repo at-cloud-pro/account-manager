@@ -1,4 +1,4 @@
-<div class="offcanvas offcanvas-start rounded-end-4" style="width: 300px" tabindex="-1" id="app-menu-offcanvas" aria-labelledby="app-menu-label">
+<div class="offcanvas offcanvas-start border-0 rounded-end-4" style="width: 300px" tabindex="-1" id="app-menu-offcanvas" aria-labelledby="app-menu-label">
     <div class="offcanvas-header">
         <div class="ms-1" id="#button-left-menu">
             <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
@@ -6,20 +6,39 @@
         <h5 class="offcanvas-title visually-hidden" id="app-menu-label">Application navigation</h5>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body">
-        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-            <li class="nav-item">
-                <a class="nav-link fs-6" href="#">
-                    <span class="bi bi-house"></span>
-                    <span class="ms-2">Home</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link fs-6" href="#">
-                    <span class="bi bi-window-stack"></span>
-                    <span class="ms-2">Services</span>
-                </a>
-            </li>
-        </ul>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div>
+            <ul class="navbar-nav pe-3">
+                <li class="nav-item">
+                    <a class="nav-link fs-6" href="#">
+                        <span class="bi bi-house"></span>
+                        <span class="ms-2">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fs-6" href="{{ url('app.service.list') }}">
+                        <span class="bi bi-window-stack"></span>
+                        <span class="ms-2">Services</span>
+                    </a>
+                </li>
+            </ul>
+            <hr>
+            <ul class="navbar-nav pe-3">
+                <li class="nav-item">
+                    <a class="nav-link fs-6" href="{{ url('api.docs') }}">
+                        <span class="bi bi-filetype-json"></span>
+                        <span class="ms-2">API Docs</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <footer style="font-size: 0.7em;">
+            <div class="text-muted mb-1">&copy; 2023 AT Cloud by Oskar Barcz</div>
+            <div class="text-muted mb-1">Version: 2.11.0-dev</div>
+            <div>
+                <a class="text-decoration-none pe-1" href="{{ url('app.landing') }}">About</a>
+                <a class="text-decoration-none px-1" href="#">Changelog</a>
+            </div>
+        </footer>
     </div>
 </div>
