@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ExternalService\UI\Controller\Gui\Service;
+namespace App\ExternalService\UI\Controller\Gui\Settings;
 
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Uid\Uuid;
 
-final class ShowServiceSettingsAction extends AbstractController
+final class ShowServiceManagersSettingsAction extends AbstractController
 {
     private ExternalServiceStoreInterface $externalServiceStore;
 
@@ -19,7 +19,7 @@ final class ShowServiceSettingsAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[Route('/service/{serviceId}/settings', name: 'app.service.settings')]
+    #[Route('/service/{serviceId}/settings/managers', name: 'app.service.manager_settings')]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
@@ -30,6 +30,6 @@ final class ShowServiceSettingsAction extends AbstractController
 
         $this->denyAccessUnlessGranted('show', $service);
 
-        return $this->render('domain/service/settings_view.html.twig', ['service' => $service]);
+        return $this->render('domain/service/settings/managers_settings_view.html.twig', ['service' => $service]);
     }
 }
