@@ -4,13 +4,19 @@
             <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
         </button>
         <div class="d-flex align-items-center fs-6">
-            <a class="text-dark btn btn-sm btn-light rounded-3 border-0 me-1" href="{{ url('app.account.me') }}">
-                {{ service.owner.name }}
-            </a>
-            <span>/</span>
-            <a href="#" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
-                {{ service.friendlyName }}
-            </a>
+            {% if app.current_route in [
+                'app.account.view',
+                'app.account.settings'
+            ] %}
+                <a href="#" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
+                    {{ account.name }}
+                </a>
+            {% endif %}
+            {% if app.current_route is same as 'app.account.list' %}
+                <span class="fw-bold pe-none btn btn-sm border-0 ms-1">
+                    All accounts
+                </span>
+            {% endif %}
         </div>
     </div>
     <div class="px-3">

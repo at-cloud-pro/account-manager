@@ -2,9 +2,12 @@
 
 {% block body %}
     <div class="bg-light border-bottom">
-        {% include 'common/navbars/_account_navbar.html.twig' %}
-        {% if app.current_route is same as 'app.account.view' %}
-            {% include 'common/navbars/_account_tabs.html.twig' %}
+        {% include 'domain/account/common/_navbar.html.twig' %}
+        {% if app.current_route in [
+            'app.account.view',
+            'app.account.settings'
+        ] %}
+            {% include 'domain/account/common/_tabs.html.twig' %}
         {% endif %}
     </div>
 

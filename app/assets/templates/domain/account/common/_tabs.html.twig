@@ -9,25 +9,9 @@
             </li>
         {% else %}
             <li class="mx-1 pb-2">
-                <a class="btn btn-sm btn-light border-0 rounded-3" href="">
+                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.account.view', {userId: account.id}) }}">
                     <span class="bi bi-house-door me-1"></span>
                     <span>Overview</span>
-                </a>
-            </li>
-        {% endif %}
-
-        {% if app.current_route in ['app.service.environments', 'app.service.environment_details'] %}
-            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
-                <a href="" class="btn btn-sm btn-light border-0 rounded-3">
-                    <span class="bi bi-globe me-1"></span>
-                    <span>Privileges</span>
-                </a>
-            </li>
-        {% else %}
-            <li class="mx-1 pb-2">
-                <a class="btn btn-sm btn-light border-0 rounded-3" href="">
-                    <span class="bi bi-globe me-1"></span>
-                    <span>Privileges</span>
                 </a>
             </li>
         {% endif %}
@@ -41,7 +25,7 @@
             </li>
         {% else %}
             <li class="mx-1 pb-2">
-                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.account.settings', {userId: app.user.id}) }}">
+                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.account.settings', {userId: account.id}) }}">
                     <span class="bi bi-gear me-1"></span>
                     <span>Settings</span>
                 </a>

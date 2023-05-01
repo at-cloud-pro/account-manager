@@ -2,8 +2,11 @@
 
 {% block body %}
     <div class="bg-light border-bottom">
-        {% include 'common/navbars/_service_navbar.html.twig' %}
-        {% include 'common/navbars/_service_second_navbar.html.twig' %}
+        {% include 'domain/service/common/_nav.html.twig' %}
+        {% if app.current_route in ['app.service.view'] %}
+            {% include 'domain/service/common/_tabs.html.twig' %}
+
+        {% endif %}
     </div>
 
     <div class="container">

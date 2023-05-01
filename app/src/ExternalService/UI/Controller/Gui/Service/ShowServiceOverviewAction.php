@@ -30,6 +30,6 @@ final class ShowServiceOverviewAction extends AbstractController
 
         $this->denyAccessUnlessGranted('show', $service);
 
-        return $this->render('domain/service/overview_view.html.twig', ['service' => $service]);
+        return $this->render('domain/service/overview.html.twig', ['service' => $service]);
     }
 }
