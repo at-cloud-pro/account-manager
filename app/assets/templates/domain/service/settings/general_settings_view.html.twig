@@ -9,7 +9,7 @@
                 <p class="w-50 my-3 text-muted">
                     {{ 'service.details.management.disable_label'|trans }}
                 </p>
-                <a class="btn btn-outline-warning w-25 my-3"
+                <a class="btn btn-light border w-25 my-3"
                    href="{{ url('app.service.disable', {externalServiceId: service.id}) }}"
                 >
                     <span aria-hidden="true" class="bi bi-archive"></span>
@@ -21,7 +21,7 @@
                 <p class="w-50 my-3 text-muted">
                     {{ 'service.details.management.enable_label'|trans }}
                 </p>
-                <a class="btn btn-outline-success w-25 my-3"
+                <a class="btn btn-light border w-25 my-3"
                    href="{{ url('app.service.enable', {externalServiceId: service.id}) }}"
                 >
                     <span aria-hidden="true" class="bi bi-archive"></span>
@@ -34,7 +34,7 @@
             <p class="w-50 my-3 text-muted">
                 {{ 'service.details.management.remove_label'|trans }}
             </p>
-            <a class="btn btn-outline-danger w-25 my-3" href="{{ path('app.dashboard.service.remove_service', {
+            <a class="btn btn-light border text-danger w-25 my-3" href="{{ path('app.dashboard.service.remove_service', {
                 'serviceId': service.id
             }) }}">
                 <span aria-hidden="true" class="bi bi-trash"></span>

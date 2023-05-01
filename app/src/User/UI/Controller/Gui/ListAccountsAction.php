@@ -21,11 +21,11 @@ final class ListAccountsAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/accounts', name: 'app.account.list')]
+    #[Route('/accounts', name: 'app.account.list')]
     public function __invoke(): Response
     {
         $accounts = $this->userRepository->findAll();
 
-        return $this->render('domain/dashboard/account/list.html.twig', ['accounts' => $accounts]);
+        return $this->render('domain/account/list.html.twig', ['accounts' => $accounts]);
     }
 }

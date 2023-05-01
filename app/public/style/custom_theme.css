@@ -39,6 +39,21 @@ a.text-brand:active, a.text-brand:checked {
     border-color: #26724b;
 }
 
+.btn-outline-primary {
+    border-color: #40bf7e;
+    color: #40bf7e;
+}
+
+.btn-outline-primary:hover {
+    border-color: #40bf7e;
+    background-color: #40bf7e;
+}
+
+.btn-check:checked+.btn-outline-primary, .btn-outline-primary.active, .btn-outline-primary.show, .btn-outline-primary:first-child:active, :not(.btn-check)+.btn-outline-primary:active {
+    background-color: #26724b;
+    border-color: #26724b;
+}
+
 /* Form control */
 .form-control:focus {
     border-color: #40bf7e;

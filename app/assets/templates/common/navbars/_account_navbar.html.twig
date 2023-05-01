@@ -1,0 +1,27 @@
+<nav class="navbar py-2">
+    <div class="ms-3 d-flex align-items-center">
+        <button class="me-2 navbar-brand bg-light border-0 px-0" data-bs-toggle="offcanvas" data-bs-target="#app-menu-offcanvas">
+            <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
+        </button>
+        <div class="d-flex align-items-center fs-6">
+            {% if app.current_route is same as 'app.account.view' %}
+                <a href="#" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
+                    {{ app.user.name }}
+                </a>
+            {% endif %}
+            {% if app.current_route is same as 'app.account.list' %}
+                <span href="#" class="fw-bold pe-none btn btn-sm border-0 ms-1">
+                    All accounts
+                </span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="px-3">
+        <a class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25" href="#">
+            <i class="bi bi-bell"></i>
+        </a>
+        <button class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25" data-bs-toggle="offcanvas" data-bs-target="#user-menu-offcanvas">
+            <i class="bi bi-person"></i>
+        </button>
+    </div>
+</nav>
