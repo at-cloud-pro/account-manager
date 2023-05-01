@@ -3,9 +3,12 @@
 {% block body %}
     <div class="bg-light border-bottom">
         {% include 'domain/service/common/_nav.html.twig' %}
-        {% if app.current_route in ['app.service.view'] %}
+        {% if app.current_route in [
+            'app.service.overview',
+            'app.service.environments',
+            'app.service.settings',
+        ] %}
             {% include 'domain/service/common/_tabs.html.twig' %}
-
         {% endif %}
     </div>
 
