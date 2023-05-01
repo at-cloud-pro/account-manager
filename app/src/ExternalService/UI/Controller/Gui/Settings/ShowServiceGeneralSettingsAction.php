@@ -31,6 +31,6 @@ final class ShowServiceGeneralSettingsAction extends AbstractController
 
         $this->denyAccessUnlessGranted('show', $service);
 
-        return $this->render('domain/service/settings/general_settings_view.html.twig', ['service' => $service]);
+        return $this->render('domain/service/settings/general.html.twig', ['service' => $service]);
     }
 }

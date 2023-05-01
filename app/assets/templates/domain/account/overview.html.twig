@@ -1,8 +1,19 @@
-{% extends 'domain/account/_account_template.html.twig' %}
+{% extends 'domain/account/_template.html.twig' %}
 
 {% block account_dashboard_body %}
+    {% if app.user is not same as account %}
+        <div class="alert alert-light mt-4">
+            You are viewing this user as <span class="fw-bold">{{ app.user.name }}</span> (admin).
+            This is <span class="fw-bold">not</span> your account.
+        </div>
+    {% endif %}
     <header class="w-100 mt-4">
-        <h1 class="fs-5 fw-bold mb-0">{{ account.name }}</h1>
+        <h1 class="fs-5 mb-0">
+            <span class="fw-bold">{{ account.name }}</span>
+            {% if app.user is same as account %}
+                (You)
+            {% endif %}
+        </h1>
         <span class="mt-0 fs-6 text-muted">{{ account.email }}</span>
         <hr>
     </header>
@@ -16,7 +27,8 @@
                 <div class="my-2">
                     <h2 class="fs-6 fw-bold d-flex justify-content-between">
                         <span>About</span>
-                        <a href="#" class="bi bi-gear text-dark"></a></h2>
+                        <a href="#" class="bi bi-gear text-dark"></a>
+                    </h2>
                 </div>
                 <p class="lh-sm my-4">
                     Lorem ipsum dolor sit amet, consectetur adipisicing elit. A commodi culpa cumque dicta, expedita

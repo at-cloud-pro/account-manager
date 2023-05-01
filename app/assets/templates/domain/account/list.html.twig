@@ -1,6 +1,9 @@
-{% extends 'domain/account/_account_template.html.twig' %}
+{% extends 'domain/account/_template.html.twig' %}
 
 {% block account_dashboard_body %}
+    <div class="d-flex justify-content-end mt-4">
+        <a class="btn btn-sm btn-primary" href="{{ url('app.dashboard.create_new_account') }}">Create new account</a>
+    </div>
     <div class="border rounded rounded-4 my-4 overflow-hidden">
         <div class="bg-light d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
             <div class="d-flex align-items-center">
