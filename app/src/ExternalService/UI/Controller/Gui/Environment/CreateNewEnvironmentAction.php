@@ -27,7 +27,7 @@ final class CreateNewEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/{serviceId}/create_environment', name: 'app.dashboard.service.create_new_environment')]
+    #[Route('/dashboard/services/{serviceId}/environment/create', name: 'app.service.create_environment')]
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
@@ -43,9 +43,9 @@ final class CreateNewEnvironmentAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/dashboard/services/create_new_environment.html.twig', [
+            return $this->render('domain/dashboard/services/create_new_environment.html.twig', [
                 'service' => $service,
-                'form' => $form,
+                'form' => $form->createView(),
             ]);
         }
 

@@ -1,0 +1,42 @@
+{% extends 'domain/service/_service_template.html.twig' %}
+
+{% block service_dashboard_body %}
+    <header class="w-100 mt-4">
+        <h1 class="fs-5 fw-bold mb-0">{{ environment.name }}</h1>
+        <span class="mt-0 fs-6 text-muted">{{ service.canonicalName }}</span>
+        <hr>
+    </header>
+
+    <div>
+        <h2 class="fs-5 mt-4 mb-3">Integration instructions</h2>
+        <div class="my-2">
+            <span>Redirect your potential user to this url:</span>
+            {% if environment.name is same as 'prod' %}
+                <span class="d-block font-monospace text-secondary">https://accounts.atcloud.com/authorize?service={{ service.canonicalName }}</span>
+            {% else %}
+                <span class="d-block font-monospace text-secondary">
+                    https://accounts.atcloud.com/authorize?service=<span class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
+                </span>
+            {% endif %}
+        </div>
+        <div class="my-2">
+            <span>After successful sign in we will redirect your user to:</span>
+            <span class="d-block font-monospace text-secondary">
+                {{ environment.host }}{{ environment.url}}<span class="text-primary">?token=...</span>
+            </span>
+            <span class="d-block">
+                where <span class="text-primary font-monospace">?token=...</span> is HTTP query parameter containing the JWT token you will later use to
+                authenticate.
+            </span>
+        </div>
+    </div>
+    <div>
+        <h2 class="fs-5 mt-4 mb-3">Actions</h2>
+        <a href="{{ url('app.service.edit_environment', {serviceId: service.id, environmentId: environment.id}) }}" class="btn btn-sm btn-light border">
+            Edit environment
+        </a>
+        <a href="{{ url('app.service.remove_environment', {serviceId: service.id, environmentId: environment.id}) }}" class="btn btn-sm text-danger btn-light border">
+            Remove environment
+        </a>
+    </div>
+{% endblock %}

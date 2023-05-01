@@ -14,7 +14,7 @@ use Symfony\Component\Uid\Uuid;
 
 final class EnableServiceAction extends AbstractCommandBusAwareController
 {
-    #[Route('/dashboard/services/{externalServiceId}/enable', name: 'app.service.enable')]
+    #[Route('/service/{externalServiceId}/enable', name: 'app.service.enable')]
     #[IsGranted(UserRole::ROLE_ADMIN)]
     public function __invoke(Uuid $externalServiceId): RedirectResponse
     {
@@ -22,7 +22,7 @@ final class EnableServiceAction extends AbstractCommandBusAwareController
         $this->do($command);
 
         return $this->redirectToRoute(
-            'app.service.overview',
+            'app.service.settings',
             ['serviceId' => $externalServiceId]
         );
     }

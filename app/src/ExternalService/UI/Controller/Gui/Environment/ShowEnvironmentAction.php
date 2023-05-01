@@ -37,7 +37,7 @@ final class ShowEnvironmentAction extends AbstractController
             return $this->redirectToRoute('app.service.list');
         }
 
-        return $this->render('domain/service/environment/environment_details.html.twig', [
+        return $this->render('domain/service/environment/details.html.twig', [
             'service' => $service,
             'environment' => $environment
         ]);

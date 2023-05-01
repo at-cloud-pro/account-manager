@@ -9,7 +9,11 @@
 
     <div class="row g-4">
         <div class="col-9">
-            <div class="bg-brand">One of three columns</div>
+            {% if service.status.isActive %}
+                <div class="alert alert-primary border-0">Your service is turned on and anyone can sign in.</div>
+            {% else %}
+                <div class="alert alert-warning border-0">Your service is turned off and no-one can sign in.</div>
+            {% endif %}
         </div>
         <div class="col-3">
             <div>

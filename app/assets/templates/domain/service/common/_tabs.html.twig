@@ -32,24 +32,24 @@
             </li>
         {% endif %}
 
-        <li class="mx-1 pb-2">
-            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
-                <span class="bi bi-person-gear me-1"></span>
-                <span>Access management</span>
-            </a>
-        </li>
-        <li class="mx-1 pb-2">
-            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
-                <span class="bi bi-people me-1"></span>
-                <span>Profiles</span>
-            </a>
-        </li>
-        <li class="mx-1 pb-2">
-            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">
-                <span class="bi bi-graph-up me-1"></span>
-                <span>Insights</span>
-            </a>
-        </li>
+{#        <li class="mx-1 pb-2">#}
+{#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">#}
+{#                <span class="bi bi-person-gear me-1"></span>#}
+{#                <span>Access management</span>#}
+{#            </a>#}
+{#        </li>#}
+{#        <li class="mx-1 pb-2">#}
+{#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">#}
+{#                <span class="bi bi-people me-1"></span>#}
+{#                <span>Profiles</span>#}
+{#            </a>#}
+{#        </li>#}
+{#        <li class="mx-1 pb-2">#}
+{#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">#}
+{#                <span class="bi bi-graph-up me-1"></span>#}
+{#                <span>Insights</span>#}
+{#            </a>#}
+{#        </li>#}
 
         {% if app.current_route in ['app.service.settings', 'app.service.manager_settings'] %}
             <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">

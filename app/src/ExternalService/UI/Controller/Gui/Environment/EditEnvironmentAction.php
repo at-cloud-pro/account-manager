@@ -25,10 +25,7 @@ final class EditEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route(
-        path: '/dashboard/services/{serviceId}/environment/{environmentId}/edit',
-        name: 'app.dashboard.services.edit_environment'
-    )]
+    #[Route(path: '/service/{serviceId}/environment/{environmentId}/edit', name: 'app.service.edit_environment')]
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
@@ -43,9 +40,9 @@ final class EditEnvironmentAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/dashboard/services/edit_environment.html.twig', [
+            return $this->render('domain/dashboard/services/edit_environment.html.twig', [
                 'service' => $service,
-                'form' => $form,
+                'form' => $form->createView(),
             ]);
         }
 

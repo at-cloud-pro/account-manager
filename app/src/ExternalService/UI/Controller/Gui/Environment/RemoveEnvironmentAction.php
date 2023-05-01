@@ -26,7 +26,7 @@ final class RemoveEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/{serviceId}/remove_environment/{environmentId}', name: 'app.dashboard.service.remove_environment')]
+    #[Route('/service/{serviceId}/environment/{environmentId}/remove', name: 'app.service.remove_environment')]
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $service = $this->serviceRepository->find($serviceId);
