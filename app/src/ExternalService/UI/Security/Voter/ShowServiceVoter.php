@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ExternalService\Infrastructure\Symfony\Voter;
+namespace App\ExternalService\UI\Security\Voter;
 
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceBoard;
