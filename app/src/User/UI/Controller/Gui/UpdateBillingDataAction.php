@@ -19,8 +19,8 @@ final class UpdateBillingDataAction extends AbstractCommandBusAwareController
     {
         /** @var User $currentUser */
         $currentUser = $this->getUser();
-        $initialData = UpdateBillingDataCommand::fromUser($currentUser);
 
+        $initialData = UpdateBillingDataCommand::fromUser($currentUser);
         $form = $this->createForm(UpdateBillingDataForm::class, $initialData);
         $form->handleRequest($request);
 
