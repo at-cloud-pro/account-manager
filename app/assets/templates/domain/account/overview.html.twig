@@ -7,46 +7,46 @@
             This is <span class="fw-bold">not</span> your account.
         </div>
     {% endif %}
-    <header class="w-100 mt-4">
-        <h1 class="fs-5 mb-0">
-            <span class="fw-bold">{{ account.name }}</span>
-            {% if app.user is same as account %}
-                (You)
-            {% endif %}
-        </h1>
-        <span class="mt-0 fs-6 text-muted">{{ account.email }}</span>
-        <hr>
-    </header>
 
-    <div class="row g-4">
-        <div class="col-9">
-            <div class="bg-brand">One of three columns</div>
-        </div>
+    <div class="row g-4 mt-2">
         <div class="col-3">
             <div>
+                <h1 class="fs-5 mb-0">
+                    <span class="fw-bold">{{ account.name }}</span>
+                    {% if app.user is same as account %}
+                        (You)
+                    {% endif %}
+                </h1>
+                <span class="mt-0 fs-6 text-muted">
+                    {{ account.email }}
+                    <span class="bi bi-check-circle text-success"></span>
+                </span>
+                <hr>
                 <div class="my-2">
                     <h2 class="fs-6 fw-bold d-flex justify-content-between">
-                        <span>About</span>
-                        <a href="#" class="bi bi-gear text-dark"></a>
+                        <span>Billing data</span>
+                        <a href="{{ url('app.account.update-billing-data') }}" class="bi bi-gear text-dark"></a>
                     </h2>
                 </div>
-                <p class="lh-sm my-4">
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. A commodi culpa cumque dicta, expedita
-                    explicabo iure minima molestias odio possimus quod reiciendis similique? Ab dolor id iusto, quae
-                    unde veniam.
-                </p>
                 <div class="my-4">
-                    <span class="fw-bold bi bi-box-arrow-up-right pe-2"></span>
-                    <a class="fw-bold text-decoration-none" href="#">www.awesome-service.com</a>
+                    {% if account.billingData.companyName %}
+                        <p>{{ account.billingData.companyName }}</p>
+                    {% endif %}
+                    {% if account.billingData.address %}
+                        <p>{{ account.billingData.address|nl2br }}</p>
+                    {% endif %}
+                    {% if account.billingData.taxIdentifier %}
+                        <p>NIP: {{ account.billingData.taxIdentifier}}</p>
+                    {% endif %}
+                    {% if account.billingData.courtRegistryIdentifier %}
+                        <p>KRS: {{ account.billingData.courtRegistryIdentifier}}</p>
+                    {% endif %}
                 </div>
-                <div class="d-flex flex-wrap my-4">
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">tag</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">new-tag</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">another-tag</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">service</span>
-                    <span class="badge rounded-pill my-1 me-1" style="background: #40bf7e">rocks</span>
-                </div>
+
             </div>
+        </div>
+        <div class="col-9">
+            <div class="alert alert-primary border-0">Your account is all-set.</div>
         </div>
     </div>
 {% endblock %}

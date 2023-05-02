@@ -8,7 +8,7 @@
                 'app.account.view',
                 'app.account.settings'
             ] %}
-                <a href="#" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
+                <a href="{{ url('app.account.view', {'userId': account.id}) }}" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
                     {{ account.name }}
                 </a>
             {% endif %}

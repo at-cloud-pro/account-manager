@@ -1,0 +1,24 @@
+{% extends 'domain/account/settings/_template.html.twig' %}
+{% trans_default_domain 'service' %}
+
+{% block account_settings_dashboard_body %}
+    <div class="mb-5">
+        <h2 class="fs-5 text-danger">Danger zone</h2>
+        <hr>
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 my-3 text-muted">
+                Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia
+                i jeżeli wszystko będzie w porządku-konto oraz wszystkie dane z nim powiązane zostaną usunięte z
+                systemu.
+            </p>
+            <a class="btn btn-light text-danger border w-25 my-3"
+               href=""
+            >
+                <span aria-hidden="true" class="bi bi-archive"></span>
+                <span>
+                    Zgłoś konto do usunięcia
+                </span>
+            </a>
+        </div>
+    </div>
+{% endblock %}

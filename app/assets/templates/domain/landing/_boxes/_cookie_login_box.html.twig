@@ -8,7 +8,7 @@
         {% if service_name is not null %}
             {% set redirect_url = url('app.callback.redirect_to_external_service') %}
         {% else %}
-            {% set redirect_url = url('app.account.view_my_account') %}
+            {% set redirect_url = url('app.account.view', {userId: 'me'}) %}
         {% endif %}
         <a href="{{ redirect_url }}" class="btn btn-light border-0 shadow-sm d-flex d-block m-2 p-3" data-phpunit-hook="current-user">
             <div class="bg-brand-dark rounded-circle me-3"

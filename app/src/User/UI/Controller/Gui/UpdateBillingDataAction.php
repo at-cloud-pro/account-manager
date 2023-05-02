@@ -6,6 +6,7 @@ namespace App\User\UI\Controller\Gui;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Form\UpdateBillingDataForm;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,7 @@ final class UpdateBillingDataAction extends AbstractCommandBusAwareController
     #[Route('dashboard/account/update-billing-data', name: 'app.account.update-billing-data')]
     public function __invoke(Request $request): Response
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
+        /** @var User $currentUser */
         $currentUser = $this->getUser();
         $initialData = UpdateBillingDataCommand::fromUser($currentUser);
 
@@ -31,6 +32,6 @@ final class UpdateBillingDataAction extends AbstractCommandBusAwareController
         $command = $form->getData();
         $this->do($command);
 
-        return $this->redirectToRoute('app.account.view_my_account');
+        return $this->redirectToRoute('app.account.view', ['userId' => 'me']);
     }
 }
