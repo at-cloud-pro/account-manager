@@ -1,11 +1,11 @@
 <nav class="navbar pt-2 pb-0 bg-light">
     <ul class="ms-3 fs-6 navbar-nav flex-row">
-        {% if app.current_route is same as 'app.account.view' %}
+        {% if app.current_route in ['app.account.view', 'app.account.update-billing-data'] %}
             <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
-                <span class="btn btn-sm btn-light border-0 rounded-3">
+                <a href="{{ url('app.account.view', {userId: account.id}) }}" class="btn btn-sm btn-light border-0 rounded-3">
                     <span class="bi bi-house-door me-1"></span>
                     <span>Overview</span>
-                </span>
+                </a>
             </li>
         {% else %}
             <li class="mx-1 pb-2">

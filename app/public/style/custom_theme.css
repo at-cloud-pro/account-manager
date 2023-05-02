@@ -70,3 +70,8 @@ a.text-brand:active, a.text-brand:checked {
     color: #26724b;
     background-color: #d8f2e5;
 }
+
+/* Add distance between form elements */
+.form-floating {
+    margin-bottom: 1rem;
+}

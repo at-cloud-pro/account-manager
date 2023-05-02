@@ -6,7 +6,8 @@
         {% include 'domain/account/common/_nav.html.twig' %}
         {% if app.current_route in [
             'app.account.view',
-            'app.account.settings'
+            'app.account.settings',
+            'app.account.update-billing-data'
         ] %}
             {% include 'domain/account/common/_tabs.html.twig' %}
         {% endif %}
