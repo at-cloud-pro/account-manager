@@ -1,7 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}
-    <div class="container-sm">
-        {% block form_body %}{% endblock %}
+{% block html %}
+<body style="min-height: 100vh" class="bg-light">
+    <div class="w-100 bg-light">
+        <div class="container-sm py-4">
+            <div class="w-50 mx-auto border rounded bg-white p-4">
+                {% block form_body %}{% endblock %}
+            </div>
+        </div>
     </div>
+</body>
 {% endblock %}

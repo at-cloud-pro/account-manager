@@ -25,6 +25,9 @@ final class UpdateBillingDataForm extends AbstractType
             ->add('companyName', TextType::class, [
                 'label' => 'account.form.billing_data.company_name.label',
                 'help' => 'account.form.billing_data.company_name.help',
+                'row_attr' => [
+                    'class' => 'form-floating',
+                ],
                 'required' => false,
             ])
             ->add('taxIdentifier', TextType::class, [
@@ -35,6 +38,12 @@ final class UpdateBillingDataForm extends AbstractType
             ->add('courtRegistryIdentifier', TextType::class, [
                 'label' => 'account.form.billing_data.court_registry_identifier.label',
                 'help' => 'account.form.billing_data.court_registry_identifier.help',
+                'attr' => [
+                    'placeholder' => 'account.form.billing_data.court_registry_identifier.label',
+                ],
+                'row_attr' => [
+                    'class' => 'form-floating',
+                ],
                 'required' => false,
             ])
             ->add('save', SubmitType::class, [

@@ -1,14 +1,12 @@
 {% extends 'form.html.twig' %}
 {% trans_default_domain 'service' %}
 {% block form_body %}
-    <div class="w-50 mt-4 mx-auto">
-        <a class="btn btn-outline-secondary btn-sm my-2" href="{{ url('app.service.list') }}">
-            <span class="bi bi-arrow-left"></span>
-            <span>{{ 'service.list.back_to_list_button'|trans }}</span>
-        </a>
-        <h2 class="my-3">{{ 'service.creating_new_service.header'|trans }}</h2>
-        <div class="m-2">
-            {{ form(form) }}
-        </div>
+    <a class="btn btn-outline-secondary btn-sm my-2" href="{{ url('app.service.list') }}">
+        <span class="bi bi-arrow-left"></span>
+        <span>{{ 'service.list.back_to_list_button'|trans }}</span>
+    </a>
+    <h2 class="my-3">{{ 'service.creating_new_service.header'|trans }}</h2>
+    <div class="m-2">
+        {{ form(form) }}
     </div>
 {% endblock %}
