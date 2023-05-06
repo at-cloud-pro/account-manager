@@ -17,54 +17,54 @@
         <div class="row g-2">
             <div class="col">
                 <section class="p-3 bg-white rounded shadow-sm h-100">
-                    <h2 class="h4 mb-4 text-dark-brand exo">Podstawowe informacje</h2>
+                    <h2 class="h4 mb-4 exo">Podstawowe informacje</h2>
                     <div class="my-2">
-                        <strong class="text-brand d-block">{{ account.id.toRfc4122 }}</strong>
-                        <span class="text-dark-brand d-block">Identyfikator systemowy</span>
+                        <strong class="text-primary d-block">{{ account.id.toRfc4122 }}</strong>
+                        <span class="d-block">Identyfikator systemowy</span>
                     </div>
                     <div class="my-2">
-                        <strong class="text-brand d-block">{{ account.name }}</strong>
-                        <span class="text-dark-brand d-block">Imię i nazwisko</span>
+                        <strong class="text-primary d-block">{{ account.name }}</strong>
+                        <span class="d-block">Imię i nazwisko</span>
                     </div>
                     <div class="my-2">
-                        <strong class="text-brand d-block">{{ account.email }}</strong>
-                        <span class="text-dark-brand d-block">Adres e-mail</span>
+                        <strong class="text-primary d-block">{{ account.email }}</strong>
+                        <span class="d-block">Adres e-mail</span>
                     </div>
                 </section>
             </div>
             <div class="col">
                 <section class="p-3 bg-white rounded shadow-sm h-100">
-                    <h2 class="h4 mb-4 text-dark-brand exo">Dane rozliczeniowe</h2>
+                    <h2 class="h4 mb-4 exo">Dane rozliczeniowe</h2>
                     <div class="my-2">
                         {% if account.billingData.address is not null %}
-                            <strong class="text-brand d-block">{{ account.billingData.address }}</strong>
+                            <strong class="text-primary d-block">{{ account.billingData.address }}</strong>
                         {% else %}
                             <span class="d-block fst-italic text-secondary">brak danych</span>
                         {% endif %}
-                        <span class="text-dark-brand d-block">Adres rozliczeniowy</span>
+                        <span class="d-block">Adres rozliczeniowy</span>
 
                     </div>
                     <div class="my-2">
                         {% if account.billingData.companyName is not null %}
-                            <strong class="text-brand d-block">{{ account.billingData.companyName }}</strong>
+                            <strong class="text-primary d-block">{{ account.billingData.companyName }}</strong>
                         {% else %}
                             <span class="d-block fst-italic text-secondary">brak danych</span>
                         {% endif %}
-                        <span class="text-dark-brand d-block">Nazwa firmy</span>
+                        <span class="d-block">Nazwa firmy</span>
                     </div>
                     <div>
                         <div class="my-2">
-                            <span class="text-dark-brand">NIP: </span>
+                            <span>NIP: </span>
                             {% if account.billingData.taxIdentifier is not null %}
-                                <strong class="text-brand">{{ account.billingData.taxIdentifier }}</strong>
+                                <strong class="text-primary">{{ account.billingData.taxIdentifier }}</strong>
                             {% else %}
                                 <span class="fst-italic text-secondary">brak danych</span>
                             {% endif %}
                         </div>
                         <div class="my-2">
-                            <span class="text-dark-brand">KRS: </span>
+                            <span>KRS: </span>
                             {% if account.billingData.courtRegistryIdentifier is not null %}
-                                <strong class="text-brand">{{ account.billingData.courtRegistryIdentifier }}</strong>
+                                <strong class="text-primary">{{ account.billingData.courtRegistryIdentifier }}</strong>
                             {% else %}
                                 <span class="fst-italic text-secondary">brak danych</span>
                             {% endif %}
@@ -76,9 +76,9 @@
         <div class="row pt-2">
             <div class="col">
                 <section class="p-3 bg-white rounded shadow-sm h-100">
-                    <h2 class="h4 mb-4 text-dark-brand exo">Profile</h2>
+                    <h2 class="h4 mb-4 exo">Profile</h2>
                     {% if profiles is empty %}
-                        <div class="text-dark-brand text-center py-5 w-100">
+                        <div class="text-center py-5 w-100">
                             Ten użytkownik nie logował się jeszcze do żadnych zewnętrznych usług.
                         </div>
                     {% else %}
@@ -89,8 +89,8 @@
                                         <div class="card-header">{{ profile.externalService.friendlyName }}</div>
                                         <div class="card-body">
                                             <div class="my-2">
-                                                <strong class="text-brand d-block">{{ profile.identifierType }}</strong>
-                                                <span class="text-dark-brand d-block">Rodzaj identyfikatora</span>
+                                                <strong class="text-primary d-block">{{ profile.identifierType }}</strong>
+                                                <span class="d-block">Rodzaj identyfikatora</span>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -107,25 +107,25 @@
         <div class="row pt-2">
             <div class="col">
                 <section class="p-3 bg-white rounded shadow-sm h-100">
-                    <h2 class="h4 mb-4 exo text-dark-brand">Przegląd uprawnień</h2>
+                    <h2 class="h4 mb-4 exo">Przegląd uprawnień</h2>
                     <div class="row g-2">
                         <div class="col-6">
                             <div class="border rounded p-3 h-100">
-                                <h3 class="h6 fw-bold text-uppercase text-dark-brand">
+                                <h3 class="h6 fw-bold text-uppercase">
                                     <span>Użytkownik</span>
                                     <span class="bi bi-info-circle text-secondary"
                                           data-bs-toggle="tooltip"
                                           data-bs-placement="bottom"
                                           data-bs-title=" Dzięki tej roli użytkownik może się zalogować do dowolnej usługi oraz zarządzać swoim kontem."></span>
                                 </h3>
-                                <div class="text-dark-brand">
+                                <div>
                                     Każdy użytkownik posiada tą rolę.
                                 </div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="border rounded p-3 h-100">
-                                <h3 class="h6 fw-bold text-uppercase text-dark-brand">Administrator</h3>
+                                <h3 class="h6 fw-bold text-uppercase">Administrator</h3>
                                 {% if 'ROLE_ADMIN' in account.roles %}
                                     <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#remove_administrator_modal">
                                         <span class="bi bi-person-down"></span>
@@ -141,7 +141,7 @@
                         </div>
                         <div class="col-6">
                             <div class="border rounded p-3">
-                                <h3 class="h6 fw-bold text-uppercase text-dark-brand">Twórca serwisu</h3>
+                                <h3 class="h6 fw-bold text-uppercase">Twórca serwisu</h3>
 
                                 {% if 'ROLE_ADMIN' in account.roles %}
                                     <p class="text-muted">

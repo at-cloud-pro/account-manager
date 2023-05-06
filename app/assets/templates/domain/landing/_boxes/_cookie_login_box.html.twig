@@ -1,7 +1,7 @@
 {% trans_default_domain 'sign_in' %}
 
 <div class="mx-auto bg-white rounded p-3 mt-5 mb-2 border">
-    <h1 class="mt-2 mb-4 fs-3 text-center exo text-dark-brand">{{ 'sign_in.select_account'|trans }}</h1>
+    <h1 class="mt-2 mb-4 fs-3 text-center exo">{{ 'sign_in.select_account'|trans }}</h1>
 
     {# Show current user if logged in #}
     {% if app.user is not null %}
@@ -11,7 +11,7 @@
             {% set redirect_url = url('app.account.view', {userId: 'me'}) %}
         {% endif %}
         <a href="{{ redirect_url }}" class="btn btn-light border d-flex align-items-center m-2 p-3" data-phpunit-hook="current-user">
-            <div class="bg-brand-dark rounded me-3 d-flex align-items-center justify-content-center" style="width: 2rem; height: 2rem;">
+            <div class="bg-primary rounded me-3 d-flex align-items-center justify-content-center" style="width: 2rem; height: 2rem;">
                      <span class="bi bi-person text-white"></span>
             </div>
             <div class="text-start">
@@ -51,9 +51,9 @@
         {% endfor %}
     {% endif %}
 
-    <p data-phpunit-hook="skip-to-form" class="text-dark-brand text-center w-100 mt-4 mb-2">
+    <p data-phpunit-hook="skip-to-form" class="text-center w-100 mt-4 mb-2">
         {{ 'sign_in.use_another_account'|trans|replace({
-            '[': '<a class="text-brand d-block" href="'~url('app.sign_in', {show_sign_in_form: true})~'">',
+            '[': '<a class="link-primary d-block" href="'~url('app.sign_in', {show_sign_in_form: true})~'">',
             ']': '</a>'
         })|raw }}
     </p>

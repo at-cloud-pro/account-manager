@@ -1,35 +1,13 @@
 :root {
     --brand-color: #40bf7e;
+    --brand-color-darkened: #339864;
+    --brand-color-lightened: #d8f2e5;
     --brand-color-text: #194c32;
-    --brand-color-border: #40bf7e;
-    --brand-color-background: #d8f2e5;
 }
 
-/* General colors */
-.text-brand {
-    color: #40bf7e;
-}
-.text-dark-brand {
-    color: #194c32;
-}
-.bg-brand {
-    background: #d8f2e5;
-}
-.bg-brand-dark {
-    background: #40bf7e;
-}
-.bg-gray {
-    background-color: #F8F9FA;
-}
-
-a.text-brand {
-    color: #40bf7e;
-}
-a.text-brand:hover {
-    color: #339864;
-}
-a.text-brand:active, a.text-brand:checked {
-    color: #26724b;
+/* Default text body color */
+* {
+    color: var(--brand-color-text);
 }
 
 /* Bootstrap Button */
@@ -47,23 +25,23 @@ a.text-brand:active, a.text-brand:checked {
 }
 
 .btn-outline-primary {
-    border-color: #40bf7e;
-    color: #40bf7e;
+    border-color: var(--brand-color);
+    color: var(--brand-color);
 }
 
 .btn-outline-primary:hover {
-    border-color: #40bf7e;
-    background-color: #40bf7e;
+    border-color: var(--brand-color-darkened);
+    background-color: var(--brand-color-darkened);
 }
 
 .btn-check:checked+.btn-outline-primary, .btn-outline-primary.active, .btn-outline-primary.show, .btn-outline-primary:first-child:active, :not(.btn-check)+.btn-outline-primary:active {
-    background-color: #26724b;
-    border-color: #26724b;
+    background-color: var(--brand-color-text);
+    border-color: var(--brand-color-text);
 }
 
 /* Form control */
 .form-control:focus {
-    border-color: #40bf7e;
+    border-color: var(--brand-color);
     box-shadow: 0 0 0 .25rem rgba(64, 191, 126,.25);
 }
 
@@ -75,11 +53,37 @@ a.text-brand:active, a.text-brand:checked {
 /* Boostrap Alert */
 .alert-primary {
     color: var(--brand-color-text);
-    background-color: var(--brand-color-background);
-    border-color: var(--brand-color-border);
+    background-color: var(--brand-color);
+    border-color: var(--brand-color);
 }
 
 /* Add distance between form elements */
 .form-floating {
     margin-bottom: 1rem;
+}
+/* Text color */
+.text-primary {
+    color: var(--brand-color)!important;
+}
+
+/* Link color */
+.link-primary {
+    color: var(--brand-color)!important;
+    text-decoration-color: var(--brand-color)!important;
+}
+.link-primary:hover {
+    color: var(--brand-color-darkened)!important;
+    text-decoration-color: var(--brand-color-darkened)!important;
+}
+.link-primary:active, .link-primary:checked {
+    color: var(--brand-color-text)!important;
+    text-decoration-color: var(--brand-color-text)!important;
+}
+
+.bg-primary {
+    background-color: var(--brand-color)!important;
+}
+
+.bg-primary-light {
+    background: #d8f2e5;
 }
