@@ -30,13 +30,13 @@
 }
 
 .btn-outline-primary:hover {
-    border-color: var(--brand-color-darkened);
-    background-color: var(--brand-color-darkened);
+    border-color: var(--brand-color);
+    background-color: var(--brand-color);
 }
 
 .btn-check:checked+.btn-outline-primary, .btn-outline-primary.active, .btn-outline-primary.show, .btn-outline-primary:first-child:active, :not(.btn-check)+.btn-outline-primary:active {
-    background-color: var(--brand-color-text);
-    border-color: var(--brand-color-text);
+    background-color: var(--brand-color-darkened);
+    border-color: var(--brand-color-darkened);
 }
 
 /* Form control */

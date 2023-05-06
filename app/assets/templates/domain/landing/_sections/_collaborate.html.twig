@@ -1,13 +1,13 @@
 {% trans_default_domain 'landing' %}
 
-<div class="container">
+<div class="container my-5">
     <div class="row row-cols-1 row-cols-lg-2 align-items-lg-center g-5 pt-5 pb-md-2 py-lg-5 mt-md-0">
         <div class="col d-flex flex-column align-items-start gap-2">
             <h2 class="display-5 fw-bold exo">
                 {{ 'landing.collaborate.title'|trans|replace({'[': '<span class="text-primary">', ']': '</span>'})|raw }}
             </h2>
-            <p class="text-body-secondary">{{ 'landing.collaborate.content'|trans }}</p>
-            <p class="text-body-secondary">
+            <p>{{ 'landing.collaborate.content'|trans }}</p>
+            <p>
                 <strong class="d-block">
                     {{ 'landing.collaborate.quotes.sso.question'|trans }}
                     <span class="text-primary">{{ 'landing.collaborate.quotes.sso.answer'|trans }}</span>

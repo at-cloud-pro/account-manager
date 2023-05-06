@@ -5,8 +5,8 @@
         {{ 'landing.expansion.title'|trans|replace({'[': '<span class="text-primary">', ']': '</span>'})|raw }}
     </h2>
     <div class="col-lg-6 mx-auto">
-        <p>{{ 'landing.expansion.content'|trans }}</p>
-        <a href="{{ url('app.docs') }}" class="btn btn-outline-success btn-lg">
+        <p class="my-5">{{ 'landing.expansion.content'|trans }}</p>
+        <a href="{{ url('app.docs') }}" class="btn btn-outline-primary btn-lg">
             {{ 'landing.expansion.explore_the_docs_button'|trans }}
         </a>
     </div>
