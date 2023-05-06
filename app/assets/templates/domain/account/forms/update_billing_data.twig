@@ -48,6 +48,8 @@
                     },
                 }) }}
 
+                {{ form_rest(form) }}
+
                 <div class="d-flex justify-content-end">
                     <div class="float-right">
                         <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border">
@@ -57,7 +59,6 @@
                     </div>
                 </div>
             {{ form_end(form) }}
-
         </div>
     </div>
 {% endblock %}

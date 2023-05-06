@@ -1,3 +1,10 @@
+:root {
+    --brand-color: #40bf7e;
+    --brand-color-text: #194c32;
+    --brand-color-border: #40bf7e;
+    --brand-color-background: #d8f2e5;
+}
+
 /* General colors */
 .text-brand {
     color: #40bf7e;
@@ -67,8 +74,9 @@ a.text-brand:active, a.text-brand:checked {
 
 /* Boostrap Alert */
 .alert-primary {
-    color: #26724b;
-    background-color: #d8f2e5;
+    color: var(--brand-color-text);
+    background-color: var(--brand-color-background);
+    border-color: var(--brand-color-border);
 }
 
 /* Add distance between form elements */

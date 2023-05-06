@@ -1,7 +1,7 @@
 {% trans_default_domain 'sign_in' %}
 
-<div class="mx-auto bg-white rounded p-3 mt-5 mb-2 shadow-sm" style="width: 23rem;">
-    <h1 class="mt-2 mb-4 h1 text-center exo text-dark-brand">{{ 'sign_in.select_account'|trans }}</h1>
+<div class="mx-auto bg-white rounded p-3 mt-5 mb-2 border">
+    <h1 class="mt-2 mb-4 fs-3 text-center exo text-dark-brand">{{ 'sign_in.select_account'|trans }}</h1>
 
     {# Show current user if logged in #}
     {% if app.user is not null %}
@@ -10,18 +10,10 @@
         {% else %}
             {% set redirect_url = url('app.account.view', {userId: 'me'}) %}
         {% endif %}
-        <a href="{{ redirect_url }}" class="btn btn-light border-0 shadow-sm d-flex d-block m-2 p-3" data-phpunit-hook="current-user">
-            <div class="bg-brand-dark rounded-circle me-3"
-                 style="width: 40px; height: 40px; display: flex; justify-content: center; align-items: center">
-                     <span style="color: #F8F9FA; font-weight: bold; font-size: 1em; text-align: center">
-                        {% if app.user.name|split(' ')|length is same as 2 %}
-                            {{ app.user.name|split(' ')[0]|first }}{{ app.user.name|split(' ')[1]|first }}
-                        {% else %}
-                            {{ app.user.name[0] }}{{ app.user.name[1] }}
-                        {% endif %}
-                    </span>
+        <a href="{{ redirect_url }}" class="btn btn-light border d-flex align-items-center m-2 p-3" data-phpunit-hook="current-user">
+            <div class="bg-brand-dark rounded me-3 d-flex align-items-center justify-content-center" style="width: 2rem; height: 2rem;">
+                     <span class="bi bi-person text-white"></span>
             </div>
-
             <div class="text-start">
                 <span class="d-block fw-bold">{{ app.user.name }}</span>
                 <span class="d-block text-secondary fst-italic" style="font-size: 0.8em;">{{ app.user.email }}</span>
