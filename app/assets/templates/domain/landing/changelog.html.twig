@@ -1,0 +1,27 @@
+{% extends 'landing.html.twig' %}
+{% trans_default_domain 'landing' %}
+
+{% block title %}{{ 'landing.meta.page_title'|trans }}{% endblock %}
+
+{% block landing_body %}
+    {% include "domain/landing/_common/_nav.html.twig" %}
+
+    <div class="container">
+        <div class="w-50 mx-auto my-4">
+            <h1 class="mb-5">Changelog</h1>
+
+            {% for version in changelog.versions %}
+                <h2 class="fs-5 fw-bold mt-4">{{ version.name }} ({{ version.date.format('Y-m-d') }})</h2>
+                {% for section in version.sections %}
+                    <h3 class="fs-6 fw-bold">{{ section.name }}</h3>
+                    <ul>
+                        {% for change in section.changes %}
+                            <li class="fs-6">{{ change.change }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% include "domain/landing/_common/_footer.html.twig" %}
+    </div>
+{% endblock %}

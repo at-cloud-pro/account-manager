@@ -3,6 +3,11 @@ common:
     path: ../src/Common/UI/Controller
     namespace: App\Common\UI\Controller
   type: attribute
+landing:
+  resource:
+    path: ../src/Landing/UI/Controller
+    namespace: App\Landing\UI\Controller
+  type: attribute
 user:
   resource:
     path: ../src/User/UI/Controller

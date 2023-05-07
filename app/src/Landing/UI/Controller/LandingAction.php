@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Controller\Gui;
+namespace App\Landing\UI\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
