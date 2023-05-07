@@ -7,9 +7,52 @@
     <div class="container mt-5">
         <div class="mx-auto bg-white rounded p-3 my-2 border w-50" data-phpunit-hook="sign-up-form">
             <div class="mx-auto">
-                <h1 class="mb-4 fw-bold exo text-center">{{ 'sign_up.header'|trans }}</h1>
+                <h1 class="mb-4 fs-3 fw-bold exo text-center">{{ 'sign_up.header'|trans }}</h1>
                 <div class="mb-4 mx-auto">
-                    {{ form(form) }}
+                    {{ form_start(form) }}
+                    {{ form_row(form.name, {
+                        label: 'accounts.creating_new.fields.name',
+                        attr: {
+                            placeholder: 'accounts.creating_new.fields.name'
+                        },
+                        row_attr: {
+                            class: 'form-floating',
+                        }
+                    }) }}
+                    {{ form_row(form.email, {
+                        label: 'accounts.creating_new.fields.email',
+                        help: 'accounts.creating_new.fields.email_help',
+                        attr: {
+                            placeholder: 'accounts.creating_new.fields.email'
+                        },
+                        row_attr: {
+                            class: 'form-floating',
+                        }
+                    }) }}
+                    {{ form_row(form.password.first, {
+                        label: 'accounts.creating_new.fields.password_one',
+                        help: 'accounts.creating_new.fields.password_one_help',
+                        attr: {
+                            placeholder: 'accounts.creating_new.fields.password_one'
+                        },
+                        row_attr: {
+                            class: 'form-floating',
+                        }
+                    }) }}
+                    {{ form_row(form.password.second, {
+                        label: 'accounts.creating_new.fields.password_repeat',
+                        attr: {
+                            placeholder: 'accounts.creating_new.fields.password_repeat'
+                        },
+                        row_attr: {
+                            class: 'form-floating',
+                        }
+                    }) }}
+                    {{ form_row(form.save, {
+                        label: 'accounts.creating_new.submit'
+                    }) }}
+                    {{ form_rest(form) }}
+                    {{ form_end(form) }}
                 </div>
             </div>
 
