@@ -18,6 +18,6 @@ final class StayInSsoCallbackActionTest extends TestCase
     {
         $sut = new StayInSsoCallbackAction();
 
-        self::assertSame('app.account.view_my_account', $sut->getRedirectRoute());
+        self::assertSame('app.account.view', $sut->getRedirectRoute());
     }
 }

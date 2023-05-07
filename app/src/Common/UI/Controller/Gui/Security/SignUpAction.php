@@ -9,6 +9,7 @@ use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
+use App\User\UI\Form\SignUpForm\SignUpFormData;
 use App\User\UI\Form\SignUpForm\SignUpFormType;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -40,7 +41,7 @@ final class SignUpAction extends AbstractController
             return $this->render('domain/landing/sign_up.html.twig', ['form' => $form->createView()]);
         }
 
-        /** @var \App\User\UI\Form\SignUpForm\SignUpFormData $formData */
+        /** @var SignUpFormData $formData */
         $formData = $form->getData();
 
         $id = Uuid::v4();

@@ -40,6 +40,6 @@ final class ChangeAccountPasswordAction extends AbstractController
         $formData = $form->getData();
         $this->userPasswordChanger->changePassword($formData->newPassword);
 
-        return $this->redirectToRoute('app.account.view_my_account');
+        return $this->redirectToRoute('app.account.view');
     }
 }

@@ -30,7 +30,7 @@ final class RemoveRoleAction extends AbstractCommandBusAwareController
         $mappedRole = RequestRoleMapper::toEnum($roleName);
 
         if (!$this->userRepository->exists($userId)) {
-            return $this->redirectToRoute('app.account.view_my_account');
+            return $this->redirectToRoute('app.account.view');
         }
 
         $removeRoleCommand = new RemoveRoleCommand($userId, $mappedRole);

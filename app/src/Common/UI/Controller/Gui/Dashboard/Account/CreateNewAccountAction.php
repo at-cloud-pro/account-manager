@@ -40,7 +40,7 @@ final class CreateNewAccountAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('domain/dashboard/account/create_new_form.html.twig', ['form' => $form]);
+            return $this->renderForm('domain/dashboard/account/sign_up.html.twig', ['form' => $form]);
         }
 
         /** @var \App\User\UI\Form\CreateAccountAsAdmin\CreateAccountData $formData */

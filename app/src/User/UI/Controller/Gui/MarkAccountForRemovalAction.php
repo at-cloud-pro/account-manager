@@ -22,6 +22,6 @@ final class MarkAccountForRemovalAction extends AbstractCommandBusAwareControlle
         $command = MarkAccountForRemovalCommand::fromUser($currentUser);
         $this->do($command);
 
-        return $this->redirectToRoute('app.account.view_my_account');
+        return $this->redirectToRoute('app.account.view');
     }
 }

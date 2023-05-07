@@ -17,6 +17,8 @@ use Symfony\Component\Uid\Uuid;
 #[IsGranted(UserRole::ROLE_USER)]
 final class AccountOverviewAction extends AbstractController
 {
+    private const SELF_ACCOUNT_REFERENCE = 'me';
+
     private readonly UserRepository $userRepository;
 
     public function __construct(UserRepository $userRepository)
@@ -24,12 +26,12 @@ final class AccountOverviewAction extends AbstractController
         $this->userRepository = $userRepository;
     }
 
-    #[Route('/account/{userId}', name: 'app.account.view')]
+    #[Route('/account/{userId}', name: 'app.account.view', defaults: ['userId'=> self::SELF_ACCOUNT_REFERENCE])]
     public function __invoke(string $userId): Response
     {
         /** @var User $currentlyLoggedUser */
         $currentlyLoggedUser = $this->getUser();
-        $currentlyViewedUser = $userId === 'me' ? $currentlyLoggedUser : $this->userRepository->find($userId);
+        $currentlyViewedUser = $userId === self::SELF_ACCOUNT_REFERENCE ? $currentlyLoggedUser : $this->userRepository->find($userId);
 
         return $this->render('domain/account/overview.html.twig', [
             'account' => $currentlyViewedUser

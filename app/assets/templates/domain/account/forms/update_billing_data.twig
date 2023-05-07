@@ -51,12 +51,10 @@
                 {{ form_rest(form) }}
 
                 <div class="d-flex justify-content-end">
-                    <div class="float-right">
-                        <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border">
-                            Back
-                        </a>
-                        {{ form_widget(form.save) }}
-                    </div>
+                    <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border">
+                        Back
+                    </a>
+                    {{ form_widget(form.save) }}
                 </div>
             {{ form_end(form) }}
         </div>

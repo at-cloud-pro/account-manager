@@ -2,52 +2,55 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Controller\Gui\EmailVerification;
+namespace App\User\UI\Controller\Gui\EmailVerification;
 
+use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Domain\Service\EmailVerification\ConfirmationEmailSenderInterface;
+use App\User\Domain\Service\EmailVerification\EmailVerifierInterface;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Form\VerifyUserEmail\VerifyUserEmailData;
 use App\User\UI\Form\VerifyUserEmail\VerifyUserEmailType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-final class VerifyEmailAction extends AbstractController
+#[IsGranted(UserRole::ROLE_USER)]
+final class VerifyEmailAction extends AbstractCommandBusAwareController
 {
-    private \App\User\Domain\Service\EmailVerification\EmailVerifierInterface $emailVerifier;
+    private EmailVerifierInterface $emailVerifier;
     private ConfirmationEmailSenderInterface $emailSender;
 
-    public function __construct(\App\User\Domain\Service\EmailVerification\EmailVerifierInterface $emailVerifier, ConfirmationEmailSenderInterface $emailSender)
+    public function __construct(EmailVerifierInterface $emailVerifier, ConfirmationEmailSenderInterface $emailSender)
     {
         $this->emailVerifier = $emailVerifier;
         $this->emailSender = $emailSender;
     }
 
-    #[Route('/dashboard/accounts/verify_email', name: 'app.dashboard.verify_email')]
+    #[Route('/account/me/verify_email', name: 'app.account.verify_email')]
     public function __invoke(Request $request): Response
     {
-        $form = $this->createForm(VerifyUserEmailType::class);
+        /** @var User $currentUser */
+        $currentUser = $this->getUser();
 
+        $form = $this->createForm(VerifyUserEmailType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
-            $currentUser = $this->getUser();
             $allowSendNextEmail = $this->emailSender->canSendNextEmail($currentUser);
 
-            return $this->renderForm('domain/dashboard/verify_email/form.html.twig', [
-                'form' => $form,
+            return $this->render('domain/account/forms/email_confirmation.html.twig', [
+                'form' => $form->createView(),
                 'allowSendNextEmail' => $allowSendNextEmail,
             ]);
         }
 
         /** @var VerifyUserEmailData $formData */
-        $formData = $form->getData();
-
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
-        $currentUser = $this->getUser();
+        $formData = $form->getData();;
         $this->emailVerifier->markCodeCorrect($currentUser, $formData->code);
 
-        return $this->redirectToRoute('app.account.view_my_account');
+        return $this->redirectToRoute('app.account.view');
     }
 }

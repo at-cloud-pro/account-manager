@@ -30,7 +30,7 @@ final class AddRoleAction extends AbstractCommandBusAwareController
         $mappedRole = RequestRoleMapper::toEnum($roleName);
 
         if (!$this->userRepository->exists($userId)) {
-            return $this->redirectToRoute('app.account.view_my_account');
+            return $this->redirectToRoute('app.account.view');
         }
 
         $addRoleCommand = new AddRoleCommand($userId, $mappedRole);
