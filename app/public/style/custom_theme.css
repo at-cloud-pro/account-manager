@@ -53,7 +53,7 @@
 /* Boostrap Alert */
 .alert-primary {
     color: var(--brand-color-text);
-    background-color: var(--brand-color);
+    background-color: var(--brand-color-lightened);
     border-color: var(--brand-color);
 }
 

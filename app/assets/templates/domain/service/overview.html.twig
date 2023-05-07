@@ -14,6 +14,47 @@
             {% else %}
                 <div class="alert alert-warning border-0">Your service is turned off and no-one can sign in.</div>
             {% endif %}
+            <div class="w-75">
+                <h2 class="fs-5 fw-bold">Integration with API</h2>
+                <p>
+                    In order to authenticate yourself with AT Cloud API you need to set correct header to HTTP request.
+                </p>
+                <div class="mt-2">
+                    <span class="font-monospace text-secondary">X-Sso-External-Service-Id</span>
+                    <span class="d-block">Header name</span>
+                </div>
+                <div class="mt-2">
+                    <span class="font-monospace text-secondary">{{ service.id }}</span>
+                    <span class="d-block">Header value</span>
+                </div>
+                <p class="mt-4">
+                    Additionally, to authenticate yourself in the name of user that is signed in, use provided JWT
+                    token:
+                </p>
+                <div class="mt-2">
+                    <span class="font-monospace text-secondary">Authorization</span>
+                    <span class="d-block">Header name</span>
+                </div>
+                <div class="mt-2">
+                    <span class="font-monospace text-secondary">
+                        Bearer
+                        <span class="text-primary">{{ '{{' }}token{{ '}}' }}</span>
+                    </span>
+                    <span class="d-block">Header value</span>
+                </div>
+
+                <p class="mt-4">
+                    Example cURL request:
+                </p>
+                <code>
+                    <pre>
+curl --location --request GET 'https://accounts.atcloud.pro/api/security/me' \
+--header 'Accept: application/json' \
+--header 'X-Sso-External-Service-Id: {{ service.id }}' \
+--header 'Authorization: Bearer &lt;token&gt;'
+                    </pre>
+                </code>
+            </div>
         </div>
         <div class="col-3">
             <div>

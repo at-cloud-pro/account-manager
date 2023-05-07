@@ -3,40 +3,42 @@
         <div class="ms-1" id="#button-left-menu">
             <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
         </div>
-        <h5 class="offcanvas-title visually-hidden" id="app-menu-label">Application navigation</h5>
+        <h2 class="offcanvas-title visually-hidden" id="app-menu-label">App navigation</h2>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column justify-content-between">
         <div>
             <ul class="navbar-nav pe-3">
                 <li class="nav-item">
-                    <a class="nav-link fs-6" href="#">
+                    <a class="btn btn-sm btn-white w-100 text-start" href="#">
                         <span class="bi bi-house"></span>
                         <span class="ms-2">Home</span>
                     </a>
                 </li>
             </ul>
             <hr>
-            <span class="text-uppercase fw-bold" style="font-size: 0.7em;">Management</span>
-            <ul class="navbar-nav pe-3">
-                <li class="nav-item">
-                    <a class="nav-link fs-6" href="{{ url('app.service.list') }}">
-                        <span class="bi bi-window-stack"></span>
-                        <span class="ms-2">All services</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link fs-6" href="{{ url('app.account.list') }}">
-                        <span class="bi bi-people"></span>
-                        <span class="ms-2">All accounts</span>
-                    </a>
-                </li>
-            </ul>
+            <div>
+                <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">Management</h3>
+                <ul class="navbar-nav pe-3">
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.service.list') }}">
+                            <span class="bi bi-window-stack"></span>
+                            <span class="ms-2">All services</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.list') }}">
+                            <span class="bi bi-people"></span>
+                            <span class="ms-2">All accounts</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
             <hr>
             <span class="text-uppercase fw-bold" style="font-size: 0.7em;">Resources</span>
             <ul class="navbar-nav pe-3">
                 <li class="nav-item">
-                    <a class="nav-link fs-6" href="{{ url('api.docs') }}">
+                    <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.docs') }}">
                         <span class="bi bi-filetype-json"></span>
                         <span class="ms-2">API Docs</span>
                     </a>
@@ -47,8 +49,8 @@
             <div class="text-muted mb-1">&copy; 2023 AT Cloud by Oskar Barcz</div>
             <div class="text-muted mb-1">Version: 2.11.0-dev</div>
             <div>
-                <a class="text-decoration-none pe-1" href="{{ url('app.landing') }}">About</a>
-                <a class="text-decoration-none px-1" href="#">Changelog</a>
+                <a class="text-decoration-none text-primary pe-1" href="{{ url('app.landing') }}">About</a>
+                <a class="text-decoration-none text-primary px-1" href="#">Changelog</a>
             </div>
         </footer>
     </div>

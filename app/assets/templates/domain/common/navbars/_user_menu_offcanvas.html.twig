@@ -6,21 +6,23 @@
         </div>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body">
-        <div class="d-flex flex-column">
-            <a class="nav-link" href="{{ url('app.account.view', {userId: app.user.id}) }}">
-                <span class="bi bi-person"></span>
-                <span class="ms-2 fs-6">Your account</span>
+    <div class="offcanvas-body pb-5">
+            <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.account.view', {userId: app.user.id}) }}">
+                <span class="bi bi-person text-secondary"></span>
+                <span class="ms-2 text-secondary">Your account</span>
             </a>
             <hr>
-            <a class="nav-link fs-6" href="{{ url('app.service.list') }}">
-                <span class="bi bi-window-stack"></span>
-                <span class="ms-2">Your profiles</span>
+            <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.service.list') }}">
+                <span class="bi bi-window-stack text-secondary"></span>
+                <span class="ms-2 text-secondary">Your profiles</span>
             </a>
-            <a class="nav-link fs-6" href="{{ url('app.service.list') }}">
-                <span class="bi bi-window-stack"></span>
-                <span class="ms-2">Your services</span>
+            <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.service.list') }}">
+                <span class="bi bi-window-stack text-secondary"></span>
+                <span class="ms-2 text-secondary">Your services</span>
             </a>
-        </div>
+            <hr>
+            <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.service.list') }}">
+                <span class="ms-2 text-danger">Sign out</span>
+            </a>
     </div>
 </div>
