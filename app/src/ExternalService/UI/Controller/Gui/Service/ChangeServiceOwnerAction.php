@@ -37,7 +37,7 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/service/forms/change_service_owner.html.twig', [
+            return $this->render('pages/service/forms/change_service_owner.html.twig', [
                 'service' => $service,
                 'form' => $form->createView(),
             ]);

@@ -30,6 +30,6 @@ final class ListEnvironmentsAction extends AbstractController
 
         $this->denyAccessUnlessGranted('show', $service);
 
-        return $this->render('domain/service/environment/list.html.twig', ['service' => $service]);
+        return $this->render('pages/service/environment/list.html.twig', ['service' => $service]);
     }
 }

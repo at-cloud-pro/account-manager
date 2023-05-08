@@ -6,8 +6,10 @@ namespace App\ExternalService\UI\Controller\Gui\Callback;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -30,9 +32,9 @@ final class AfterExternalServiceLoginAction extends AbstractController
 
     #[IsGranted('ROLE_USER')]
     #[Route('/redirect_to_external_service', name: 'app.callback.redirect_to_external_service')]
-    public function __invoke(): Response
+    public function __invoke(): RedirectResponse
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $user */
+        /** @var User $user */
         $user = $this->getUser();
 
         $service = $this->callbackSessionStore->getService();

@@ -28,7 +28,7 @@ final class CreateServiceAction extends AbstractCommandBusAwareController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/service/forms/create_service.html.twig', ['form' => $form->createView()]);
+            return $this->render('pages/service/forms/create_service.html.twig', ['form' => $form->createView()]);
         }
 
         /** @var CreateServiceData $formData */

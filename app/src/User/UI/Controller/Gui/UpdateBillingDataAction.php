@@ -25,7 +25,7 @@ final class UpdateBillingDataAction extends AbstractCommandBusAwareController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/account/forms/update_billing_data.twig', [
+            return $this->render('pages/account/forms/update_billing_data.twig', [
                 'form' => $form->createView(),
                 'account' => $currentUser
             ]);

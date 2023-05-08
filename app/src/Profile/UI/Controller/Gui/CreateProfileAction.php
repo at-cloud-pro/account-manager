@@ -37,7 +37,7 @@ final class CreateProfileAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/profile/forms/create_profile.html.twig', [
+            return $this->render('pages/profile/forms/create_profile.html.twig', [
                 'form' => $form->createView()
             ]);
         }

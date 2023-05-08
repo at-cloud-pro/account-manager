@@ -33,7 +33,7 @@ final class AccountOverviewAction extends AbstractController
         $currentlyLoggedUser = $this->getUser();
         $currentlyViewedUser = $userId === self::SELF_ACCOUNT_REFERENCE ? $currentlyLoggedUser : $this->userRepository->find($userId);
 
-        return $this->render('domain/account/overview.html.twig', [
+        return $this->render('pages/account/overview.html.twig', [
             'account' => $currentlyViewedUser
         ]);
     }

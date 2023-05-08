@@ -23,6 +23,6 @@ final class ListServicesAction extends AbstractController
 
         $services = $query($currentUser);
 
-        return $this->render('domain/service/list.html.twig', ['services' => $services]);
+        return $this->render('pages/service/list.html.twig', ['services' => $services]);
     }
 }

@@ -41,7 +41,7 @@ final class VerifyEmailAction extends AbstractCommandBusAwareController
         if (!$form->isSubmitted() || !$form->isValid()) {
             $allowSendNextEmail = $this->emailSender->canSendNextEmail($currentUser);
 
-            return $this->render('domain/account/forms/email_confirmation.html.twig', [
+            return $this->render('pages/account/forms/email_confirmation.html.twig', [
                 'form' => $form->createView(),
                 'allowSendNextEmail' => $allowSendNextEmail,
             ]);

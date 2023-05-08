@@ -3,7 +3,7 @@
 {% block html %}
     <body style="min-height: 100vh">
     <div class="bg-light border-bottom">
-        {% include 'domain/service/common/_nav.html.twig' %}
+        {% include 'pages/service/common/_nav.html.twig' %}
         {% if app.current_route in [
             'app.service.overview',
             'app.service.environments',
@@ -12,7 +12,7 @@
             'app.service.environment_details',
             'app.service.manager_settings'
         ] %}
-            {% include 'domain/service/common/_tabs.html.twig' %}
+            {% include 'pages/service/common/_tabs.html.twig' %}
         {% endif %}
     </div>
 
@@ -21,7 +21,7 @@
         {% endblock %}
     </div>
 
-    {% include 'domain/common/navbars/_app_menu_offcanvas.html.twig' %}
-    {% include 'domain/common/navbars/_user_menu_offcanvas.html.twig' %}
+    {% include 'pages/common/navbars/_app_menu_offcanvas.html.twig' %}
+    {% include 'pages/common/navbars/_user_menu_offcanvas.html.twig' %}
     </body>
 {% endblock %}

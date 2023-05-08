@@ -3,13 +3,13 @@
 {% block html %}
     <body style="min-height: 100vh">
     <div class="bg-light border-bottom">
-        {% include 'domain/account/common/_nav.html.twig' %}
+        {% include 'pages/account/common/_nav.html.twig' %}
         {% if app.current_route in [
             'app.account.view',
             'app.account.settings',
             'app.account.update-billing-data'
         ] %}
-            {% include 'domain/account/common/_tabs.html.twig' %}
+            {% include 'pages/account/common/_tabs.html.twig' %}
         {% endif %}
     </div>
 
@@ -18,7 +18,7 @@
         {% endblock %}
     </div>
 
-    {% include 'domain/common/navbars/_app_menu_offcanvas.html.twig' %}
-    {% include 'domain/common/navbars/_user_menu_offcanvas.html.twig' %}
+    {% include 'pages/common/navbars/_app_menu_offcanvas.html.twig' %}
+    {% include 'pages/common/navbars/_user_menu_offcanvas.html.twig' %}
     </body>
 {% endblock %}

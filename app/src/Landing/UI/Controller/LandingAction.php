@@ -13,6 +13,6 @@ final class LandingAction extends AbstractController
     #[Route('/', name: 'app.landing')]
     public function __invoke(): Response
     {
-        return $this->render('domain/landing/landing.html.twig');
+        return $this->render('pages/landing/landing.html.twig');
     }
 }

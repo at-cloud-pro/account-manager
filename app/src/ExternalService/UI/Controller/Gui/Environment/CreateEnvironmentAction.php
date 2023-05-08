@@ -43,7 +43,7 @@ final class CreateEnvironmentAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/service/forms/create_environment.html.twig', [
+            return $this->render('pages/service/forms/create_environment.html.twig', [
                 'service' => $service,
                 'form' => $form->createView(),
             ]);

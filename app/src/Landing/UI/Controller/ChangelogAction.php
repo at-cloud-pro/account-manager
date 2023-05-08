@@ -14,7 +14,7 @@ final class ChangelogAction extends AbstractController
     #[Route('/changelog', name: 'app.changelog')]
     public function __invoke(ChangelogProviderInterface $changelogProvider): Response
     {
-        return $this->render('domain/landing/changelog.html.twig',[
+        return $this->render('pages/landing/changelog.html.twig',[
             'changelog' => $changelogProvider->getChangelog()
         ]);
     }

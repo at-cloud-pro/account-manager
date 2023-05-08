@@ -32,7 +32,7 @@ final class ChangePasswordAction extends AbstractController
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->render(
-                'domain/account/forms/change_password.html.twig',
+                'pages/account/forms/change_password.html.twig',
                 ['form' => $form->createView()]
             );
         }

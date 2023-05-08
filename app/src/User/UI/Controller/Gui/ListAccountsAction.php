@@ -26,6 +26,6 @@ final class ListAccountsAction extends AbstractController
     {
         $accounts = $this->userRepository->findAll();
 
-        return $this->render('domain/account/list.html.twig', ['accounts' => $accounts]);
+        return $this->render('pages/account/list.html.twig', ['accounts' => $accounts]);
     }
 }

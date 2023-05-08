@@ -1,8 +1,8 @@
-{% extends 'domain/service/_template.html.twig' %}
+{% extends 'pages/account/_template.html.twig' %}
 
-{% block service_dashboard_body %}
+{% block account_dashboard_body %}
     <div class="d-flex justify-content-end mt-4">
-        <a class="btn btn-sm btn-primary" href="{{ url('app.service.create') }}">Create new service</a>
+        <a class="btn btn-sm btn-primary" href="{{ url('app.dashboard.create_new_account') }}">Create new account</a>
     </div>
     <div class="border rounded rounded-4 my-4 overflow-hidden">
         <div class="bg-light d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
@@ -17,12 +17,12 @@
                 </a>
             </div>
         </div>
-        {% for service in services %}
+        {% for account in accounts %}
             <div class="d-flex align-items-center py-3 px-4">
                 <div class="me-4">
-                    <a href="{{ url('app.service.overview', {serviceId: service.id}) }}"
-                       class="d-block fw-bold text-decoration-none">{{ service.friendlyName }}</a>
-                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ service.canonicalName }}</span>
+                    <a href="{{ url('app.account.view', {userId: account.id}) }}"
+                       class="d-block fw-bold text-decoration-none">{{ account.name }}</a>
+                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ account.email }}</span>
                 </div>
             </div>
         {% endfor %}

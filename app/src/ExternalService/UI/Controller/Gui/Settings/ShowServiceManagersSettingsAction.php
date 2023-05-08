@@ -30,6 +30,6 @@ final class ShowServiceManagersSettingsAction extends AbstractController
 
         $this->denyAccessUnlessGranted('show', $service);
 
-        return $this->render('domain/service/settings/managers.html.twig', ['service' => $service]);
+        return $this->render('pages/service/settings/managers.html.twig', ['service' => $service]);
     }
 }

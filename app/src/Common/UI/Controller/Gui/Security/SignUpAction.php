@@ -38,7 +38,7 @@ final class SignUpAction extends AbstractController
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/landing/sign_up.html.twig', ['form' => $form->createView()]);
+            return $this->render('pages/landing/sign_up.html.twig', ['form' => $form->createView()]);
         }
 
         /** @var SignUpFormData $formData */
