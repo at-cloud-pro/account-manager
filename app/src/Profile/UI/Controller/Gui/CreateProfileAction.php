@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
-final class GatherUserIdentifierTypeAction extends AbstractController
+final class CreateProfileAction extends AbstractController
 {
     private ProfileRepository $profileRepository;
     private CallbackSessionStoreInterface $callbackSessionStore;
@@ -30,14 +30,16 @@ final class GatherUserIdentifierTypeAction extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/gather_identifier_type', name: 'app.callback.gather_identifier_type')]
+    #[Route('/gather_identifier_type', name: 'app.profile.create')]
     public function __invoke(Request $request): Response
     {
         $form = $this->createForm(CreateProfileType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('pages/gather_user_id_type/gather_user_id_type.html.twig', ['form' => $form]);
+            return $this->render('domain/profile/forms/create_profile.html.twig', [
+                'form' => $form->createView()
+            ]);
         }
 
         /** @var CreateProfileData $formData */

@@ -1,0 +1,27 @@
+{% extends 'form.html.twig' %}
+{% trans_default_domain 'gather_user_id_type' %}
+
+{% block title %}{{ "gather_user_id_type.page_title"|trans }}{% endblock %}
+
+{% block form_body %}
+    <h1 class="my-3 fs-3 fw-bold">{{ 'gather_user_id_type.header'|trans }}</h1>
+    <p class="my-3">
+        {{ 'gather_user_id_type.context'|trans }}
+    </p>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.type, {
+            label: 'gather_user_id_type.form.fields.type.label',
+            help: 'gather_user_id_type.form.fields.type.help'
+        }) }}
+
+        <div class="d-flex justify-content-end mt-4">
+            {{ form_widget(form.save, {
+                label: 'gather_user_id_type.form.save'
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

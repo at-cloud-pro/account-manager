@@ -43,7 +43,7 @@ final class AfterExternalServiceLoginAction extends AbstractController
         ]);
 
         if (null === $profile) {
-            return $this->redirectToRoute('app.callback.gather_identifier_type');
+            return $this->redirectToRoute('app.profile.create');
         }
 
         $action = $this->callbackSessionStore->getAction();

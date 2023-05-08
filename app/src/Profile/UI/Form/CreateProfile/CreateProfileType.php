@@ -17,12 +17,11 @@ final class CreateProfileType extends AbstractType
     {
         $builder
             ->add('type', ChoiceType::class, [
-                'label' => 'gather_user_id_type.form.fields.type.label',
-                'help' => 'gather_user_id_type.form.fields.type.help',
                 'choices' => [
                     'gather_user_id_type.form.fields.type.values.id' => 'id',
                     'gather_user_id_type.form.fields.type.values.email' => 'email',
                 ],
+                'expanded' => true
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'gather_user_id_type.form.save',
