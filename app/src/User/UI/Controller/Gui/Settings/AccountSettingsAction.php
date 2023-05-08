@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui;
+namespace App\User\UI\Controller\Gui\Settings;
 
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
@@ -13,7 +13,8 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted(UserRole::ROLE_USER)]
-final class AccountSettingsAction extends AbstractController
+final class
+AccountSettingsAction extends AbstractController
 {
     private readonly UserRepository $userRepository;
 

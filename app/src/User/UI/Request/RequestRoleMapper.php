@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui\Request;
+namespace App\User\UI\Request;
 
 use App\User\Domain\UserRole;
 

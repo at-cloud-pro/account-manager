@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui;
+namespace App\User\UI\Controller\Gui\Removal;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\UnmarkUser\UnmarkUserCommand;

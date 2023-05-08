@@ -8,7 +8,7 @@ use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\AddRole\AddRoleCommand;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
-use App\User\UI\Controller\Gui\Request\RequestRoleMapper;
+use App\User\UI\Request\RequestRoleMapper;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;

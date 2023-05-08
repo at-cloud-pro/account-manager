@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui;
+namespace App\User\UI\Controller\Gui\Removal;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\MarkAccountForRemoval\MarkAccountForRemovalCommand;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -16,7 +17,7 @@ final class MarkAccountForRemovalAction extends AbstractCommandBusAwareControlle
     #[IsGranted('ROLE_USER')]
     public function __invoke(): Response
     {
-        /** @var \App\User\Infrastructure\Doctrine\Entity\User\User $currentUser */
+        /** @var User $currentUser */
         $currentUser = $this->getUser();
 
         $command = MarkAccountForRemovalCommand::fromUser($currentUser);

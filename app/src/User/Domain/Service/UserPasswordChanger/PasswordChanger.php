@@ -11,7 +11,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-final class CurrentUserPasswordChanger implements CurrentUserPasswordChangerInterface
+final class PasswordChanger implements PasswordChangerInterface
 {
     private Security $security;
     private UserPasswordHasherInterface $hasher;

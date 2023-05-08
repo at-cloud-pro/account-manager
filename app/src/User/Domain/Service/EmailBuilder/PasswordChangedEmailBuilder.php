@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\Domain\Service\Mailer\EmailBuilder;
+namespace App\User\Domain\Service\EmailBuilder;
 
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;

@@ -3,6 +3,26 @@
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
+        <h2 class="fs-5">Your password</h2>
+        <hr>
+        <div class="border rounded-3 bg-light p-3 my-3">
+            Twoje hasło ostatni raz zostało zmienione <span class="fw-bold">{{ account.passwordLastChange|ago }}</span>.
+        </div>
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 my-3 text-muted">
+                Copy about changing a password
+            </p>
+            <a class="btn btn-light text-danger border w-25 my-3"
+               href="{{ url('app.account.change_password') }}"
+            >
+                <span aria-hidden="true" class="bi bi-archive"></span>
+                <span>
+                    Change your password
+                </span>
+            </a>
+        </div>
+    </div>
+    <div class="mb-5">
         <h2 class="fs-5 text-danger">Danger zone</h2>
         <hr>
         <div class="w-100 d-flex align-items-center justify-content-between">
@@ -12,7 +32,7 @@
                 systemu.
             </p>
             <a class="btn btn-light text-danger border w-25 my-3"
-               href=""
+               href="{{ url('app.account.mark_for_removal') }}"
             >
                 <span aria-hidden="true" class="bi bi-archive"></span>
                 <span>
