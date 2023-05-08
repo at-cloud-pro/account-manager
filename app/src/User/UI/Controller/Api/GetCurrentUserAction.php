@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\User\UI\Controller\Api;
 
 use App\Common\UI\Response\SimpleGenericResponse;
-use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
+use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Controller\Api\Response\CurrentUserData;
@@ -22,12 +22,12 @@ use Symfony\Component\Routing\Annotation\Route;
 final class GetCurrentUserAction extends AbstractController
 {
     private ProfileRepository $profileRepository;
-    private ExternalServiceStoreInterface $externalServiceStore;
+    private ServiceStoreInterface $serviceStore;
 
-    public function __construct(ProfileRepository $profileRepository, ExternalServiceStoreInterface $externalServiceStore)
+    public function __construct(ProfileRepository $profileRepository, ServiceStoreInterface $externalServiceStore)
     {
         $this->profileRepository = $profileRepository;
-        $this->externalServiceStore = $externalServiceStore;
+        $this->serviceStore = $externalServiceStore;
     }
 
     /**
@@ -48,7 +48,7 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 400,
-        description: 'Most probably external service identifier is not set, check the `details` key.',
+        description: 'Most probably service identifier is not set, check the `details` key.',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Response(
@@ -63,7 +63,7 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 404,
-        description: 'External service was not found by the identifier provided in header.',
+        description: 'Service was not found by the identifier provided in header.',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Tag(name: 'Security')]
@@ -73,12 +73,12 @@ final class GetCurrentUserAction extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
-        $service = $this->externalServiceStore->find($externalServiceId);
+        $serviceId = $request->headers->get('X-Sso-External-Service-Id');
+        $service = $this->serviceStore->find($serviceId);
 
         $profile = $this->profileRepository->findOneBy([
             'user' => $user,
-            'externalService' => $service,
+            'service' => $service,
         ]);
 
         if (null === $profile) {

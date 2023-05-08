@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Profile\Infrastructure\Doctrine\Entity;
 
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
@@ -23,8 +23,8 @@ class Profile
     private User $user;
 
     #[ORM\ManyToOne(cascade: ['remove'], inversedBy: 'profiles')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ExternalService $externalService;
+    #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
+    private Service $service;
 
     #[ORM\Column(length: 255)]
     private string $identifierType;
@@ -35,11 +35,11 @@ class Profile
     #[ORM\Column]
     private readonly \DateTimeImmutable $createdAt;
 
-    public function __construct(Uuid $id, User $user, ExternalService $service, string $identifierType, string $identifierValue, \DateTimeImmutable $createdAt)
+    public function __construct(Uuid $id, User $user, Service $service, string $identifierType, string $identifierValue, \DateTimeImmutable $createdAt)
     {
         $this->id = $id;
         $this->user = $user;
-        $this->externalService = $service;
+        $this->service = $service;
         $this->identifierType = $identifierType;
         $this->identifierValue = $identifierValue;
         $this->createdAt = $createdAt;
@@ -55,9 +55,9 @@ class Profile
         return $this->user;
     }
 
-    public function getExternalService(): ExternalService
+    public function getService(): Service
     {
-        return $this->externalService;
+        return $this->service;
     }
 
     public function getIdentifierType(): string

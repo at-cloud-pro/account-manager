@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ServiceManager\UI\Security\Voter;
+
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Voter;
+
+final class CreateServiceVoter extends Voter
+{
+    private const ATTRIBUTE = 'create';
+
+    protected function supports(string $attribute, mixed $subject): bool
+    {
+        return self::ATTRIBUTE === $attribute && Service::class === $subject;
+    }
+
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
+    {
+        $user = $token->getUser();
+
+        if (!$user instanceof User) {
+            return false;
+        }
+
+        $userIsAdmin = $user->hasRole(UserRole::Administrator);
+
+        if ($userIsAdmin) {
+            return true;
+        }
+
+        $userIsServiceCreator = $user->hasRole(UserRole::ServiceCreator);
+        $userIsLimitlessServiceCreator = $user->hasRole(UserRole::LimitlessServiceCreator);
+
+        return $userIsServiceCreator || $userIsLimitlessServiceCreator;
+    }
+}

@@ -20,8 +20,8 @@ doctrine:
         alias: User
       Service:
         is_bundle: false
-        dir: '%kernel.project_dir%/src/ExternalService/Infrastructure/Doctrine/Entity'
-        prefix: 'App\ExternalService\Infrastructure\Doctrine\Entity'
+        dir: '%kernel.project_dir%/src/ServiceManager/Infrastructure/Doctrine/Entity'
+        prefix: 'App\ServiceManager\Infrastructure\Doctrine\Entity'
         alias: Service
       Profile:
         is_bundle: false

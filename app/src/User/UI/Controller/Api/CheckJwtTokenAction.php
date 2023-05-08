@@ -33,7 +33,7 @@ final class CheckJwtTokenAction extends AbstractController
     )]
     #[OA\Response(
         response: 400,
-        description: 'Most probably external service identifier is not set, check the `details` key.',
+        description: 'Most probably service identifier is not set, check the `details` key.',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Response(

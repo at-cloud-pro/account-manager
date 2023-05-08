@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\User\Application\Listener;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
-use App\ExternalService\Application\Event\ServiceWasCreatedEvent;
+use App\ServiceManager\Application\Event\ServiceWasCreatedEvent;
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;

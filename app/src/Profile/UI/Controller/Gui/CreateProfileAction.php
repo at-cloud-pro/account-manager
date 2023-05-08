@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Profile\UI\Controller\Gui;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Profile\UI\Form\CreateProfile\CreateProfileData;
@@ -48,7 +48,7 @@ final class CreateProfileAction extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        /** @var ExternalService $externalService */
+        /** @var Service $externalService */
         $externalService = $this->callbackSessionStore->getService();
 
         $identifierType = $formData->type;

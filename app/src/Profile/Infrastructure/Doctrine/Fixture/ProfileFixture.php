@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Profile\Infrastructure\Doctrine\Fixture;
 
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
-use App\ExternalService\Infrastructure\Doctrine\Fixture\ExternalServiceFixture;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
+use App\ServiceManager\Infrastructure\Doctrine\Fixture\ServiceFixture;
 use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
@@ -21,7 +21,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         /** @var User $john */
         $john = $this->getReference('john.doe@example.com');
 
-        /** @var ExternalService $mockService1 */
+        /** @var Service $mockService1 */
         $mockService1 = $this->getReference('942374d2-57d5-4deb-80c6-68713b3dbcd9');
 
         $idProfile = new Profile(
@@ -35,7 +35,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
 
         $manager->persist($idProfile);
 
-        /** @var ExternalService $mockService2 */
+        /** @var Service $mockService2 */
         $mockService2 = $this->getReference('e01ab6f5-782d-4af2-a188-56d14958d986');
 
         $emailProfile = new Profile(
@@ -56,7 +56,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
     public function getDependencies(): array
     {
         return [
-            ExternalServiceFixture::class,
+            ServiceFixture::class,
             TestActorsFixture::class,
         ];
     }
