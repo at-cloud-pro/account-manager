@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Profile\Infrastructure\Doctrine\Fixture;
 
+use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Fixture\ServiceFixture;
-use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use Doctrine\Bundle\FixturesBundle\Fixture;

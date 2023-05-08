@@ -39,7 +39,7 @@ final class ShowEnvironmentAction extends AbstractController
 
         return $this->render('pages/service/environment/overview.html.twig', [
             'service' => $service,
-            'environment' => $environment
+            'environment' => $environment,
         ]);
     }
 }

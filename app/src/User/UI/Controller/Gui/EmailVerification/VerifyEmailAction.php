@@ -11,7 +11,6 @@ use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\UI\Form\VerifyUserEmail\VerifyUserEmailData;
 use App\User\UI\Form\VerifyUserEmail\VerifyUserEmailType;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -48,7 +47,7 @@ final class VerifyEmailAction extends AbstractCommandBusAwareController
         }
 
         /** @var VerifyUserEmailData $formData */
-        $formData = $form->getData();;
+        $formData = $form->getData();
         $this->emailVerifier->markCodeCorrect($currentUser, $formData->code);
 
         return $this->redirectToRoute('app.account.view');

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Profile\Infrastructure\Doctrine\Entity;
 
-use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;

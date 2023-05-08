@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Profile\UI\Controller\Gui;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
-use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\Profile\UI\Form\CreateProfile\CreateProfileData;
 use App\Profile\UI\Form\CreateProfile\CreateProfileType;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -38,7 +38,7 @@ final class CreateProfileAction extends AbstractController
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->render('pages/profile/forms/create_profile.html.twig', [
-                'form' => $form->createView()
+                'form' => $form->createView(),
             ]);
         }
 

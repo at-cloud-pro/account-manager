@@ -34,20 +34,19 @@ final readonly class ChangelogProvider implements ChangelogProviderInterface
         $initialStructure = [];
         $currentVersion = null;
         $currentSection = null;
-        foreach ($fileLines as $line)
-        {
+        foreach ($fileLines as $line) {
             $isVersion = str_starts_with($line, '## ');
             $isSection = str_starts_with($line, '### ');
             $isChange = str_starts_with($line, '- ');
 
-            if($isVersion){
+            if ($isVersion) {
                 $initialStructure[$line] = [];
                 $currentVersion = $line;
 
                 continue;
             }
 
-            if ($isSection){
+            if ($isSection) {
                 $initialStructure[$currentVersion][$line] = [];
                 $currentSection = $line;
 
@@ -69,7 +68,7 @@ final readonly class ChangelogProvider implements ChangelogProviderInterface
         foreach ($initialStructure as $versionName => $sections) {
             $version = ChangelogVersion::fromLine($versionName, new \DateTimeImmutable());
 
-            foreach ($sections as $sectionName => $changes){
+            foreach ($sections as $sectionName => $changes) {
                 $section = ChangelogSection::fromLine($sectionName);
 
                 foreach ($changes as $change) {

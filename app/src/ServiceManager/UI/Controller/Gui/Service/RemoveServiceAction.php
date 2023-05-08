@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Controller\Gui\Service;
 
-use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
+use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

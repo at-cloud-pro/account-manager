@@ -13,8 +13,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted(UserRole::ROLE_USER)]
-final class
-AccountSettingsAction extends AbstractController
+final class AccountSettingsAction extends AbstractController
 {
     private readonly UserRepository $userRepository;
 
@@ -28,10 +27,10 @@ AccountSettingsAction extends AbstractController
     {
         /** @var User $currentlyLoggedUser */
         $currentlyLoggedUser = $this->getUser();
-        $currentlyViewedUser = $userId === 'me' ? $currentlyLoggedUser : $this->userRepository->find($userId);
+        $currentlyViewedUser = 'me' === $userId ? $currentlyLoggedUser : $this->userRepository->find($userId);
 
         return $this->render('pages/account/settings/general.html.twig', [
-            'account' => $currentlyViewedUser
+            'account' => $currentlyViewedUser,
         ]);
     }
 }

@@ -17,7 +17,7 @@ final class UpdateBillingDataForm extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('address', TextareaType::class, ['required' => false,])
+            ->add('address', TextareaType::class, ['required' => false])
             ->add('companyName', TextType::class, ['required' => false])
             ->add('taxIdentifier', TextType::class, ['required' => false])
             ->add('courtRegistryIdentifier', TextType::class, ['required' => false])
