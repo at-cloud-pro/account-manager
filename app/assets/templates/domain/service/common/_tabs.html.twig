@@ -9,7 +9,8 @@
             </li>
         {% else %}
             <li class="mx-1 pb-2">
-                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.service.overview', {'serviceId': service.id}) }}">
+                <a class="btn btn-sm btn-light border-0 rounded-3"
+                   href="{{ url('app.service.overview', {'serviceId': service.id}) }}">
                     <span class="bi bi-house-door me-1"></span>
                     <span>Overview</span>
                 </a>
@@ -18,38 +19,40 @@
 
         {% if app.current_route in ['app.service.environments', 'app.service.environment_details'] %}
             <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
-                <a href="{{ url('app.service.environments', {'serviceId': service.id}) }}" class="btn btn-sm btn-light border-0 rounded-3">
+                <a href="{{ url('app.service.environments', {'serviceId': service.id}) }}"
+                   class="btn btn-sm btn-light border-0 rounded-3">
                     <span class="bi bi-globe me-1"></span>
                     <span>Environments</span>
                 </a>
             </li>
         {% else %}
             <li class="mx-1 pb-2">
-                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.service.environments', {'serviceId': service.id}) }}">
+                <a class="btn btn-sm btn-light border-0 rounded-3"
+                   href="{{ url('app.service.environments', {'serviceId': service.id}) }}">
                     <span class="bi bi-globe me-1"></span>
                     <span>Environments</span>
                 </a>
             </li>
         {% endif %}
 
-{#        <li class="mx-1 pb-2">#}
-{#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">#}
-{#                <span class="bi bi-person-gear me-1"></span>#}
-{#                <span>Access management</span>#}
-{#            </a>#}
-{#        </li>#}
-{#        <li class="mx-1 pb-2">#}
-{#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">#}
-{#                <span class="bi bi-people me-1"></span>#}
-{#                <span>Profiles</span>#}
-{#            </a>#}
-{#        </li>#}
-{#        <li class="mx-1 pb-2">#}
-{#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#">#}
-{#                <span class="bi bi-graph-up me-1"></span>#}
-{#                <span>Insights</span>#}
-{#            </a>#}
-{#        </li>#}
+        {#        <li class="mx-1 pb-2"> #}
+        {#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#"> #}
+        {#                <span class="bi bi-person-gear me-1"></span> #}
+        {#                <span>Access management</span> #}
+        {#            </a> #}
+        {#        </li> #}
+        {#        <li class="mx-1 pb-2"> #}
+        {#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#"> #}
+        {#                <span class="bi bi-people me-1"></span> #}
+        {#                <span>Profiles</span> #}
+        {#            </a> #}
+        {#        </li> #}
+        {#        <li class="mx-1 pb-2"> #}
+        {#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#"> #}
+        {#                <span class="bi bi-graph-up me-1"></span> #}
+        {#                <span>Insights</span> #}
+        {#            </a> #}
+        {#        </li> #}
 
         {% if app.current_route in ['app.service.settings', 'app.service.manager_settings'] %}
             <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
@@ -60,7 +63,8 @@
             </li>
         {% else %}
             <li class="mx-1 pb-2">
-                <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ url('app.service.settings', {'serviceId': service.id}) }}">
+                <a class="btn btn-sm btn-light border-0 rounded-3"
+                   href="{{ url('app.service.settings', {'serviceId': service.id}) }}">
                     <span class="bi bi-gear me-1"></span>
                     <span>Settings</span>
                 </a>

@@ -34,9 +34,10 @@
             <p class="w-50 my-3 text-muted">
                 {{ 'service.details.management.remove_label'|trans }}
             </p>
-            <a class="btn btn-light border text-danger w-25 my-3" href="{{ path('app.dashboard.service.remove_service', {
-                'serviceId': service.id
-            }) }}">
+            <a class="btn btn-light border text-danger w-25 my-3"
+               href="{{ path('app.dashboard.service.remove_service', {
+                   'serviceId': service.id
+               }) }}">
                 <span aria-hidden="true" class="bi bi-trash"></span>
                 <span>{{ 'service.details.management.remove_button'|trans }}</span>
             </a>

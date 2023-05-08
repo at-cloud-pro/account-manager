@@ -20,7 +20,8 @@
         {% for service in services %}
             <div class="d-flex align-items-center py-3 px-4">
                 <div class="me-4">
-                    <a href="{{ url('app.service.overview', {serviceId: service.id}) }}" class="d-block fw-bold text-decoration-none">{{ service.friendlyName }}</a>
+                    <a href="{{ url('app.service.overview', {serviceId: service.id}) }}"
+                       class="d-block fw-bold text-decoration-none">{{ service.friendlyName }}</a>
                     <span style="font-size: 0.8em;" class="d-block text-muted">{{ service.canonicalName }}</span>
                 </div>
             </div>

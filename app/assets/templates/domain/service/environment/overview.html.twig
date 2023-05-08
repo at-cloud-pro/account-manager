@@ -12,17 +12,19 @@
         <div class="my-2">
             <span>Redirect your potential user to this url:</span>
             {% if environment.name is same as 'prod' %}
-                <span class="d-block font-monospace text-secondary">https://accounts.atcloud.com/authorize?service={{ service.canonicalName }}</span>
+                <span
+                    class="d-block font-monospace text-secondary">https://accounts.atcloud.com/authorize?service={{ service.canonicalName }}</span>
             {% else %}
                 <span class="d-block font-monospace text-secondary">
-                    https://accounts.atcloud.com/authorize?service=<span class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
+                    https://accounts.atcloud.com/authorize?service=<span
+                        class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
                 </span>
             {% endif %}
         </div>
         <div class="my-2">
             <span>After successful sign in we will redirect your user to:</span>
             <span class="d-block font-monospace text-secondary">
-                {{ environment.host }}{{ environment.url}}<span class="text-primary">?token=...</span>
+                {{ environment.host }}{{ environment.url }}<span class="text-primary">?token=...</span>
             </span>
             <span class="d-block">
                 where <span class="text-primary font-monospace">?token=...</span> is HTTP query parameter containing the JWT token you will later use to
@@ -32,10 +34,12 @@
     </div>
     <div>
         <h2 class="fs-5 mt-4 mb-3">Actions</h2>
-        <a href="{{ url('app.service.edit_environment', {serviceId: service.id, environmentId: environment.id}) }}" class="btn btn-sm btn-light border">
+        <a href="{{ url('app.service.edit_environment', {serviceId: service.id, environmentId: environment.id}) }}"
+           class="btn btn-sm btn-light border">
             Edit environment
         </a>
-        <a href="{{ url('app.service.remove_environment', {serviceId: service.id, environmentId: environment.id}) }}" class="btn btn-sm text-danger btn-light border">
+        <a href="{{ url('app.service.remove_environment', {serviceId: service.id, environmentId: environment.id}) }}"
+           class="btn btn-sm text-danger btn-light border">
             Remove environment
         </a>
     </div>

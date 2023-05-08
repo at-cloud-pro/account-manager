@@ -1,6 +1,7 @@
 <nav class="navbar py-2">
     <div class="ms-3 d-flex align-items-center">
-        <button class="me-2 navbar-brand bg-light border-0 px-0" data-bs-toggle="offcanvas" data-bs-target="#app-menu-offcanvas">
+        <button class="me-2 navbar-brand bg-light border-0 px-0" data-bs-toggle="offcanvas"
+                data-bs-target="#app-menu-offcanvas">
             <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
         </button>
         {% if app.current_route is same as 'app.service.list' %}
@@ -11,7 +12,8 @@
             </div>
         {% else %}
             <div class="d-flex align-items-center fs-6">
-                <a class="text-dark btn btn-sm btn-light rounded-3 border-0 me-1" href="{{ url('app.account.view', { userId: service.owner.id }) }}">
+                <a class="text-dark btn btn-sm btn-light rounded-3 border-0 me-1"
+                   href="{{ url('app.account.view', { userId: service.owner.id }) }}">
                     {{ service.owner.name }}
                 </a>
                 <span>/</span>
@@ -25,7 +27,8 @@
         <a class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25" href="#">
             <i class="bi bi-bell"></i>
         </a>
-        <button class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25" data-bs-toggle="offcanvas" data-bs-target="#user-menu-offcanvas">
+        <button class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25"
+                data-bs-toggle="offcanvas" data-bs-target="#user-menu-offcanvas">
             <i class="bi bi-person"></i>
         </button>
     </div>

@@ -6,56 +6,56 @@
         <h2 class="my-3">{{ 'account.form.billing_data.header'|trans }}</h2>
         <div class="m-2">
             {{ form_start(form) }}
-                {{ form_row(form.companyName, {
-                    label: 'account.form.billing_data.company_name.label',
-                    help: 'account.form.billing_data.company_name.help',
-                    attr: {
-                        placeholder: 'account.form.billing_data.company_name.label',
-                    },
-                    row_attr: {
-                        class: 'form-floating',
-                    },
-                }) }}
-                {{ form_row(form.address, {
-                    label: 'account.form.billing_data.address.label',
-                    help: 'account.form.billing_data.address.help',
-                    attr: {
-                        placeholder: 'account.form.billing_data.address.label',
-                        style: "min-height: 100px;"
-                    },
-                    row_attr: {
-                        class: 'form-floating',
-                    },
-                }) }}
-                {{ form_row(form.taxIdentifier, {
-                    label: 'account.form.billing_data.tax_identifier.label',
-                    help: 'account.form.billing_data.tax_identifier.help',
-                    attr: {
-                        placeholder: 'account.form.billing_data.tax_identifier.label'
-                    },
-                    row_attr: {
-                        class: 'form-floating',
-                    },
-                }) }}
-                {{ form_row(form.courtRegistryIdentifier, {
-                    label: 'account.form.billing_data.court_registry_identifier.label',
-                    help: 'account.form.billing_data.court_registry_identifier.help',
-                    attr: {
-                        placeholder: 'account.form.billing_data.court_registry_identifier.label'
-                    },
-                    row_attr: {
-                        class: 'form-floating',
-                    },
-                }) }}
+            {{ form_row(form.companyName, {
+                label: 'account.form.billing_data.company_name.label',
+                help: 'account.form.billing_data.company_name.help',
+                attr: {
+                    placeholder: 'account.form.billing_data.company_name.label',
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.address, {
+                label: 'account.form.billing_data.address.label',
+                help: 'account.form.billing_data.address.help',
+                attr: {
+                    placeholder: 'account.form.billing_data.address.label',
+                    style: "min-height: 100px;"
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.taxIdentifier, {
+                label: 'account.form.billing_data.tax_identifier.label',
+                help: 'account.form.billing_data.tax_identifier.help',
+                attr: {
+                    placeholder: 'account.form.billing_data.tax_identifier.label'
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.courtRegistryIdentifier, {
+                label: 'account.form.billing_data.court_registry_identifier.label',
+                help: 'account.form.billing_data.court_registry_identifier.help',
+                attr: {
+                    placeholder: 'account.form.billing_data.court_registry_identifier.label'
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
 
-                {{ form_rest(form) }}
+            {{ form_rest(form) }}
 
-                <div class="d-flex justify-content-end">
-                    <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border">
-                        Back
-                    </a>
-                    {{ form_widget(form.save) }}
-                </div>
+            <div class="d-flex justify-content-end">
+                <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border">
+                    Back
+                </a>
+                {{ form_widget(form.save) }}
+            </div>
             {{ form_end(form) }}
         </div>
     </div>

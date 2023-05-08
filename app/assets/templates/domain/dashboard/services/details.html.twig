@@ -139,17 +139,17 @@
                     <span style="font-size: 0.8em;">
                          {% if environment.name is same as 'prod' %}
                              <span class="text-secondary">/authorize?service=</span><span
-                                 class="text-primary">{{ service.canonicalName }}</span>
+                             class="text-primary">{{ service.canonicalName }}</span>
                     {% else %}
                              <span class="text-secondary">/authorize?service=</span><span
-                                     class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
+                                 class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
                          {% endif %}
                     </span>
                             </td>
                             <td>
                             <span class="text-secondary"
                                   style="font-size: 0.8em;">{{ environment.host }}{{ environment.url }}<span
-                                        class="text-primary">?token=...</span></span>
+                                    class="text-primary">?token=...</span></span>
                             </td>
                         </tr>
                     {% endfor %}
@@ -165,14 +165,16 @@
         <h2 class="h4 my-3">Zarządzanie dostępem</h2>
         {% if service.status.isActive %}
             <div class="alert alert-primary shadow-sm border-0 d-flex align-items-center" role="alert">
-                <div style="width: 2rem; height: 2rem;" class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary shadow-sm rounded-3 me-2">
+                <div style="width: 2rem; height: 2rem;"
+                     class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary shadow-sm rounded-3 me-2">
                     <span class="bi bi-info-circle-fill" style="color: #d8f2e5"></span>
                 </div>
                 <span>Obecnie każdy użytkownik może się zalogować do Twojej usługi.</span>
             </div>
         {% else %}
             <div class="alert alert-warning shadow-sm border-0 d-flex align-items-center" role="alert">
-                <div style="width: 2rem; height: 2rem;" class="d-flex flex-shrink-0 align-items-center justify-content-center bg-warning shadow-sm rounded-3 me-2">
+                <div style="width: 2rem; height: 2rem;"
+                     class="d-flex flex-shrink-0 align-items-center justify-content-center bg-warning shadow-sm rounded-3 me-2">
                     <span class="bi bi-info-circle-fill" style="color: #fff3cd"></span>
                 </div>
                 <span>Obecnie żaden użytkownik nie będzie w stanie się zalogować do Twojej usługi ponieważ jest ona wyłączona. Możesz włączyć usługę poniżej.</span>

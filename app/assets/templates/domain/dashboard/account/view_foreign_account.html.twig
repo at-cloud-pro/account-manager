@@ -83,18 +83,20 @@
                         </div>
                     {% else %}
                         <div class="row g-2">
-                            {% for profile in profiles  %}
+                            {% for profile in profiles %}
                                 <div class="col-3">
                                     <article class="card h-100">
                                         <div class="card-header">{{ profile.externalService.friendlyName }}</div>
                                         <div class="card-body">
                                             <div class="my-2">
-                                                <strong class="text-primary d-block">{{ profile.identifierType }}</strong>
+                                                <strong
+                                                    class="text-primary d-block">{{ profile.identifierType }}</strong>
                                                 <span class="d-block">Rodzaj identyfikatora</span>
                                             </div>
                                         </div>
                                         <div class="card-footer">
-                                            <small class="text-body-secondary">Utworzono {{ profile.createdAt|ago }}</small>
+                                            <small
+                                                class="text-body-secondary">Utworzono {{ profile.createdAt|ago }}</small>
                                         </div>
                                     </article>
                                 </div>
@@ -127,12 +129,14 @@
                             <div class="border rounded p-3 h-100">
                                 <h3 class="h6 fw-bold text-uppercase">Administrator</h3>
                                 {% if 'ROLE_ADMIN' in account.roles %}
-                                    <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#remove_administrator_modal">
+                                    <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal"
+                                            data-bs-target="#remove_administrator_modal">
                                         <span class="bi bi-person-down"></span>
                                         Usuń uprawnienia administratora
                                     </button>
                                 {% else %}
-                                    <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#add_administrator_modal">
+                                    <button type="button" class="btn btn-warning mt-3" data-bs-toggle="modal"
+                                            data-bs-target="#add_administrator_modal">
                                         <span class="bi bi-person-up"></span>
                                         Przyznaj uprawnienia administratora
                                     </button>
@@ -148,31 +152,39 @@
                                         Administrator może dodawać nowe usługi bez ograniczeń.
                                     </p>
                                 {% else %}
-                                    {% if 'ROLE_SERVICE_CREATOR' in account.roles or 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles  %}
-                                        {% if 'ROLE_SERVICE_CREATOR' in account.roles  %}
-                                            <p class="text-muted">Użytkownik posiada obecnie rolę pozwalającą na utworzenie jednej usługi.</p>
-                                            <a href="{{ url('app.account.remove-role', {userId: account.id, roleName: 'create_service_once'}) }}" class="btn btn-warning text-start">
+                                    {% if 'ROLE_SERVICE_CREATOR' in account.roles or 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles %}
+                                        {% if 'ROLE_SERVICE_CREATOR' in account.roles %}
+                                            <p class="text-muted">Użytkownik posiada obecnie rolę pozwalającą na
+                                                utworzenie jednej usługi.</p>
+                                            <a href="{{ url('app.account.remove-role', {userId: account.id, roleName: 'create_service_once'}) }}"
+                                               class="btn btn-warning text-start">
                                                 <span class="bi bi-dash-circle-dotted"></span>
                                                 Odbierz uprawnienia
                                             </a>
                                         {% endif %}
                                         {% if 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles %}
-                                            <p class="text-muted">Użytkownik posiada obecnie rolę pozwalającą na tworzenie usług bez limitu.</p>
-                                            <a href="{{ url('app.account.remove-role', {userId: account.id, roleName: 'create_service_unlimited'}) }}" class="btn btn-warning text-start">
+                                            <p class="text-muted">Użytkownik posiada obecnie rolę pozwalającą na
+                                                tworzenie usług bez limitu.</p>
+                                            <a href="{{ url('app.account.remove-role', {userId: account.id, roleName: 'create_service_unlimited'}) }}"
+                                               class="btn btn-warning text-start">
                                                 <span class="bi bi-dash-circle-dotted"></span>
                                                 Odbierz uprawnienia
                                             </a>
                                         {% endif %}
                                     {% elseif 'ROLE_SERVICE_CREATOR' not in account.roles and 'ROLE_LIMITLESS_SERVICE_CREATOR' not in account.roles %}
                                         <p class="text-muted">
-                                            Dzięki temu uprawnieniu zwykły użytkownik może dodać swoją usługę bądź usługi.
+                                            Dzięki temu uprawnieniu zwykły użytkownik może dodać swoją usługę bądź
+                                            usługi.
                                         </p>
-                                        <div class="btn-group-vertical mt-3" role="group" aria-label="Vertical button group">
-                                            <a href="{{ url('app.account.add-role', {userId: account.id, roleName: 'create_service_once'}) }}" class="btn btn-primary text-start">
+                                        <div class="btn-group-vertical mt-3" role="group"
+                                             aria-label="Vertical button group">
+                                            <a href="{{ url('app.account.add-role', {userId: account.id, roleName: 'create_service_once'}) }}"
+                                               class="btn btn-primary text-start">
                                                 <span class="bi bi-plus-circle-dotted"></span>
                                                 Pozwól utworzyć jedną usługę
                                             </a>
-                                            <a href="{{ url('app.account.add-role', {userId: account.id, roleName: 'create_service_unlimited'}) }}" class="btn btn-primary text-start">
+                                            <a href="{{ url('app.account.add-role', {userId: account.id, roleName: 'create_service_unlimited'}) }}"
+                                               class="btn btn-primary text-start">
                                                 <span class="bi bi-plus-circle"></span>
                                                 Pozwól utworzyć usługi bez limitu ilości
                                             </a>
@@ -187,7 +199,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="add_administrator_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal fade" id="add_administrator_modal" data-bs-backdrop="static" data-bs-keyboard="false"
+         tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0">
                 <div class="modal-header">
@@ -204,7 +217,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Wróć</button>
-                    <a href="{{ url('app.account.add-role', {userId: account.id, roleName: 'admin'}) }}" type="button" class="btn btn-warning">
+                    <a href="{{ url('app.account.add-role', {userId: account.id, roleName: 'admin'}) }}" type="button"
+                       class="btn btn-warning">
                         Rozumiem, dodaj uprawnienia administratora
                     </a>
                 </div>
@@ -212,7 +226,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="remove_administrator_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal fade" id="remove_administrator_modal" data-bs-backdrop="static" data-bs-keyboard="false"
+         tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0">
                 <div class="modal-header">
@@ -221,14 +236,15 @@
                 </div>
                 <p class="modal-body">
                     Użytkownik ten nie będzie już mógł:
-                    <ul>
-                        <li>widzieć listy użytkowników i ich szczegóły</li>
-                        <li>zarządzać żadną usługą, poza tymi, których jest właścicielem</li>
-                    </ul>
+                <ul>
+                    <li>widzieć listy użytkowników i ich szczegóły</li>
+                    <li>zarządzać żadną usługą, poza tymi, których jest właścicielem</li>
+                </ul>
                 </p>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Wróć</button>
-                    <a href="{{ url('app.account.remove-role', {userId: account.id, roleName: 'admin'}) }}" type="button" class="btn btn-warning">
+                    <a href="{{ url('app.account.remove-role', {userId: account.id, roleName: 'admin'}) }}"
+                       type="button" class="btn btn-warning">
                         Rozumiem, usuń uprawnienia administratora
                     </a>
                 </div>

@@ -17,19 +17,20 @@
 
             <div class="mx-2 my-3">
                 {{ form_start(form) }}
-                    {{ form_row(form.code) }}
-                    {% if allowSendNextEmail %}
-                        <div class="d-flex justify-content-between mt-4">
-                            <a id="resend_link" class="btn btn-light border" href="{{ url('app.dashboard.send_again_verification_email') }}">
-                                {{ 'accounts.verify_email.resent_link'|trans }}
-                            </a>
-                            {{ form_widget(form.save) }}
-                        </div>
-                    {% else %}
-                        <div class="d-flex justify-content-end my-4">
-                            {{ form_widget(form.save) }}
-                        </div>
-                    {% endif %}
+                {{ form_row(form.code) }}
+                {% if allowSendNextEmail %}
+                    <div class="d-flex justify-content-between mt-4">
+                        <a id="resend_link" class="btn btn-light border"
+                           href="{{ url('app.dashboard.send_again_verification_email') }}">
+                            {{ 'accounts.verify_email.resent_link'|trans }}
+                        </a>
+                        {{ form_widget(form.save) }}
+                    </div>
+                {% else %}
+                    <div class="d-flex justify-content-end my-4">
+                        {{ form_widget(form.save) }}
+                    </div>
+                {% endif %}
                 {{ form_rest(form) }}
                 {{ form_end(form) }}
             </div>

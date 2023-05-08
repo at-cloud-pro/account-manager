@@ -10,9 +10,11 @@
         {% else %}
             {% set redirect_url = url('app.account.view', {userId: 'me'}) %}
         {% endif %}
-        <a href="{{ redirect_url }}" class="btn btn-light border d-flex align-items-center m-2 p-3" data-phpunit-hook="current-user">
-            <div class="bg-primary rounded me-3 d-flex align-items-center justify-content-center" style="width: 2rem; height: 2rem;">
-                     <span class="bi bi-person text-white"></span>
+        <a href="{{ redirect_url }}" class="btn btn-light border d-flex align-items-center m-2 p-3"
+           data-phpunit-hook="current-user">
+            <div class="bg-primary rounded me-3 d-flex align-items-center justify-content-center"
+                 style="width: 2rem; height: 2rem;">
+                <span class="bi bi-person text-white"></span>
             </div>
             <div class="text-start">
                 <span class="d-block fw-bold">{{ app.user.name }}</span>
@@ -24,7 +26,7 @@
     {# Users retrieved from cookies #}
     {% set users_from_session_filtered = users_from_session|filter(
         user => user.email is not same as app.user.email|default(null)
-    )  %}
+    ) %}
 
     {% if (users_from_session_filtered is not empty) %}
         {% for user in users_from_session_filtered %}

@@ -100,7 +100,8 @@
                 {% for account in accounts %}
                     <tr>
                         <td class="align-middle">
-                            <a class="text-primary" href="{{ url('app.account.view_foreign_account', {userId: account.id}) }}">
+                            <a class="text-primary"
+                               href="{{ url('app.account.view_foreign_account', {userId: account.id}) }}">
                                 <span>{{ account.name }}</span>
                                 {% if account is same as app.user %}
                                     <span class="fw-bold">({{ 'accounts.fields.name_you'|trans }})</span>
@@ -125,11 +126,13 @@
                         <td class="align-middle">{{ account.createdAt.format('d-m-Y') }}</td>
                         <td class="align-middle">
                             {% if type == 'to-be-removed' %}
-                                <a title="{{ 'accounts.fields.action_unmark'|trans }}" class="btn btn-success" href="{{ url('app.account.unmark', { userId: account.id }) }}">
+                                <a title="{{ 'accounts.fields.action_unmark'|trans }}" class="btn btn-success"
+                                   href="{{ url('app.account.unmark', { userId: account.id }) }}">
                                     <span class="bi bi-x-circle"></span>
                                     <span class="visually-hidden">{{ 'accounts.fields.action_unmark'|trans }}</span>
                                 </a>
-                                <a title="{{ 'accounts.fields.action_remove'|trans }}" class="btn btn-danger" href="{{ url('app.account.remove-marked', { userId: account.id }) }}">
+                                <a title="{{ 'accounts.fields.action_remove'|trans }}" class="btn btn-danger"
+                                   href="{{ url('app.account.remove-marked', { userId: account.id }) }}">
                                     <span class="bi bi-trash"></span>
                                     <span class="visually-hidden">{{ 'accounts.fields.action_remove'|trans }}</span>
                                 </a>
