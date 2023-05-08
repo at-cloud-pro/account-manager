@@ -16,21 +16,10 @@ final class EditEnvironmentType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', TextType::class, [
-                'label' => 'service.creating_new_environment.fields.name.label',
-                'help' => 'service.creating_new_environment.fields.name.help',
-            ])
-            ->add('host', UrlType::class, [
-                'label' => 'service.creating_new_environment.fields.host.label',
-                'help' => 'service.creating_new_environment.fields.host.help',
-            ])
-            ->add('url', TextType::class, [
-                'label' => 'service.creating_new_environment.fields.url.label',
-                'help' => 'service.creating_new_environment.fields.url.help',
-            ])
-            ->add('save', SubmitType::class, [
-                'label' => 'service.edit_environment.fields.save',
-            ])
+            ->add('name', TextType::class)
+            ->add('host', UrlType::class)
+            ->add('url', TextType::class)
+            ->add('save', SubmitType::class)
         ;
     }
 
