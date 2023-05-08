@@ -10,7 +10,7 @@
     <div class="row g-4">
         <div class="col-9">
             {% if service.status.isActive %}
-                <div class="alert alert-primary border-0">Your service is turned on and anyone can sign in.</div>
+                <div class="alert alert-light">Your service is turned on and anyone can sign in.</div>
             {% else %}
                 <div class="alert alert-warning border-0">Your service is turned off and no-one can sign in.</div>
             {% endif %}
@@ -46,14 +46,14 @@
                 <p class="mt-4">
                     Example cURL request:
                 </p>
-                <code>
-                    <pre>
+                <pre>
+                    <code>
 curl --location --request GET 'https://accounts.atcloud.pro/api/security/me' \
 --header 'Accept: application/json' \
 --header 'X-Sso-External-Service-Id: {{ service.id }}' \
 --header 'Authorization: Bearer &lt;token&gt;'
-                    </pre>
-                </code>
+                    </code>
+                </pre>
             </div>
         </div>
         <div class="col-3">

@@ -9,7 +9,7 @@ use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironmen
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
-final class CreateNewEnvironmentData
+final class CreateEnvironmentData
 {
     #[Assert\NotBlank]
     #[Assert\Length(min: 2, max: 32)]

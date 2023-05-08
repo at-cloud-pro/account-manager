@@ -7,8 +7,8 @@ namespace App\ExternalService\UI\Controller\Gui\Service;
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\ExternalService\Application\Command\CreateService\CreateServiceCommand;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
-use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceData;
-use App\ExternalService\UI\Form\CreateNewService\CreateNewServiceType;
+use App\ExternalService\UI\Form\CreateNewService\CreateServiceData;
+use App\ExternalService\UI\Form\CreateNewService\CreateServiceType;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,14 +24,14 @@ final class CreateServiceAction extends AbstractCommandBusAwareController
 
         /** @var User $currentUser */
         $currentUser = $this->getUser();
-        $form = $this->createForm(CreateNewServiceType::class);
+        $form = $this->createForm(CreateServiceType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/dashboard/services/create_new_service.html.twig', ['form' => $form->createView()]);
+            return $this->render('domain/service/forms/create_service.html.twig', ['form' => $form->createView()]);
         }
 
-        /** @var CreateNewServiceData $formData */
+        /** @var CreateServiceData $formData */
         $formData = $form->getData();
 
         $createServiceCommand = new CreateServiceCommand(

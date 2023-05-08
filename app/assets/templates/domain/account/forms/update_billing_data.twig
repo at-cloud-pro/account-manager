@@ -4,7 +4,7 @@
 {% block account_dashboard_body %}
     <div class="mt-4 w-50 mx-auto">
         <h2 class="my-3">{{ 'account.form.billing_data.header'|trans }}</h2>
-        <div class="m-2">
+        <div class="my-2">
             {{ form_start(form) }}
             {{ form_row(form.companyName, {
                 label: 'account.form.billing_data.company_name.label',
@@ -48,14 +48,14 @@
                 },
             }) }}
 
-            {{ form_rest(form) }}
-
             <div class="d-flex justify-content-end">
-                <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border">
+                <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border me-2">
                     Back
                 </a>
                 {{ form_widget(form.save) }}
             </div>
+            s
+            {{ form_rest(form) }}
             {{ form_end(form) }}
         </div>
     </div>

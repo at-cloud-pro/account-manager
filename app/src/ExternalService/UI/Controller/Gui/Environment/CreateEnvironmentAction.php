@@ -7,8 +7,8 @@ namespace App\ExternalService\UI\Controller\Gui\Environment;
 use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
-use App\ExternalService\UI\Form\CreateNewEnvironment\CreateNewEnvironmentData;
-use App\ExternalService\UI\Form\CreateNewEnvironment\CreateNewEnvironmentType;
+use App\ExternalService\UI\Form\CreateNewEnvironment\CreateEnvironmentData;
+use App\ExternalService\UI\Form\CreateNewEnvironment\CreateEnvironmentType;
 use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
-final class CreateNewEnvironmentAction extends AbstractController
+final class CreateEnvironmentAction extends AbstractController
 {
     private ExternalServiceStoreInterface $externalServiceStore;
 
@@ -37,19 +37,19 @@ final class CreateNewEnvironmentAction extends AbstractController
             return $this->redirectToRoute('app.service.list');
         }
 
-        $initialData = new CreateNewEnvironmentData($service);
+        $initialData = new CreateEnvironmentData($service);
 
-        $form = $this->createForm(CreateNewEnvironmentType::class, $initialData);
+        $form = $this->createForm(CreateEnvironmentType::class, $initialData);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('domain/dashboard/services/create_new_environment.html.twig', [
+            return $this->render('domain/service/forms/create_environment.html.twig', [
                 'service' => $service,
                 'form' => $form->createView(),
             ]);
         }
 
-        /** @var CreateNewEnvironmentData $formData */
+        /** @var CreateEnvironmentData $formData */
         $formData = $form->getData();
 
         $environment = new ExternalServiceEnvironment(
