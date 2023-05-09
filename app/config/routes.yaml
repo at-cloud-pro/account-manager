@@ -10,8 +10,8 @@ landing:
   type: attribute
 user:
   resource:
-    path: ../src/User/UI/Controller/Gui
-    namespace: App\User\UI\Controller\Gui
+    path: ../src/User/UI/Controller
+    namespace: App\User\UI\Controller
   type: attribute
 profile:
   resource:

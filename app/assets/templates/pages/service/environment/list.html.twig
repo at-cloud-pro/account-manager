@@ -20,7 +20,7 @@
         </div>
         {% for environment in service.environments %}
             <div
-                class="d-flex align-items-center py-3 px-4{% if environment is not same as service.environments.last %} border-bottom{% endif %}">
+                class="d-flex align-items-center py-3 px-4{% if environment is not same as service.environments|last %} border-bottom{% endif %}">
                 <div class="me-4">
                     <a href="{{ url('app.service.environment_details', {'serviceId': service.id, 'environmentId': environment.id}) }}"
                        class="d-block fw-bold text-decoration-none">{{ environment.name }}</a>

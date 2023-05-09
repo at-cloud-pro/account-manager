@@ -1,4 +1,4 @@
-{% extends 'landing.html.twig' %}
+{% extends 'pages/landing_starter.html.twig' %}
 {% trans_default_domain 'landing' %}
 
 {% block title %}{{ 'landing.meta.page_title'|trans }}{% endblock %}
@@ -9,7 +9,6 @@
     <div class="container">
         <div class="w-50 mx-auto my-4">
             <h1 class="mb-5">Changelog</h1>
-
             {% for version in changelog.versions %}
                 <h2 class="fs-5 fw-bold mt-4">{{ version.name }} ({{ version.date.format('Y-m-d') }})</h2>
                 {% for section in version.sections %}

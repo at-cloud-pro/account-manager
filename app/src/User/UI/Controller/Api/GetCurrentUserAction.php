@@ -30,10 +30,8 @@ final class GetCurrentUserAction extends AbstractController
         $this->serviceStore = $externalServiceStore;
     }
 
-    /**
-     * Receive information about current user basing on JWT token.
-     */
-    #[Route('/api/security/me', name: 'api_security_me', methods: ['GET'])]
+    /** Get current user */
+    #[Route('/api/security/me', name: 'api.user.me', methods: ['GET'])]
     #[OA\Parameter(
         name: 'X-Sso-External-Service-Id',
         description: 'ID of a service requesting the data',
@@ -43,12 +41,12 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 200,
-        description: 'Successful response with current user data.',
+        description: 'Successful response with current user data',
         content: new OA\JsonContent(ref: new Model(type: CurrentUserData::class))
     )]
     #[OA\Response(
         response: 400,
-        description: 'Most probably service identifier is not set, check the `details` key.',
+        description: 'Most probably service identifier is not set, check the `details` key',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Response(
@@ -58,12 +56,12 @@ final class GetCurrentUserAction extends AbstractController
     )]
     #[OA\Response(
         response: 403,
-        description: 'User did not created the profile, redirect him to the SSO.',
+        description: 'User did not created the profile, redirect him to the SSO',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Response(
         response: 404,
-        description: 'Service was not found by the identifier provided in header.',
+        description: 'Service was not found by the identifier provided in header',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Tag(name: 'Security')]

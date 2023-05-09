@@ -26,7 +26,8 @@ security:
         username_parameter: 'sign_in_form[email]'
         password_parameter: 'sign_in_form[password]'
   access_control:
-    - { path: '^/dashboard/*', roles: ROLE_USER }
+    - { path: '^/account', roles: ROLE_USER }
+    - { path: '^/service', roles: ROLE_USER }
     - { path: '^/authorize', roles: PUBLIC_ACCESS }
     - { path: '^/api/health', roles: PUBLIC_ACCESS }
     - { path: '^/api(?!/doc|doc.json$)', roles: IS_AUTHENTICATED_FULLY }

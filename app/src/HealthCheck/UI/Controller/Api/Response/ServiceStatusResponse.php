@@ -7,14 +7,14 @@ namespace App\HealthCheck\UI\Controller\Api\Response;
 use App\HealthCheck\Domain\Result\AbstractResult;
 use OpenApi\Attributes as OA;
 
-final class ServiceStatusResponse
+final readonly class ServiceStatusResponse
 {
     #[OA\Property(description: 'Used Checker name', type: 'string')]
-    public readonly string $name;
+    public string $name;
 
     #[OA\Property(description: 'Reported checker status', type: 'string{"UP"|"DOWN"}', enum: ['UP', 'DOWN'])]
-    public readonly string $status;
-    public readonly \DateTimeImmutable $lastCheckedAt;
+    public string $status;
+    public \DateTimeImmutable $lastCheckedAt;
 
     public function __construct(string $name, string $status)
     {

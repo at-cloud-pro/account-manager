@@ -6,9 +6,9 @@ namespace App\User\UI\Controller\Api\Response;
 
 use OpenApi\Attributes as OA;
 
-final class UserIdentifier
+final readonly class UserIdentifier
 {
-    #[OA\Property(description: '"email" or "id" depending on user choice')]
+    #[OA\Property(description: 'User identifier type depending on user choice', enum: ['email', 'id'])]
     public readonly string $type;
 
     #[OA\Property(description: 'Email or UID, depending on user choice - validate with type field above')]

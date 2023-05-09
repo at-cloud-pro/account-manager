@@ -16,7 +16,7 @@ final class SimpleGenericResponse
     public readonly string $message;
 
     #[OA\Property(
-        description: 'Detailed information what has happened and possibly why.',
+        description: 'Detailed information what has happened and possibly why',
         type: 'integer',
         example: 'User created successfully.'
     )]
