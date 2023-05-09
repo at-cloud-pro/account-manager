@@ -7,6 +7,7 @@ namespace App\Landing\Domain\Changelog;
 final class ChangelogSection
 {
     public readonly string $name;
+    public bool $containsOnlyInternalChanges = true;
 
     /** @var ChangelogChange[] */
     public array $changes = [];
@@ -24,5 +25,9 @@ final class ChangelogSection
     public function addChange(ChangelogChange $change): void
     {
         $this->changes[] = $change;
+
+        if($this->containsOnlyInternalChanges){
+            $this->containsOnlyInternalChanges = $change->internal;
+        }
     }
 }

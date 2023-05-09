@@ -18,7 +18,7 @@ final readonly class ChangelogChange
     public static function fromLine(string $line): self
     {
         $change = substr($line, 2);
-        $internal = str_contains($line, '[internal]');
+        $internal = str_contains($line, '(internal)');
 
         return new self($change, $internal);
     }
