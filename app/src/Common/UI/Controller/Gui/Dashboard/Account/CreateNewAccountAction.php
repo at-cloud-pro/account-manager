@@ -33,17 +33,19 @@ final class CreateNewAccountAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/accounts/create', name: 'app.dashboard.create_new_account')]
+    #[Route('/account/create', name: 'app.dashboard.create_new_account')]
     public function __invoke(Request $request): Response
     {
         $form = $this->createForm(CreateAccountType::class, new CreateAccountData());
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->renderForm('pages/dashboard/account/sign_up.html.twig', ['form' => $form]);
+            return $this->render('pages/landing/sign_up.html.twig', [
+                'form' => $form->createView()
+            ]);
         }
 
-        /** @var \App\User\UI\Form\CreateAccountAsAdmin\CreateAccountData $formData */
+        /** @var CreateAccountData $formData */
         $formData = $form->getData();
 
         $user = $this->userFactory->createNew(

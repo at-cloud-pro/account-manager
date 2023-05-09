@@ -1,10 +1,14 @@
 {% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
 
 {% block account_dashboard_body %}
     {% if app.user is not same as account %}
         <div class="alert alert-light mt-4">
-            You are viewing this user as <span class="fw-bold">{{ app.user.name }}</span> (admin).
-            This is <span class="fw-bold">not</span> your account.
+            {{ 'overview.viewing_as_admin'|trans|replace({
+                '[': '<span class="fw-bold">',
+                ']': '</span>',
+                '{user}': app.user.name
+            })|raw }}
         </div>
     {% endif %}
 
@@ -14,7 +18,7 @@
                 <h1 class="fs-5 mb-0">
                     <span class="fw-bold">{{ account.name }}</span>
                     {% if app.user is same as account %}
-                        (You)
+                        ({{ 'overview.name_you'|trans }})
                     {% endif %}
                 </h1>
                 <span class="mt-0 fs-6 text-muted">
@@ -24,7 +28,7 @@
                 <hr>
                 <div class="my-2">
                     <h2 class="fs-6 fw-bold d-flex justify-content-between">
-                        <span>Billing data</span>
+                        <span>{{ 'overview.billing_data.header'|trans }}</span>
                         {% if app.user is same as account %}
                             <a href="{{ url('app.account.update-billing-data') }}" class="text-dark">
                                 <span class="bi bi-gear"></span>
@@ -50,7 +54,7 @@
             </div>
         </div>
         <div class="col-9">
-            <div class="alert alert-primary border-0">Your account is all-set.</div>
+            <div class="alert alert-primary border-0">{{ 'overview.main.all_set'|trans }}</div>
         </div>
     </div>
 {% endblock %}

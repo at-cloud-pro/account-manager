@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Form\ChangePassword;
 
+use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
@@ -26,7 +27,7 @@ final class ChangePasswordType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => ChangePasswordData::class,
-            'translation_domain' => 'accounts',
+            'translation_domain' => TranslationDomain::ACCOUNT,
         ]);
     }
 }

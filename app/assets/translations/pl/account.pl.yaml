@@ -1,18 +1,62 @@
-account:
-  back_to_list_button: 'Wróć do listy użytkowników'
-  form:
-    billing_data:
-      header: 'Twoje informacje rozliczeniowe'
-      address:
-        label: 'Adres rozliczeniowy'
-        help: 'Adres ten pojawi się w fakturach VAT.'
-      company_name:
-        label: 'Osoba / nazwa firmy'
-        help: 'Wpisana forma będzie adresatem dokumentów rozliczeniowych w aplikacji.'
-      tax_identifier:
-        label: 'Numer NIP'
-        help: 'Możesz pozostawić to pole puste.'
-      court_registry_identifier:
-        label: 'Numer KRS'
-        help: 'Możesz pozostawić to pole puste.'
-      submit: 'Zapisz zmiany'
+nav:
+  all_accounts: 'Użytkownicy'
+
+tabs:
+  overview: 'Podsumowanie'
+  settings: 'Ustawienia'
+
+overview:
+  name_you: 'Ty'
+  viewing_as_admin: 'Przeglądasz tego użytkownika jako [{user}] (administrator). To [nie] jest Twoje konto.'
+  billing_data:
+    header: 'Dane rozliczeniowe'
+  main:
+    all_set: 'Wszystko w porządku.'
+
+list:
+  create_account_button: 'Utwórz nowe konto'
+
+settings:
+  sidebar:
+    general: 'Ogólne'
+  general:
+    password:
+      header: 'Twoje hasło'
+      last_changed_alert: 'Twoje hasło ostatni raz zostało zmienione [{date}].'
+      change_password_help: 'Copy o zmianie hasła'
+      button: 'Zmień hasło'
+    management:
+      header: 'Zarządzanie'
+      help: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia i jeżeli wszystko będzie w porządku-konto oraz wszystkie dane z nim powiązane zostaną usunięte z systemu.'
+      button: 'Zgłoś konto do usunięcia'
+
+change_password:
+  header: 'Zmiana hasła użytkownika'
+  fields:
+    current_password:
+      label: 'Obecne hasło'
+    password_first:
+      label: 'Nowe hasło'
+      help: 'Nowe hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł, zwiększy to bezpieczeństwo Twojego konta.'
+    password_second:
+      label: 'Powtórz nowe hasło'
+    cancel: 'Anuluj'
+    submit: 'Zmień hasło'
+
+update_billing_data:
+  header: 'Twoje informacje rozliczeniowe'
+  fields:
+    address:
+      label: 'Adres rozliczeniowy'
+      help: 'Adres ten pojawi się w fakturach VAT.'
+    company_name:
+      label: 'Osoba / nazwa firmy'
+      help: 'Wpisana forma będzie adresatem dokumentów rozliczeniowych w aplikacji.'
+    tax_identifier:
+      label: 'Numer NIP'
+      help: 'Możesz pozostawić to pole puste.'
+    court_registry_identifier:
+      label: 'Numer KRS'
+      help: 'Możesz pozostawić to pole puste.'
+    cancel: 'Anuluj'
+    submit: 'Zapisz zmiany'

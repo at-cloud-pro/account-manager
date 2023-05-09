@@ -1,43 +1,37 @@
 {% extends 'pages/account/settings/_template.html.twig' %}
-{% trans_default_domain 'service' %}
+{% trans_default_domain 'account' %}
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
-        <h2 class="fs-5">Your password</h2>
+        <h2 class="fs-5">{{ 'settings.general.password.header'|trans }}</h2>
         <hr>
         <div class="border rounded-3 bg-light p-3 my-3">
-            Twoje hasło ostatni raz zostało zmienione <span class="fw-bold">{{ account.passwordLastChange|ago }}</span>.
+            {{ 'settings.general.password.last_changed_alert'|trans|replace({
+                '[': '<span class="fw-bold">',
+                ']': '</span>',
+                '{date}': account.passwordLastChange|ago
+            })|raw }}
         </div>
         <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">
-                Copy about changing a password
-            </p>
+            <p class="w-50 my-3 text-muted">{{ 'settings.general.password.change_password_help'|trans }}</p>
             <a class="btn btn-light text-danger border w-25 my-3"
                href="{{ url('app.account.change_password') }}"
             >
                 <span aria-hidden="true" class="bi bi-archive"></span>
-                <span>
-                    Change your password
-                </span>
+                <span>{{ 'settings.general.password.button'|trans }}</span>
             </a>
         </div>
     </div>
     <div class="mb-5">
-        <h2 class="fs-5 text-danger">Danger zone</h2>
+        <h2 class="fs-5 text-danger">{{ 'settings.general.management.header'|trans }}</h2>
         <hr>
         <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">
-                Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia
-                i jeżeli wszystko będzie w porządku-konto oraz wszystkie dane z nim powiązane zostaną usunięte z
-                systemu.
-            </p>
+            <p class="w-50 my-3 text-muted">{{ 'settings.general.management.help'|trans }}</p>
             <a class="btn btn-light text-danger border w-25 my-3"
                href="{{ url('app.account.mark_for_removal') }}"
             >
                 <span aria-hidden="true" class="bi bi-archive"></span>
-                <span>
-                    Zgłoś konto do usunięcia
-                </span>
+                <span>{{ 'settings.general.management.button'|trans }}</span>
             </a>
         </div>
     </div>

@@ -25,7 +25,7 @@ final class AccountOverviewAction extends AbstractController
     }
 
     #[Route(
-        '/account/{userId}',
+        '{_locale}/account/{userId}',
         name: 'app.account.view',
         requirements: ['_locale' => '%app.supported_locale%'],
         defaults: ['userId' => self::SELF_ACCOUNT_REFERENCE]

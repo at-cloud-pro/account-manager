@@ -1,3 +1,5 @@
+{% trans_default_domain 'account' %}
+
 <nav class="navbar py-2">
     <div class="ms-3 d-flex align-items-center py-2">
         <button class="btn btn-sm btn-light border-dark rounded text-dark text-opacity-50 border-opacity-25 me-2"
@@ -18,7 +20,7 @@
             {% endif %}
             {% if app.current_route is same as 'app.account.list' %}
                 <span class="fw-bold pe-none btn btn-sm border-0 ms-1">
-                    All accounts
+                    {{ 'nav.all_accounts'|trans }}
                 </span>
             {% endif %}
         </div>
