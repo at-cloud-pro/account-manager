@@ -1,0 +1,20 @@
+app_menu:
+  title: 'App menu'
+  close_button: 'Close menu'
+  elements:
+    home: 'Home'
+    management_header: 'Management'
+    all_services: 'Services'
+    all_users: 'Users'
+    resources_header: 'Resources'
+    api_docs: 'API documentation'
+  footer:
+    about: 'About'
+    changelog: 'Changelog'
+user_menu:
+  close_button: 'Close menu'
+  elements:
+    account: 'Your account'
+    profiles: 'Your profiles'
+    services: 'Your services'
+    sign_out: 'Sign out'
