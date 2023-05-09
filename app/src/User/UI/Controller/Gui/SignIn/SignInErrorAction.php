@@ -10,7 +10,11 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class SignInErrorAction extends AbstractController
 {
-    #[Route('/error/{errorKey}', name: 'app.generic_error_page', methods: ['GET', 'POST'])]
+    #[Route(
+        '{_locale}/error/{errorKey}',
+        name: 'app.generic_error_page',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(string $errorKey): Response
     {
         $allowedErrorKeys = [

@@ -9,7 +9,11 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class SignOutAction extends AbstractController
 {
-    #[Route('/sign-out', name: 'app.sign_out')]
+    #[Route(
+        '/{_locale}/sign-out',
+        name: 'app.sign_out',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(): never
     {
         throw new \RuntimeException('This method never runs.');

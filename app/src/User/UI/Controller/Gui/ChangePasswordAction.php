@@ -24,7 +24,11 @@ final class ChangePasswordAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_USER)]
-    #[Route('/account/me/change-password', name: 'app.account.change_password')]
+    #[Route(
+        '/{_locale}/account/me/change-password',
+        name: 'app.account.change_password',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request): Response
     {
         $form = $this->createForm(ChangePasswordType::class);

@@ -22,7 +22,11 @@ final class AccountSettingsAction extends AbstractController
         $this->userRepository = $userRepository;
     }
 
-    #[Route('/account/{userId}/settings', name: 'app.account.settings')]
+    #[Route(
+        '{_locale}/account/{userId}/settings',
+        name: 'app.account.settings',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(string $userId): Response
     {
         /** @var User $currentlyLoggedUser */

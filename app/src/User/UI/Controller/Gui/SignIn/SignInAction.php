@@ -27,7 +27,11 @@ final class SignInAction extends AbstractController
         $this->rememberedUserStore = $rememberedUserStore;
     }
 
-    #[Route('/authorize', name: 'app.sign_in', methods: ['GET', 'POST'])]
+    #[Route(
+        '/{_locale}/authorize',
+        name: 'app.sign_in',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(AuthenticationUtils $authenticationUtils, Request $request): Response
     {
         try {

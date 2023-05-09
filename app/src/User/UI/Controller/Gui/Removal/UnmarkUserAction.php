@@ -13,7 +13,11 @@ use Symfony\Component\Uid\Uuid;
 
 final class UnmarkUserAction extends AbstractCommandBusAwareController
 {
-    #[Route('account/unmark/{userId}', name: 'app.account.unmark')]
+    #[Route(
+        '{_locale}/account/unmark/{userId}',
+        name: 'app.account.unmark',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(Uuid $userId): Response
     {

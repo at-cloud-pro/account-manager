@@ -28,7 +28,11 @@ final class VerifyEmailAction extends AbstractCommandBusAwareController
         $this->emailSender = $emailSender;
     }
 
-    #[Route('/account/me/verify_email', name: 'app.account.verify_email')]
+    #[Route(
+        '/{_locale}/account/me/verify_email',
+        name: 'app.account.verify_email',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request): Response
     {
         /** @var User $currentUser */

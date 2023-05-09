@@ -21,7 +21,11 @@ final class ListAccountsAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/accounts', name: 'app.account.list')]
+    #[Route(
+        '/{_locale}/accounts',
+        name: 'app.account.list',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(): Response
     {
         $accounts = $this->userRepository->findAll();

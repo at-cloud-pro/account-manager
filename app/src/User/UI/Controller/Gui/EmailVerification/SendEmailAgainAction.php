@@ -20,7 +20,11 @@ final class SendEmailAgainAction extends AbstractController
         $this->emailSender = $emailSender;
     }
 
-    #[Route('/dashboard/accounts/resend_verification_email', name: 'app.dashboard.send_again_verification_email')]
+    #[Route(
+        '{_locale}/account/me/resend_verification_email',
+        name: 'app.account.send-again-verification-email',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(): RedirectResponse
     {
         /** @var User $user */

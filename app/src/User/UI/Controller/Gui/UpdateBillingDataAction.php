@@ -14,7 +14,11 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class UpdateBillingDataAction extends AbstractCommandBusAwareController
 {
-    #[Route('dashboard/account/update-billing-data', name: 'app.account.update-billing-data')]
+    #[Route(
+        '{_locale}/account/update-billing-data',
+        name: 'app.account.update-billing-data',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request): Response
     {
         /** @var User $currentUser */

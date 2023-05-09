@@ -24,7 +24,12 @@ final class AccountOverviewAction extends AbstractController
         $this->userRepository = $userRepository;
     }
 
-    #[Route('/account/{userId}', name: 'app.account.view', defaults: ['userId' => self::SELF_ACCOUNT_REFERENCE])]
+    #[Route(
+        '/account/{userId}',
+        name: 'app.account.view',
+        requirements: ['_locale' => '%app.supported_locale%'],
+        defaults: ['userId' => self::SELF_ACCOUNT_REFERENCE]
+    )]
     public function __invoke(string $userId): Response
     {
         /** @var User $currentlyLoggedUser */

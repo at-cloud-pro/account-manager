@@ -13,7 +13,11 @@ use Symfony\Component\Uid\Uuid;
 
 final class RemoveMarkedUserAction extends AbstractCommandBusAwareController
 {
-    #[Route('account/remove-marked/{userId}', name: 'app.account.remove-marked')]
+    #[Route(
+        '{_locale}/account/remove-marked/{userId}',
+        name: 'app.account.remove-marked',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(Uuid $userId): Response
     {

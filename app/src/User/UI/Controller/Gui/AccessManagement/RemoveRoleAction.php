@@ -24,7 +24,11 @@ final class RemoveRoleAction extends AbstractCommandBusAwareController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/account/{userId}/remove-role/{roleName}', name: 'app.account.remove-role')]
+    #[Route(
+        '/{_locale}/account/{userId}/remove-role/{roleName}',
+        name: 'app.account.remove-role',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Uuid $userId, string $roleName): Response
     {
         $mappedRole = RequestRoleMapper::toEnum($roleName);

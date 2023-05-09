@@ -13,7 +13,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class MarkAccountForRemovalAction extends AbstractCommandBusAwareController
 {
-    #[Route('dashboard/account/mark-for-removal', name: 'app.account.mark_for_removal')]
+    #[Route(
+        '{_locale}/account/mark-for-removal',
+        name: 'app.account.mark_for_removal',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     #[IsGranted('ROLE_USER')]
     public function __invoke(): Response
     {
