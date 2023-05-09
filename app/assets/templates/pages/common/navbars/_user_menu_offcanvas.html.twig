@@ -1,3 +1,5 @@
+{% trans_default_domain 'dashboard' %}
+
 <div class="offcanvas offcanvas-end border-0 rounded-start-4" style="width: 300px" tabindex="-1"
      id="user-menu-offcanvas" aria-labelledby="user-menu-label">
     <div class="offcanvas-header">
@@ -6,26 +8,26 @@
             <span class="text-muted">{{ app.user.email }}</span>
         </div>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas"
-                aria-label="Close"></button>
+                aria-label="{{ 'user_menu.close_button'|trans }}"></button>
     </div>
     <div class="offcanvas-body pb-5">
         <a class="btn btn-sm btn-white w-100 text-start my-1"
            href="{{ url('app.account.view', {userId: app.user.id}) }}">
             <span class="bi bi-person text-secondary"></span>
-            <span class="ms-2 text-secondary">Your account</span>
+            <span class="ms-2 text-secondary">{{ 'user_menu.elements.account'|trans }}</span>
         </a>
         <hr>
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.service.list') }}">
             <span class="bi bi-window-stack text-secondary"></span>
-            <span class="ms-2 text-secondary">Your profiles</span>
+            <span class="ms-2 text-secondary">{{ 'user_menu.elements.profiles'|trans }}</span>
         </a>
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.service.list') }}">
             <span class="bi bi-window-stack text-secondary"></span>
-            <span class="ms-2 text-secondary">Your services</span>
+            <span class="ms-2 text-secondary">{{ 'user_menu.elements.services'|trans }}</span>
         </a>
         <hr>
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.sign_out') }}">
-            <span class="ms-2 text-danger">Sign out</span>
+            <span class="ms-2 text-danger">{{ 'user_menu.elements.sign_out'|trans }}</span>
         </a>
     </div>
 </div>
