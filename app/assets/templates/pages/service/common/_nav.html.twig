@@ -1,9 +1,10 @@
 <nav class="navbar py-2">
-    <div class="ms-3 d-flex align-items-center">
-        <button class="me-2 navbar-brand bg-light border-0 px-0" data-bs-toggle="offcanvas"
-                data-bs-target="#app-menu-offcanvas">
-            <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
+    <div class="ms-3 d-flex align-items-center py-2">
+        <button class="btn btn-sm btn-light border-dark rounded text-dark text-opacity-50 border-opacity-25 me-2"
+                data-bs-toggle="offcanvas" data-bs-target="#app-menu-offcanvas">
+            <span class="bi bi-list"></span>
         </button>
+        <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
         {% if app.current_route is same as 'app.service.list' %}
             <div class="d-flex align-items-center fs-6">
                 <span class="text-dark fw-bold btn btn-sm rounded-3 border-0 me-1">
