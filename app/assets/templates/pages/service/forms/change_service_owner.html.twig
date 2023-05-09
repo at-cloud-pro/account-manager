@@ -16,7 +16,8 @@
         }) }}
 
         <div class="d-flex justify-content-end">
-            <a href="{{ url('app.service.manager_settings', {'serviceId': service.id}) }}" class="btn btn-light border me-2">
+            <a href="{{ url('app.service.manager_settings', {'serviceId': service.id}) }}"
+               class="btn btn-light border me-2">
                 Back
             </a>
             {{ form_widget(form.save, {

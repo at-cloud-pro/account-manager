@@ -18,7 +18,8 @@
             </div>
         </div>
         {% for account in accounts %}
-            <div class="d-flex align-items-center py-3 px-4{% if account is not same as accounts|last %} border-bottom{% endif %}">
+            <div
+                class="d-flex align-items-center py-3 px-4{% if account is not same as accounts|last %} border-bottom{% endif %}">
                 <div class="me-4">
                     <a href="{{ url('app.account.view', {userId: account.id}) }}"
                        class="d-block fw-bold text-decoration-none">{{ account.name }}</a>

@@ -18,7 +18,8 @@
             </div>
         </div>
         {% for service in services %}
-            <div class="d-flex align-items-center py-3 px-4{% if service is not same as services|last %} border-bottom{% endif %}">
+            <div
+                class="d-flex align-items-center py-3 px-4{% if service is not same as services|last %} border-bottom{% endif %}">
                 <div class="me-4">
                     <a href="{{ url('app.service.overview', {serviceId: service.id}) }}"
                        class="d-block fw-bold text-decoration-none">{{ service.friendlyName }}</a>
