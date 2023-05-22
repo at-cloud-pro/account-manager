@@ -17,7 +17,11 @@ use Symfony\Component\Uid\Uuid;
 
 final class CreateServiceAction extends AbstractCommandBusAwareController
 {
-    #[Route('/service/create', name: 'app.service.create')]
+    #[Route(
+        '{_locale}/service/create',
+        name: 'app.service.create',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request): Response
     {
         $this->denyAccessUnlessGranted('create', Service::class);

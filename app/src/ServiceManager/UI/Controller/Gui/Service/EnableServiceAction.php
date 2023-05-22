@@ -14,7 +14,11 @@ use Symfony\Component\Uid\Uuid;
 
 final class EnableServiceAction extends AbstractCommandBusAwareController
 {
-    #[Route('/service/{externalServiceId}/enable', name: 'app.service.enable')]
+    #[Route(
+        '/{_locale}/service/{externalServiceId}/enable',
+        name: 'app.service.enable',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     #[IsGranted(UserRole::ROLE_ADMIN)]
     public function __invoke(Uuid $externalServiceId): RedirectResponse
     {

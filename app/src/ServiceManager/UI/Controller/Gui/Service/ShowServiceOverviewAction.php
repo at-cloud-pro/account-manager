@@ -19,7 +19,11 @@ final class ShowServiceOverviewAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[Route('/service/{serviceId}', name: 'app.service.overview')]
+    #[Route(
+        '{_locale}/service/{serviceId}',
+        name: 'app.service.view',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);

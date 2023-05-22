@@ -19,8 +19,15 @@ final class ShowServiceGeneralSettingsAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[Route('/service/{serviceId}/settings', name: 'app.service.settings')]
-    #[Route('/service/{serviceId}/settings/general')]
+    #[Route(
+        '{_locale}/service/{serviceId}/settings',
+        name: 'app.service.settings',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
+    #[Route(
+        '{_locale}/service/{serviceId}/settings/general',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);

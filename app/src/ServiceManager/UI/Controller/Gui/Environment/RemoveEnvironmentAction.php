@@ -26,7 +26,11 @@ final class RemoveEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/service/{serviceId}/environment/{environmentId}/remove', name: 'app.service.remove_environment')]
+    #[Route(
+        '{_locale}/service/{serviceId}/environment/{environmentId}/remove',
+        name: 'app.service.remove-environment',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $service = $this->serviceStore->find($serviceId);
@@ -40,6 +44,6 @@ final class RemoveEnvironmentAction extends AbstractController
         $service->removeEnvironment($environment);
         $this->serviceStore->save($service, true);
 
-        return $this->redirectToRoute('app.service.overview', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.view', ['serviceId' => $serviceId]);
     }
 }

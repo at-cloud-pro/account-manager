@@ -14,7 +14,11 @@ use Symfony\Component\Uid\Uuid;
 
 final class DisableServiceAction extends AbstractCommandBusAwareController
 {
-    #[Route('/service/{externalServiceId}/disable', name: 'app.service.disable')]
+    #[Route(
+        '/{_locale}/service/{externalServiceId}/disable',
+        name: 'app.service.disable',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     #[IsGranted(UserRole::ROLE_ADMIN)]
     public function __invoke(Uuid $externalServiceId): RedirectResponse
     {

@@ -13,7 +13,11 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class ListServicesAction extends AbstractController
 {
-    #[Route('/service', name: 'app.service.list')]
+    #[Route(
+        '/{_locale}/service',
+        name: 'app.service.list',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(ListServicesQuery $query): Response
     {
         $this->denyAccessUnlessGranted('list', Service::class);

@@ -26,7 +26,11 @@ final class ShowEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/service/{serviceId}/environment/{environmentId}', name: 'app.service.environment_details')]
+    #[Route(
+        '{_locale}/service/{serviceId}/environment/{environmentId}',
+        name: 'app.service.show-environment',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $service = $this->serviceRepository->find($serviceId);

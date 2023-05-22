@@ -27,7 +27,11 @@ final class CreateEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/{serviceId}/environment/create', name: 'app.service.create_environment')]
+    #[Route(
+        '{_locale}/service/{serviceId}/environment/create',
+        name: 'app.service.create-environment',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
@@ -62,6 +66,6 @@ final class CreateEnvironmentAction extends AbstractController
         $service->addEnvironment($environment);
         $this->externalServiceStore->save($service, true);
 
-        return $this->redirectToRoute('app.service.overview', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.view', ['serviceId' => $serviceId]);
     }
 }

@@ -1,3 +1,5 @@
+{% trans_default_domain 'service' %}
+
 <nav class="navbar py-2">
     <div class="ms-3 d-flex align-items-center py-2">
         <button class="btn btn-sm btn-light border-dark rounded text-dark text-opacity-50 border-opacity-25 me-2"
@@ -8,7 +10,7 @@
         {% if app.current_route is same as 'app.service.list' %}
             <div class="d-flex align-items-center fs-6">
                 <span class="text-dark fw-bold btn btn-sm rounded-3 border-0 me-1">
-                    All services
+                    {{ 'nav.all_services'|trans }}
                 </span>
             </div>
         {% else %}

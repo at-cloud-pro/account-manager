@@ -11,6 +11,7 @@ app_menu:
   footer:
     about: 'O aplikacji'
     changelog: 'Dziennik zmian'
+
 user_menu:
   close_button: 'Zamknij menu'
   elements:

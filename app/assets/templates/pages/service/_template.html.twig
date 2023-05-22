@@ -5,12 +5,12 @@
     <div class="bg-light border-bottom">
         {% include 'pages/service/common/_nav.html.twig' %}
         {% if app.current_route in [
-            'app.service.overview',
-            'app.service.environments',
+            'app.service.view',
+            'app.service.list-environments',
             'app.service.settings',
             'app.service.settings',
-            'app.service.environment_details',
-            'app.service.manager_settings'
+            'app.service.show-environment',
+            'app.service.manager-settings'
         ] %}
             {% include 'pages/service/common/_tabs.html.twig' %}
         {% endif %}

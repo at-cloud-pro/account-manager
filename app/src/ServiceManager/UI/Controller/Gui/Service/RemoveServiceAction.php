@@ -26,7 +26,11 @@ final class RemoveServiceAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/dashboard/services/{serviceId}/remove', name: 'app.dashboard.service.remove_service')]
+    #[Route(
+        '/{_locale}/service/{serviceId}/remove',
+        name: 'app.service.remove',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);

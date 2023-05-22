@@ -25,7 +25,11 @@ final class EditEnvironmentAction extends AbstractController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route(path: '/service/{serviceId}/environment/{environmentId}/edit', name: 'app.service.edit_environment')]
+    #[Route(
+        '{_locale}/service/{serviceId}/environment/{environmentId}/edit',
+        name: 'app.service.edit-environment',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
@@ -55,6 +59,6 @@ final class EditEnvironmentAction extends AbstractController
 
         $this->serviceEnvironmentRepository->add($environment, true);
 
-        return $this->redirectToRoute('app.service.overview', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.view', ['serviceId' => $serviceId]);
     }
 }

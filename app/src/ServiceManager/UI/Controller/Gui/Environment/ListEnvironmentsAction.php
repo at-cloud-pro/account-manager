@@ -19,7 +19,11 @@ final class ListEnvironmentsAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[Route('/service/{serviceId}/environments', name: 'app.service.environments')]
+    #[Route(
+        '{_locale}/service/{serviceId}/environment',
+        name: 'app.service.list-environments',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);

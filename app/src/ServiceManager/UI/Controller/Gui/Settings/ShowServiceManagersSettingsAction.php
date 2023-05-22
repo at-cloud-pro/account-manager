@@ -19,7 +19,11 @@ final class ShowServiceManagersSettingsAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[Route('/service/{serviceId}/settings/managers', name: 'app.service.manager_settings')]
+    #[Route(
+        '{_locale}/service/{serviceId}/settings/managers',
+        name: 'app.service.manager-settings',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
