@@ -1,3 +1,5 @@
+{% trans_default_domain 'service' %}
+
 <div class="d-flex flex-column">
     {% if app.current_route is same as 'app.service.settings' %}
         <a class="d-flex align-items-center text-dark text-decoration-none w-100"
@@ -5,7 +7,7 @@
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
                 <span class="bi bi-gear me-2"></span>
-                <span>General</span>
+                <span>{{ 'settings.menu.general'|trans }}</span>
             </div>
         </a>
     {% else %}
@@ -14,7 +16,7 @@
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">
                 <span class="bi bi-gear me-2"></span>
-                <span>General</span>
+                <span>{{ 'settings.menu.general'|trans }}</span>
             </div>
         </a>
     {% endif %}
@@ -25,7 +27,7 @@
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
                 <span class="bi bi-person-lock me-2"></span>
-                <span>Owner</span>
+                <span>{{ 'settings.menu.owner'|trans }}</span>
             </div>
         </a>
     {% else %}
@@ -34,7 +36,7 @@
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">
                 <span class="bi bi-person-lock me-2"></span>
-                <span>Owner</span>
+                <span>{{ 'settings.menu.owner'|trans }}</span>
             </div>
         </a>
     {% endif %}

@@ -5,3 +5,34 @@ tabs:
   overview: 'Podsumowanie'
   environments: 'Środowiska'
   settings: 'Ustawienia'
+
+overview:
+  service_is_turned_on: 'Twoja usługa jest aktywna i obecnie każdy może się do niej zalogować.'
+  service_is_turned_off: 'Twoja usługa nie jest aktywna, obecnie nikt może się do niej zalogować.'
+  integration:
+    header: 'Integracja z API'
+    subheader: 'Aby móc się uwierzytelnić z AT Cloud API, musisz ustawić odpowiedni nagłówek HTTP w zapytaniu:'
+    http_header_name: 'Nazwa nagłówka HTTP'
+    http_header_value: 'Wartość w nagłówku'
+    use_jwt_token: 'Dodatkowo, aby uwierzytelnić się w imieniu zalogowanego użytkownika, użyj dostarczonego tokenu JWT:'
+    example_curl: 'Przykładowe zapytanie z użyciem cURL:'
+  about_service: 'O usłudze'
+
+settings:
+  menu:
+    general: 'Ogólne'
+    owner: 'Właściciel'
+  general:
+    title: 'Zarządzanie'
+    disable_service:
+      label: 'Jeżeli potrzebujesz chwilowo zablokować dostęp do usługi - możesz ją wyłączyć. Tą akcję można cofnąć w
+      każdym momencie umożliwiając ponowne zalogowanie się użytkownika.'
+      button: 'Wyłącz usługę'
+    enable_service:
+      label: 'Dostęp do usługi jest obecnie zablokowany. Jeżeli chcesz umożliwić użytkownikom ponowną możliwość
+      zalogowania się do usługi - włącz ją.'
+      button: 'Włącz usługę'
+    remove_service:
+      label: 'Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
+      powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane statystyki.'
+      button: 'Bezpowrotnie usuń usługę'

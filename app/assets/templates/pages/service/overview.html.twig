@@ -1,5 +1,7 @@
 {% extends 'pages/service/_template.html.twig' %}
 
+{% trans_default_domain 'service' %}
+
 {% block service_dashboard_body %}
     <header class="w-100 mt-4">
         <h1 class="fs-5 fw-bold mb-0">{{ service.friendlyName }}</h1>
@@ -10,42 +12,35 @@
     <div class="row g-4">
         <div class="col-9">
             {% if service.status.isActive %}
-                <div class="alert alert-light">Your service is turned on and anyone can sign in.</div>
+                <div class="alert alert-light">{{ 'overview.service_is_turned_on'|trans }}</div>
             {% else %}
-                <div class="alert alert-warning border-0">Your service is turned off and no-one can sign in.</div>
+                <div class="alert alert-warning border-0">{{ 'overview.service_is_turned_off'|trans }}</div>
             {% endif %}
             <div class="w-75">
-                <h2 class="fs-5 fw-bold">Integration with API</h2>
-                <p>
-                    In order to authenticate yourself with AT Cloud API you need to set correct header to HTTP request.
-                </p>
+                <h2 class="fs-5 fw-bold">{{ 'overview.integration.header'|trans }}</h2>
+                <p>{{ 'overview.integration.subheader'|trans }}</p>
                 <div class="mt-2">
                     <span class="font-monospace text-secondary">X-Sso-External-Service-Id</span>
-                    <span class="d-block">Header name</span>
+                    <span class="d-block">{{ 'overview.integration.http_header_name'|trans }}</span>
                 </div>
                 <div class="mt-2">
                     <span class="font-monospace text-secondary">{{ service.id }}</span>
-                    <span class="d-block">Header value</span>
+                    <span class="d-block">{{ 'overview.integration.http_header_value'|trans }}</span>
                 </div>
-                <p class="mt-4">
-                    Additionally, to authenticate yourself in the name of user that is signed in, use provided JWT
-                    token:
-                </p>
+                <p class="mt-4">{{ 'overview.integration.use_jwt_token'|trans }}</p>
                 <div class="mt-2">
                     <span class="font-monospace text-secondary">Authorization</span>
-                    <span class="d-block">Header name</span>
+                    <span class="d-block">{{ 'overview.integration.http_header_name'|trans }}</span>
                 </div>
                 <div class="mt-2">
                     <span class="font-monospace text-secondary">
                         Bearer
                         <span class="text-primary">{{ '{{' }}token{{ '}}' }}</span>
                     </span>
-                    <span class="d-block">Header value</span>
+                    <span class="d-block">{{ 'overview.integration.http_header_value'|trans }}</span>
                 </div>
 
-                <p class="mt-4">
-                    Example cURL request:
-                </p>
+                <p class="mt-4">{{ 'overview.integration.example_curl'|trans }}</p>
                 <pre>
                     <code>
 curl --location --request GET 'https://accounts.atcloud.pro/api/security/me' \
@@ -60,7 +55,7 @@ curl --location --request GET 'https://accounts.atcloud.pro/api/security/me' \
             <div>
                 <div class="my-2">
                     <h2 class="fs-6 fw-bold d-flex justify-content-between">
-                        <span>About</span>
+                        <span>{{ 'overview.about_service'|trans }}</span>
                         <a href="#" class="bi bi-gear text-dark"></a>
                     </h2>
                 </div>
