@@ -1,34 +1,36 @@
 {% extends 'pages/form_starter.html.twig' %}
+
 {% trans_default_domain 'service' %}
+
 {% block form_body %}
-    <h2 class="my-3">{{ 'service.edit_environment.header'|trans }}</h2>
+    <h2 class="my-3">{{ 'edit_environment.header'|trans }}</h2>
     <div class="my-2">
         {{ form_start(form) }}
         {{ form_row(form.name, {
-            label: 'service.creating_new_environment.fields.name.label',
-            help: 'service.creating_new_environment.fields.name.help',
+            label: 'edit_environment.fields.name.label',
+            help: 'edit_environment.fields.name.help',
             attr: {
-                placeholder: 'service.creating_new_environment.fields.name.label',
+                placeholder: 'edit_environment.fields.name.label',
             },
             row_attr: {
                 class: 'form-floating',
             },
         }) }}
         {{ form_row(form.host, {
-            label: 'service.creating_new_environment.fields.host.label',
-            help: 'service.creating_new_environment.fields.host.help',
+            label: 'edit_environment.fields.host.label',
+            help: 'edit_environment.fields.host.help',
             attr: {
-                placeholder: 'service.creating_new_environment.fields.host.label',
+                placeholder: 'edit_environment.fields.host.label',
             },
             row_attr: {
                 class: 'form-floating',
             },
         }) }}
         {{ form_row(form.url, {
-            label: 'service.creating_new_environment.fields.url.label',
-            help: 'service.creating_new_environment.fields.url.help',
+            label: 'edit_environment.fields.url.label',
+            help: 'edit_environment.fields.url.help',
             attr: {
-                placeholder: 'service.creating_new_environment.fields.url.label',
+                placeholder: 'edit_environment.fields.url.label',
             },
             row_attr: {
                 class: 'form-floating',
@@ -38,10 +40,10 @@
 
         <div class="d-flex justify-content-end">
             <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">
-                Back
+                {{ 'edit_environment.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {
-                label: 'service.edit_environment.fields.save'
+                label: 'edit_environment.fields.submit'
             }) }}
         </div>
 

@@ -1,5 +1,7 @@
 {% extends 'pages/service/_template.html.twig' %}
 
+{% trans_default_domain 'service' %}
+
 {% block service_dashboard_body %}
     <header class="w-100 mt-4">
         <h1 class="fs-5 fw-bold mb-0">{{ environment.name }}</h1>
@@ -8,12 +10,13 @@
     </header>
 
     <div>
-        <h2 class="fs-5 mt-4 mb-3">Integration instructions</h2>
+        <h2 class="fs-5 mt-4 mb-3">{{ 'environment_overview.integration.header'|trans }}</h2>
         <div class="my-2">
-            <span>Redirect your potential user to this url:</span>
+            <span>{{ 'environment_overview.integration.redirect_user_to'|trans }}</span>
             {% if environment.name is same as 'prod' %}
-                <span
-                    class="d-block font-monospace text-secondary">https://accounts.atcloud.com/authorize?service={{ service.canonicalName }}</span>
+                <span class="d-block font-monospace text-secondary">
+                    https://accounts.atcloud.com/authorize?service={{ service.canonicalName }}
+                </span>
             {% else %}
                 <span class="d-block font-monospace text-secondary">
                     https://accounts.atcloud.com/authorize?service=<span
@@ -22,25 +25,27 @@
             {% endif %}
         </div>
         <div class="my-2">
-            <span>After successful sign in we will redirect your user to:</span>
+            <span>{{ 'environment_overview.integration.user_will_be_redirected_to'|trans }}</span>
             <span class="d-block font-monospace text-secondary">
                 {{ environment.host }}{{ environment.url }}<span class="text-primary">?token=...</span>
             </span>
             <span class="d-block">
-                where <span class="text-primary font-monospace">?token=...</span> is HTTP query parameter containing the JWT token you will later use to
-                authenticate.
+                {{ 'environment_overview.integration.jwt_header'|trans|replace({
+                    '[': '<span class="text-primary font-monospace">',
+                    ']': '</span>',
+                })|raw }}
             </span>
         </div>
     </div>
     <div>
-        <h2 class="fs-5 mt-4 mb-3">Actions</h2>
+        <h2 class="fs-5 mt-4 mb-3">{{ 'environment_overview.actions.header'|trans }}</h2>
         <a href="{{ url('app.service.edit-environment', {serviceId: service.id, environmentId: environment.id}) }}"
            class="btn btn-sm btn-light border">
-            Edit environment
+            {{ 'environment_overview.actions.edit_button'|trans }}
         </a>
         <a href="{{ url('app.service.remove-environment', {serviceId: service.id, environmentId: environment.id}) }}"
            class="btn btn-sm text-danger btn-light border">
-            Remove environment
+            {{ 'environment_overview.actions.remove_button'|trans }}
         </a>
     </div>
 {% endblock %}

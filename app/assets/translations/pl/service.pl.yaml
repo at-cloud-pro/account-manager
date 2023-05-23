@@ -6,6 +6,9 @@ tabs:
   environments: 'Środowiska'
   settings: 'Ustawienia'
 
+list:
+  create_new_service_button: 'Stwórz nową usługę'
+
 overview:
   service_is_turned_on: 'Twoja usługa jest aktywna i obecnie każdy może się do niej zalogować.'
   service_is_turned_off: 'Twoja usługa nie jest aktywna, obecnie nikt może się do niej zalogować.'
@@ -36,3 +39,88 @@ settings:
       label: 'Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
       powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane statystyki.'
       button: 'Bezpowrotnie usuń usługę'
+  owner:
+    title: 'Właściciel usługi'
+    subtitle: 'Właściciel usługi to rola z najwyższymi uprawnieniami w zakresie zarządzania daną usługą. Właściciel
+    usługi może dodawać, edytować i usuwać środowiska, zasady bezpieczeństwa, polityki dostępu. Właściciel usługi jest
+    także pierwszą osobą kontaktową dla administratorów.'
+    current_owner: 'Obecnym właścicielem usługi jest [{owner_name}] ({owner_email}).'
+    change_owner:
+      label: 'Gdy właściciel zostanie zmieniony, stracisz prawa do edycji serwisu, co oznacza że [nie będziesz w stanie
+      cofnąć tej akcji].'
+      button: 'Zmień właściciela serwisu'
+
+environment_list:
+  create_new_environment_button: 'Utwórz nowe środowisko'
+
+environment_overview:
+  integration:
+    header: 'Instrukcja integracji'
+    redirect_user_to: 'Przekieruj swojego potencjalnego użytkownika na adres:'
+    user_will_be_redirected_to: 'Gdy użytkownik zaloguje sie pomyślnie, przekierujemy go na adres:'
+    jwt_header: 'gdzie [?token=...] jest parametrem zapytania HTTP (HTTP query param) zawierający token JWT, którego
+    użyjesz później do autoryzacji.'
+  actions:
+    header: 'Akcje'
+    edit_button: 'Edytuj środowisko'
+    remove_button: 'Usuń środowisko'
+
+create_new_environment:
+  header: 'Nowe środowisko'
+  fields:
+    name:
+      label: 'Krótka nazwa środowiska'
+      help: 'Krótka nazwa dzięki której będziesz mógł rozróżnić swoje środowiska. Nazwa środowiska powinna być pisana
+        z użyciem wyłącznie małych liter, nazwa nie może się powtarzać wewnątrz jednej usługi. Przykłady: prod, dev,
+        stage.'
+    host:
+      label: 'Adres serwera WWW'
+      help: 'Adres IP lub nazwa domeny. Przykłady: https://www.example.com, http://127.0.0.1:8080.'
+    url:
+      label: 'Adres URL przekierowania'
+      help: 'Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania
+        własnych parametrów GET zapytania. Przykład: /after-login.'
+    cancel: 'Anuluj'
+    submit: 'Stwórz nowe środowisko'
+
+edit_environment:
+  header: 'Edycja środowiska'
+  fields:
+    name:
+      label: 'Krótka nazwa środowiska'
+      help: 'Krótka nazwa dzięki której będziesz mógł rozróżnić swoje środowiska. Nazwa środowiska powinna być pisana
+        z użyciem wyłącznie małych liter, nazwa nie może się powtarzać wewnątrz jednej usługi. Przykłady: prod, dev,
+        stage.'
+    host:
+      label: 'Adres serwera WWW'
+      help: 'Adres IP lub nazwa domeny. Przykłady: https://www.example.com, http://127.0.0.1:8080.'
+    url:
+      label: 'Adres URL przekierowania'
+      help: 'Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania
+        własnych parametrów GET zapytania. Przykład: /after-login.'
+    cancel: 'Anuluj'
+    submit: 'Zapisz zmiany'
+
+create_new_service:
+  header: 'Nowa usługa'
+  fields:
+    friendly_name:
+      label: 'Przyjazna nazwa'
+      help: 'Ta nazwa pomoże Tobie identyfikować usługę spośród wielu na liście.'
+    canonical_name:
+      label: 'Nazwa systemowa'
+      help: 'Systemowa nazwa to identyfikator, który będzie widoczny dla końcowego użytkownika. Twoja usługa będzie
+        przekierowywać Twojego użytkownika na nasz ekran logowania, z parametrem którego wartość tutaj podasz. W ten
+        sposób będziemy wiedzieć gdzie przekierować użytkownika. Parametr ten zawierać może tylko małe litery, myślnik
+        (-) oraz podkreślenie (_). Długość nazwy systemowej musi mieścić się w przedziale od 8 do 64 znaków.'
+    cancel: 'Anuluj'
+    submit: 'Stwórz nową usługę'
+
+change_owner:
+  header: 'Zmiana właściciela'
+  fields:
+    email:
+      label: 'Adres e-mail nowego właściciela'
+      help: 'Jeżeli adres e-mail należy do zarejestrowanego konta - rola właściciela zostanie mu przypisana na stałe.'
+    cancel: 'Anuluj'
+    submit: 'Zmień właściciela usługi'

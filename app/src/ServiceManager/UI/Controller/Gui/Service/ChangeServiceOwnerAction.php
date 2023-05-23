@@ -28,7 +28,7 @@ final class ChangeServiceOwnerAction extends AbstractCommandBusAwareController
     }
 
     #[Route(
-        '/service/{serviceId}/change-owner',
+        '/{_locale}/service/{serviceId}/change-owner',
         name: 'app.service.change-owner',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

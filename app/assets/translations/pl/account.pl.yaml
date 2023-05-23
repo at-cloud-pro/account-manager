@@ -23,7 +23,7 @@ settings:
     password:
       header: 'Twoje hasło'
       last_changed_alert: 'Twoje hasło ostatni raz zostało zmienione [{date}].'
-      change_password_help: 'Copy o zmianie hasła'
+      change_password_help: 'Jeżeli masz podejrzenie, że Twoje hasło wyciekło, zmień je teraz.'
       button: 'Zmień hasło'
     management:
       header: 'Zarządzanie'
