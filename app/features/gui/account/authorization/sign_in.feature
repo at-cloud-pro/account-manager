@@ -3,13 +3,13 @@ Feature:
     I want to sign in
 
     Scenario: User tries to login without callback url
-        When I go to "/authorize"
+        When I go to "/en/authorize"
         Then I expect response status code to be 302
-        Then I expect redirect to "/error/no-callback-params"
+        Then I expect redirect to "/en/error/no-callback-params"
 
     Scenario: User login with correct data and remember me feature
         Given I follow redirects
-        When I go to "/authorize?service=mock_service_1"
+        When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
         | email                  | john.doe@example.com |
         | password               | awesomejoe           |
@@ -27,7 +27,7 @@ Feature:
 
     Scenario: User login with correct data without remember me feature
         Given I follow redirects
-        When I go to "/authorize?service=mock_service_1"
+        When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
             | email                  | john.doe@example.com |
             | password               | awesomejoe           |
@@ -36,11 +36,11 @@ Feature:
 
     Scenario: User login once with wrong data than with correct data
         Given I follow redirects
-        When I go to "/authorize?service=mock_service_1"
+        When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
             | email                  | john.doe@example.com |
             | password               | wrongPassword           |
-        Then I expect to be on "/authorize"
+        Then I expect to be on "/en/authorize"
         Then I submit the "sign_in_form" form with:
             | email                  | john.doe@example.com |
             | password               | awesomejoe           |
@@ -49,19 +49,19 @@ Feature:
 
     Scenario: User login to sso and is redirected to verify email
         Given I follow redirects
-        When I go to "/authorize?service=sso"
+        When I go to "/en/authorize?service=sso"
         Then I submit the "sign_in_form" form with:
             | email                  | john.doe@example.com |
             | password               | awesomejoe           |
-        Then I expect to be on "/dashboard/accounts/verify_email"
+        Then I expect to be on "/en/account/me/verify_email"
 
     Scenario: User login to soo and is redirected to dashboard
         Given I follow redirects
-        When I go to "/authorize?service=sso"
+        When I go to "/en/authorize?service=sso"
         Then I submit the "sign_in_form" form with:
             | email                  | alice.doe@example.com |
             | password               | awesomealice          |
-        Then I expect to be on "/dashboard"
+        Then I expect to be on "/en/account"
 
     Scenario: User can skip login to sso form once logged in
         Given I follow redirects
@@ -75,9 +75,9 @@ Feature:
             }
         ]
         """
-        When I go to "/authorize?service=sso"
+        When I go to "/en/authorize?service=sso"
         And I click "Alice Doe"
-        Then I expect to be on "/dashboard"
+        Then I expect to be on "/en/account"
 
     Scenario: User can skip login form once logged in and will be redirected
         Given I follow redirects
@@ -91,9 +91,9 @@ Feature:
             }
         ]
         """
-        When I go to "/authorize?service=sso"
+        When I go to "/en/authorize?service=sso"
         And I click "Alice Doe"
-        Then I expect to be on "/dashboard"
+        Then I expect to be on "/en/account"
 
     Scenario: User is logged out but remembered from cookie in sso service
         Given I follow redirects
@@ -106,9 +106,9 @@ Feature:
             }
         ]
         """
-        When I go to "/authorize?service=sso"
+        When I go to "/en/authorize?service=sso"
         And I click "John Doe"
-        Then I expect to be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
+        Then I expect to be on "/en/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
 
     Scenario: User is logged out but remembered from cookie in external service
         Given I follow redirects
@@ -121,9 +121,9 @@ Feature:
             }
         ]
         """
-        When I go to "/authorize?service=mock_service_1"
+        When I go to "/en/authorize?service=mock_service_1"
         And I click "John Doe"
-        Then I expect to be on "/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
+        Then I expect to be on "/en/authorize?fill_with_email=john.doe@example.com&show_sign_in_form=1"
 
     Scenario: User can force login with form
         Given I follow redirects
@@ -136,7 +136,7 @@ Feature:
             }
         ]
         """
-        When I go to "/authorize?service=mock_service_1&show_sign_in_form=1"
+        When I go to "/en/authorize?service=mock_service_1&show_sign_in_form=1"
         Then I expect "[data-phpunit-hook=sign-in-form]" selector is present
 
     Scenario: User can force login with form and have email field filled
@@ -150,10 +150,10 @@ Feature:
             }
         ]
         """
-        When I go to "/authorize?service=mock_service_1&fill_with_email=alice.doe@example.com&show_sign_in_form=1"
+        When I go to "/en/authorize?service=mock_service_1&fill_with_email=alice.doe@example.com&show_sign_in_form=1"
         Then I expect "#sign_in_form_email" input to be "alice.doe@example.com"
 
-    Scenario: User can force login with form and have email field filled udpa
+    Scenario: User tries to sign in to disabled service
         Given I follow redirects
-        When I go to "/authorize?service=mock_service_3"
-        Then I expect to be on "/error/external-service-disabled"
+        When I go to "/en/authorize?service=mock_service_3"
+        Then I expect to be on "/en/error/service-disabled"

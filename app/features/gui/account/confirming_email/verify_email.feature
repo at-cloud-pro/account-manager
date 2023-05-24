@@ -6,21 +6,21 @@ Feature:
         Given I am signed in as "alice.doe@example.com"
         Given I have in a database the verification code "123456" for user "alice.doe@example.com"
         Given I follow redirects
-        When I go to "/dashboard/accounts/verify_email"
+        When I go to "/en/account/me/verify_email"
         Then I expect response status code to be 200
         Then I submit the "verify_user_email" form with:
             | code | 123456 |
-        Then I expect to be on "/dashboard"
+        Then I expect to be on "/en/account"
 
     Scenario: As a user I can postpone email verification
         Given I am signed in as "alice.doe@example.com"
         Given I follow redirects
-        When I go to "/dashboard/accounts/verify_email"
+        When I go to "/en/account/me/verify_email"
         Then I expect response status code to be 200
-        And I click "Pomiń weryfikację adresu email"
-        And I expect to be on "/dashboard"
+        And I click "Skip e-mail verification for now"
+        And I expect to be on "/en/account"
 
 
     Scenario: As an unauthorized user I want to confirm email
-        When I go to "/dashboard/accounts/verify_email"
-        Then I expect redirect to "/authorize"
+        When I go to "/en/account/me/verify_email"
+        Then I expect redirect to "/en/authorize"

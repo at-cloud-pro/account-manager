@@ -3,18 +3,18 @@ Feature:
     I will see error page with brief information what went wrong
 
     Scenario:
-        When I go to "/error/no-callback-params"
+        When I go to "/en/error/no-callback-params"
         Then I expect response status code to be 200
 
     Scenario:
-        When I go to "/error/service-not-recognized"
+        When I go to "/en/error/service-not-recognized"
         Then I expect response status code to be 200
 
     Scenario:
-        When I go to "/error/external-service-disabled"
+        When I go to "/en/error/service-disabled"
         Then I expect response status code to be 200
 
     Scenario:
-        When I go to "/error/some-undefined-error"
+        When I go to "/en/error/some-undefined-error"
         Then I expect response status code to be 404
 

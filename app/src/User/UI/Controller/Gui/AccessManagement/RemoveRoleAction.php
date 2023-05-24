@@ -40,6 +40,6 @@ final class RemoveRoleAction extends AbstractCommandBusAwareController
         $removeRoleCommand = new RemoveRoleCommand($userId, $mappedRole);
         $this->do($removeRoleCommand);
 
-        return $this->redirectToRoute('app.account.view_foreign_account', ['userId' => $userId]);
+        return $this->redirectToRoute('app.account.view', ['userId' => $userId]);
     }
 }

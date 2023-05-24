@@ -1,19 +1,19 @@
 {% extends 'pages/sign_in_starter.html.twig' %}
 
-{% trans_default_domain 'accounts' %}
+{% trans_default_domain 'account' %}
 
 {% block sign_in_body %}
     {% include 'pages/landing/_common/_nav.html.twig' %}
     <div class="container mt-5">
         <div class="mx-auto bg-white rounded p-3 my-2 border w-50" data-phpunit-hook="sign-up-form">
             <a class="btn btn-outline-secondary btn-sm my-2" href="{{ url('app.account.view') }}">
-                <span>{{ 'accounts.verify_email.skip_button'|trans }}</span>
+                <span>{{ 'verify_email.skip_button'|trans }}</span>
                 <span class="bi bi-arrow-right"></span>
             </a>
-            <h2 class="my-3">{{ 'accounts.verify_email.header'|trans }}</h2>
+            <h2 class="my-3">{{ 'verify_email.header'|trans }}</h2>
 
-            <div class="mx-2 my-3">{{ 'accounts.verify_email.description'|trans }}</div>
-            <div class="mx-2 my-3">{{ 'accounts.verify_email.description_check_email'|trans }}</div>
+            <div class="mx-2 my-3">{{ 'verify_email.description'|trans }}</div>
+            <div class="mx-2 my-3">{{ 'verify_email.description_check_email'|trans }}</div>
 
             <div class="mx-2 my-3">
                 {{ form_start(form) }}
@@ -22,7 +22,7 @@
                     <div class="d-flex justify-content-between mt-4">
                         <a id="resend_link" class="btn btn-light border"
                            href="{{ url('app.account.send-again-verification-email') }}">
-                            {{ 'accounts.verify_email.resent_link'|trans }}
+                            {{ 'verify_email.resent_link'|trans }}
                         </a>
                         {{ form_widget(form.save) }}
                     </div>
@@ -38,7 +38,7 @@
             {% if allowSendNextEmail is same as false %}
                 <div class="alert alert-light d-flex align-items-center mb-0">
                     <span class="bi bi-envelope-check me-3 fs-3"></span>
-                    <span>{{ 'accounts.verify_email.resent_link_unavailable'|trans }}</span>
+                    <span>{{ 'verify_email.resent_link_unavailable'|trans }}</span>
                 </div>
             {% endif %}
         </div>

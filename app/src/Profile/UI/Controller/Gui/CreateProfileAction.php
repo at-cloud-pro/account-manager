@@ -31,7 +31,7 @@ final class CreateProfileAction extends AbstractController
 
     #[IsGranted('ROLE_USER')]
     #[Route(
-        '/{_locale}/gather_identifier_type',
+        '/{_locale}/profile/create',
         name: 'app.profile.create',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

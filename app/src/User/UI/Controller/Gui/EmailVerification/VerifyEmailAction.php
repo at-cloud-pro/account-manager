@@ -16,7 +16,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted(UserRole::ROLE_USER)]
 final class VerifyEmailAction extends AbstractCommandBusAwareController
 {
     private EmailVerifierInterface $emailVerifier;
@@ -28,6 +27,7 @@ final class VerifyEmailAction extends AbstractCommandBusAwareController
         $this->emailSender = $emailSender;
     }
 
+    #[IsGranted(UserRole::ROLE_USER)]
     #[Route(
         '/{_locale}/account/me/verify_email',
         name: 'app.account.verify_email',

@@ -40,6 +40,6 @@ final class AddRoleAction extends AbstractCommandBusAwareController
         $addRoleCommand = new AddRoleCommand($userId, $mappedRole);
         $this->do($addRoleCommand);
 
-        return $this->redirectToRoute('app.account.view_foreign_account', ['userId' => $userId]);
+        return $this->redirectToRoute('app.account.view', ['userId' => $userId]);
     }
 }

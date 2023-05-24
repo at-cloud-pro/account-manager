@@ -6,10 +6,12 @@ namespace App\User\UI\Controller\Gui\EmailVerification;
 
 use App\User\Domain\Service\EmailVerification\ConfirmationEmailSender;
 use App\User\Domain\Service\EmailVerification\Exception\EmailAlreadySentException;
+use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class SendEmailAgainAction extends AbstractController
 {
@@ -25,6 +27,7 @@ final class SendEmailAgainAction extends AbstractController
         name: 'app.account.send-again-verification-email',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
+    #[IsGranted(UserRole::ROLE_USER)]
     public function __invoke(): RedirectResponse
     {
         /** @var User $user */
