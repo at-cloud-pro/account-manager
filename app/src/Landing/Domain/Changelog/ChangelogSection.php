@@ -26,7 +26,7 @@ final class ChangelogSection
     {
         $this->changes[] = $change;
 
-        if($this->containsOnlyInternalChanges){
+        if ($this->containsOnlyInternalChanges) {
             $this->containsOnlyInternalChanges = $change->internal;
         }
     }

@@ -41,7 +41,7 @@ final class CreateNewAccountAction extends AbstractController
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->render('pages/landing/sign_up.html.twig', [
-                'form' => $form->createView()
+                'form' => $form->createView(),
             ]);
         }
 
