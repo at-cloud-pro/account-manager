@@ -1,5 +1,5 @@
 {% extends 'pages/sign_in_starter.html.twig' %}
-{% trans_default_domain 'sign_up' %}
+{% trans_default_domain 'authorization' %}
 
 {% block title %}{{ 'sign_up.page_title'|trans }}{% endblock %}
 
@@ -11,45 +11,45 @@
                 <div class="mb-4 mx-auto">
                     {{ form_start(form) }}
                     {{ form_row(form.name, {
-                        label: 'accounts.creating_new.fields.name',
+                        label: 'sign_up.fields.name',
                         attr: {
-                            placeholder: 'accounts.creating_new.fields.name'
+                            placeholder: 'sign_up.fields.name'
                         },
                         row_attr: {
                             class: 'form-floating',
                         }
                     }) }}
                     {{ form_row(form.email, {
-                        label: 'accounts.creating_new.fields.email',
-                        help: 'accounts.creating_new.fields.email_help',
+                        label: 'sign_up.fields.email',
+                        help: 'sign_up.fields.email_help',
                         attr: {
-                            placeholder: 'accounts.creating_new.fields.email'
+                            placeholder: 'sign_up.fields.email'
                         },
                         row_attr: {
                             class: 'form-floating',
                         }
                     }) }}
                     {{ form_row(form.password.first, {
-                        label: 'accounts.creating_new.fields.password_one',
-                        help: 'accounts.creating_new.fields.password_one_help',
+                        label: 'sign_up.fields.password_one',
+                        help: 'sign_up.fields.password_one_help',
                         attr: {
-                            placeholder: 'accounts.creating_new.fields.password_one'
+                            placeholder: 'sign_up.fields.password_one'
                         },
                         row_attr: {
                             class: 'form-floating',
                         }
                     }) }}
                     {{ form_row(form.password.second, {
-                        label: 'accounts.creating_new.fields.password_repeat',
+                        label: 'sign_up.fields.password_repeat',
                         attr: {
-                            placeholder: 'accounts.creating_new.fields.password_repeat'
+                            placeholder: 'sign_up.fields.password_repeat'
                         },
                         row_attr: {
                             class: 'form-floating',
                         }
                     }) }}
                     {{ form_row(form.save, {
-                        label: 'accounts.creating_new.submit'
+                        label: 'sign_up.submit'
                     }) }}
                     {{ form_rest(form) }}
                     {{ form_end(form) }}

@@ -14,8 +14,8 @@ final class LandingAction extends AbstractController
         '/{_locale}',
         name: 'app.landing',
         requirements: ['_locale' => '%app.supported_locale%'],
-        defaults: ['_locale' => 'en'])
-    ]
+        defaults: ['_locale' => 'en']
+    )]
     public function __invoke(): Response
     {
         return $this->render('pages/landing/landing.html.twig');

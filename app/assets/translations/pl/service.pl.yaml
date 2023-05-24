@@ -82,6 +82,9 @@ create_new_environment:
         własnych parametrów GET zapytania. Przykład: /after-login.'
     cancel: 'Anuluj'
     submit: 'Stwórz nowe środowisko'
+  form_errors:
+    url_must_starts_with_slash: 'Adres URL musi zaczynać się od znaku /.'
+    env_name_must_be_unique_in_service: 'Podana nazwa środowiska już w tej usłudze istnieje.'
 
 edit_environment:
   header: 'Edycja środowiska'

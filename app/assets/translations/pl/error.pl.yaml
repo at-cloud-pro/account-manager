@@ -1,6 +1,0 @@
-error:
-  page_title: 'AT Cloud | Wystąpił błąd uniemożliwiający kontynuację'
-  header: 'Wystąpił błąd'
-  form:
-    url_must_starts_with_slash: "Adres URL musi zaczynać się od znaku '/'."
-    env_name_must_be_unique_in_service: "Podana nazwa środowiska już w tej usłudze istnieje."

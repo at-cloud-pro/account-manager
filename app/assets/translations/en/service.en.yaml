@@ -79,6 +79,9 @@ create_new_environment:
       yet possible. Example: /after-login.'
     cancel: 'Cancel'
     submit: 'Save changes'
+  form_errors:
+    url_must_starts_with_slash: 'URL must starts with /.'
+    env_name_must_be_unique_in_service: 'Given environment already exist in this service.'
 
 edit_environment:
   header: 'Edit environment'

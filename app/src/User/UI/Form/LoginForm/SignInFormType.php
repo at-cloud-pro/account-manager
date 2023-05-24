@@ -29,7 +29,7 @@ final class SignInFormType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => SignInFormData::class,
-            'translation_domain' => TranslationDomain::SIGN_IN_DOMAIN,
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
         ]);
     }
 }

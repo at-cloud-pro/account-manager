@@ -1,0 +1,57 @@
+sign_in:
+  page_title: 'AT Cloud | Sign in'
+  header: 'Sign in'
+  fields:
+    email: 'E-mail address'
+    password: 'Password'
+    remember_me: 'Remember me'
+    submit: 'Sign in'
+  redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi
+  [%service_name%].'
+  use_another_account: 'Your account is not here? [Sign in with another account]'
+  sign_up_proposition: 'First time here? [Sign up]'
+  select_account: 'Choose an account'
+  user_logged_out: 'signed out'
+
+sign_in_error:
+  page_title: 'AT Cloud | An error occurred'
+  header: 'An error occurred'
+  message:
+    invalid_credentials: 'User with given name and password was not found.'
+    account_locked: 'Your account is locked. Contact your admin to find out why.'
+  fatal:
+    no_callback_params: 'No callback params found.'
+    service_not_recognized: 'Return host is not recognized.'
+    external_service_disabled: 'Service you try to sign in to is disabled by service owner.'
+
+sign_up:
+  page_title: 'AT Cloud | Sign on'
+  header: 'Create new account'
+  sign_in_proposition: 'Do you have an account already? [Sign in]'
+  fields:
+    name: 'First name and last name'
+    email: 'E-mail address'
+    email_help: 'This e-mail will be used to verify your email, we will send you a code we will ask for later.'
+    password_one: 'Password'
+    password_one_help: 'Your password must have at least 12 characters. You must use at least one lowercase character,
+    one uppercase, one digit and one special character. We highly recommend using password manager.'
+    password_repeat: 'Repeat your password'
+  submit: 'Sign up'
+
+create_profile:
+  page_title: 'AT Cloud | Select identifier for your new profile'
+  success_logged_in: 'Hello [%user_name%], you signed in successfully..'
+  header: 'Select the way how service will identify you:'
+  context: 'You are logging in here for the first time. Now you can choose the way how new service will identify you.
+  You have two options: unique identifier that guarantees your anonymity, or e-mail address that will allow service
+  owner to contact you.'
+  fields:
+    type:
+      label: 'Identifier type'
+      help: 'If you will choose an e-mail address, the service owner will be able to contact with you and send you
+      e-mails. If you will pass the unique identifier, service owner will never see your email. This option cannot be
+      changed later.'
+      values:
+        id: 'Unique identifier'
+        email: 'E-mail address'
+    submit: 'Create profile with chosen identifier'

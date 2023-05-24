@@ -30,7 +30,8 @@ final class SignInAction extends AbstractController
     #[Route(
         '/{_locale}/authorize',
         name: 'app.sign_in',
-        requirements: ['_locale' => '%app.supported_locale%']
+        requirements: ['_locale' => '%app.supported_locale%'],
+        defaults: ['_locale' => 'en']
     )]
     public function __invoke(AuthenticationUtils $authenticationUtils, Request $request): Response
     {

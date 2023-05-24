@@ -31,7 +31,12 @@ final class SignUpAction extends AbstractController
         $this->eventDispatcher = $eventDispatcher;
     }
 
-    #[Route('/sign_up', name: 'app.sign_up')]
+    #[Route(
+        '/{_locale}/sign_up',
+        name: 'app.sign_up',
+        requirements: ['_locale' => '%app.supported_locale%'],
+        defaults: ['_locale' => 'en']
+    )]
     public function __invoke(Request $request): Response
     {
         $form = $this->createForm(SignUpFormType::class);

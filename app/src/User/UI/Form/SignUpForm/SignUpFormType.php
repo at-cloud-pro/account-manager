@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Form\SignUpForm;
 
+use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
@@ -29,7 +30,7 @@ final class SignUpFormType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => SignUpFormData::class,
-            'translation_domain' => 'accounts',
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
         ]);
     }
 }

@@ -34,9 +34,9 @@ final class CreateEnvironmentData
         $startsWithSlash = str_starts_with($this->url, '/');
 
         if (!$startsWithSlash) {
-            $context->buildViolation('error.form.url_must_starts_with_slash')
+            $context->buildViolation('create_new_environment.form_errors.url_must_starts_with_slash')
                 ->atPath('url')
-                ->setTranslationDomain('error')
+                ->setTranslationDomain('service')
                 ->addViolation()
             ;
         }
@@ -53,9 +53,9 @@ final class CreateEnvironmentData
             return;
         }
 
-        $context->buildViolation('error.form.env_name_must_be_unique_in_service')
+        $context->buildViolation('create_new_environment.form_errors.env_name_must_be_unique_in_service')
             ->atPath('name')
-            ->setTranslationDomain('error')
+            ->setTranslationDomain('service')
             ->addViolation()
         ;
     }

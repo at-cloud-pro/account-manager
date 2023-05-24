@@ -30,7 +30,11 @@ final class CreateProfileAction extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/gather_identifier_type', name: 'app.profile.create')]
+    #[Route(
+        '/{_locale}/gather_identifier_type',
+        name: 'app.profile.create',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Request $request): Response
     {
         $form = $this->createForm(CreateProfileType::class);

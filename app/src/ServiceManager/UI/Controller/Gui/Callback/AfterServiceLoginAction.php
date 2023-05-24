@@ -40,7 +40,7 @@ final class AfterServiceLoginAction extends AbstractController
 
         $profile = $this->profileRepository->findOneBy([
             'user' => $user,
-            'externalService' => $service,
+            'service' => $service,
         ]);
 
         if (null === $profile) {

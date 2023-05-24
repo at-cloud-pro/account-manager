@@ -18,13 +18,13 @@ final class CreateProfileType extends AbstractType
         $builder
             ->add('type', ChoiceType::class, [
                 'choices' => [
-                    'gather_user_id_type.form.fields.type.values.id' => 'id',
-                    'gather_user_id_type.form.fields.type.values.email' => 'email',
+                    'create_profile.fields.type.values.id' => 'id',
+                    'create_profile.fields.type.values.email' => 'email',
                 ],
                 'expanded' => true,
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'gather_user_id_type.form.save',
+                'label' => 'create_profile.fields.submit',
             ])
         ;
     }
@@ -33,7 +33,7 @@ final class CreateProfileType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => CreateProfileData::class,
-            'translation_domain' => TranslationDomain::GATHER_USER_ID_TYPE,
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
         ]);
     }
 }
