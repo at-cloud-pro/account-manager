@@ -36,6 +36,8 @@ final class AccountOverviewAction extends AbstractController
         $currentlyLoggedUser = $this->getUser();
         $currentlyViewedUser = self::SELF_ACCOUNT_REFERENCE === $userId ? $currentlyLoggedUser : $this->userRepository->find($userId);
 
+        $this->denyAccessUnlessGranted('account.view',$currentlyViewedUser);
+
         return $this->render('pages/account/overview.html.twig', [
             'account' => $currentlyViewedUser,
         ]);

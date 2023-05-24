@@ -15,4 +15,7 @@ default:
   extensions:
     FriendsOfBehat\SymfonyExtension:
       bootstrap: tests/bootstrap.php
+      kernel:
+        path: src/Common/Infrastructure/Symfony/Kernel.php
+        class: App\Common\Infrastructure\Symfony\Kernel
     DAMA\DoctrineTestBundle\Behat\ServiceContainer\DoctrineExtension: ~

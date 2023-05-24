@@ -4,14 +4,14 @@ Feature:
 
     Scenario: I am reaching form as an admin
         Given I am signed in as "john.doe@example.com"
-        When I go to "/dashboard/accounts"
+        When I go to "/en/accounts"
         Then I expect response status code to be 200
 
     Scenario: I am reaching form as a normal user
         Given I am signed in as "alice.doe@example.com"
-        When I go to "/dashboard/accounts"
+        When I go to "/en/accounts"
         Then I expect response status code to be 403
 
     Scenario: I am reaching form as an unauthorized
-        When I go to "/dashboard/accounts"
-        Then I expect redirect to "/authorize"
+        When I go to "/en/accounts"
+        Then I expect redirect to "/en/authorize"
