@@ -135,7 +135,8 @@ change_owner:
   header: 'Zmiana właściciela'
   fields:
     email:
-      label: 'Adres e-mail nowego właściciela'
-      help: 'Jeżeli adres e-mail należy do zarejestrowanego konta - rola właściciela zostanie mu przypisana na stałe.'
+      label: 'Nowy właściciel'
+      help: 'Tylko osoby zarządzające usługą mogą zostać jej nowym właścicielem. Jeżeli Twój kandydat nie jest widoczny
+      na liście - dodaj go najpierw do osób zarządzających.'
     cancel: 'Anuluj'
-    submit: 'Zmień właściciela usługi'
+    submit: 'Ustaw nowego właściciela usługi'

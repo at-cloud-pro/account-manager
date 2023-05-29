@@ -168,26 +168,18 @@ class Service
         return null;
     }
 
-    public function changeOwner(User $newOwner): void
+    public function changeOwner(ServiceBoard $newOwner): void
     {
         /** @var Collection<ServiceBoard> $owners */
         $owners = $this->board->filter(
             fn (ServiceBoard $board) => ServiceBoardMemberType::Owner === $board->getBoardMemberType()
         );
 
-        if (1 === $owners->count()) {
-            /** @var ServiceBoard $currentOwner */
-            $currentOwner = $owners->first();
+        /** @var ServiceBoard $currentOwner */
+        $currentOwner = $owners->first();
+        $currentOwner->makeManager();
 
-            $this->board->removeElement($currentOwner);
-        }
-
-        $owner = new ServiceBoard(
-            Uuid::v4(),
-            $newOwner,
-            $this,
-            ServiceBoardMemberType::Owner
-        );
-        $this->board->add($owner);
+        $newOwner->makeOwner();
+        $this->board->add($newOwner);
     }
 }

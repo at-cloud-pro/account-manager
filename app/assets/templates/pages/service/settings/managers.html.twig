@@ -13,7 +13,7 @@
         <div class="border rounded my-4 overflow-hidden">
             {% for member in service.board|filter(member => member.boardMemberType.value != 'owner') %}
                 <div
-                    class="d-flex align-items-center justify-content-between py-3 px-4{% if member is not same as service.board|last %} border-bottom{% endif %}">
+                    class="d-flex align-items-center justify-content-between py-3 px-4{% if member is not same as service.board|filter(member => member.boardMemberType.value != 'owner')|last %} border-bottom{% endif %}">
                     <div class="me-4">
                         <span class="d-block fw-bold text-decoration-none">{{ member.user.name }}</span>
                         <span style="font-size: 0.8em;" class="d-block text-muted">

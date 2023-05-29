@@ -8,14 +8,10 @@ use Symfony\Component\Uid\Uuid;
 
 final readonly class ChangeServiceOwnerCommand
 {
-    public Uuid $serviceId;
-    public Uuid $currentOwnerId;
-    public Uuid $newOwnerId;
+    public Uuid $boardMemberId;
 
-    public function __construct(Uuid $serviceId, Uuid $currentOwnerId, Uuid $newOwnerId)
+    public function __construct(Uuid $boardMemberId)
     {
-        $this->serviceId = $serviceId;
-        $this->currentOwnerId = $currentOwnerId;
-        $this->newOwnerId = $newOwnerId;
+        $this->boardMemberId = $boardMemberId;
     }
 }

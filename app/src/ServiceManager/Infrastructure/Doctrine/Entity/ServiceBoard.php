@@ -56,4 +56,19 @@ class ServiceBoard
     {
         return ServiceBoardMemberType::from($this->boardMemberType);
     }
+
+    public function makeManager(): void
+    {
+        $this->boardMemberType = ServiceBoardMemberType::Manager->value;
+    }
+
+    public function makeOwner(): void
+    {
+        $this->boardMemberType = ServiceBoardMemberType::Owner->value;
+    }
+
+    public function isOwner(): bool
+    {
+        return ServiceBoardMemberType::Owner == $this->getBoardMemberType();
+    }
 }

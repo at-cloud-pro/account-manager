@@ -50,6 +50,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         $manager->persist($service1);
         $this->addReference($service1->getId()->toRfc4122(), $service1);
 
+        /** @var User $albert */
         $albert = $this->getReference('albert.doe@example.com');
         $albertMember = new ServiceBoard(
             Uuid::fromString('91641e56-f52e-47e9-b58d-e217815aac89'),

@@ -132,7 +132,8 @@ change_owner:
   header: 'Change owner'
   fields:
     email:
-      label: 'New owner email address'
-      help: 'If provided email matches any registered user, the ownership will be passed.'
+      label: 'New owner'
+      help: 'Only service managers can become service owner. If your candidate is not here - go back and add new manager
+      first.'
     cancel: 'Cancel'
-    submit: 'Change service owner'
+    submit: 'Set new service owner'

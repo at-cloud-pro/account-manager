@@ -4,30 +4,28 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Command\ChangeServiceOwner;
 
+use App\ServiceManager\Domain\Store\ServiceBoardStoreInterface;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
-use App\User\Domain\Store\UserStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
 final class ChangeServiceOwnerHandler
 {
-    private UserStoreInterface $userStore;
     private ServiceStoreInterface $externalServiceStore;
+    private ServiceBoardStoreInterface $serviceBoardStore;
 
-    public function __construct(UserStoreInterface $userStore, ServiceStoreInterface $externalServiceStore)
+    public function __construct(ServiceStoreInterface $externalServiceStore, ServiceBoardStoreInterface $serviceBoardStore)
     {
-        $this->userStore = $userStore;
         $this->externalServiceStore = $externalServiceStore;
+        $this->serviceBoardStore = $serviceBoardStore;
     }
 
     public function __invoke(ChangeServiceOwnerCommand $command): void
     {
-        $currentOwner = $this->userStore->get($command->currentOwnerId);
-        $newOwner = $this->userStore->get($command->newOwnerId);
+        $board = $this->serviceBoardStore->get($command->boardMemberId);
+        $service = $board->getService();
 
-        $service = $this->externalServiceStore->get($command->serviceId);
-
-        $service->changeOwner($newOwner);
+        $service->changeOwner($board);
         $this->externalServiceStore->save($service, true);
     }
 }
