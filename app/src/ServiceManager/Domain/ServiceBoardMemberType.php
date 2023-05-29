@@ -7,4 +7,5 @@ namespace App\ServiceManager\Domain;
 enum ServiceBoardMemberType: string
 {
     case Owner = 'owner';
+    case Manager = 'manager';
 }
