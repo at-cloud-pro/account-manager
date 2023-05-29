@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Controller\Gui\Service;
+namespace App\ServiceManager\UI\Controller\Gui\Board;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\ServiceManager\Application\Command\ChangeServiceOwner\ChangeServiceOwnerCommand;
