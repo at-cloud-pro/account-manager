@@ -27,7 +27,11 @@ final readonly class ChangelogProvider implements ChangelogProviderInterface
         return $this->hydrate($initialStructure);
     }
 
-    public function parseWholeFile(ChangelogFileContent $changelogFileContent)
+    /**
+     * @param ChangelogFileContent $changelogFileContent
+     * @return mixed[]
+     */
+    public function parseWholeFile(ChangelogFileContent $changelogFileContent): array
     {
         $fileLines = explode("\n", $changelogFileContent->content);
 
@@ -61,12 +65,16 @@ final readonly class ChangelogProvider implements ChangelogProviderInterface
         return $initialStructure;
     }
 
+    /**
+     * @param mixed[] $initialStructure
+     * @return Changelog
+     */
     public function hydrate(array $initialStructure): Changelog
     {
         $changelog = new Changelog();
 
         foreach ($initialStructure as $versionName => $sections) {
-            $version = ChangelogVersion::fromLine($versionName, new \DateTimeImmutable());
+            $version = ChangelogVersion::fromLine($versionName);
 
             foreach ($sections as $sectionName => $changes) {
                 $section = ChangelogSection::fromLine($sectionName);
