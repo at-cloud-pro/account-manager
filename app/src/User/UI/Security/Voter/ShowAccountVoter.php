@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\User\UI\Security\Voter;
 
-use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -16,7 +15,7 @@ final class ShowAccountVoter extends Voter
 
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return self::ATTRIBUTE === $attribute && ($subject instanceof User || $subject === null);
+        return self::ATTRIBUTE === $attribute && ($subject instanceof User || null === $subject);
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
@@ -27,7 +26,7 @@ final class ShowAccountVoter extends Voter
             return false;
         }
 
-        if($subject === null) {
+        if (null === $subject) {
             return false;
         }
 
