@@ -7,6 +7,7 @@ namespace App\ServiceManager\Infrastructure\Doctrine\Repository;
 use App\ServiceManager\Domain\Store\ServiceBoardStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
+use App\ServiceManager\Infrastructure\Exception\ServiceBoardEntityException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
@@ -28,8 +29,13 @@ final class ServiceBoardRepository extends ServiceEntityRepository implements Se
 
     public function get(Uuid $id): ServiceBoard
     {
-        /** @var ServiceBoard $board */
-        return $this->find($id);
+        $board = $this->find($id);
+
+        if (null === $board) {
+            throw ServiceBoardEntityException::notExists($id);
+        }
+
+        return $board;
     }
 
     public function save(ServiceBoard $entity, bool $flush = false): void
