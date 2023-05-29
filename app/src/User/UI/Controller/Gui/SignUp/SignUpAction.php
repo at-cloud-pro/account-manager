@@ -2,24 +2,23 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Controller\Gui\Dashboard\Account;
+namespace App\User\UI\Controller\Gui\SignUp;
 
 use App\User\Application\Event\UserWasCreated;
 use App\User\Domain\Service\UserFactory\UserFactoryInterface;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
-use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountData;
-use App\User\UI\Form\CreateAccountAsAdmin\CreateAccountType;
+use App\User\UI\Form\SignUpForm\SignUpFormData;
+use App\User\UI\Form\SignUpForm\SignUpFormType;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
-final class CreateNewAccountAction extends AbstractController
+final class SignUpAction extends AbstractController
 {
     private UserRepository $userRepository;
     private UserFactoryInterface $userFactory;
@@ -32,36 +31,39 @@ final class CreateNewAccountAction extends AbstractController
         $this->eventDispatcher = $eventDispatcher;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/account/create', name: 'app.dashboard.create_new_account')]
+    #[Route(
+        '/{_locale}/sign_up',
+        name: 'app.sign_up',
+        requirements: ['_locale' => '%app.supported_locale%'],
+        defaults: ['_locale' => 'en']
+    )]
     public function __invoke(Request $request): Response
     {
-        $form = $this->createForm(CreateAccountType::class, new CreateAccountData());
+        $form = $this->createForm(SignUpFormType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('pages/landing/sign_up.html.twig', [
-                'form' => $form->createView(),
-            ]);
+            return $this->render('pages/landing/sign_up.html.twig', ['form' => $form->createView()]);
         }
 
-        /** @var CreateAccountData $formData */
+        /** @var SignUpFormData $formData */
         $formData = $form->getData();
 
+        $id = Uuid::v4();
         $user = $this->userFactory->createNew(
-            Uuid::v4(),
+            $id,
             $formData->name,
             $formData->email,
             $formData->password,
-            UserRole::fromStringArrayToCollection($formData->privileges),
-            UserRegistrationSource::CreatedByAdmin
+            [UserRole::User],
+            UserRegistrationSource::FromSelfRegistration
         );
 
         $this->userRepository->add($user, true);
 
-        $event = new UserWasCreated($user->getId(), $user->getName(), $user->getEmail(), $user->getCreatedAt());
-        $this->eventDispatcher->dispatch($event, $event::class);
+        $event = new UserWasCreated($id, $formData->name, $formData->email, $user->getCreatedAt());
+        $this->eventDispatcher->dispatch($event);
 
-        return $this->redirectToRoute('app.account.list');
+        return $this->redirectToRoute('app.sign_in');
     }
 }
