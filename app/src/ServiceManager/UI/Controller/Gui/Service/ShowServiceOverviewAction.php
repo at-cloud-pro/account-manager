@@ -8,6 +8,7 @@ use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 final class ShowServiceOverviewAction extends AbstractController

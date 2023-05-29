@@ -40,7 +40,7 @@ final class RemoveServiceAction extends AbstractController
             return $this->redirectToRoute('app.service.list');
         }
 
-        $profiles = $this->profileRepository->findBy(['externalService' => $service]);
+        $profiles = $this->profileRepository->findBy(['service' => $service]);
 
         foreach ($profiles as $i => $profile) {
             $this->profileRepository->remove($profile, $i + 1 === count($profiles));
