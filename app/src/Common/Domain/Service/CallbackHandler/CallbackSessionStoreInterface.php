@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Common\Domain\Service\CallbackHandler;
 
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\CallbackActionInterface;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Component\HttpFoundation\Request;
 
 interface CallbackSessionStoreInterface
@@ -17,7 +17,7 @@ interface CallbackSessionStoreInterface
     public function getAction(): CallbackActionInterface;
 
     /**
-     * @return null|ExternalService null when redirecting to SSO Admin Panel, service if redirecting to service
+     * @return null|Service null when redirecting to SSO Admin Panel, service if redirecting to service
      */
-    public function getService(): ExternalService|null;
+    public function getService(): Service|null;
 }

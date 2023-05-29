@@ -21,9 +21,7 @@ final class GetHealthCheckReportAction extends AbstractController
         $this->healthCheckService = $healthCheckService;
     }
 
-    /**
-     * Check status of application and its submodules.
-     */
+    /** Get health report of app and its subservices */
     #[OA\Response(
         response: 200,
         description: 'Successful response',

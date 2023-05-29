@@ -1,0 +1,27 @@
+{% extends 'pages/form_starter.html.twig' %}
+{% trans_default_domain 'authorization' %}
+
+{% block title %}{{ "create_profile.page_title"|trans }}{% endblock %}
+
+{% block form_body %}
+    <h1 class="my-3 fs-3 fw-bold">{{ 'create_profile.header'|trans }}</h1>
+    <p class="my-3">
+        {{ 'create_profile.context'|trans }}
+    </p>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.type, {
+            label: 'create_profile.fields.type.label',
+            help: 'create_profile.fields.type.help'
+        }) }}
+
+        <div class="d-flex justify-content-end mt-4">
+            {{ form_widget(form.save, {
+                label: 'create_profile.fields.submit'
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'pages/form_starter.html.twig' %}
+{% trans_default_domain 'service' %}
+{% block form_body %}
+    <h2 class="my-3">{{ 'create_new_service.header'|trans }}</h2>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.friendlyName, {
+            label: 'create_new_service.fields.friendly_name.label',
+            help: 'create_new_service.fields.friendly_name.help',
+            attr: {
+                placeholder: 'create_new_service.fields.friendly_name.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.canonicalName, {
+            label: 'create_new_service.fields.canonical_name.label',
+            help: 'create_new_service.fields.canonical_name.help',
+            attr: {
+                placeholder: 'create_new_service.fields.canonical_name.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">
+                {{ 'create_new_environment.fields.cancel'|trans }}
+            </a>
+            {{ form_widget(form.save, {
+                label: 'create_new_service.fields.submit'
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% trans_default_domain 'dashboard' %}
+
+<div class="offcanvas offcanvas-start border-0 rounded-end-4" style="width: 300px" tabindex="-1" id="app-menu-offcanvas"
+     aria-labelledby="app-menu-label">
+    <div class="offcanvas-header">
+        <div class="ms-1" id="#button-left-menu">
+            <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
+        </div>
+        <h2 class="offcanvas-title visually-hidden" id="app-menu-label">{{ 'app_menu.title'|trans }}</h2>
+        <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas"
+                aria-label="{{ 'app_menu.close_button'|trans }}"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div>
+            <ul class="navbar-nav pe-3">
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-white w-100 text-start" href="#">
+                        <span class="bi bi-house"></span>
+                        <span class="ms-2">{{ 'app_menu.elements.home'|trans }}</span>
+                    </a>
+                </li>
+            </ul>
+            <hr>
+            <div>
+                <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">{{ 'app_menu.elements.management_header'|trans }}</h3>
+                <ul class="navbar-nav pe-3">
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.service.list') }}">
+                            <span class="bi bi-window-stack"></span>
+                            <span class="ms-2">{{ 'app_menu.elements.all_services'|trans }}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.list') }}">
+                            <span class="bi bi-people"></span>
+                            <span class="ms-2">{{ 'app_menu.elements.all_users'|trans }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <hr>
+            <span class="text-uppercase fw-bold" style="font-size: 0.7em;">{{ 'app_menu.elements.resources_header'|trans }}</span>
+            <ul class="navbar-nav pe-3">
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.docs') }}">
+                        <span class="bi bi-filetype-json"></span>
+                        <span class="ms-2">{{ 'app_menu.elements.api_docs'|trans }}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <footer style="font-size: 0.7em;">
+            <div class="text-muted mb-1">&copy; 2023 AT Cloud by Oskar Barcz</div>
+            <div class="text-muted mb-1">Version: 2.11.0-dev</div>
+            <div>
+                <a class="text-decoration-none text-primary pe-1" href="{{ url('app.landing') }}">
+                    {{ 'app_menu.footer.about'|trans }}
+                </a>
+                <a class="text-decoration-none text-primary px-1" href="{{ url('app.changelog') }}">
+                    {{ 'app_menu.footer.changelog'|trans }}
+                </a>
+            </div>
+        </footer>
+    </div>
+</div>

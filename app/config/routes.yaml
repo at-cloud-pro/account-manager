@@ -3,6 +3,11 @@ common:
     path: ../src/Common/UI/Controller
     namespace: App\Common\UI\Controller
   type: attribute
+landing:
+  resource:
+    path: ../src/Landing/UI/Controller
+    namespace: App\Landing\UI\Controller
+  type: attribute
 user:
   resource:
     path: ../src/User/UI/Controller
@@ -13,10 +18,10 @@ profile:
     path: ../src/Profile/UI/Controller
     namespace: App\Profile\UI\Controller
   type: attribute
-external_service:
+service:
   resource:
-    path: ../src/ExternalService/UI/Controller
-    namespace: App\ExternalService\UI\Controller
+    path: ../src/ServiceManager/UI/Controller
+    namespace: App\ServiceManager\UI\Controller
   type: attribute
 health:
   resource:

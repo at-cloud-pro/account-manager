@@ -1,0 +1,34 @@
+{% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_dashboard_body %}
+{#    <div class="d-flex justify-content-end mt-4">#}
+{#        <a class="btn btn-sm btn-primary" href="{{ url('app.dashboard.create_new_account') }}">#}
+{#            {{ 'list.create_account_button'|trans }}#}
+{#        </a>#}
+{#    </div>#}
+    <div class="border rounded rounded-4 my-4 overflow-hidden">
+        <div class="bg-light d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
+            <div class="d-flex align-items-center">
+{#                <a class="me-3 text-decoration-none" href="#">#}
+{#                    <span class="bi bi-power text-success"></span>#}
+{#                    <strong class="text-dark">Active</strong>#}
+{#                </a>#}
+{#                <a class="text-decoration-none text-muted me-3" href="#">#}
+{#                    <span class="bi bi-power"></span>#}
+{#                    <span>Inactive</span>#}
+{#                </a>#}
+            </div>
+        </div>
+        {% for account in accounts %}
+            <div
+                class="d-flex align-items-center py-3 px-4{% if account is not same as accounts|last %} border-bottom{% endif %}">
+                <div class="me-4">
+                    <a href="{{ url('app.account.view', {userId: account.id}) }}"
+                       class="d-block fw-bold text-decoration-none">{{ account.name }}</a>
+                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ account.email }}</span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

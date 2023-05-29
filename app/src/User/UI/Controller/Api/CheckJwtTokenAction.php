@@ -15,10 +15,8 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class CheckJwtTokenAction extends AbstractController
 {
-    /**
-     * Endpoint for easy and resource-friendly check if your JWT token received by SSO is working correctly.
-     */
-    #[Route('/api/security/check-token', name: 'api_security_check-token', methods: ['GET'])]
+    /** Check JWT token validity */
+    #[Route('/api/security/check-token', name: 'api.user.check-token', methods: ['GET'])]
     #[OA\Parameter(
         name: 'X-Sso-External-Service-Id',
         description: 'ID of a service requesting the data',
@@ -33,12 +31,12 @@ final class CheckJwtTokenAction extends AbstractController
     )]
     #[OA\Response(
         response: 400,
-        description: 'Most probably external service identifier is not set, check the `details` key.',
+        description: 'Most probably service identifier is not set, check the `details` key',
         content: new OA\JsonContent(ref: new Model(type: SimpleGenericResponse::class))
     )]
     #[OA\Response(
         response: 401,
-        description: 'Token is not set or is expired.',
+        description: 'Token is not set or is expired',
         content: null
     )]
     #[OA\Tag(name: 'Security')]

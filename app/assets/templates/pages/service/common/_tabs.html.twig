@@ -1,0 +1,75 @@
+{% trans_default_domain 'service' %}
+<nav class="navbar pt-2 pb-0 bg-light">
+    <ul class="ms-3 fs-6 navbar-nav flex-row">
+        {% if app.current_route is same as 'app.service.view' %}
+            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
+                <span class="btn btn-sm btn-light border-0 rounded-3">
+                    <span class="bi bi-house-door me-1"></span>
+                    <span>{{ 'tabs.overview'|trans }}</span>
+                </span>
+            </li>
+        {% else %}
+            <li class="mx-1 pb-2">
+                <a class="btn btn-sm btn-light border-0 rounded-3"
+                   href="{{ url('app.service.view', {'serviceId': service.id}) }}">
+                    <span class="bi bi-house-door me-1"></span>
+                    <span>{{ 'tabs.overview'|trans }}</span>
+                </a>
+            </li>
+        {% endif %}
+
+        {% if app.current_route in ['app.service.list-environments', 'app.service.show-environment'] %}
+            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
+                <a href="{{ url('app.service.list-environments', {'serviceId': service.id}) }}"
+                   class="btn btn-sm btn-light border-0 rounded-3">
+                    <span class="bi bi-globe me-1"></span>
+                    <span>{{ 'tabs.environments'|trans }}</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="mx-1 pb-2">
+                <a class="btn btn-sm btn-light border-0 rounded-3"
+                   href="{{ url('app.service.list-environments', {'serviceId': service.id}) }}">
+                    <span class="bi bi-globe me-1"></span>
+                    <span>{{ 'tabs.environments'|trans }}</span>
+                </a>
+            </li>
+        {% endif %}
+
+        {#        <li class="mx-1 pb-2"> #}
+        {#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#"> #}
+        {#                <span class="bi bi-person-gear me-1"></span> #}
+        {#                <span>Access management</span> #}
+        {#            </a> #}
+        {#        </li> #}
+        {#        <li class="mx-1 pb-2"> #}
+        {#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#"> #}
+        {#                <span class="bi bi-people me-1"></span> #}
+        {#                <span>Profiles</span> #}
+        {#            </a> #}
+        {#        </li> #}
+        {#        <li class="mx-1 pb-2"> #}
+        {#            <a class="btn btn-sm btn-light border-0 rounded-3" href="#"> #}
+        {#                <span class="bi bi-graph-up me-1"></span> #}
+        {#                <span>Insights</span> #}
+        {#            </a> #}
+        {#        </li> #}
+
+        {% if app.current_route in ['app.service.settings', 'app.service.manager-settings'] %}
+            <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
+                <span class="btn btn-sm btn-light border-0 rounded-3">
+                    <span class="bi bi-gear me-1"></span>
+                    <span>{{ 'tabs.settings'|trans }}</span>
+                </span>
+            </li>
+        {% else %}
+            <li class="mx-1 pb-2">
+                <a class="btn btn-sm btn-light border-0 rounded-3"
+                   href="{{ url('app.service.settings', {'serviceId': service.id}) }}">
+                    <span class="bi bi-gear me-1"></span>
+                    <span>{{ 'tabs.settings'|trans }}</span>
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>

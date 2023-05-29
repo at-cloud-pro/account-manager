@@ -1,0 +1,37 @@
+{% trans_default_domain 'account' %}
+
+<nav class="navbar py-2">
+    <div class="ms-3 d-flex align-items-center py-2">
+        <button class="btn btn-sm btn-light border-dark rounded text-dark text-opacity-50 border-opacity-25 me-2"
+                data-bs-toggle="offcanvas" data-bs-target="#app-menu-offcanvas">
+            <span class="bi bi-list"></span>
+        </button>
+        <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
+        <div class="d-flex align-items-center">
+            {% if app.current_route in [
+                'app.account.view',
+                'app.account.settings',
+                'app.account.update-billing-data'
+            ] %}
+                <a href="{{ url('app.account.view', {'userId': account.id}) }}"
+                   class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
+                    {{ account.name }}
+                </a>
+            {% endif %}
+            {% if app.current_route is same as 'app.account.list' %}
+                <span class="fw-bold pe-none btn btn-sm border-0 ms-1">
+                    {{ 'nav.all_accounts'|trans }}
+                </span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="px-3">
+        {#        <a class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25" href="#"> #}
+        {#            <i class="bi bi-bell"></i> #}
+        {#        </a> #}
+        <button class="btn btn-sm btn-light border-dark rounded text-dark text-opacity-50 border-opacity-25"
+                data-bs-toggle="offcanvas" data-bs-target="#user-menu-offcanvas">
+            <i class="bi bi-person"></i>
+        </button>
+    </div>
+</nav>

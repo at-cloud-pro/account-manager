@@ -1,0 +1,27 @@
+{% extends 'pages/base_starter.html.twig' %}
+
+{% block html %}
+    <body style="min-height: 100vh">
+    <div class="bg-light border-bottom">
+        {% include 'pages/service/common/_nav.html.twig' %}
+        {% if app.current_route in [
+            'app.service.view',
+            'app.service.list-environments',
+            'app.service.settings',
+            'app.service.settings',
+            'app.service.show-environment',
+            'app.service.manager-settings'
+        ] %}
+            {% include 'pages/service/common/_tabs.html.twig' %}
+        {% endif %}
+    </div>
+
+    <div class="container">
+        {% block service_dashboard_body %}
+        {% endblock %}
+    </div>
+
+    {% include 'pages/common/navbars/_app_menu_offcanvas.html.twig' %}
+    {% include 'pages/common/navbars/_user_menu_offcanvas.html.twig' %}
+    </body>
+{% endblock %}

@@ -7,7 +7,7 @@ namespace App\HealthCheck\UI\Controller\Api\Response;
 use App\HealthCheck\Domain\HealthCheckResult;
 use App\HealthCheck\Domain\Result\AbstractResult;
 
-final class HealthCheckResponse
+final readonly class HealthCheckResponse
 {
     public bool $isAppHealthy;
 

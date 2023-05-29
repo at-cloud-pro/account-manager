@@ -8,7 +8,7 @@ use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Application\Command\AddRole\AddRoleCommand;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
-use App\User\UI\Controller\Gui\Request\RequestRoleMapper;
+use App\User\UI\Request\RequestRoleMapper;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -24,18 +24,22 @@ final class AddRoleAction extends AbstractCommandBusAwareController
     }
 
     #[IsGranted(UserRole::ROLE_ADMIN)]
-    #[Route('/account/{userId}/add-role/{roleName}', name: 'app.account.add-role')]
+    #[Route(
+        '/{_locale}/account/{userId}/add-role/{roleName}',
+        name: 'app.account.add-role',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(Uuid $userId, string $roleName): Response
     {
         $mappedRole = RequestRoleMapper::toEnum($roleName);
 
         if (!$this->userRepository->exists($userId)) {
-            return $this->redirectToRoute('app.account.view_my_account');
+            return $this->redirectToRoute('app.account.view');
         }
 
         $addRoleCommand = new AddRoleCommand($userId, $mappedRole);
         $this->do($addRoleCommand);
 
-        return $this->redirectToRoute('app.account.view_foreign_account', ['userId' => $userId]);
+        return $this->redirectToRoute('app.account.view', ['userId' => $userId]);
     }
 }

@@ -1,0 +1,53 @@
+{% extends 'pages/form_starter.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block form_body %}
+    <h2 class="my-3">{{ 'create_new_environment.header'|trans }}</h2>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.name, {
+            label: 'create_new_environment.fields.name.label',
+            help: 'create_new_environment.fields.name.help',
+            attr: {
+                placeholder: 'create_new_environment.fields.name.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.host, {
+            label: 'create_new_environment.fields.host.label',
+            help: 'create_new_environment.fields.host.help',
+            attr: {
+                placeholder: 'create_new_environment.fields.host.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.url, {
+            label: 'create_new_environment.fields.url.label',
+            help: 'create_new_environment.fields.url.help',
+            attr: {
+                placeholder: 'create_new_environment.fields.url.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">
+                {{ 'create_new_environment.fields.cancel'|trans }}
+            </a>
+            {{ form_widget(form.save, {
+                label: 'create_new_environment.fields.submit'
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

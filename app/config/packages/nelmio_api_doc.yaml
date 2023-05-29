@@ -1,17 +1,20 @@
 nelmio_api_doc:
   documentation:
     info:
-      title: AT Cloud Services SSO
-      description: SSO service for AT Cloud Services
-      version: 1.0.4
+      title: 'AT Cloud Account Manager'
+      description: 'IAM & SSO service for AT Cloud'
+      version: 'v%env(APP_VERSION)%'
     components:
       securitySchemes:
         Bearer:
-          type: http
+          type: apiKey
+          description: 'Your JWT token retrieved after user was redirected to your service'
+          name: Authorization
+          in: header
           scheme: bearer
           bearerFormat: JWT
     security:
-      - Bearer: [ ]
+      - Bearer: []
   areas:
     path_patterns:
-      - ^/api(?!/doc|doc.json$) # All entries starting with /api except /doc and /doc.json
+      - '^/api(?!/doc|doc.json$)' # All entries starting with /api except /doc and /doc.json

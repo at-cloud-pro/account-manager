@@ -9,7 +9,7 @@ framework:
 when@dev:
   framework:
     mailer:
-      dsn: '%env(resolve:SENDGRID_API_DSN)%'
+      dsn: 'null://null'
 
 when@test:
   framework:

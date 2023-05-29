@@ -6,7 +6,7 @@ namespace App\Common\Infrastructure\Symfony\Listener\Request\Api;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Common\UI\Response\SimpleGenericResponse;
-use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
+use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use Symfony\Bundle\SecurityBundle\Security\FirewallMap;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -18,10 +18,10 @@ use Symfony\Component\Uid\Uuid;
 #[AsEventListener(event: RequestEvent::class, method: 'onRequest')]
 final class FailApiRequestWhenHeaderNotSet
 {
-    private ExternalServiceStoreInterface $externalServiceStore;
+    private ServiceStoreInterface $externalServiceStore;
     private FirewallMap $firewallMap;
 
-    public function __construct(ExternalServiceStoreInterface $externalServiceStore, FirewallMap $firewallMap)
+    public function __construct(ServiceStoreInterface $externalServiceStore, FirewallMap $firewallMap)
     {
         $this->externalServiceStore = $externalServiceStore;
         $this->firewallMap = $firewallMap;
@@ -55,21 +55,21 @@ final class FailApiRequestWhenHeaderNotSet
             return;
         }
 
-        $externalServiceId = $request->headers->get('X-Sso-External-Service-Id');
+        $serviceId = $request->headers->get('X-Sso-External-Service-Id');
 
-        if (null === $externalServiceId) {
+        if (null === $serviceId) {
             $this->setFailResponse($event, Response::HTTP_BAD_REQUEST, 'No service ID provided in header.');
 
             return;
         }
 
-        if (!Uuid::isValid($externalServiceId)) {
+        if (!Uuid::isValid($serviceId)) {
             $this->setFailResponse($event, Response::HTTP_BAD_REQUEST, 'Service ID in header is malformed.');
 
             return;
         }
 
-        $service = $this->externalServiceStore->find(Uuid::fromString($externalServiceId));
+        $service = $this->externalServiceStore->find(Uuid::fromString($serviceId));
 
         if (null !== $service) {
             return;

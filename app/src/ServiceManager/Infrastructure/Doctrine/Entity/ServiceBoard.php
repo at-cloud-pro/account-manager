@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
+
+use App\ServiceManager\Domain\ServiceBoardMemberType;
+use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceBoardRepository;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
+
+#[ORM\Entity(repositoryClass: ServiceBoardRepository::class)]
+#[ORM\Table(name: 'external_service_board')]
+class ServiceBoard
+{
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid', unique: true)]
+    private Uuid $id;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private User $user;
+
+    #[ORM\ManyToOne(inversedBy: 'board')]
+    #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
+    private Service $service;
+
+    #[ORM\Column(type: 'string', length: 255)]
+    private string $boardMemberType;
+
+    public function __construct(Uuid $id, User $user, Service $service, ServiceBoardMemberType $boardMemberType)
+    {
+        $this->id = $id;
+        $this->user = $user;
+        $this->service = $service;
+        $this->boardMemberType = $boardMemberType->value;
+    }
+
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
+
+    public function getUser(): User
+    {
+        return $this->user;
+    }
+
+    public function getService(): Service
+    {
+        return $this->service;
+    }
+
+    public function getBoardMemberType(): ServiceBoardMemberType
+    {
+        return ServiceBoardMemberType::from($this->boardMemberType);
+    }
+}

@@ -1,0 +1,125 @@
+nav:
+  all_services: 'All services'
+
+tabs:
+  overview: 'Overview'
+  environments: 'Environments'
+  settings: 'Settings'
+
+list:
+  create_new_service_button: 'Create new service'
+
+overview:
+  service_is_turned_on: 'Your service is turned on and anyone can sign in.'
+  service_is_turned_off: 'Your service is turned off and currently no-one can sign in.'
+  integration:
+    header: 'API integration'
+    subheader: 'In order to authorize with AT Cloud API, you must set these HTTP headers:'
+    http_header_name: 'Header name'
+    http_header_value: 'Header value'
+    use_jwt_token: 'Additionally, in order to identify as logged user, use provided JWT token:'
+    example_curl: 'Example cURL request:'
+  about_service: 'About'
+
+settings:
+  menu:
+    general: 'General'
+    owner: 'Owner'
+  general:
+    title: 'Danger zone'
+    disable_service:
+      label: 'If you need to disallow users signing in to your service, you can temporarily turn it off. This action
+      can be reverted at anytime, allowing users to log in again.'
+      button: 'Turn off'
+    enable_service:
+      label: 'Service is now turned off, users cannot sign in. You can turn it on anytime.'
+      button: 'Turn on'
+    remove_service:
+      label: 'This action cannot be undone. All the data regarding given service will be removed, including users
+      authorization history, access logs and corresponding telemetry.'
+      button: 'Irreversibly remove the service'
+  owner:
+    title: 'Service owner'
+    subtitle: 'Service owner is a role with highest privileges in the service context. Owner can add, edit and remove
+    environments, security rules, access policies. Service owner is also the first point of contact for system admins.'
+    current_owner: 'Current service owner is [{owner_name}] ({owner_email}).'
+    change_owner:
+      label: 'If the service owner will be changed, you will loose the rights to edit this service, meaning this action
+      [cannot be undone].'
+      button: 'Change service owner'
+
+environment_list:
+  create_new_environment_button: 'Create new environment'
+
+environment_overview:
+  integration:
+    header: 'Integration instruction'
+    redirect_user_to: 'Redirect your potential user to this address:'
+    user_will_be_redirected_to: 'If user will authorize successfully, we will redirect him to:'
+    jwt_header: 'where [?token=...] is HTTP query param containing JWT token, that you will use later for
+    authorization.'
+  actions:
+    header: 'Actions'
+    edit_button: 'Edit environment'
+    remove_button: 'Remove environment'
+
+create_new_environment:
+  header: 'New environment'
+  fields:
+    name:
+      label: 'Short environment name'
+      help: 'Short environment name that will allow you to differentiate environments on the list. Environment name
+      should contain only lowercase, the name cannot repat itself in scope of one service. Examples: prod, dev, stage.'
+    host:
+      label: 'Host'
+      help: 'IP address or domain name. Examples: https://www.example.com, http://127.0.0.1:8080.'
+    url:
+      label: 'Redirection URL'
+      help: 'The path that will be added right after host. Adding your own GET params to the path is not
+      yet possible. Example: /after-login.'
+    cancel: 'Cancel'
+    submit: 'Save changes'
+  form_errors:
+    url_must_starts_with_slash: 'URL must starts with /.'
+    env_name_must_be_unique_in_service: 'Given environment already exist in this service.'
+
+edit_environment:
+  header: 'Edit environment'
+  fields:
+    name:
+      label: 'Short environment name'
+      help: 'Short environment name that will allow you to differentiate environments on the list. Environment name
+      should contain only lowercase, the name cannot repat itself in scope of one service. Examples: prod, dev, stage.'
+    host:
+      label: 'Host'
+      help: 'IP address or domain name. Examples: https://www.example.com, http://127.0.0.1:8080.'
+    url:
+      label: 'Redirection URL'
+      help: 'The path that will be added right after host. Adding your own GET params to the path is not
+      yet possible. Example: /after-login.'
+    cancel: 'Cancel'
+    submit: 'Save changes'
+
+create_new_service:
+  header: 'New service'
+  fields:
+    friendly_name:
+      label: 'Friendly name'
+      help: 'Friendly name will allow you to differentiate services on the list.'
+    canonical_name:
+      label: 'Canonical name'
+      help: 'Canonical name is an identifier that will be visible for the end user. Your service will redirect user to
+      out SSO with this value as parameter. In that way we know where we should redirect user when authentication is
+      successful. This parameter can contain only lowercase, dash, (-) and underline (_). Canonical name must
+      have length between 8 to 64 characters.'
+    cancel: 'Cancel'
+    submit: 'Create new service'
+
+change_owner:
+  header: 'Change owner'
+  fields:
+    email:
+      label: 'New owner email address'
+      help: 'If provided email matches any registered user, the ownership will be passed.'
+    cancel: 'Cancel'
+    submit: 'Change service owner'

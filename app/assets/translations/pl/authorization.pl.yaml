@@ -1,0 +1,60 @@
+sign_in:
+  page_title: 'AT Cloud | Zaloguj się'
+  header: 'Zaloguj się'
+  fields:
+    email: 'Adres e-mail'
+    password: 'Hasło'
+    remember_me: 'Zapamiętaj mnie'
+    submit: 'Zaloguj się'
+  redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi [%service_name%].'
+  use_another_account: 'Nie widzisz tu swojego konta? [Zaloguj się innym kontem]'
+  sign_up_proposition: 'Pierwszy raz tutaj? [Utwórz nowe konto]'
+  select_account: 'Wybierz konto'
+  user_logged_out: 'wylogowano'
+
+sign_in_error:
+  page_title: 'AT Cloud | Wystąpił błąd'
+  header: 'Wystąpił błąd'
+  message:
+    invalid_credentials: 'Nie znaleziono użytkownika z podanym adresem e-mail i hasłem.'
+    account_locked: 'Twoje konto zostało zablokowane. Skontaktuj się z administratorem aby dowiedzieć się dlaczego.'
+  fatal:
+    no_callback_params: 'Brak parametrów zwrotnych URL.'
+    service_not_recognized: 'Host zwrotny nie został rozpoznany.'
+    external_service_disabled: 'Dostęp do usługi, do której próbujesz się zalogować został wyłączony przez jej administratora.'
+
+sign_up:
+  page_title: 'AT Cloud | Rejestracja'
+  header: 'Tworzenie nowego konta'
+  sign_in_proposition: 'Masz już konto? [Zaloguj się]'
+  fields:
+    name: 'Imię i nazwisko'
+    email: 'Adres e-mail'
+    email_help: 'Na ten adres e-mail będzie wysłana wiadomość z linkiem aktywacyjnym. Upewnij się że wpisany adres
+    jest poprawny, w przeciwnym wypadku zalogowanie się do nowego konta będzie niemożliwe.'
+    password_one: 'Hasło'
+    password_one_help: 'Hasło musi zawierać co najmniej 12 znaków. Musisz użyć conajmiej jednej małej litery, jednej
+        dużej litery, jednej cyfry oraz jednego znaku specjalnego. Wysoce zalecamy korzystanie z menedżera haseł,
+        zwiększy to bezpieczeństwo Twojego konta.'
+    password_repeat: 'Powtórz hasło'
+    privileges: 'Uprawnienia użytkownika'
+    privileges_admin: 'Administrator'
+    privileges_user: 'Użytkownik'
+  submit: 'Utwórz nowego użytkownika'
+
+create_profile:
+  page_title: 'AT Cloud | Wybierz identyfikator dla zewnętrznej usługi'
+  success_logged_in: 'Cześć [%user_name%], zalogowano pomyślnie.'
+  header: 'Wybierz identyfikator dla usługi'
+  context: 'Logujesz się do tej usługi pierwszy raz, teraz możesz wybrać sposób, w jaki usługa będzie Cię
+            identyfikować. Do wyboru masz dwie opcje. Unikalny identyfikator gwarantuje większą anonimowość, natomiast
+            adres e-mail może być wygodniejszy, jeżeli chcesz, aby administrator usługi mógł się z Tobą kontaktować.'
+  fields:
+    type:
+      label: 'Rodzaj identyfikatora'
+      help: 'Jeżeli wybierzesz adres e-mail, usługodawca będzie mógł kontaktować się z Tobą za jego pośrednictwem.
+          Jeżeli wybierzesz unikalny identyfikator - usługa nie będzie mieć takiej możliwości.'
+      values:
+        id: 'Unikalny identyfikator'
+        email: 'Adres e-mail'
+    submit: 'Utwórz profil z wybranym identyfikatorem'

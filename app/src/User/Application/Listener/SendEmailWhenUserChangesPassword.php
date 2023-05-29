@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\User\Application\Listener;
 
-use App\Common\Domain\Service\Mailer\EmailBuilder\PasswordChangedEmailBuilder;
 use App\User\Application\Event\UserPasswordWasChangedEvent;
+use App\User\Domain\Service\EmailBuilder\PasswordChangedEmailBuilder;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;

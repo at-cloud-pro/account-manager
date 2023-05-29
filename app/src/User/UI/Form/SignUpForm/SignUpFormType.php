@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Form\SignUpForm;
 
+use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
@@ -18,24 +19,10 @@ final class SignUpFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', TextType::class, [
-                'label' => 'accounts.creating_new.fields.name',
-            ])
-            ->add('email', EmailType::class, [
-                'label' => 'accounts.creating_new.fields.email',
-                'help' => 'accounts.creating_new.fields.email_help',
-            ])
-            ->add('password', RepeatedType::class, [
-                'type' => PasswordType::class,
-                'first_options' => [
-                    'label' => 'accounts.creating_new.fields.password_one',
-                    'help' => 'accounts.creating_new.fields.password_one_help',
-                ],
-                'second_options' => ['label' => 'accounts.creating_new.fields.password_repeat'],
-            ])
-            ->add('save', SubmitType::class, [
-                'label' => 'accounts.creating_new.submit',
-            ])
+            ->add('name', TextType::class)
+            ->add('email', EmailType::class)
+            ->add('password', RepeatedType::class, ['type' => PasswordType::class])
+            ->add('save', SubmitType::class)
         ;
     }
 
@@ -43,7 +30,7 @@ final class SignUpFormType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => SignUpFormData::class,
-            'translation_domain' => 'accounts',
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
         ]);
     }
 }

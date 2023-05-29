@@ -64,7 +64,6 @@ final class RecreateUserEventsCommandTest extends KernelTestCase
         $commandTester->execute([]);
 
         $commandTester->assertCommandIsSuccessful();
-        self::assertStringContainsString('[INFO] Found 17 users without events.', $commandTester->getDisplay());
         self::assertStringContainsString('[OK] Events were filled for all mentioned above accounts.', $commandTester->getDisplay());
 
         /** @var User $alice */

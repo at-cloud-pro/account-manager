@@ -6,10 +6,10 @@ namespace App\Tests\unit\Common\Domain\CallbackHandler;
 
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStore;
 use App\Common\Domain\Service\CallbackHandler\Exception\CallbackParamsNotFoundException;
-use App\ExternalService\Domain\ExternalServiceStatus;
-use App\ExternalService\Domain\Store\ExternalServiceStoreInterface;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalServiceEnvironment;
+use App\ServiceManager\Domain\ServiceStatus;
+use App\ServiceManager\Domain\Store\ServiceStoreInterface;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use Monolog\Test\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -33,19 +33,19 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn('mock-service')
         ;
 
-        $externalServiceMock = $this->createMock(ExternalService::class);
+        $externalServiceMock = $this->createMock(Service::class);
         $externalServiceMock
             ->method('getStatus')
-            ->willReturn(ExternalServiceStatus::active())
+            ->willReturn(ServiceStatus::active())
         ;
 
-        $environmentMock = $this->createMock(ExternalServiceEnvironment::class);
+        $environmentMock = $this->createMock(ServiceEnvironment::class);
         $environmentMock
-            ->method('getExternalService')
+            ->method('getService')
             ->willReturn($externalServiceMock)
         ;
 
-        $repositoryMock = $this->createMock(ExternalServiceStoreInterface::class);
+        $repositoryMock = $this->createMock(ServiceStoreInterface::class);
         $repositoryMock
             ->method('findOneByCanonicalNameAndEnvironmentName')
             ->with('mock-service')
@@ -72,7 +72,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn(null)
         ;
 
-        $repositoryMock = $this->createMock(ExternalServiceStoreInterface::class);
+        $repositoryMock = $this->createMock(ServiceStoreInterface::class);
 
         $sut = new CallbackSessionStore($emptySessionMock, $repositoryMock);
         $sut->initWithRequestData($requestMock);
@@ -89,7 +89,7 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn(null)
         ;
 
-        $repositoryMock = $this->createMock(ExternalServiceStoreInterface::class);
+        $repositoryMock = $this->createMock(ServiceStoreInterface::class);
 
         $sut = new CallbackSessionStore($configuredSessionMock, $repositoryMock);
         $sut->initWithRequestData($requestMock);
@@ -109,19 +109,19 @@ final class CallbackSessionStoreTest extends TestCase
             ->willReturn('another-mock-service')
         ;
 
-        $externalServiceMock = $this->createMock(ExternalService::class);
+        $externalServiceMock = $this->createMock(Service::class);
         $externalServiceMock
             ->method('getStatus')
-            ->willReturn(ExternalServiceStatus::active())
+            ->willReturn(ServiceStatus::active())
         ;
 
-        $environmentMock = $this->createMock(ExternalServiceEnvironment::class);
+        $environmentMock = $this->createMock(ServiceEnvironment::class);
         $environmentMock
-            ->method('getExternalService')
+            ->method('getService')
             ->willReturn($externalServiceMock)
         ;
 
-        $repositoryMock = $this->createMock(ExternalServiceStoreInterface::class);
+        $repositoryMock = $this->createMock(ServiceStoreInterface::class);
         $repositoryMock
             ->method('findOneByCanonicalNameAndEnvironmentName')
             ->with('another-mock-service')

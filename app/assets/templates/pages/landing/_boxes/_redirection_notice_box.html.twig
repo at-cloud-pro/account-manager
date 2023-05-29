@@ -1,0 +1,14 @@
+{% trans_default_domain 'authorization' %}
+
+<div class="alert alert-primary mb-2 mx-auto d-flex align-items-center" role="alert">
+    <span style="width: 2rem; height: 2rem;"
+          class="d-inline-flex flex-shrink-0 align-items-center justify-content-center bg-primary shadow-sm rounded">
+        <span class="bi bi-info-circle-fill" style="color: #d8f2e5"></span>
+    </span>
+    <span class="lh-sm ms-3">
+         {{ 'sign_in.redirect_to_external_service'|trans({'%service_name%': service_name})|replace({
+             '[': '<span class="fw-bold">',
+             ']': '</span>'
+         })|raw }}
+    </span>
+</div>

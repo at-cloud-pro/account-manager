@@ -1,0 +1,60 @@
+{% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_dashboard_body %}
+    {% if app.user is not same as account %}
+        <div class="alert alert-light mt-4">
+            {{ 'overview.viewing_as_admin'|trans|replace({
+                '[': '<span class="fw-bold">',
+                ']': '</span>',
+                '{user}': app.user.name
+            })|raw }}
+        </div>
+    {% endif %}
+
+    <div class="row g-4 mt-2">
+        <div class="col-3">
+            <div>
+                <h1 class="fs-5 mb-0">
+                    <span class="fw-bold">{{ account.name }}</span>
+                    {% if app.user is same as account %}
+                        ({{ 'overview.name_you'|trans }})
+                    {% endif %}
+                </h1>
+                <span class="mt-0 fs-6 text-muted">
+                    {{ account.email }}
+                    <span class="bi bi-check-circle text-success"></span>
+                </span>
+                <hr>
+                <div class="my-2">
+                    <h2 class="fs-6 fw-bold d-flex justify-content-between">
+                        <span>{{ 'overview.billing_data.header'|trans }}</span>
+                        {% if app.user is same as account %}
+                            <a href="{{ url('app.account.update-billing-data') }}" class="text-dark">
+                                <span class="bi bi-gear"></span>
+                            </a>
+                        {% endif %}
+                    </h2>
+                </div>
+                <div class="my-4">
+                    {% if account.billingData.companyName %}
+                        <p>{{ account.billingData.companyName }}</p>
+                    {% endif %}
+                    {% if account.billingData.address %}
+                        <p>{{ account.billingData.address|nl2br }}</p>
+                    {% endif %}
+                    {% if account.billingData.taxIdentifier %}
+                        <p>NIP: {{ account.billingData.taxIdentifier }}</p>
+                    {% endif %}
+                    {% if account.billingData.courtRegistryIdentifier %}
+                        <p>KRS: {{ account.billingData.courtRegistryIdentifier }}</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+        <div class="col-9">
+            <div class="alert alert-primary border-0">{{ 'overview.main.all_set'|trans }}</div>
+        </div>
+    </div>
+{% endblock %}

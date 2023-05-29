@@ -27,7 +27,12 @@ final class SignInAction extends AbstractController
         $this->rememberedUserStore = $rememberedUserStore;
     }
 
-    #[Route('/authorize', name: 'app.sign_in', methods: ['GET', 'POST'])]
+    #[Route(
+        '/{_locale}/authorize',
+        name: 'app.sign_in',
+        requirements: ['_locale' => '%app.supported_locale%'],
+        defaults: ['_locale' => 'en']
+    )]
     public function __invoke(AuthenticationUtils $authenticationUtils, Request $request): Response
     {
         try {
@@ -46,7 +51,7 @@ final class SignInAction extends AbstractController
 
         $error = $authenticationUtils->getLastAuthenticationError();
 
-        return $this->render('domain/landing/sign_in.html.twig', [
+        return $this->render('pages/landing/sign_in.html.twig', [
             'form' => $form->createView(),
             'error' => $error,
             'service_name' => $serviceName,

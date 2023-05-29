@@ -1,5 +1,5 @@
 {
-    "version": "2.11.1",
+    "version": "3.0.0",
     "description": "The single sign-on server and identity access management service for AT Cloud services",
     "type": "project",
     "license": "proprietary",
@@ -23,6 +23,7 @@
         "symfony/asset": "6.2.*",
         "symfony/dotenv": "6.2.*",
         "symfony/event-dispatcher": "6.2.*",
+        "symfony/finder": "6.2.*",
         "symfony/flex": "^2.2",
         "symfony/form": "6.2.*",
         "symfony/framework-bundle": "6.2.*",

@@ -1,0 +1,42 @@
+{% trans_default_domain 'authorization' %}
+
+<div class="mx-auto bg-white rounded p-3 my-2 border" data-phpunit-hook="sign-in-form">
+    <h1 class="fs-3 mt-2 mb-4 text-center exo fw-bold">{{ 'sign_in.header'|trans }}</h1>
+    {{ form_start(form) }}
+    {{ form_row(form.email, {
+        label: 'sign_in.fields.email',
+        attr: {
+            placeholder: 'sign_in.fields.email'
+        },
+        row_attr: {
+            class: 'form-floating',
+        }
+    }) }}
+
+    {{ form_row(form.password, {
+        label: 'sign_in.fields.password',
+        attr: {
+            placeholder: 'sign_in.fields.password'
+        },
+        row_attr: {
+            class: 'form-floating',
+        }
+    }) }}
+
+    {{ form_row(form.shouldUserBeRemembered, {
+        label: 'sign_in.fields.remember_me',
+        attr: {
+            placeholder: 'sign_in.fields.remember_me'
+        },
+        row_attr: {
+            class: 'form-floating',
+        },
+    }) }}
+
+    {{ form_row(form.save, {
+        label: 'sign_in.fields.submit',
+        attr: { class: 'w-100 btn btn-primary'}
+    }) }}
+    {{ form_rest(form) }}
+    {{ form_end(form) }}
+</div>

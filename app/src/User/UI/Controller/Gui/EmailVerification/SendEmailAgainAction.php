@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\User\UI\Controller\Gui\EmailVerification;
+
+use App\User\Domain\Service\EmailVerification\ConfirmationEmailSender;
+use App\User\Domain\Service\EmailVerification\Exception\EmailAlreadySentException;
+use App\User\Domain\UserRole;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+final class SendEmailAgainAction extends AbstractController
+{
+    private ConfirmationEmailSender $emailSender;
+
+    public function __construct(ConfirmationEmailSender $emailSender)
+    {
+        $this->emailSender = $emailSender;
+    }
+
+    #[Route(
+        '{_locale}/account/me/resend_verification_email',
+        name: 'app.account.send-again-verification-email',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
+    #[IsGranted(UserRole::ROLE_USER)]
+    public function __invoke(): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        try {
+            $this->emailSender->sendVerificationEmail($user);
+        } catch (EmailAlreadySentException) {
+            return $this->redirectToRoute('app.account.verify_email', ['error' => 'wait_15_minutes']);
+        }
+
+        return $this->redirectToRoute('app.account.verify_email');
+    }
+}

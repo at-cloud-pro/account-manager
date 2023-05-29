@@ -6,7 +6,7 @@ namespace App\Tests\unit\User\Domain\Service\UserPasswordChanger;
 
 use App\User\Application\Event\UserPasswordWasChangedEvent;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
-use App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger;
+use App\User\Domain\Service\UserPasswordChanger\PasswordChanger;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use PHPUnit\Framework\Constraint\IsInstanceOf;
@@ -19,7 +19,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\User\Domain\Service\UserPasswordChanger\CurrentUserPasswordChanger
+ * @covers \App\User\Domain\Service\UserPasswordChanger\PasswordChanger
  */
 final class CurrentUserPasswordChangerTest extends TestCase
 {
@@ -62,7 +62,7 @@ final class CurrentUserPasswordChangerTest extends TestCase
             ->with(new IsInstanceOf(UserPasswordWasChangedEvent::class))
         ;
 
-        $sut = new CurrentUserPasswordChanger($securityMock, $hasherMock, $userRepositoryMock, $eventDispatcherMock);
+        $sut = new PasswordChanger($securityMock, $hasherMock, $userRepositoryMock, $eventDispatcherMock);
         $sut->changePassword('my-brand-new-password');
 
         self::assertSame('my-new-hashed-password', $userMock->getPassword());

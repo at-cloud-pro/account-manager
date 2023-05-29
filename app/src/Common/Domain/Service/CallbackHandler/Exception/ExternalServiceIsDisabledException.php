@@ -8,6 +8,6 @@ final class ExternalServiceIsDisabledException extends AbstractCallbackHandlerEx
 {
     public function getErrorKey(): string
     {
-        return 'external-service-disabled';
+        return 'service-disabled';
     }
 }

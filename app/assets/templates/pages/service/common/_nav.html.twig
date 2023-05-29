@@ -1,0 +1,38 @@
+{% trans_default_domain 'service' %}
+
+<nav class="navbar py-2">
+    <div class="ms-3 d-flex align-items-center py-2">
+        <button class="btn btn-sm btn-light border-dark rounded text-dark text-opacity-50 border-opacity-25 me-2"
+                data-bs-toggle="offcanvas" data-bs-target="#app-menu-offcanvas">
+            <span class="bi bi-list"></span>
+        </button>
+        <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
+        {% if app.current_route is same as 'app.service.list' %}
+            <div class="d-flex align-items-center fs-6">
+                <span class="text-dark fw-bold btn btn-sm rounded-3 border-0 me-1">
+                    {{ 'nav.all_services'|trans }}
+                </span>
+            </div>
+        {% else %}
+            <div class="d-flex align-items-center fs-6">
+                <a class="text-dark btn btn-sm btn-light rounded-3 border-0 me-1"
+                   href="{{ url('app.account.view', { userId: service.owner.id }) }}">
+                    {{ service.owner.name }}
+                </a>
+                <span>/</span>
+                <a href="#" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
+                    {{ service.friendlyName }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    <div class="px-3">
+        {#        <a class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25" href="#"> #}
+        {#            <i class="bi bi-bell"></i> #}
+        {#        </a> #}
+        <button class="btn btn-sm btn-light border-dark rounded-3 text-dark text-opacity-50 border-opacity-25"
+                data-bs-toggle="offcanvas" data-bs-target="#user-menu-offcanvas">
+            <i class="bi bi-person"></i>
+        </button>
+    </div>
+</nav>

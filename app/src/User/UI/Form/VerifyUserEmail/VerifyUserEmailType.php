@@ -16,11 +16,11 @@ final class VerifyUserEmailType extends AbstractType
     {
         $builder
             ->add('code', TextType::class, [
-                'label' => 'accounts.verify_email.fields.code.label',
-                'help' => 'accounts.verify_email.fields.code.help',
+                'label' => 'verify_email.fields.code.label',
+                'help' => 'verify_email.fields.code.help',
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'accounts.verify_email.fields.save',
+                'label' => 'verify_email.fields.save',
             ])
         ;
     }
@@ -29,7 +29,7 @@ final class VerifyUserEmailType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => VerifyUserEmailData::class,
-            'translation_domain' => 'accounts',
+            'translation_domain' => 'account',
         ]);
     }
 }

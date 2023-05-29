@@ -6,7 +6,7 @@ namespace App\User\UI\Controller\Api\Response;
 
 use OpenApi\Attributes as OA;
 
-final class CurrentUserData
+final readonly class CurrentUserData
 {
     #[OA\Property(description: 'User\'s name and surname', type: 'string')]
     public readonly string $name;

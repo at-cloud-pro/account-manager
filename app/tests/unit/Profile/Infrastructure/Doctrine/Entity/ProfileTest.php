@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Profile\Infrastructure\Doctrine\Entity;
 
-use App\ExternalService\Infrastructure\Doctrine\Entity\ExternalService;
 use App\Profile\Infrastructure\Doctrine\Entity\Profile;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
@@ -21,7 +21,7 @@ final class ProfileTest extends TestCase
     {
         $uuid = Uuid::v4();
         $user = $this->createStub(User::class);
-        $externalService = $this->createStub(ExternalService::class);
+        $externalService = $this->createStub(Service::class);
         $identifierType = 'email';
         $identifierValue = 'test@example.com';
         $createdAt = new \DateTimeImmutable();
@@ -37,7 +37,7 @@ final class ProfileTest extends TestCase
 
         $this->assertEquals($uuid, $profile->getId());
         $this->assertEquals($user, $profile->getUser());
-        $this->assertEquals($externalService, $profile->getExternalService());
+        $this->assertEquals($externalService, $profile->getService());
         $this->assertEquals($identifierType, $profile->getIdentifierType());
         $this->assertEquals($identifierValue, $profile->getIdentifierValue());
         $this->assertEquals($createdAt, $profile->getCreatedAt());

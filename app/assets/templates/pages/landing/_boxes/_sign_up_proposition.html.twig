@@ -1,0 +1,10 @@
+{% trans_default_domain 'authorization' %}
+
+<div data-phpunit-hook="sign-up-box" class="bg-white rounded border p-3 my-2">
+    <div class="text-center">
+        {{ 'sign_in.sign_up_proposition'|trans|replace({
+            '[': '<a class="link-primary d-block" href="'~url('app.sign_up')~'">',
+            ']': '</a>'
+        })|raw }}
+    </div>
+</div>

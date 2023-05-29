@@ -1,0 +1,78 @@
+nav:
+  all_accounts: 'Users'
+
+tabs:
+  overview: 'Overview'
+  settings: 'Settings'
+
+overview:
+  name_you: 'You'
+  viewing_as_admin: 'You are viewing this user as [{user}] (admin). This is [no] your account.'
+  billing_data:
+    header: 'Billing data'
+  main:
+    all_set: 'Your account is all set.'
+
+list:
+  create_account_button: 'Create new account'
+
+settings:
+  sidebar:
+    general: 'General'
+  general:
+    password:
+      header: 'Your password'
+      last_changed_alert: 'Your password has been changed last time [{date}].'
+      change_password_help: 'Copy about password change'
+      button: 'Change password'
+    management:
+      header: 'Danger zone'
+      help: 'If you want to remove your account with all the data, click the button on the right. Platform admin will check out your billings and will remove your account if everything will be finalized.'
+      button: 'Mark account for removal'
+
+change_password:
+  header: 'Change user password'
+  fields:
+    current_password:
+      label: 'Current password'
+    password_first:
+      label: 'New password'
+      help: 'New password must contain at least 12 characters. You must use at least one small letter, one big letter, one digit and one special character. Using a password manager is highly appreciated for your security. Please do not use generic passwords.'
+    password_second:
+      label: 'Repeat new password'
+    cancel: 'Cancel'
+    submit: 'Change password'
+
+update_billing_data:
+  header: 'Your billing data'
+  fields:
+    address:
+      label: 'Billing address'
+      help: 'This address will show up in VAT invoices and other billing documents.'
+    company_name:
+      label: 'Person / company name'
+      help: 'Person all the billing documents are addressed for.'
+    tax_identifier:
+      label: 'Tax identifier'
+      help: 'You can leave this field blank.'
+    court_registry_identifier:
+      label: 'Court registry identifier (KRS)'
+      help: 'You can leave this field blank.'
+    cancel: 'Cancel'
+    submit: 'Save changes'
+
+verify_email:
+  header: "Verify your e-mail"
+  description: "E-mail verification is very important for us. It allows us to protect ourselves from spam, and guarantee
+   the service owners that you are really owning the e-mail you entered. We will never send any spam message to you -
+   only the security notifications regarding your account."
+  description_check_email: "During the registration we sent you an e-mail with six-digit code. Enter it in the box
+  below."
+  fields:
+    code:
+      label: "Enter received code"
+      help: "If you haven't received any message, check your spam folder."
+    save: "Verify e-mail address"
+  skip_button: "Skip e-mail verification for now"
+  resent_link: "Send e-mail again"
+  resent_link_unavailable: 'E-mail message was recently sent, wait 15 minutes until you will send next one.'

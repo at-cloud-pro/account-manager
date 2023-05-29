@@ -18,25 +18,10 @@ final class SignInFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email', EmailType::class, [
-                'label' => 'sign_in.form.fields.email',
-                'attr' => ['placeholder' => 'sign_in.form.fields.email'],
-                'label_attr' => ['class' => 'visually-hidden'],
-            ])
-            ->add('password', PasswordType::class, [
-                'label' => 'sign_in.form.fields.password',
-                'attr' => ['placeholder' => 'sign_in.form.fields.password'],
-                'label_attr' => ['class' => 'visually-hidden'],
-            ])
-            ->add('shouldUserBeRemembered', CheckboxType::class, [
-                'label' => 'sign_in.form.fields.remember_me',
-                'label_attr' => ['class' => 'text-dark-brand'],
-                'required' => false,
-            ])
-            ->add('save', SubmitType::class, [
-                'label' => 'sign_in.form.submit_button',
-                'attr' => ['class' => 'btn btn-primary d-block w-100'],
-            ])
+            ->add('email', EmailType::class)
+            ->add('password', PasswordType::class)
+            ->add('shouldUserBeRemembered', CheckboxType::class, ['required' => false])
+            ->add('save', SubmitType::class)
         ;
     }
 
@@ -44,7 +29,7 @@ final class SignInFormType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => SignInFormData::class,
-            'translation_domain' => TranslationDomain::SIGN_IN_DOMAIN,
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
         ]);
     }
 }

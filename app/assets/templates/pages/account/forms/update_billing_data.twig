@@ -1,0 +1,63 @@
+{% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_dashboard_body %}
+    <div class="mt-4 w-50 mx-auto">
+        <h2 class="my-3">{{ 'update_billing_data.header'|trans }}</h2>
+        <div class="my-2">
+            {{ form_start(form) }}
+            {{ form_row(form.companyName, {
+                label: 'update_billing_data.fields.company_name.label',
+                help: 'update_billing_data.fields.company_name.help',
+                attr: {
+                    placeholder: 'update_billing_data.fields.company_name.label',
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.address, {
+                label: 'update_billing_data.fields.address.label',
+                help: 'update_billing_data.fields.address.help',
+                attr: {
+                    placeholder: 'update_billing_data.fields.address.label',
+                    style: "min-height: 100px;"
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.taxIdentifier, {
+                label: 'update_billing_data.fields.tax_identifier.label',
+                help: 'update_billing_data.fields.tax_identifier.help',
+                attr: {
+                    placeholder: 'update_billing_data.fields.tax_identifier.label'
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.courtRegistryIdentifier, {
+                label: 'update_billing_data.fields.court_registry_identifier.label',
+                help: 'update_billing_data.fields.court_registry_identifier.help',
+                attr: {
+                    placeholder: 'update_billing_data.fields.court_registry_identifier.label'
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+
+            <div class="d-flex justify-content-end">
+                <a href="{{ url('app.account.view', {'userId': 'me'}) }}" class="btn btn-light border me-2">
+                    {{ 'update_billing_data.fields.cancel'|trans }}
+                </a>
+                {{ form_widget(form.save, {
+                    label: 'update_billing_data.fields.submit'
+                }) }}
+            </div>
+            {{ form_rest(form) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

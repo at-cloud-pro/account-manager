@@ -2,9 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.0.0 (2023-05-29)
+### Added
+- new design system that will be launched along all AT Cloud products
+- brand new application menu
+- brand-new user menu
+- brand-new account manager
+- brand-new services manager
+- application has now official English translation
+- new changelog page
+- new login box and authorization behavior
+### Updated
+- major overhaul of the user interface and user experience
+- updated Symfony dependencies
+### Removed
+- (internal) temporarily admin users does not have separate interface for account creation
+- URLs contains locale now, which may be breaking for some users
+
 ## 2.11.1 (2023-04-25)
 ### Fixed
-- fixed service ownership change
+- fixed service ownership change bug
 
 ## 2.11.0 (2023-04-25)
 ### Added
@@ -15,22 +32,22 @@ All notable changes to this project will be documented in this file. See [standa
 - admins can now much easier make other people admins
 - admins can now change service owners
 - service owners can change their service owners to any user by providing just their email address
-- added fixtures reference and documentation
-- notice in documentation about more smooth macOS docker images settings
-- first section about naming conventions
+- (internal) added fixtures reference and documentation
+- (internal) notice in documentation about more smooth macOS docker images settings
+- (internal) first section about naming conventions
 ### Updated
-- updated composer dependencies
-- added bunch new test actors with specific roles to better test scenarios
-- updated base caddy-php image which removed formatting warning
+- (internal) updated composer dependencies
+- (internal) added bunch new test actors with specific roles to better test scenarios
+- (internal) updated base caddy-php image which removed formatting warning
 ### Changed
 - urls for service list were changed to more REST-like pattern
 - in next few releases we will standardize our front-end URLs (without breaking semver!)
-- creating service now is going through queue
+- (internal) creating service now is going through queue
 
 ## 2.10.0 (2023-04-16)
 ### Updated
 - email sender setting was set to new domain - atcloud.pro
-- sendgrid settings were updated to use new domain
+- (internal) sendgrid settings were updated to use new domain
 
 ## 2.9.0 (2023-04-13)
 ### Added
@@ -38,14 +55,15 @@ All notable changes to this project will be documented in this file. See [standa
 - new brand theme, colors and style
 - new favicons for the website
 ### Updated
-- updated composer dependencies
+- (internal) updated composer dependencies
 ### Changed
 - adjusted unauthorized view (landing, sign in, sign in error pages) to new style
 
 ## 2.8.0 (2023-04-08)
 ### Added
-- app switched from phpunit to behat and gherkin-based tests
-- fixtures upgrades to accommodate new test suite
+- (internal) app switched from phpunit to behat and gherkin-based tests
+- (internal) fixtures upgrades to accommodate new test suite
+- modernized test suite to ensure highest delivery quality
 
 ## 2.7.0 (2023-03-23)
 ### Added
@@ -53,67 +71,69 @@ All notable changes to this project will be documented in this file. See [standa
 - if the external service is disabled, user cannot sign in
 - administrator user will see exact app (e.g. 2.7.0) version in footer with `atc_debug` param in query
 ### Updated
-- moved functional tests to separate folders
-- updated composer dependencies
+- (internal) moved functional tests to separate folders
+- (internal) updated composer dependencies
 
 ## 2.6.1 (2023-03-19)
 ### Updated
-- updated project structure and the way how project is built
-- vastly improved the initial documentation in `./docs` folder and `./README.md`
-- change Docker compose files to recommended name
+- (internal) updated project structure and the way how project is built
+- (internal) vastly improved the initial documentation in `./docs` folder and `./README.md`
+- (internal) change Docker compose files to recommended name
+- introduced few non-breaking development environment changes for easier development
 
 ## 2.6.0 (2023-03-16)
 ### Added
-- health checks via CLI and http api
+- added app health checks via CLI and http api
 - make docs in OpenApi json format public available at `api/doc.json`
 ### Updated
-- updated composer dependencies
+- (internal) updated composer dependencies
 
 ## 2.5.0 (2023-12-22)
 ### Added
 - user can now see lifetime events such as account creation, password reset and few more
 ### Fixed
-- removed deprecations
+- (internal) removed deprecations
 
 ## 2.4.0 (2022-11-28)
 ### Added
-- implement user events store
+- user events and actions are recorded in order to allow to be reviewed it later
+- (internal) implement user events store
 ### Refactored
-- further refactored user classes: changed API to be much more persistent
+- (internal) further refactored user classes: changed API to be much more persistent
 ### Fixed
-- update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on macOS
+- (internal) update Caddy image to version 2.0.0 (debian buster) to enhance performance of environment that runs locally on macOS
 ### Removed
-- support for automatic image bumping with semver
+- (internal) support for automatic image bumping with semver
 
 ## 2.3.0 (2022-11-06)
 ### Features
-- implemented new UI look with borders and different background and module colors
+- implemented few UI changes: borders, different background and module colors
 - user can be remembered on sign in screen
 - user can use fast sign in screen when authenticating to external service
 
 ## 2.2.0 (2022-10-19)
 ### Added
-- use Docker caddy image instead of building app each time from scratch
+- optimized application server parameters
+- (internal) use Docker caddy image instead of building app each time from scratch
 ### Fixed
-- switch to manually build image with correct tag
-- update used gh actions
+- (internal) switch to manually build image with correct tag
+- (internal) update used gh actions
 
 ## 2.1.0 (2022-10-18)
 ### Added
 - user can mark his account to be removed
 - admin can proceed or reject user account deletion
-- navbar shows current tab selected
-### Refactored
-- new ui with better contrast
+- application navbar shows current tab selected
+### Fixed
+- fixed lack of contrast in few UI elements
 
 ## 2.0.0 (2022-10-10)
 ### Added
-- allow user to enter and update their billing data
-- user can update his billing data directly from ui
+- allow user to enter and update their billing data directly from UI
 ### Refactored
-- move independent user domain parts to ddd structure
+- (internal) move independent user domain parts to ddd structure
 ### Fixed
-- update composer dependencies
+- (internal) update composer dependencies
 
 ## 1.0.0 (2022-09-27)
-- Initial release
+- initial release

@@ -1,0 +1,67 @@
+{% trans_default_domain 'landing' %}
+
+<div class="container my-5">
+    <div class="row row-cols-1 row-cols-lg-2 align-items-lg-center g-5 pt-5 pb-md-2 py-lg-5 mt-md-0">
+        <div class="col d-flex flex-column align-items-start gap-2">
+            <h2 class="display-5 fw-bold exo">
+                {{ 'landing.collaborate.title'|trans|replace({'[': '<span class="text-primary">', ']': '</span>'})|raw }}
+            </h2>
+            <p>{{ 'landing.collaborate.content'|trans }}</p>
+            <p>
+                <strong class="d-block">
+                    {{ 'landing.collaborate.quotes.sso.question'|trans }}
+                    <span class="text-primary">{{ 'landing.collaborate.quotes.sso.answer'|trans }}</span>
+                </strong>
+                <strong class="d-block">
+                    {{ 'landing.collaborate.quotes.iam.question'|trans }}
+                    <span class="text-primary">{{ 'landing.collaborate.quotes.iam.answer'|trans }}</span>
+                </strong>
+                <strong class="d-block">
+                    {{ 'landing.collaborate.quotes.third_party.question'|trans }}
+                    <span class="text-primary">{{ 'landing.collaborate.quotes.third_party.answer'|trans }}</span>
+                </strong>
+            </p>
+            {# <a href="#" class="btn btn-primary btn-lg">Let's see what we can build together</a> #}
+        </div>
+
+        <div class="col">
+            <section class="row row-cols-1 row-cols-sm-2 g-4">
+                <article class="col d-flex flex-column gap-2">
+                    <span style="width: 3rem; height: 3rem;"
+                          class="d-inline-flex align-items-center justify-content-center bg-primary-light fs-3 rounded-3">
+                        <span class="bi bi-people-fill text-primary"></span>
+                    </span>
+                    <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.access_management.title'|trans }}</h3>
+                    <p>{{ 'landing.collaborate.uvp.access_management.content'|trans }}</p>
+                </article>
+
+                <article class="col d-flex flex-column gap-2">
+                    <span style="width: 3rem; height: 3rem;"
+                          class="d-inline-flex align-items-center justify-content-center bg-primary-light fs-3 rounded-3">
+                        <span class="bi bi-input-cursor-text text-primary"></span>
+                    </span>
+                    <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.sso.title'|trans }}</h3>
+                    <p>{{ 'landing.collaborate.uvp.sso.content'|trans }}</p>
+                </article>
+
+                <article class="col d-flex flex-column gap-2">
+                    <span style="width: 3rem; height: 3rem;"
+                          class="d-inline-flex align-items-center justify-content-center bg-primary-light fs-3 rounded-3">
+                        <span class="bi bi-lock-fill text-primary"></span>
+                    </span>
+                    <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.security.title'|trans }}</h3>
+                    <p>{{ 'landing.collaborate.uvp.security.content'|trans }}</p>
+                </article>
+
+                <article class="col d-flex flex-column gap-2">
+                    <span style="width: 3rem; height: 3rem;"
+                          class="d-inline-flex align-items-center justify-content-center bg-primary-light fs-3 rounded-3">
+                        <span class="bi bi-shield-shaded text-primary"></span>
+                    </span>
+                    <h3 class="fs-4 fw-bold mb-0 exo">{{ 'landing.collaborate.uvp.privacy.title'|trans }}</h3>
+                    <p>{{ 'landing.collaborate.uvp.privacy.content'|trans }}</p>
+                </article>
+            </section>
+        </div>
+    </div>
+</div>

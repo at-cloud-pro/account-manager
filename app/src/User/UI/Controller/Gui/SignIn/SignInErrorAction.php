@@ -10,20 +10,24 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class SignInErrorAction extends AbstractController
 {
-    #[Route('/error/{errorKey}', name: 'app.generic_error_page', methods: ['GET', 'POST'])]
+    #[Route(
+        '{_locale}/error/{errorKey}',
+        name: 'app.generic_error_page',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
     public function __invoke(string $errorKey): Response
     {
         $allowedErrorKeys = [
             'no-callback-params',
             'service-not-recognized',
-            'external-service-disabled',
+            'service-disabled',
         ];
 
         if (!in_array($errorKey, $allowedErrorKeys)) {
             throw $this->createNotFoundException();
         }
 
-        return $this->render('domain/landing/sign_in_error.html.twig', [
+        return $this->render('pages/landing/sign_in_error.html.twig', [
             'errorKey' => $errorKey,
         ]);
     }
