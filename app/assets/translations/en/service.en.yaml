@@ -24,7 +24,7 @@ overview:
 settings:
   menu:
     general: 'General'
-    owner: 'Owner'
+    managers: 'Managers'
   general:
     title: 'Danger zone'
     disable_service:
@@ -38,15 +38,28 @@ settings:
       label: 'This action cannot be undone. All the data regarding given service will be removed, including users
       authorization history, access logs and corresponding telemetry.'
       button: 'Irreversibly remove the service'
-  owner:
-    title: 'Service owner'
-    subtitle: 'Service owner is a role with highest privileges in the service context. Owner can add, edit and remove
-    environments, security rules, access policies. Service owner is also the first point of contact for system admins.'
-    current_owner: 'Current service owner is [{owner_name}] ({owner_email}).'
+  managers:
+    managers:
+      header: 'Service managers'
+      header_add_button: 'Add manager'
+      list:
+        manager: 'Manager'
+        remove: 'Remove'
+      no_managers_found:
+        header: 'No service managers yet added.'
+        text: 'Service manager has access to service users and environments setup. Service manager does not have access to
+        critical settings and cannot turn on/off service or remove it.'
+        cta: 'Add new manager'
     change_owner:
+      title: 'Service owner'
+      subtitle: 'Service owner is person with the highest privileges in the service. Service owner can add, edit, remove
+      environments, security rules, authentication policies. Service owner is also the first and primary point of
+      contact for administrators.'
+      current_owner: 'Current service owner is [{owner_name}] ({owner_email}).'
       label: 'If the service owner will be changed, you will loose the rights to edit this service, meaning this action
       [cannot be undone].'
       button: 'Change service owner'
+      add_other_manager: 'You need to add other manager to change service owner.'
 
 environment_list:
   create_new_environment_button: 'Create new environment'
