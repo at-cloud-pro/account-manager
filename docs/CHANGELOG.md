@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.0.0 (2023-05-29)
+### Added
+- new design system that will be launched along all AT Cloud products
+- brand new application menu
+- brand-new user menu
+- brand-new account manager
+- brand-new services manager
+- application has now official English translation
+- new changelog page
+- new login box and authorization behavior
+### Updated
+- major overhaul of the user interface and user experience
+- updated Symfony dependencies
+### Removed
+- (internal) temporarily admin users does not have separate interface for account creation
+- URLs contains locale now, which may be breaking for some users
+
 ## 2.11.1 (2023-04-25)
 ### Fixed
 - fixed service ownership change bug
