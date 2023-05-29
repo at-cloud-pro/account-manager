@@ -28,7 +28,6 @@ final readonly class ChangelogProvider implements ChangelogProviderInterface
     }
 
     /**
-     * @param ChangelogFileContent $changelogFileContent
      * @return mixed[]
      */
     public function parseWholeFile(ChangelogFileContent $changelogFileContent): array
@@ -67,7 +66,6 @@ final readonly class ChangelogProvider implements ChangelogProviderInterface
 
     /**
      * @param mixed[] $initialStructure
-     * @return Changelog
      */
     public function hydrate(array $initialStructure): Changelog
     {

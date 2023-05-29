@@ -19,7 +19,7 @@ class ChangelogFileContentProvider
     {
         $fileContent = file_get_contents($this->changelogFilePath);
 
-        if(!is_string($fileContent)){
+        if (!is_string($fileContent)) {
             throw ChangelogFileException::changelogFileInvalid();
         }
 
