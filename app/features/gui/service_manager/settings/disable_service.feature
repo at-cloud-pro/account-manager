@@ -17,7 +17,7 @@ Feature:
     Scenario: As an admin user I am disabling non-existing service
         Given I am signed in as "john.doe@example.com"
         When I go to "/en/service/20bfd18a-c211-4956-aec1-d06a4ec336eb/disable"
-        Then I expect redirect to "/en/service/20bfd18a-c211-4956-aec1-d06a4ec336eb/settings"
+        Then I expect response status code to be 404
 
     Scenario: As a normal user I am disabling service
         Given I am signed in as "alice.doe@example.com"
@@ -27,7 +27,7 @@ Feature:
     Scenario: As a normal` user I am disabling non-existing service
         Given I am signed in as "alice.doe@example.com"
         When I go to "/en/service/20bfd18a-c211-4956-aec1-d06a4ec336eb/disable"
-        Then I expect response status code to be 403
+        Then I expect response status code to be 404
 
     Scenario: As an unauthorized user I am disabling service
         Given I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/disable"
@@ -35,4 +35,4 @@ Feature:
 
     Scenario: As an unauthorized user I am disabling non-existing service
         Given I go to "/en/service/20bfd18a-c211-4956-aec1-d06a4ec336eb/disable"
-        Then I expect redirect to "/en/authorize"
+        Then I expect response status code to be 404
