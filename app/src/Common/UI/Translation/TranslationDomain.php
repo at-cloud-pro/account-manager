@@ -10,4 +10,5 @@ interface TranslationDomain
     public const GATHER_USER_ID_TYPE = 'gather_user_id_type';
     public const ACCOUNT = 'account';
     public const AUTHORIZATION = 'authorization';
+    public const SERVICE = 'service';
 }

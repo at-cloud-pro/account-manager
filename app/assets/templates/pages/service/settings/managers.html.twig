@@ -6,7 +6,9 @@
     <div class="d-flex align-items-center justify-content-between">
         <h2 class="fs-4">{{ 'settings.managers.managers.header'|trans }}</h2>
         {% if service.board|length > 1 %}
-            <a href="" class="btn btn-success btn-sm">{{ 'settings.managers.managers.header_add_button'|trans }}</a>
+            <a href="{{ url('app.service.add-board-member', {service: service.id}) }}" class="btn btn-success btn-sm">
+                {{ 'settings.managers.managers.header_add_button'|trans }}
+            </a>
         {% endif %}
     </div>
     {% if service.board|length > 1 %}
@@ -31,7 +33,9 @@
             <p class="text-secondary">
                 {{ 'settings.managers.managers.no_managers_found.text'|trans }}
             </p>
-            <a href="" class="btn btn-success btn-sm">{{ 'settings.managers.managers.no_managers_found.cta'|trans }}</a>
+            <a href="{{ url('app.service.add-board-member', {service: service.id}) }}" class="btn btn-success btn-sm">
+                {{ 'settings.managers.managers.no_managers_found.cta'|trans }}
+            </a>
         </div>
     {% endif %}
 

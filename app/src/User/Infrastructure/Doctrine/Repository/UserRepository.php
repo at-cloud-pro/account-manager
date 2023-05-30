@@ -42,9 +42,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         }
     }
 
-    public function remove(User $entity, bool $flush = true): void
+    public function remove(User $user, bool $flush = true): void
     {
-        $this->getEntityManager()->remove($entity);
+        $this->getEntityManager()->remove($user);
 
         if ($flush) {
             $this->getEntityManager()->flush();
@@ -76,5 +76,16 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     public function store(User $user): void
     {
         $this->add($user, true);
+    }
+
+    public function getByEmail(string $email): User
+    {
+        $user = $this->findOneBy(['email' => $email]);
+
+        if (null === $user) {
+            throw new \RuntimeException();
+        }
+
+        return $user;
     }
 }

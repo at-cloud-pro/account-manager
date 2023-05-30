@@ -137,3 +137,12 @@ change_owner:
       first.'
     cancel: 'Cancel'
     submit: 'Set new service owner'
+
+add_board_member:
+  header: 'Add new manager'
+  fields:
+    email:
+      label: 'New manager e-mail address'
+      help: 'If user with given e-mail address will be found, he will be added as manager.'
+    cancel: 'Cancel'
+    submit: 'Add new manager'

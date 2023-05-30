@@ -140,3 +140,12 @@ change_owner:
       na liście - dodaj go najpierw do osób zarządzających.'
     cancel: 'Anuluj'
     submit: 'Ustaw nowego właściciela usługi'
+
+add_board_member:
+  header: 'Dodawanie nowej osoby zarządzającej'
+  fields:
+    email:
+      label: 'Adres e-mail nowej osoby zarządzającej'
+      help: 'Jeżeli znajdziemy użytkownika z podanym adresem e-mail, zostanie on menedżerem usługi.'
+    cancel: 'Anuluj'
+    submit: 'Dodaj nową osobę zarządzającą'

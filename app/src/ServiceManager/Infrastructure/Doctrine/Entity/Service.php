@@ -154,6 +154,12 @@ class Service
         return $this->board;
     }
 
+    public function addBoardMember(User $user, ServiceBoardMemberType $type): void
+    {
+        $boardMember = new ServiceBoard(Uuid::v4(), $user, $this, $type);
+        $this->board->add($boardMember);
+    }
+
     public function getOwner(): User|null
     {
         /** @var Collection<Service> $owners */
