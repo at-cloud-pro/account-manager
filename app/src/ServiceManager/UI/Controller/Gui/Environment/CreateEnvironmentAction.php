@@ -26,7 +26,6 @@ final class CreateEnvironmentAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
         '{_locale}/service/{serviceId}/environment/create',
         name: 'app.service.create-environment',
@@ -35,6 +34,7 @@ final class CreateEnvironmentAction extends AbstractController
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
+        $this->denyAccessUnlessGranted('view', $service);
 
         // in case request is outdated and for example someone removed service right before
         if (!$service instanceof Service) {

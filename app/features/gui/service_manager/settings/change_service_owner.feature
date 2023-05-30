@@ -68,6 +68,11 @@ Feature:
         }
         """
 
+    Scenario: As a service manager I want to change service owner to other person
+        Given I am signed in as "albert.doe@example.com"
+        When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/change-owner"
+        Then I expect response status code to be 403
+
     Scenario: As a normal user I want to change service owner to other person
         Given I am signed in as "alice.doe@example.com"
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/change-owner"

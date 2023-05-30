@@ -134,7 +134,6 @@ final class TestActorsFixture extends Fixture
         );
 
         $albert->verifyEmail(new \DateTimeImmutable());
-        $albert->addRole(UserRole::Administrator);
 
         $manager->persist($albert);
         $this->setReference($albert->getEmail(), $albert);

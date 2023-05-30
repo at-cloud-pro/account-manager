@@ -25,7 +25,6 @@ final class RemoveEnvironmentAction extends AbstractController
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
         '{_locale}/service/{serviceId}/environment/{environmentId}/remove',
         name: 'app.service.remove-environment',
@@ -34,6 +33,7 @@ final class RemoveEnvironmentAction extends AbstractController
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $service = $this->serviceStore->find($serviceId);
+        $this->denyAccessUnlessGranted('view', $service);
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
 
         // in case request is outdated and for example someone removed service or environment right before

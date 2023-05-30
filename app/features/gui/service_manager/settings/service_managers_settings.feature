@@ -12,6 +12,11 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/managers"
         Then I expect response status code to be 200
 
+    Scenario: As an service manager I see service settings owner page
+        Given I am signed in as "albert.doe@example.com"
+        When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/managers"
+        Then I expect response status code to be 200
+
     Scenario: As a normal user I see service settings owner page
         Given I am signed in as "alice.doe@example.com"
         When I go to "/en/service/f855f0dc-cca5-41b6-abe7-3510acbca887/settings/managers"

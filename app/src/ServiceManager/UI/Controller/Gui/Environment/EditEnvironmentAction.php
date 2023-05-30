@@ -24,7 +24,6 @@ final class EditEnvironmentAction extends AbstractController
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
         '{_locale}/service/{serviceId}/environment/{environmentId}/edit',
         name: 'app.service.edit-environment',
@@ -34,6 +33,7 @@ final class EditEnvironmentAction extends AbstractController
     {
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
         $service = $environment?->getService();
+        $this->denyAccessUnlessGranted('view', $service);
 
         if (null === $environment || null === $service) {
             return $this->redirectToRoute('app.service.list');

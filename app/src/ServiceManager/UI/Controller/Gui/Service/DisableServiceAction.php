@@ -11,7 +11,6 @@ use App\User\Domain\UserRole;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Component\Uid\Uuid;
 
 final class DisableServiceAction extends AbstractCommandBusAwareController
 {
@@ -20,9 +19,11 @@ final class DisableServiceAction extends AbstractCommandBusAwareController
         name: 'app.service.disable',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    #[IsGranted(UserRole::ROLE_ADMIN)]
+    #[IsGranted(UserRole::ROLE_USER)]
     public function __invoke(Service $service): RedirectResponse
     {
+        $this->denyAccessUnlessGranted('view', $service);
+
         $command = new DisableServiceCommand($service->getId());
         $this->do($command);
 

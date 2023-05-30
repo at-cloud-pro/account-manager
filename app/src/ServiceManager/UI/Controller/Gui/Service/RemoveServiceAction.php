@@ -6,6 +6,7 @@ namespace App\ServiceManager\UI\Controller\Gui\Service;
 
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,25 +26,19 @@ final class RemoveServiceAction extends AbstractController
         $this->profileRepository = $profileRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
-        '/{_locale}/service/{serviceId}/remove',
+        '/{_locale}/service/{service}/remove',
         name: 'app.service.remove',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    public function __invoke(Request $request, Uuid $serviceId): Response
+    public function __invoke(Request $request, Service $service): Response
     {
-        $service = $this->externalServiceStore->find($serviceId);
-
-        // in case request is outdated and for example someone removed service or environment right before
-        if (null === $service) {
-            return $this->redirectToRoute('app.service.list');
-        }
+        $this->denyAccessUnlessGranted('change_owner', $service);
 
         $profiles = $this->profileRepository->findBy(['service' => $service]);
 
         foreach ($profiles as $i => $profile) {
-            $this->profileRepository->remove($profile, $i + 1 === count($profiles));
+            $this->profileRepository->remove($profile, $profile === end($profiles));
         }
 
         $this->externalServiceStore->remove($service, true);

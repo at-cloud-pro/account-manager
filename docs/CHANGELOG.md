@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## 3.1.0 (2023-05-30)
+## 3.1.0 (2023-05-31)
 ### Added
 - service owners can now add and remove managers to their services
 - service managers can view, edit and remove environments
