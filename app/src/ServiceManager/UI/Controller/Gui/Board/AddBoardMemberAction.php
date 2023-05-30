@@ -22,7 +22,7 @@ final class AddBoardMemberAction extends AbstractCommandBusAwareController
     )]
     public function __invoke(Request $request, Service $service): Response
     {
-        $this->denyAccessUnlessGranted('change_owner', $service);
+        $this->denyAccessUnlessGranted('view', $service);
 
         $form = $this->createForm(AddBoardMemberType::class);
         $form->handleRequest($request);
@@ -40,6 +40,6 @@ final class AddBoardMemberAction extends AbstractCommandBusAwareController
         $command = new AddBoardMemberCommand($formData->email, $service->getId());
         $this->do($command);
 
-        return $this->redirectToRoute('app.service.manager-settings', ['serviceId' => $service->getId()]);
+        return $this->redirectToRoute('app.service.manager-settings', ['service' => $service->getId()]);
     }
 }

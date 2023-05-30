@@ -18,7 +18,7 @@
         }) }}
 
         <div class="d-flex justify-content-end">
-            <a href="{{ url('app.service.manager-settings', {'serviceId': service.id}) }}"
+            <a href="{{ url('app.service.manager-settings', {'service': service.id}) }}"
                class="btn btn-light border me-2">
                 {{ 'add_board_member.fields.cancel'|trans }}
             </a>

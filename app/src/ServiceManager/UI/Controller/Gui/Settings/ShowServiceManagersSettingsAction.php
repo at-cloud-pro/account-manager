@@ -4,35 +4,21 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Controller\Gui\Settings;
 
-use App\ServiceManager\Domain\Store\ServiceStoreInterface;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Uid\Uuid;
 
 final class ShowServiceManagersSettingsAction extends AbstractController
 {
-    private ServiceStoreInterface $externalServiceStore;
-
-    public function __construct(ServiceStoreInterface $externalServiceStore)
-    {
-        $this->externalServiceStore = $externalServiceStore;
-    }
-
     #[Route(
-        '{_locale}/service/{serviceId}/settings/managers',
+        '{_locale}/service/{service}/settings/managers',
         name: 'app.service.manager-settings',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    public function __invoke(Uuid $serviceId): Response
+    public function __invoke(Service $service): Response
     {
-        $service = $this->externalServiceStore->find($serviceId);
-
-        if (null === $service) {
-            return $this->redirectToRoute('app.service.list');
-        }
-
-        $this->denyAccessUnlessGranted('show', $service);
+        $this->denyAccessUnlessGranted('view', $service);
 
         return $this->render('pages/service/settings/managers.html.twig', ['service' => $service]);
     }

@@ -11,9 +11,9 @@ use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-final class ShowServiceVoter extends Voter
+final class ViewServiceVoter extends Voter
 {
-    private const ATTRIBUTE = 'show';
+    private const ATTRIBUTE = 'view';
 
     protected function supports(string $attribute, mixed $subject): bool
     {

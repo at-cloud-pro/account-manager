@@ -21,11 +21,11 @@ final class RemoveBoardMemberAction extends AbstractCommandBusAwareController
     public function __invoke(Request $request, ServiceBoard $boardMember): Response
     {
         $service = $boardMember->getService();
-        $this->denyAccessUnlessGranted('change_owner', $service);
+        $this->denyAccessUnlessGranted('view', $service);
 
         $command = new RemoveBoardMemberCommand($boardMember->getId());
         $this->do($command);
 
-        return $this->redirectToRoute('app.service.manager-settings', ['serviceId' => $service->getId()]);
+        return $this->redirectToRoute('app.service.manager-settings', ['service' => $service->getId()]);
     }
 }
