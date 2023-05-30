@@ -10,4 +10,6 @@ use Symfony\Component\Uid\Uuid;
 interface ServiceBoardStoreInterface
 {
     public function get(Uuid $id): ServiceBoard;
+
+    public function remove(ServiceBoard $serviceBoard, bool $flush = false): void;
 }

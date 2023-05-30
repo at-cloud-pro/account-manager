@@ -47,9 +47,9 @@ final class ServiceBoardRepository extends ServiceEntityRepository implements Se
         }
     }
 
-    public function remove(ServiceBoard $entity, bool $flush = false): void
+    public function remove(ServiceBoard $serviceBoard, bool $flush = false): void
     {
-        $this->getEntityManager()->remove($entity);
+        $this->getEntityManager()->remove($serviceBoard);
 
         if ($flush) {
             $this->getEntityManager()->flush();

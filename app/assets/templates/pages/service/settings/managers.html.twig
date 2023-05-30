@@ -22,8 +22,12 @@
                         {{ member.user.email }} &bull; {{ ('settings.managers.managers.list.'~member.boardMemberType.value)|trans }}
                     </span>
                     </div>
-                    <a href=""
-                       class="btn btn-white btn-sm border">{{ 'settings.managers.managers.list.remove'|trans }}</a>
+                    <a href="{{ url('app.service.remove-board-member', {
+                        service: service.id,
+                        boardMember: member.id
+                    }) }}" class="btn btn-white btn-sm border">
+                        {{ 'settings.managers.managers.list.remove'|trans }}
+                    </a>
                 </div>
             {% endfor %}
         </div>
