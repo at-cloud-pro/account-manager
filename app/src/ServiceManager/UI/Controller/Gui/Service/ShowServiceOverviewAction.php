@@ -32,7 +32,7 @@ final class ShowServiceOverviewAction extends AbstractController
             return $this->redirectToRoute('app.service.list');
         }
 
-        $this->denyAccessUnlessGranted('show', $service);
+        $this->denyAccessUnlessGranted('view', $service);
 
         return $this->render('pages/service/overview.html.twig', ['service' => $service]);
     }
