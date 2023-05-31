@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file. See [standa
 - service owners can now add and remove managers to their services
 - service managers can view, edit and remove environments
 - (internal) added service manager test actor
+- (internal) added few more checks in CI
 ### Updated
 - (internal) updated composer dependencies
 ### Fixed
