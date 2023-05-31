@@ -11,7 +11,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @coversNothing
+ * @covers \App\ServiceManager\Application\Command\RemoveBoardMember\RemoveBoardMemberCommand
  */
 final class RemoveBoardMemberCommandTest extends TestCase
 {

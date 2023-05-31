@@ -11,6 +11,7 @@ use App\ServiceManager\UI\Form\AddBoardMember\AddBoardMemberData;
 use App\ServiceManager\UI\Form\AddBoardMember\AddBoardMemberType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class AddBoardMemberAction extends AbstractCommandBusAwareController
@@ -38,8 +39,18 @@ final class AddBoardMemberAction extends AbstractCommandBusAwareController
         $formData = $form->getData();
 
         $command = new AddBoardMemberCommand($formData->email, $service->getId());
-        $this->do($command);
 
-        return $this->redirectToRoute('app.service.manager-settings', ['service' => $service->getId()]);
+        try {
+            $this->do($command);
+
+            return $this->redirectToRoute('app.service.manager-settings', [
+                'service' => $service->getId(),
+            ]);
+        } catch (HandlerFailedException $exception) {
+            return $this->redirectToRoute('app.service.manager-settings', [
+                'service' => $service->getId(),
+                'error' => 'board_member_already_exist',
+            ]);
+        }
     }
 }

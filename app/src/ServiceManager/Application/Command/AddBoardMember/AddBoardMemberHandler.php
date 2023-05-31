@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Command\AddBoardMember;
 
+use App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\User\Domain\Store\UserStoreInterface;
@@ -25,6 +26,10 @@ final readonly class AddBoardMemberHandler
     {
         $user = $this->userStore->getByEmail($command->userEmail);
         $service = $this->serviceStore->get($command->serviceId);
+
+        if ($service->hasBoardMember($user)) {
+            throw new BoardMemberAlreadyExistsException($service, $user);
+        }
 
         $service->addBoardMember($user, ServiceBoardMemberType::Manager);
         $this->serviceStore->save($service, true);
