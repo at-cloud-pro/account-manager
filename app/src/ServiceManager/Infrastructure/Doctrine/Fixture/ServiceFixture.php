@@ -59,7 +59,17 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             ServiceBoardMemberType::Manager
         );
 
+        /** @var User $rita */
+        $rita = $this->getReference('rita.doe@example.com');
+        $ritaMember = new ServiceBoard(
+            Uuid::fromString('620b3cc4-d86f-43c8-8604-46dbae558b98'),
+            $rita,
+            $service1,
+            ServiceBoardMemberType::Manager
+        );
+
         $manager->persist($albertMember);
+        $manager->persist($ritaMember);
 
         $service2 = new Service(
             Uuid::fromString('e01ab6f5-782d-4af2-a188-56d14958d986'),

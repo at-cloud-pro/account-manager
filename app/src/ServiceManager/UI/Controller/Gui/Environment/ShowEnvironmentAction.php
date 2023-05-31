@@ -6,12 +6,10 @@ namespace App\ServiceManager\UI\Controller\Gui\Environment;
 
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceEnvironmentRepository;
-use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 final class ShowEnvironmentAction extends AbstractController
@@ -25,7 +23,6 @@ final class ShowEnvironmentAction extends AbstractController
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
         '{_locale}/service/{serviceId}/environment/{environmentId}',
         name: 'app.service.show-environment',
@@ -34,6 +31,7 @@ final class ShowEnvironmentAction extends AbstractController
     public function __invoke(Request $request, Uuid $serviceId, Uuid $environmentId): Response
     {
         $service = $this->serviceRepository->find($serviceId);
+        $this->denyAccessUnlessGranted('view', $service);
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
 
         // in case request is outdated and for example someone removed service or environment right before
