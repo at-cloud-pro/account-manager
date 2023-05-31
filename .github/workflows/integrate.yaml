@@ -16,8 +16,12 @@ jobs:
       - { name: "Pull up Docker containers", run: "docker-compose up --detach" }
 
       # Linting, code style, static analysis
-      - { name: "Lint Symfony container", run: "docker-compose exec -T app bin/console lint:container" }
+      - { name: "Check JWT configuration", run: "docker-compose exec -T app bin/console lexik:jwt:check-config" }
+      - { name: "Lint Symfony service container", run: "docker-compose exec -T app bin/console lint:container" }
       - { name: "Lint YAML config files", run: "docker-compose exec -T app bin/console lint:yaml config" }
+      - { name: "Lint YAML translation files", run: "docker-compose exec -T app bin/console lint:yaml assets/translations" }
+      - { name: "Lint Twig templates", run: "docker-compose exec -T app bin/console lint:twig assets/templates" }
+      - { name: "Lint Doctrine schema", run: "docker-compose exec -T app bin/console doctrine:schema:validate --skip-sync -vvv --no-interaction" }
       - { name: "Lint PHP source code", run: "docker-compose exec -T app composer run-lint-check" }
       - { name: "Run code static analysis", run: "docker-compose exec -T app composer run-phpstan-analysis" }
 

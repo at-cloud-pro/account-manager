@@ -7,6 +7,16 @@ Feature:
         When I go to "/en/service"
         Then I expect response status code to be 200
 
+    Scenario: As a service owner I see the services list page
+        Given I am signed in as "susan.doe@example.com"
+        When I go to "/en/service"
+        Then I expect response status code to be 200
+
+    Scenario: As a service manager I see the services list page
+        Given I am signed in as "albert.doe@example.com"
+        When I go to "/en/service"
+        Then I expect response status code to be 200
+
     Scenario: As a user with one-time service creation privileges I see the services list page
         Given I am signed in as "carl.doe@example.com"
         When I go to "/en/service"

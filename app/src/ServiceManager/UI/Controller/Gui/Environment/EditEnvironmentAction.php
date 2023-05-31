@@ -7,12 +7,10 @@ namespace App\ServiceManager\UI\Controller\Gui\Environment;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceEnvironmentRepository;
 use App\ServiceManager\UI\Form\EditEnvironment\EditEnvironmentData;
 use App\ServiceManager\UI\Form\EditEnvironment\EditEnvironmentType;
-use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 final class EditEnvironmentAction extends AbstractController
@@ -24,7 +22,6 @@ final class EditEnvironmentAction extends AbstractController
         $this->serviceEnvironmentRepository = $serviceEnvironmentRepository;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
         '{_locale}/service/{serviceId}/environment/{environmentId}/edit',
         name: 'app.service.edit-environment',
@@ -34,6 +31,7 @@ final class EditEnvironmentAction extends AbstractController
     {
         $environment = $this->serviceEnvironmentRepository->find($environmentId);
         $service = $environment?->getService();
+        $this->denyAccessUnlessGranted('view', $service);
 
         if (null === $environment || null === $service) {
             return $this->redirectToRoute('app.service.list');

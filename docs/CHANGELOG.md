@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.1.0 (2023-05-31)
+### Added
+- service owners can now add and remove managers to their services
+- service managers can view, edit and remove environments
+- (internal) added service manager test actor
+- (internal) added few more checks in CI
+### Updated
+- (internal) updated composer dependencies
+### Fixed
+- app version and environment is now displayed correctly on app menu
+### Removed
+- (internal) removed internal command for filling service owners
+
 ## 3.0.0 (2023-05-29)
 ### Added
 - new design system that will be launched along all AT Cloud products

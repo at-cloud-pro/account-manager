@@ -9,12 +9,10 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use App\ServiceManager\UI\Form\CreateEnvironment\CreateEnvironmentData;
 use App\ServiceManager\UI\Form\CreateEnvironment\CreateEnvironmentType;
-use App\User\Domain\UserRole;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 final class CreateEnvironmentAction extends AbstractController
@@ -26,7 +24,6 @@ final class CreateEnvironmentAction extends AbstractController
         $this->externalServiceStore = $externalServiceStore;
     }
 
-    #[IsGranted(UserRole::ROLE_ADMIN)]
     #[Route(
         '{_locale}/service/{serviceId}/environment/create',
         name: 'app.service.create-environment',
@@ -35,6 +32,7 @@ final class CreateEnvironmentAction extends AbstractController
     public function __invoke(Request $request, Uuid $serviceId): Response
     {
         $service = $this->externalServiceStore->find($serviceId);
+        $this->denyAccessUnlessGranted('view', $service);
 
         // in case request is outdated and for example someone removed service right before
         if (!$service instanceof Service) {

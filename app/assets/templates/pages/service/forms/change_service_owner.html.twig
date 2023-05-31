@@ -6,7 +6,7 @@
     <h2 class="my-3">{{ 'change_owner.header'|trans }}</h2>
     <div class="my-2">
         {{ form_start(form) }}
-        {{ form_row(form.newUserEmailAddress, {
+        {{ form_row(form.newOwner, {
             label: 'change_owner.fields.email.label',
             help: 'change_owner.fields.email.help',
             attr: {
@@ -18,7 +18,7 @@
         }) }}
 
         <div class="d-flex justify-content-end">
-            <a href="{{ url('app.service.manager-settings', {'serviceId': service.id}) }}"
+            <a href="{{ url('app.service.manager-settings', {'service': service.id}) }}"
                class="btn btn-light border me-2">
                 {{ 'change_owner.fields.cancel'|trans }}
             </a>

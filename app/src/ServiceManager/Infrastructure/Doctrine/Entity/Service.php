@@ -154,6 +154,17 @@ class Service
         return $this->board;
     }
 
+    public function addBoardMember(User $user, ServiceBoardMemberType $type): void
+    {
+        $boardMember = new ServiceBoard(Uuid::v4(), $user, $this, $type);
+        $this->board->add($boardMember);
+    }
+
+    public function hasBoardMember(User $user): bool
+    {
+        return $this->board->exists(fn ($i, ServiceBoard $board) => $board->getUser()->getEmail() === $user->getEmail());
+    }
+
     public function getOwner(): User|null
     {
         /** @var Collection<Service> $owners */
@@ -168,26 +179,18 @@ class Service
         return null;
     }
 
-    public function changeOwner(User $newOwner): void
+    public function changeOwner(ServiceBoard $newOwner): void
     {
         /** @var Collection<ServiceBoard> $owners */
         $owners = $this->board->filter(
             fn (ServiceBoard $board) => ServiceBoardMemberType::Owner === $board->getBoardMemberType()
         );
 
-        if (1 === $owners->count()) {
-            /** @var ServiceBoard $currentOwner */
-            $currentOwner = $owners->first();
+        /** @var ServiceBoard $currentOwner */
+        $currentOwner = $owners->first();
+        $currentOwner->makeManager();
 
-            $this->board->removeElement($currentOwner);
-        }
-
-        $owner = new ServiceBoard(
-            Uuid::v4(),
-            $newOwner,
-            $this,
-            ServiceBoardMemberType::Owner
-        );
-        $this->board->add($owner);
+        $newOwner->makeOwner();
+        $this->board->add($newOwner);
     }
 }

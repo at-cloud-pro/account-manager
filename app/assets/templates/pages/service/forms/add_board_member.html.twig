@@ -1,0 +1,33 @@
+{% extends 'pages/form_starter.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block form_body %}
+    <h2 class="my-3">{{ 'add_board_member.header'|trans }}</h2>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.email, {
+            label: 'add_board_member.fields.email.label',
+            help: 'add_board_member.fields.email.help',
+            attr: {
+                placeholder: 'add_board_member.fields.email.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('app.service.manager-settings', {'service': service.id}) }}"
+               class="btn btn-light border me-2">
+                {{ 'add_board_member.fields.cancel'|trans }}
+            </a>
+            {{ form_widget(form.save, {
+                label: 'add_board_member.fields.submit'
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

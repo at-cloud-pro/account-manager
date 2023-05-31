@@ -13,7 +13,7 @@ services:
   App\:
     resource: '../src/'
     exclude:
-      - '../src/Kernel.php'
+      - '../src/ServiceManager/Infrastructure/Doctrine/Entity/'
   App\User\Infrastructure\Doctrine\Repository\UserRepository:
     # required for tests to work
     public: true

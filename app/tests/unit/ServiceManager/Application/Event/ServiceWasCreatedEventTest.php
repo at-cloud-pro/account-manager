@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Event;
+namespace App\Tests\unit\ServiceManager\Application\Event;
 
 use App\ServiceManager\Application\Event\ServiceWasCreatedEvent;
 use PHPUnit\Framework\TestCase;

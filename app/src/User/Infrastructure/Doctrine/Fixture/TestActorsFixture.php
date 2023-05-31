@@ -122,6 +122,34 @@ final class TestActorsFixture extends Fixture
         $manager->persist($thomas);
         $this->setReference($thomas->getEmail(), $thomas);
 
+        $albert = $this->userFactory->createNew(
+            Uuid::fromString('a127c443-f049-4c56-9935-035f755146a5'),
+            'Albert Doe',
+            'albert.doe@example.com',
+            'awesomealbert',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $albert->verifyEmail(new \DateTimeImmutable());
+
+        $manager->persist($albert);
+        $this->setReference($albert->getEmail(), $albert);
+
+        $rita = $this->userFactory->createNew(
+            Uuid::fromString('b0ecc3be-f6a8-4ef3-86c9-263c7c3c9b17'),
+            'Rita Doe',
+            'rita.doe@example.com',
+            'awesomerita',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $rita->verifyEmail(new \DateTimeImmutable());
+
+        $manager->persist($rita);
+        $this->setReference($rita->getEmail(), $rita);
+
         $manager->flush();
     }
 }

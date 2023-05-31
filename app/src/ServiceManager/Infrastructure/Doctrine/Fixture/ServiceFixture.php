@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Infrastructure\Doctrine\Fixture;
 
+use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
@@ -47,6 +49,27 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $manager->persist($service1);
         $this->addReference($service1->getId()->toRfc4122(), $service1);
+
+        /** @var User $albert */
+        $albert = $this->getReference('albert.doe@example.com');
+        $albertMember = new ServiceBoard(
+            Uuid::fromString('91641e56-f52e-47e9-b58d-e217815aac89'),
+            $albert,
+            $service1,
+            ServiceBoardMemberType::Manager
+        );
+
+        /** @var User $rita */
+        $rita = $this->getReference('rita.doe@example.com');
+        $ritaMember = new ServiceBoard(
+            Uuid::fromString('620b3cc4-d86f-43c8-8604-46dbae558b98'),
+            $rita,
+            $service1,
+            ServiceBoardMemberType::Manager
+        );
+
+        $manager->persist($albertMember);
+        $manager->persist($ritaMember);
 
         $service2 = new Service(
             Uuid::fromString('e01ab6f5-782d-4af2-a188-56d14958d986'),

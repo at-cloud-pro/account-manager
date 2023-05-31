@@ -1,5 +1,5 @@
 Feature:
-    As an admin user
+    As a user
     I want to create new service
 
     Scenario: As an admin user I create new service

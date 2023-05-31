@@ -24,7 +24,7 @@ overview:
 settings:
   menu:
     general: 'Ogólne'
-    owner: 'Właściciel'
+    managers: 'Osoby zarządzające'
   general:
     title: 'Zarządzanie'
     disable_service:
@@ -39,16 +39,28 @@ settings:
       label: 'Tej akcji nie można cofnąć. Usunięte zostaną wszystkie dane tej usługi, wszystkie środowiska z nią
       powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane statystyki.'
       button: 'Bezpowrotnie usuń usługę'
-  owner:
-    title: 'Właściciel usługi'
-    subtitle: 'Właściciel usługi to rola z najwyższymi uprawnieniami w zakresie zarządzania daną usługą. Właściciel
-    usługi może dodawać, edytować i usuwać środowiska, zasady bezpieczeństwa, polityki dostępu. Właściciel usługi jest
-    także pierwszą osobą kontaktową dla administratorów.'
-    current_owner: 'Obecnym właścicielem usługi jest [{owner_name}] ({owner_email}).'
+  managers:
+    managers:
+      header: 'Osoby zarządzające usługą'
+      header_add_button: 'Dodaj osobę zarządzającą'
+      list:
+        manager: 'Menedżer'
+        remove: 'Usuń'
+      no_managers_found:
+        header: 'Nie dodano jeszcze żadnych osób zarządzających.'
+        text: 'Osoba zarządzająca ma dostęp do użytkowników usługi i konfiguracji środowisk. Osoba zarządzająca nie ma
+        dostępu do krytycznych ustawień, oraz nie może włączyć/wyłączyć usługi, bądź jej usunąć.'
+        cta: 'Dodaj osobę zarządzającą'
     change_owner:
+      title: 'Właściciel usługi'
+      subtitle: 'Właściciel usługi to rola z najwyższymi uprawnieniami w zakresie zarządzania daną usługą. Właściciel
+      usługi może dodawać, edytować i usuwać środowiska, zasady bezpieczeństwa, polityki dostępu. Właściciel usługi jest
+      także pierwszą osobą kontaktową dla administratorów.'
+      current_owner: 'Obecnym właścicielem usługi jest [{owner_name}] ({owner_email}).'
       label: 'Gdy właściciel zostanie zmieniony, stracisz prawa do edycji serwisu, co oznacza że [nie będziesz w stanie
       cofnąć tej akcji].'
       button: 'Zmień właściciela serwisu'
+      add_other_manager: 'Aby móc zmienić właściciela, dodaj najpierw co najmniej jedną osobę zarządzającą.'
 
 environment_list:
   create_new_environment_button: 'Utwórz nowe środowisko'
@@ -123,7 +135,17 @@ change_owner:
   header: 'Zmiana właściciela'
   fields:
     email:
-      label: 'Adres e-mail nowego właściciela'
-      help: 'Jeżeli adres e-mail należy do zarejestrowanego konta - rola właściciela zostanie mu przypisana na stałe.'
+      label: 'Nowy właściciel'
+      help: 'Tylko osoby zarządzające usługą mogą zostać jej nowym właścicielem. Jeżeli Twój kandydat nie jest widoczny
+      na liście - dodaj go najpierw do osób zarządzających.'
     cancel: 'Anuluj'
-    submit: 'Zmień właściciela usługi'
+    submit: 'Ustaw nowego właściciela usługi'
+
+add_board_member:
+  header: 'Dodawanie nowej osoby zarządzającej'
+  fields:
+    email:
+      label: 'Adres e-mail nowej osoby zarządzającej'
+      help: 'Jeżeli znajdziemy użytkownika z podanym adresem e-mail, zostanie on menedżerem usługi.'
+    cancel: 'Anuluj'
+    submit: 'Dodaj nową osobę zarządzającą'
