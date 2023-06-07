@@ -61,7 +61,7 @@ update_billing_data:
     cancel: 'Anuluj'
     submit: 'Zapisz zmiany'
 
-verify_email:
+confirm_email:
   header: "Zweryfikuj swój adres e-mail"
   description: "Weryfikacja adresu e-mail jest dla nas bardzo ważna. Pozwala ona nam chronić się przed spamem, a Tobie
     gwarantuje ona bezpieczeństwo. Nigdy nie będziemy wysyłać spamu - jedynie komunikaty krytyczne związane z

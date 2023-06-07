@@ -61,7 +61,7 @@ update_billing_data:
     cancel: 'Cancel'
     submit: 'Save changes'
 
-verify_email:
+confirm_email:
   header: "Verify your e-mail"
   description: "E-mail verification is very important for us. It allows us to protect ourselves from spam, and guarantee
    the service owners that you are really owning the e-mail you entered. We will never send any spam message to you -

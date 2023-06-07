@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\UI\Form\ConfirmUserEmail;
 
+use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -15,13 +16,8 @@ final class ConfirmEmailType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('code', TextType::class, [
-                'label' => 'verify_email.fields.code.label',
-                'help' => 'verify_email.fields.code.help',
-            ])
-            ->add('save', SubmitType::class, [
-                'label' => 'verify_email.fields.save',
-            ])
+            ->add('code', TextType::class)
+            ->add('save', SubmitType::class)
         ;
     }
 
@@ -29,7 +25,7 @@ final class ConfirmEmailType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => ConfirmEmailData::class,
-            'translation_domain' => 'account',
+            'translation_domain' => TranslationDomain::ACCOUNT,
         ]);
     }
 }
