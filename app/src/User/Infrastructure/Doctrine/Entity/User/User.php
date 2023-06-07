@@ -70,6 +70,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     )]
     private Collection $events;
 
+    #[ORM\Column(type: 'boolean')]
+    private bool $emailConfirmed = false;
+
     /** @param UserRole[] $roles */
     public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
     {
@@ -134,6 +137,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $event = new UserConfirmedEmailEvent($this, $occurredOn);
         $this->record($event);
 
+        $this->emailConfirmed = true;
         $this->addRole(UserRole::UserWithVerifiedEmail);
     }
 
@@ -236,5 +240,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function listRoles(): array
     {
         return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
+    }
+
+    public function isEmailConfirmed(): bool
+    {
+        return $this->emailConfirmed;
     }
 }
