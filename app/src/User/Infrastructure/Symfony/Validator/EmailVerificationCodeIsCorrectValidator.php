@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Common\Infrastructure\Symfony\Validator;
+namespace App\User\Infrastructure\Symfony\Validator;
 
-use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
-use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
-use App\Common\Infrastructure\Symfony\Validator\Constraints\EmailVerificationCodeIsCorrect;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\User\Infrastructure\Symfony\Validator\Constraint\EmailVerificationCodeIsCorrect;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;

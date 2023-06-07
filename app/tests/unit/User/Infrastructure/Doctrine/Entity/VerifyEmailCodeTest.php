@@ -2,21 +2,22 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Common\Infrastructure\Doctrine\Entity;
+namespace App\Tests\unit\User\Infrastructure\Doctrine\Entity;
 
-use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode
+ * @covers \App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode
  */
 final class VerifyEmailCodeTest extends TestCase
 {
     public function testMarkingUserAsEmailVerified(): void
     {
-        $userMock = $this->createMock(\App\User\Infrastructure\Doctrine\Entity\User\User::class);
+        $userMock = $this->createMock(User::class);
 
         $sut = new VerifyEmailCode('123456', $userMock, new \DateTimeImmutable('2022-01-01 10:00'));
         self::assertNull($sut->getUsedAt());

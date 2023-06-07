@@ -21,7 +21,7 @@
                 {% if allowSendNextEmail %}
                     <div class="d-flex justify-content-between mt-4">
                         <a id="resend_link" class="btn btn-light border"
-                           href="{{ url('app.account.send-again-verification-email') }}">
+                           href="{{ url('app.account.resend-confirmation-email') }}">
                             {{ 'verify_email.resent_link'|trans }}
                         </a>
                         {{ form_widget(form.save) }}

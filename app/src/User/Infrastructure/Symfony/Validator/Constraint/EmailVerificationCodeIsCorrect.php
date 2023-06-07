@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Common\Infrastructure\Symfony\Validator\Constraints;
+namespace App\User\Infrastructure\Symfony\Validator\Constraint;
 
-use App\Common\Infrastructure\Symfony\Validator\EmailVerificationCodeIsCorrectValidator;
+use App\User\Infrastructure\Symfony\Validator\EmailVerificationCodeIsCorrectValidator;
 use Symfony\Component\Validator\Constraint;
 
 #[\Attribute(\Attribute::TARGET_PROPERTY)]

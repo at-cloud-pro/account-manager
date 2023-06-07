@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\User\UI\Controller\Gui\EmailVerification;
+namespace App\User\UI\Controller\Gui\ConfirmEmail;
 
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\User\Domain\Service\EmailVerification\ConfirmationEmailSenderInterface;
 use App\User\Domain\Service\EmailVerification\EmailVerifierInterface;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\UI\Form\VerifyUserEmail\VerifyUserEmailData;
-use App\User\UI\Form\VerifyUserEmail\VerifyUserEmailType;
+use App\User\UI\Form\ConfirmUserEmail\ConfirmEmailData;
+use App\User\UI\Form\ConfirmUserEmail\ConfirmEmailType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-final class VerifyEmailAction extends AbstractCommandBusAwareController
+final class ConfirmEmailAction extends AbstractCommandBusAwareController
 {
     private EmailVerifierInterface $emailVerifier;
     private ConfirmationEmailSenderInterface $emailSender;
@@ -29,8 +29,8 @@ final class VerifyEmailAction extends AbstractCommandBusAwareController
 
     #[IsGranted(UserRole::ROLE_USER)]
     #[Route(
-        '/{_locale}/account/me/verify_email',
-        name: 'app.account.verify_email',
+        '/{_locale}/account/me/confirm-email',
+        name: 'app.account.confirm-email',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
     public function __invoke(Request $request): Response
@@ -38,19 +38,19 @@ final class VerifyEmailAction extends AbstractCommandBusAwareController
         /** @var User $currentUser */
         $currentUser = $this->getUser();
 
-        $form = $this->createForm(VerifyUserEmailType::class);
+        $form = $this->createForm(ConfirmEmailType::class);
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
             $allowSendNextEmail = $this->emailSender->canSendNextEmail($currentUser);
 
-            return $this->render('pages/account/forms/email_confirmation.html.twig', [
+            return $this->render('pages/account/forms/confirm_email.html.twig', [
                 'form' => $form->createView(),
                 'allowSendNextEmail' => $allowSendNextEmail,
             ]);
         }
 
-        /** @var VerifyUserEmailData $formData */
+        /** @var ConfirmEmailData $formData */
         $formData = $form->getData();
         $this->emailVerifier->markCodeCorrect($currentUser, $formData->code);
 

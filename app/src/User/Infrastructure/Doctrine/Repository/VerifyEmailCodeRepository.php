@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Common\Infrastructure\Doctrine\Repository;
+namespace App\User\Infrastructure\Doctrine\Repository;
 
-use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

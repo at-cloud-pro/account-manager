@@ -53,7 +53,7 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email                  | john.doe@example.com |
             | password               | awesomejoe           |
-        Then I expect to be on "/en/account/me/verify_email"
+        Then I expect to be on "/en/account/me/confirm-email"
 
     Scenario: User login to soo and is redirected to dashboard
         Given I follow redirects
