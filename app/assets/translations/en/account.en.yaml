@@ -63,16 +63,12 @@ update_billing_data:
 
 confirm_email:
   header: "Verify your e-mail"
-  description: "E-mail verification is very important for us. It allows us to protect ourselves from spam, and guarantee
-   the service owners that you are really owning the e-mail you entered. We will never send any spam message to you -
-   only the security notifications regarding your account."
-  description_check_email: "During the registration we sent you an e-mail with six-digit code. Enter it in the box
-  below."
+  description: "During the registration we sent to you an e-mail with six-digit code. Enter it in the box
+  below. This step is mandatory to proceed further."
   fields:
     code:
       label: "Enter received code"
       help: "If you haven't received any message, check your spam folder."
     save: "Verify e-mail address"
-  skip_button: "Skip e-mail verification for now"
   resent_link: "Send e-mail again"
   resent_link_unavailable: 'E-mail message was recently sent, wait 15 minutes until you will send next one.'
