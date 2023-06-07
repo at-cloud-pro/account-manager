@@ -8,7 +8,6 @@ enum UserRole: string
 {
     public const ROLE_USER = 'ROLE_USER';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
-    public const ROLE_EMAIL_VERIFIED = 'ROLE_EMAIL_VERIFIED';
     public const ROLE_ACCOUNT_FOR_REMOVAL = 'ROLE_ACCOUNT_FOR_REMOVAL';
     public const ROLE_SERVICE_CREATOR = 'ROLE_SERVICE_CREATOR';
     public const ROLE_LIMITLESS_SERVICE_CREATOR = 'ROLE_LIMITLESS_SERVICE_CREATOR';
@@ -18,8 +17,6 @@ enum UserRole: string
     case User = self::ROLE_USER;
 
     case Administrator = self::ROLE_ADMIN;
-
-    case UserWithVerifiedEmail = self::ROLE_EMAIL_VERIFIED;
 
     case UserToBeRemoved = self::ROLE_ACCOUNT_FOR_REMOVAL;
 

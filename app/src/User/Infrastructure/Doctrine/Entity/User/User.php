@@ -138,7 +138,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->record($event);
 
         $this->emailConfirmed = true;
-        $this->addRole(UserRole::UserWithVerifiedEmail);
     }
 
     public function updateBillingData(UserBillingData $billingData): void
