@@ -21,16 +21,17 @@ final class Version20230607000030 extends AbstractMigration
             ->select('u.email, u.roles')
             ->from('user', 'u')
             ->executeQuery()
-            ->fetchAllAssociative();
+            ->fetchAllAssociative()
+        ;
 
         foreach ($allUsers as ['email' => $email, 'roles' => $rolesJson]) {
             $roles = json_decode($rolesJson, true);
 
-            if(!in_array('ROLE_EMAIL_VERIFIED', $roles)){
+            if (!in_array('ROLE_EMAIL_VERIFIED', $roles)) {
                 continue;
             }
 
-            $clearedRoles = array_filter($roles, fn(string $role) => $role !== 'ROLE_EMAIL_VERIFIED');
+            $clearedRoles = array_filter($roles, fn (string $role) => 'ROLE_EMAIL_VERIFIED' !== $role);
             $clearedRolesJson = json_encode(array_values($clearedRoles));
 
             $queryBuilder
@@ -38,14 +39,16 @@ final class Version20230607000030 extends AbstractMigration
                 ->set('u.email_confirmed', true)
                 ->where('u.email = :email')
                 ->setParameter('email', $email)
-                ->executeQuery();
+                ->executeQuery()
+            ;
 
             $sql = $queryBuilder
                 ->update('user', 'u')
-                ->set('u.roles', "'$clearedRolesJson'")
+                ->set('u.roles', "'{$clearedRolesJson}'")
                 ->where('u.email = :email')
                 ->setParameter('email', $email)
-                ->executeQuery();
+                ->executeQuery()
+            ;
         }
     }
 
@@ -56,12 +59,13 @@ final class Version20230607000030 extends AbstractMigration
             ->select('u.email, u.roles, u.email_confirmed')
             ->from('user', 'u')
             ->executeQuery()
-            ->fetchAllAssociative();
+            ->fetchAllAssociative()
+        ;
 
         foreach ($allUsers as ['email' => $email, 'roles' => $rolesJson, 'email_confirmed' => $confirmedInt]) {
             $roles = json_decode($rolesJson, true);
 
-            if($confirmedInt === 0) {
+            if (0 === $confirmedInt) {
                 continue;
             }
 
@@ -70,10 +74,11 @@ final class Version20230607000030 extends AbstractMigration
 
             $sql = $queryBuilder
                 ->update('user', 'u')
-                ->set('u.roles', "'$addedRolesJson'")
+                ->set('u.roles', "'{$addedRolesJson}'")
                 ->where('u.email = :email')
                 ->setParameter('email', $email)
-                ->executeQuery();
+                ->executeQuery()
+            ;
         }
     }
 }

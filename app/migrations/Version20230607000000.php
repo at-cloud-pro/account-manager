@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace migrations;
 
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 

@@ -7,9 +7,6 @@ namespace App\Common\Infrastructure\Symfony\Listener\Request\RedirectOnLogin;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
-use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
-use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,20 +27,30 @@ final class RedirectToDashboardListener
 
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
-        // prevent API login redirects
-        if (Firewall::NAME_GUI !== $event->getFirewallName()) {
+        if (!$this->supports($event)) {
             return;
         }
 
         $action = $this->callbackSessionStore->getAction();
 
-        if (!$action instanceof StayInSsoCallbackAction) {
-            return;
-        }
-
         $path = $this->router->generate($action->getRedirectRoute());
         $response = new RedirectResponse($path, Response::HTTP_FOUND);
 
         $event->setResponse($response);
+    }
+
+    private function supports(LoginSuccessEvent $event): bool
+    {
+        if (Firewall::NAME_GUI !== $event->getFirewallName()) {
+            return false;
+        }
+
+        $action = $this->callbackSessionStore->getAction();
+
+        if (!$action instanceof StayInSsoCallbackAction) {
+            return false;
+        }
+
+        return true;
     }
 }
