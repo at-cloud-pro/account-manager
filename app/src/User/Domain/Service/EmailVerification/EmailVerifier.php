@@ -7,8 +7,8 @@ namespace App\User\Domain\Service\EmailVerification;
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
+use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
