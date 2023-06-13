@@ -31,7 +31,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $john->verifyEmail(new \DateTimeImmutable());
+        $john->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($john);
         $this->setReference($john->getEmail(), $john);
@@ -45,7 +45,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $alice->verifyEmail(new \DateTimeImmutable());
+        $alice->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($alice);
         $this->setReference($alice->getEmail(), $alice);
@@ -59,7 +59,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $rick->verifyEmail(new \DateTimeImmutable());
+        $rick->confirmEmailAddress(new \DateTimeImmutable());
         $rick->markAccountForRemoval($john);
 
         $manager->persist($rick);
@@ -74,7 +74,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $susan->verifyEmail(new \DateTimeImmutable());
+        $susan->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($susan);
         $this->setReference($susan->getEmail(), $susan);
@@ -88,7 +88,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $carl->verifyEmail(new \DateTimeImmutable());
+        $carl->confirmEmailAddress(new \DateTimeImmutable());
         $carl->addRole(UserRole::ServiceCreator);
 
         $manager->persist($carl);
@@ -103,7 +103,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $lisa->verifyEmail(new \DateTimeImmutable());
+        $lisa->confirmEmailAddress(new \DateTimeImmutable());
         $lisa->addRole(UserRole::LimitlessServiceCreator);
 
         $manager->persist($lisa);
@@ -118,7 +118,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $thomas->verifyEmail(new \DateTimeImmutable());
+        $thomas->confirmEmailAddress(new \DateTimeImmutable());
         $thomas->addRole(UserRole::Administrator);
 
         $manager->persist($thomas);
@@ -133,7 +133,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $albert->verifyEmail(new \DateTimeImmutable());
+        $albert->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($albert);
         $this->setReference($albert->getEmail(), $albert);
@@ -147,7 +147,7 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
-        $rita->verifyEmail(new \DateTimeImmutable());
+        $rita->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($rita);
         $this->setReference($rita->getEmail(), $rita);

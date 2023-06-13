@@ -51,7 +51,7 @@ final class CreateInitialAccountCommand extends Command
             UserRegistrationSource::InitialAccount
         );
 
-        $account->verifyEmail(new \DateTimeImmutable());
+        $account->confirmEmailAddress(new \DateTimeImmutable());
 
         $this->userRepository->add($account, true);
 

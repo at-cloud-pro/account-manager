@@ -62,13 +62,13 @@ update_billing_data:
     submit: 'Save changes'
 
 confirm_email:
-  header: "Verify your e-mail"
+  header: "Confirm your e-mail"
   description: "During the registration we sent to you an e-mail with six-digit code. Enter it in the box
   below. This step is mandatory to proceed further."
   fields:
     code:
       label: "Enter received code"
       help: "If you haven't received any message, check your spam folder."
-    save: "Verify e-mail address"
+    save: "Confirm e-mail address"
   resent_link: "Send e-mail again"
   resent_link_unavailable: 'E-mail message was recently sent, wait 15 minutes until you will send next one.'

@@ -43,7 +43,7 @@ final class EmailVerifier implements EmailVerifierInterface
             throw new \RuntimeException('Code is not correct or already used.');
         }
 
-        $user->verifyEmail(new \DateTimeImmutable());
+        $user->confirmEmailAddress(new \DateTimeImmutable());
         $codeEntity->markUsed($this->dateTimeFactory->now());
 
         $this->userRepository->add($user, true);

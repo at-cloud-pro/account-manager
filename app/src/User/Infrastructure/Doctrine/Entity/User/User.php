@@ -132,7 +132,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->removeRole(UserRole::UserToBeRemoved);
     }
 
-    public function verifyEmail(\DateTimeImmutable $occurredOn): void
+    public function confirmEmailAddress(\DateTimeImmutable $occurredOn): void
     {
         $event = new UserConfirmedEmailEvent($this, $occurredOn);
         $this->record($event);

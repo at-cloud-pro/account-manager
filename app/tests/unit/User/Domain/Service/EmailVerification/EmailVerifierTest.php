@@ -60,7 +60,7 @@ final class EmailVerifierTest extends TestCase
 
         $userMock
             ->expects(self::once())
-            ->method('verifyEmail')
+            ->method('confirmEmailAddress')
         ;
 
         $userRepositoryMock
