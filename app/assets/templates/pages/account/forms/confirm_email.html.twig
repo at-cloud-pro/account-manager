@@ -1,0 +1,51 @@
+{% extends 'pages/sign_in_starter.html.twig' %}
+
+{% trans_default_domain 'account' %}
+
+{% block sign_in_body %}
+    {% include 'pages/landing/_common/_nav.html.twig' %}
+    <div class="container mt-5 mx-auto bg-white rounded p-4 my-2 border" style="width: 25rem">
+        <h1 class="fs-3 mt-2 mb-3 text-center exo fw-bold">{{ 'confirm_email.header'|trans }}</h1>
+        <div class="my-3">{{ 'confirm_email.description'|trans }}</div>
+
+        <div class="mt-3">
+            {{ form_start(form) }}
+            {{ form_row(form.code, {
+                label: 'confirm_email.fields.code.label',
+                help: 'confirm_email.fields.code.help',
+                attr: {
+                    placeholder: 'confirm_email.fields.code.label',
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {% if allowSendNextEmail %}
+                <div class="d-flex justify-content-between mt-4">
+                    <a id="resend_link" class="btn btn-light border"
+                       href="{{ url('app.account.resend-confirmation-email') }}">
+                        {{ 'confirm_email.resent_link'|trans }}
+                    </a>
+                    {{ form_widget(form.save, {
+                        label: 'confirm_email.fields.save'
+                    }) }}
+                </div>
+            {% else %}
+                <div class="d-flex justify-content-end mt-4">
+                    {{ form_widget(form.save, {
+                        label: 'confirm_email.fields.save'
+                    }) }}
+                </div>
+            {% endif %}
+            {{ form_rest(form) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    {% if allowSendNextEmail is same as false %}
+        <div class="alert bg-white border rounded d-flex align-items-center mb-0 mx-auto" style="max-width: 25rem">
+            <span class="bi bi-envelope-check me-3 fs-3"></span>
+            <span>{{ 'confirm_email.resent_link_unavailable'|trans }}</span>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.2.0 (2023-06-13)
+### Changed
+- user now must confirm e-mail address right after signing in for the first time
+- (internal) added new fixture person for testing cases of user with not confirmed email
+### Fixed
+- fixed documentation view on production environments
+
 ## 3.1.0 (2023-05-31)
 ### Added
 - service owners can now add and remove managers to their services

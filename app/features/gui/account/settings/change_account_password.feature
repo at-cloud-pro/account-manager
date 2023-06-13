@@ -19,4 +19,4 @@ Feature:
         When I go to "/en/account/me/change-password"
         Then I expect response status code to be 200
         When I click "Cancel"
-        Then I expect to be on "/en/account/me/verify_email"
+        Then I expect to be on "/en/account/me/confirm-email"

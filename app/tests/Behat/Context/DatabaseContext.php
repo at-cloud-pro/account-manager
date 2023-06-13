@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Behat\Context;
 
-use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
-use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\Tests\Behat\Helper\EntityFqcnMap;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
@@ -28,14 +28,14 @@ final class DatabaseContext implements Context
         /** @var UserRepository $userRepository */
         $userRepository = $this->entityManager->getRepository(User::class);
 
-        /** @var VerifyEmailCodeRepository $verifyEmailCodeRepository */
-        $verifyEmailCodeRepository = $this->entityManager->getRepository(VerifyEmailCode::class);
+        /** @var ConfirmEmailCodeRepository $confirmEmailCodeRepository */
+        $confirmEmailCodeRepository = $this->entityManager->getRepository(ConfirmEmailCode::class);
 
         $user = $userRepository->findOneBy(['email' => $userEmail]);
         Assert::assertNotNull($user);
 
-        $verifyEmailCode = new VerifyEmailCode($code, $user, new \DateTimeImmutable());
-        $verifyEmailCodeRepository->add($verifyEmailCode);
+        $confirmEmailCode = new ConfirmEmailCode($code, $user, new \DateTimeImmutable());
+        $confirmEmailCodeRepository->add($confirmEmailCode);
     }
 
     #[Then('I see entity :entityName in the database:')]

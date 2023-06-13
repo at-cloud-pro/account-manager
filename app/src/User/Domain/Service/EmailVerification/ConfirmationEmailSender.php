@@ -7,28 +7,28 @@ namespace App\User\Domain\Service\EmailVerification;
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Domain\Service\Mailer\EmailBuilder\ConfirmEmailBuilder;
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
-use App\Common\Infrastructure\Doctrine\Entity\VerifyEmailCode;
-use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\User\Domain\Service\EmailVerification\Exception\EmailAlreadySentException;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 
 final class ConfirmationEmailSender implements ConfirmationEmailSenderInterface
 {
-    private VerifyEmailCodeRepository $verifyEmailCodeRepository;
+    private ConfirmEmailCodeRepository $confirmEmailCodeRepository;
     private DateTimeFactoryInterface $dateTimeFactory;
     private MailerInterface $mailer;
     private RandomNumberGeneratorInterface $randomNumberGenerator;
 
     public function __construct(
-        VerifyEmailCodeRepository $verifyEmailCodeRepository,
+        ConfirmEmailCodeRepository $confirmEmailCodeRepository,
         RandomNumberGeneratorInterface $randomNumberGenerator,
         DateTimeFactoryInterface $dateTimeFactory,
         MailerInterface $mailer
     ) {
-        $this->verifyEmailCodeRepository = $verifyEmailCodeRepository;
+        $this->confirmEmailCodeRepository = $confirmEmailCodeRepository;
         $this->randomNumberGenerator = $randomNumberGenerator;
         $this->dateTimeFactory = $dateTimeFactory;
         $this->mailer = $mailer;
@@ -51,8 +51,8 @@ final class ConfirmationEmailSender implements ConfirmationEmailSenderInterface
 
         $randomNumber = $this->randomNumberGenerator->generateAsString(6);
 
-        $verifyCodeEntry = new VerifyEmailCode($randomNumber->toString(), $user, $this->dateTimeFactory->now());
-        $this->verifyEmailCodeRepository->add($verifyCodeEntry);
+        $confirmationCode = new ConfirmEmailCode($randomNumber->toString(), $user, $this->dateTimeFactory->now());
+        $this->confirmEmailCodeRepository->add($confirmationCode);
 
         $email = ConfirmEmailBuilder::buildEmail($user, $randomNumber);
         $this->mailer->send($email);
@@ -60,7 +60,7 @@ final class ConfirmationEmailSender implements ConfirmationEmailSenderInterface
 
     public function canSendNextEmail(User $user): bool
     {
-        $lastMessage = $this->verifyEmailCodeRepository->findOneBy(
+        $lastMessage = $this->confirmEmailCodeRepository->findOneBy(
             ['user' => $user],
             ['createdAt' => 'DESC']
         );

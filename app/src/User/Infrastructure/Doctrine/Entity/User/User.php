@@ -70,6 +70,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     )]
     private Collection $events;
 
+    #[ORM\Column(type: 'boolean')]
+    private bool $emailConfirmed = false;
+
     /** @param UserRole[] $roles */
     public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
     {
@@ -129,12 +132,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->removeRole(UserRole::UserToBeRemoved);
     }
 
-    public function verifyEmail(\DateTimeImmutable $occurredOn): void
+    public function confirmEmailAddress(\DateTimeImmutable $occurredOn): void
     {
         $event = new UserConfirmedEmailEvent($this, $occurredOn);
         $this->record($event);
 
-        $this->addRole(UserRole::UserWithVerifiedEmail);
+        $this->emailConfirmed = true;
     }
 
     public function updateBillingData(UserBillingData $billingData): void
@@ -236,5 +239,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function listRoles(): array
     {
         return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
+    }
+
+    public function isEmailConfirmed(): bool
+    {
+        return $this->emailConfirmed;
     }
 }

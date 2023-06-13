@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Common\Infrastructure\Doctrine\Entity;
+namespace App\User\Infrastructure\Doctrine\Entity\EmailConfirmation;
 
-use App\Common\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: VerifyEmailCodeRepository::class)]
-class VerifyEmailCode
+#[ORM\Entity(repositoryClass: ConfirmEmailCodeRepository::class)]
+#[ORM\Table(name: 'verify_email_code')]
+class ConfirmEmailCode
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
