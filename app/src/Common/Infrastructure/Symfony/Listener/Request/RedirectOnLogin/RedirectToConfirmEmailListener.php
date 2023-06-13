@@ -49,6 +49,7 @@ final class RedirectToConfirmEmailListener
         $request = $event->getRequest();
         $route = $request->attributes->get('_route');
 
+        /** @var Security\FirewallConfig $firewall */
         $firewall = $this->security->getFirewallConfig($request);
         $firewallName = $firewall->getName();
 

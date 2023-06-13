@@ -29,8 +29,8 @@ Feature:
         Given I follow redirects
         When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
-            | email                  | john.doe@example.com |
-            | password               | awesomejoe           |
+            | email    | john.doe@example.com |
+            | password | awesomejoe           |
         Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
         And I expect not having any cookies
 
@@ -38,12 +38,12 @@ Feature:
         Given I follow redirects
         When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
-            | email                  | john.doe@example.com |
-            | password               | wrongPassword           |
+            | email    | john.doe@example.com |
+            | password | wrongPassword           |
         Then I expect to be on "/en/authorize"
         Then I submit the "sign_in_form" form with:
-            | email                  | john.doe@example.com |
-            | password               | awesomejoe           |
+            | email    | john.doe@example.com |
+            | password | awesomejoe           |
         Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
 
 
@@ -51,11 +51,11 @@ Feature:
         Given I follow redirects
         When I go to "/en/authorize?service=sso"
         Then I submit the "sign_in_form" form with:
-            | email                  | john.doe@example.com |
-            | password               | awesomejoe           |
+            | email    | stephen.doe@example.com |
+            | password | awesomestephen          |
         Then I expect to be on "/en/account/me/confirm-email"
 
-    Scenario: User login to soo and is redirected to dashboard
+    Scenario: User login to sso and is redirected to dashboard
         Given I follow redirects
         When I go to "/en/authorize?service=sso"
         Then I submit the "sign_in_form" form with:
