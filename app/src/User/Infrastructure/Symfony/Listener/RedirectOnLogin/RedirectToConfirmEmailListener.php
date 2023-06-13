@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\Infrastructure\Symfony\Listener\Request\RedirectOnLogin;
+namespace App\User\Infrastructure\Symfony\Listener\RedirectOnLogin;
 
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
