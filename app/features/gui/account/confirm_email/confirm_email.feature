@@ -2,7 +2,7 @@ Feature:
     As a user
     I want to confirm the email address
 
-    Scenario: As a user I can verify my email by entering the code I received in an email
+    Scenario: As a user I can confirm my email by entering the code I received in an email
         Given I am signed in as "alice.doe@example.com"
         Given I have in a database the verification code "123456" for user "alice.doe@example.com"
         Given I follow redirects

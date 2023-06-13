@@ -6,10 +6,10 @@ namespace App\Tests\unit\User\Domain\Service\EmailVerification;
 
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\User\Domain\Service\EmailVerification\EmailVerifier;
-use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
-use App\User\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
@@ -23,20 +23,20 @@ final class EmailVerifierTest extends TestCase
 {
     public function testBehaviorWhenCodeIsWrong(): void
     {
-        $verifyEmailCodeRepositoryMock = $this->createMock(VerifyEmailCodeRepository::class);
+        $confirmEmailCodeRepositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $userRepositoryMock = $this->createMock(UserRepository::class);
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
         $tokenStorageMock = $this->createMock(TokenStorageInterface::class);
 
         $userMock = $this->createMock(User::class);
 
-        $verifyEmailCodeRepositoryMock
+        $confirmEmailCodeRepositoryMock
             ->method('findOneBy')
             ->willReturn(null)
         ;
 
         $sut = new EmailVerifier(
-            $verifyEmailCodeRepositoryMock,
+            $confirmEmailCodeRepositoryMock,
             $userRepositoryMock,
             $dateTimeFactoryMock,
             $tokenStorageMock
@@ -50,7 +50,7 @@ final class EmailVerifierTest extends TestCase
 
     public function testBehaviorIfCodeIsCorrect(): void
     {
-        $verifyEmailCodeRepositoryMock = $this->createMock(VerifyEmailCodeRepository::class);
+        $confirmEmailCodeRepositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $userRepositoryMock = $this->createMock(UserRepository::class);
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
         $tokenStorageMock = $this->createMock(TokenStorageInterface::class);
@@ -69,16 +69,16 @@ final class EmailVerifierTest extends TestCase
             ->with($userMock, true)
         ;
 
-        $verifyEmailCodeMock = $this->createMock(VerifyEmailCode::class);
-        $verifyEmailCodeMock
+        $confirmEmailCodeMock = $this->createMock(ConfirmEmailCode::class);
+        $confirmEmailCodeMock
             ->expects(self::once())
             ->method('markUsed')
             ->with($time)
         ;
 
-        $verifyEmailCodeRepositoryMock
+        $confirmEmailCodeRepositoryMock
             ->method('findOneBy')
-            ->willReturn($verifyEmailCodeMock)
+            ->willReturn($confirmEmailCodeMock)
         ;
 
         $dateTimeFactoryMock
@@ -100,7 +100,7 @@ final class EmailVerifierTest extends TestCase
         ;
 
         $sut = new EmailVerifier(
-            $verifyEmailCodeRepositoryMock,
+            $confirmEmailCodeRepositoryMock,
             $userRepositoryMock,
             $dateTimeFactoryMock,
             $tokenStorageMock

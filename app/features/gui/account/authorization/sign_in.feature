@@ -47,7 +47,7 @@ Feature:
         Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
 
 
-    Scenario: User login to sso and is redirected to verify email
+    Scenario: User login to sso and is redirected to confirm email
         Given I follow redirects
         When I go to "/en/authorize?service=sso"
         Then I submit the "sign_in_form" form with:

@@ -8,9 +8,9 @@ use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumber;
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
 use App\User\Domain\Service\EmailVerification\ConfirmationEmailSender;
-use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\Infrastructure\Doctrine\Repository\VerifyEmailCodeRepository;
+use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
@@ -27,7 +27,7 @@ final class ConfirmationEmailSenderTest extends TestCase
     {
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
         $randomNumberGeneratorMock = $this->createMock(RandomNumberGeneratorInterface::class);
-        $repositoryMock = $this->createMock(VerifyEmailCodeRepository::class);
+        $repositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $mailerMock = $this->createMock(MailerInterface::class);
 
         $timeMock = new \DateTimeImmutable('2022-01-01 00:00');
@@ -60,7 +60,7 @@ final class ConfirmationEmailSenderTest extends TestCase
             ->context(['name' => 'Test Test', 'code' => '123456'])
         ;
 
-        $expectedEntity = new VerifyEmailCode('123456', $userMock, $timeMock);
+        $expectedEntity = new ConfirmEmailCode('123456', $userMock, $timeMock);
 
         $mailerMock
             ->expects(self::once())
@@ -80,7 +80,7 @@ final class ConfirmationEmailSenderTest extends TestCase
     public function testCanSendEmailImmediatelyWhenNoRecordFound(): void
     {
         $randomNumberGeneratorMock = $this->createMock(RandomNumberGeneratorInterface::class);
-        $repositoryMock = $this->createMock(VerifyEmailCodeRepository::class);
+        $repositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
         $mailerMock = $this->createMock(MailerInterface::class);
         $userMock = $this->createMock(User::class);
@@ -94,11 +94,11 @@ final class ConfirmationEmailSenderTest extends TestCase
     public function testCanSendNextEmail(): void
     {
         $randomNumberGeneratorMock = $this->createMock(RandomNumberGeneratorInterface::class);
-        $repositoryMock = $this->createMock(VerifyEmailCodeRepository::class);
+        $repositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
         $mailerMock = $this->createMock(MailerInterface::class);
         $userMock = $this->createMock(User::class);
-        $messageMock = $this->createMock(VerifyEmailCode::class);
+        $messageMock = $this->createMock(ConfirmEmailCode::class);
 
         $messageMock
             ->method('getCreatedAt')
@@ -122,10 +122,10 @@ final class ConfirmationEmailSenderTest extends TestCase
     public function testEmailCannotBeSentWhenTimeDidPassed(): void
     {
         $randomNumberGeneratorMock = $this->createMock(RandomNumberGeneratorInterface::class);
-        $repositoryMock = $this->createMock(VerifyEmailCodeRepository::class);
+        $repositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $mailerMock = $this->createMock(MailerInterface::class);
         $userMock = $this->createMock(User::class);
-        $messageMock = $this->createMock(VerifyEmailCode::class);
+        $messageMock = $this->createMock(ConfirmEmailCode::class);
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
 
         $messageMock

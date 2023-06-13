@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\User\Infrastructure\Doctrine\Entity;
 
-use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode;
+use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
  *
- * @covers \App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\VerifyEmailCode
+ * @covers \App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode
  */
 final class VerifyEmailCodeTest extends TestCase
 {
@@ -19,7 +19,7 @@ final class VerifyEmailCodeTest extends TestCase
     {
         $userMock = $this->createMock(User::class);
 
-        $sut = new VerifyEmailCode('123456', $userMock, new \DateTimeImmutable('2022-01-01 10:00'));
+        $sut = new ConfirmEmailCode('123456', $userMock, new \DateTimeImmutable('2022-01-01 10:00'));
         self::assertNull($sut->getUsedAt());
 
         $sut->markUsed(new \DateTimeImmutable('2022-01-01 12:00'));

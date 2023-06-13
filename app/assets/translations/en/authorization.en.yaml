@@ -31,7 +31,7 @@ sign_up:
   fields:
     name: 'First name and last name'
     email: 'E-mail address'
-    email_help: 'This e-mail will be used to verify your email, we will send you a code we will ask for later.'
+    email_help: 'We will require you to confirm this email, we will email you a code that we will ask for later.'
     password_one: 'Password'
     password_one_help: 'Your password must have at least 12 characters. You must use at least one lowercase character,
     one uppercase, one digit and one special character. We highly recommend using password manager.'
