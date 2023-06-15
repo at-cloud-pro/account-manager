@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Repository;
 
+use App\Common\UI\Request\Pagination;
 use App\User\Domain\Store\UserStoreInterface;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -87,5 +88,25 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         }
 
         return $user;
+    }
+
+    /** @return User[] */
+    public function getAllPaginated(Pagination $pagination): array
+    {
+        $queryBuilder = $this->createQueryBuilder('user');
+        $queryBuilder
+            ->setFirstResult($pagination->offset)
+            ->setMaxResults($pagination->amount)
+        ;
+
+        return $queryBuilder
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
+    public function getTotal(): int
+    {
+        return $this->count([]);
     }
 }

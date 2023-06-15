@@ -15,6 +15,10 @@ overview:
 
 list:
   create_account_button: 'Utwórz nowe konto'
+  pagination:
+    amount_of_elements_shown: 'Liczba elementów na stronie'
+    previous: 'Poprzednia strona'
+    next: 'Następna strona'
 
 settings:
   sidebar:

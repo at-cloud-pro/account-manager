@@ -9,15 +9,21 @@
     {#    </div> #}
     <div class="border rounded rounded-4 my-4 overflow-hidden">
         <div class="bg-light d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
-            <div class="d-flex align-items-center">
-                {#                <a class="me-3 text-decoration-none" href="#"> #}
-                {#                    <span class="bi bi-power text-success"></span> #}
-                {#                    <strong class="text-dark">Active</strong> #}
-                {#                </a> #}
-                {#                <a class="text-decoration-none text-muted me-3" href="#"> #}
-                {#                    <span class="bi bi-power"></span> #}
-                {#                    <span>Inactive</span> #}
-                {#                </a> #}
+            <div>
+                <span style="font-size: 0.8em;">{{ 'list.pagination.amount_of_elements_shown'|trans }}</span>
+                <div class="d-flex align-items-center">
+                    {% for index in [8, 15, 30, 60, 120]  %}
+                        {% if pagination.amount == index %}
+                            <a class="me-3 text-decoration-none" href="{{ url('app.account.list', {amount: index}) }}">
+                                <strong class="text-dark">{{ index }}</strong>
+                            </a>
+                        {% else %}
+                            <a class="me-3 text-decoration-none" href="{{ url('app.account.list', {amount: index}) }}">
+                                <span class="text-dark">{{ index }}</span>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
             </div>
         </div>
         {% for account in accounts %}
@@ -31,4 +37,43 @@
             </div>
         {% endfor %}
     </div>
+
+    <nav>
+        <ul class="pagination justify-content-center">
+            {% if paginator.currentPage > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url('app.account.list', {
+                        amount: pagination.amount,
+                        page: paginator.currentPage -1
+                    }) }}">{{ 'list.pagination.previous'|trans }}</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><a class="page-link">{{ 'list.pagination.previous'|trans }}</a></li>
+            {% endif %}
+
+            {% for index in 1..paginator.pageCount %}
+                {% if index == paginator.currentPage %}
+                    <li class="page-item"><span class="page-link active">{{ index }}</span></li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url('app.account.list', {
+                            amount: pagination.amount,
+                            page: index
+                        }) }}">{{ index }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if paginator.currentPage < paginator.pageCount %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url('app.account.list', {
+                        amount: pagination.amount,
+                        page: paginator.currentPage + 1
+                    }) }}">{{ 'list.pagination.next'|trans }}</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><a class="page-link">{{ 'list.pagination.next'|trans }}</a></li>
+            {% endif %}
+        </ul>
+    </nav>
 {% endblock %}
