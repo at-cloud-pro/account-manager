@@ -19,7 +19,11 @@
             </li>
         {% endif %}
 
-        {% if app.current_route in ['app.account.settings'] %}
+        {% if app.current_route in [
+            'app.account.settings',
+            'app.account.language-and-region-settings',
+            'app.account.change-localization-settings'
+        ] %}
             <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
                 <span class="btn btn-sm btn-light border-0 rounded-3">
                     <span class="bi bi-gear me-1"></span>

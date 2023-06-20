@@ -12,7 +12,7 @@
             <div>
                 <span style="font-size: 0.8em;">{{ 'list.pagination.amount_of_elements_shown'|trans }}</span>
                 <div class="d-flex align-items-center">
-                    {% for index in [8, 15, 30, 60, 120]  %}
+                    {% for index in [8, 15, 30, 60, 120] %}
                         {% if pagination.amount == index %}
                             <a class="me-3 text-decoration-none" href="{{ url('app.account.list', {amount: index}) }}">
                                 <strong class="text-dark">{{ index }}</strong>

@@ -25,9 +25,12 @@ final readonly class Pagination
 
     public static function fromRequest(Request $request): self
     {
+        $amount = (int) $request->query->get('amount');
+        $page = (int) $request->query->get('page');
+
         return new self(
-            (int) $request->query->get('amount', self::DEFAULT_AMOUNT),
-            (int) $request->query->get('page', self::DEFAULT_PAGE)
+            0 !== $amount ? $amount : self::DEFAULT_AMOUNT,
+            0 !== $page ? $page : self::DEFAULT_PAGE
         );
     }
 }
