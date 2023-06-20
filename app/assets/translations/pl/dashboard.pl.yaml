@@ -19,3 +19,8 @@ user_menu:
     profiles: 'Twoje profile'
     services: 'Twoje usługi'
     sign_out: 'Wyloguj się'
+    change_language_temporarily: 'Zmień tymczasowo język interfejsu klikając flagę:'
+    change_language_permanent: 'Aby zmienić język trwale, przejdź do [ustawień języka i regionu].'
+    select_language:
+      en: 'Change user interface language to English'
+      pl: 'Zmień język interfejsu na polski (aktualnie wybrany)'
