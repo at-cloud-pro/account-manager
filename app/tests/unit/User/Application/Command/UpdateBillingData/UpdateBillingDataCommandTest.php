@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\unit\User\Application\Command\UpdateBillingData;
 
 use App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
-use App\User\Application\Command\UpdateBillingData\UpdateBillingDataHandler;
-use App\User\Domain\Store\UserStoreInterface;
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use App\User\Infrastructure\Doctrine\Entity\User\UserBillingData;
 use PHPUnit\Framework\TestCase;
@@ -15,48 +13,48 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @coversNothing
+ * @covers \App\User\Application\Command\UpdateBillingData\UpdateBillingDataCommand
  */
 final class UpdateBillingDataCommandTest extends TestCase
 {
-    public function testCorrectMethodsAreUsed(): void
+    public function testConstructor(): void
     {
-        $id = Uuid::v4();
+        $id = Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533');
 
-        $billingDataMock = new UserBillingData(
-            "Test Street \nTest City \nTestCountry",
-            'Test Company Name',
-            'testTaxID',
-            'testCourtID'
+        $command = new UpdateBillingDataCommand($id);
+
+        $this->assertEquals($id, $command->userId);
+        $this->assertNull($command->address);
+        $this->assertNull($command->companyName);
+        $this->assertNull($command->taxIdentifier);
+        $this->assertNull($command->courtRegistryIdentifier);
+    }
+
+    public function testCreationFromUser(): void
+    {
+        $billingData = new UserBillingData(
+            'address',
+            'company_name',
+            'tax_id',
+            'court_registry_id'
         );
 
-        $userMock = $this->createMock(User::class);
+        $userMock = $this->createStub(User::class);
         $userMock
-            ->expects(self::once())
-            ->method('updateBillingData')
-            ->with($billingDataMock)
+            ->method('getId')
+            ->willReturn(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'))
+        ;
+        $userMock
+            ->method('getBillingData')
+            ->willReturn($billingData)
         ;
 
-        $userStoreMock = $this->createMock(UserStoreInterface::class);
-        $userStoreMock
-            ->expects(self::once())
-            ->method('get')
-            ->with($id)
-            ->willReturn($userMock)
-        ;
+        $command = UpdateBillingDataCommand::fromUser($userMock);
 
-        $userStoreMock
-            ->expects(self::once())
-            ->method('store')
-        ;
-
-        $commandMock = new UpdateBillingDataCommand($id);
-        $commandMock->courtRegistryIdentifier = 'testCourtID';
-        $commandMock->taxIdentifier = 'testTaxID';
-        $commandMock->address = "Test Street \nTest City \nTestCountry";
-        $commandMock->companyName = 'Test Company Name';
-
-        $sut = new UpdateBillingDataHandler($userStoreMock);
-        $sut($commandMock);
+        $this->assertEquals(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'), $command->userId);
+        $this->assertEquals('address', $command->address);
+        $this->assertEquals('company_name', $command->companyName);
+        $this->assertEquals('tax_id', $command->taxIdentifier);
+        $this->assertEquals('court_registry_id', $command->courtRegistryIdentifier);
     }
 }
