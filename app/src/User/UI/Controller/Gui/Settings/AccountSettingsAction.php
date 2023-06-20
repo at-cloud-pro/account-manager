@@ -23,7 +23,7 @@ final class AccountSettingsAction extends AbstractController
     }
 
     #[Route(
-        '{_locale}/account/{userId}/settings',
+        '{_locale}/account/{userId}/settings/general',
         name: 'app.account.settings',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

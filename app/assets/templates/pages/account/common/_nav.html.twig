@@ -11,6 +11,7 @@
             {% if app.current_route in [
                 'app.account.view',
                 'app.account.settings',
+                'app.account.language-and-region-settings',
                 'app.account.update-billing-data'
             ] %}
                 <a href="{{ url('app.account.view', {'userId': account.id}) }}"

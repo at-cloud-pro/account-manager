@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.3.0 (2023-06-21)
+### Added
+- user can select preferred language of communication (both user interface and e-mails) in dedicated settings page
+- user can also select their home region to see currency and other details in their local format
+- user can temporarily change language of the user interface in user menu
+### Improved
+- user list in admin view is now paginated since we reached more than 1k accounts on core infrastructure
+### Updated
+- updated Symfony dependencies
+
 ## 3.2.0 (2023-06-13)
 ### Changed
 - user now must confirm e-mail address right after signing in for the first time

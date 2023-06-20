@@ -1,0 +1,24 @@
+{% extends 'pages/account/settings/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_settings_dashboard_body %}
+    <div class="mb-5">
+        <h2 class="fs-5">{{ 'settings.language_and_region.header'|trans }}</h2>
+        <hr>
+        <div class="border rounded-3 bg-light p-3 my-3">
+            {{ 'settings.language_and_region.banner'|trans|replace({
+                '{country}': ('settings.language_and_region.countries.' ~ account.country.value)|trans,
+                '{language}': ('settings.language_and_region.languages.' ~ account.appLanguage.value)|trans,
+                '[': '<span class="fw-bold">',
+                ']': '</span>',
+            })|raw }}
+        </div>
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 my-3 text-muted">{{ 'settings.language_and_region.description'|trans }}</p>
+            <a class="btn btn-light border w-25 my-3{% if is_granted('account.change_localization_settings', account) != true %} disabled{% endif %}"
+               href="{{ url('app.account.change-localization-settings', {account: account.id}) }}">
+                {{ 'settings.language_and_region.change_language_and_region'|trans }}
+            </a>
+        </div>
+    </div>
+{% endblock %}

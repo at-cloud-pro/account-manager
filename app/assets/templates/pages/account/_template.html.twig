@@ -7,6 +7,8 @@
         {% if app.current_route in [
             'app.account.view',
             'app.account.settings',
+            'app.account.language-and-region-settings',
+            'app.account.change-localization-settings',
             'app.account.update-billing-data'
         ] %}
             {% include 'pages/account/common/_tabs.html.twig' %}

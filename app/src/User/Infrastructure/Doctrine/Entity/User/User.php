@@ -9,6 +9,8 @@ use App\User\Domain\Event\UserPasswordWasChangedEvent;
 use App\User\Domain\Event\UserWasCreatedEvent;
 use App\User\Domain\Event\UserWasMarkedToBeRemovedEvent;
 use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\User\Domain\UserAppLanguage;
+use App\User\Domain\UserCountry;
 use App\User\Domain\UserRole;
 use App\User\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\User\Infrastructure\Doctrine\Repository\UserRepository;
@@ -62,6 +64,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private string|null $billingCourtRegistryIdentifier = null;
 
+    #[ORM\Column(length: 5)]
+    private string $appLanguage;
+
+    #[ORM\Column(length: 2)]
+    private string $country;
+
     #[ORM\OneToMany(
         mappedBy: 'user',
         targetEntity: UserEvent::class,
@@ -99,6 +107,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         $this->createdAt = $now;
+
+        $this->setAppLanguage(UserAppLanguage::default());
+        $this->setCountry(UserCountry::default());
     }
 
     public function eraseCredentials(): void
@@ -244,5 +255,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function isEmailConfirmed(): bool
     {
         return $this->emailConfirmed;
+    }
+
+    public function setAppLanguage(UserAppLanguage $appLanguage): void
+    {
+        $this->appLanguage = $appLanguage->value;
+    }
+
+    public function getAppLanguage(): UserAppLanguage
+    {
+        return UserAppLanguage::from($this->appLanguage);
+    }
+
+    public function setCountry(UserCountry $country): void
+    {
+        $this->country = $country->value;
+    }
+
+    public function getCountry(): UserCountry
+    {
+        return UserCountry::from($this->country);
     }
 }

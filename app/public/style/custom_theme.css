@@ -87,3 +87,16 @@
 .bg-primary-light {
     background: #d8f2e5;
 }
+
+.page-link {
+    color: var(--brand-color)!important;
+}
+.page-link.active {
+    background-color: var(--brand-color)!important;
+    color: white!important;
+    border-color: var(--brand-color)!important;
+}
+
+.disabled>.page-link {
+    color: gray!important;
+}

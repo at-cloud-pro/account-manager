@@ -1,0 +1,43 @@
+{% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_dashboard_body %}
+    <div class="mt-4 w-50 mx-auto">
+        <h2 class="my-3">{{ 'change_region_and_language.header'|trans }}</h2>
+        <div class="my-2">
+            {{ form_start(form) }}
+            {{ form_row(form.country, {
+                label: 'change_region_and_language.fields.country.label',
+                help: 'change_region_and_language.fields.country.help',
+                attr: {
+                    placeholder: 'change_region_and_language.fields.country.label',
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+            {{ form_row(form.language, {
+                label: 'change_region_and_language.fields.language.label',
+                help: 'change_region_and_language.fields.language.help',
+                attr: {
+                    placeholder: 'change_region_and_language.fields.language.label',
+                },
+                row_attr: {
+                    class: 'form-floating',
+                },
+            }) }}
+
+            <div class="d-flex justify-content-end mt-4">
+                <a id="resend_link" class="btn btn-light border me-2"
+                   href="{{ url('app.account.language-and-region-settings', { account: account.id }) }}">
+                    {{ 'change_region_and_language.fields.cancel'|trans }}
+                </a>
+                {{ form_widget(form.save, {
+                    label: 'change_region_and_language.fields.submit'
+                }) }}
+            </div>
+
+            {{ form_rest(form) }}
+        </div>
+    </div>
+{% endblock %}
