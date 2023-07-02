@@ -1,0 +1,9 @@
+#!/bin/bash
+
+if [ "$(git tag -l "$PACKAGE_VERSION")" ]; then
+    echo 'Given tag is already in use'
+    exit 0
+else
+    echo 'Given tag is free'
+    exit 1
+fi
