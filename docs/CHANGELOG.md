@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file. See [standa
 - platform administrators has easier way to manage account roles and privileges by new Privileges tab in account
 settings
 - (internal) added new Symfony UX components as desired way to scale frontend stack
+- (internal) add new CI step that will check if package version related to tag is free
 ### Updated
 - updated Symfony dependencies
 
