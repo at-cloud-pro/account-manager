@@ -23,6 +23,7 @@ list:
 settings:
   sidebar:
     general: 'Ogólne'
+    privileges: 'Role i uprawnienia'
     language_and_region: 'Region i język'
   general:
     password:
@@ -35,6 +36,29 @@ settings:
       help: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia i
       jeżeli wszystko będzie w porządku-konto oraz wszystkie dane z nim powiązane zostaną usunięte z systemu.'
       button: 'Zgłoś konto do usunięcia'
+  privileges:
+    admin:
+      header: 'Uprawnienia administratora platformy'
+      you_are_admin_banner: 'Posiadasz uprawnienia administratora platformy.'
+      user_is_admin_banner: 'Ten użytkownik posiada uprawnienia administratora platformy.'
+      privilege_description: 'Administrator systemu może tworzyć nowe konta, zarządzać istniejącymi, przeglądać
+      statystyki i dane telemetryczne. Ma dostęp do profili oraz konfiguracji. Administrator może także tworzyć nowe
+      usługi oraz nimi zarządzać.'
+      add_admin_button: 'Dodaj uprawnienia administratora'
+      remove_admin_button: 'Usuń uprawnienia administratora'
+      no_permission_to_add: 'Skontaktuj się z jednym z naszych administratorów, aby zostać administratorem.'
+    service_creator:
+      header: 'Reguły dodawania usług'
+      user_is_admin_banner: 'Administrator platformy może tworzyć usługi bez limitu.'
+      user_can_create_one_service_banner: 'Użytkownik może utworzyć jedną usługę.'
+      user_can_create_multiple_services_banner: 'Użytkownik może utworzyć wiele usług.'
+      role_description: 'Użytkownik z rolą twórcy usługi może utworzyć usługę a następnie nią zarządzać. Jako twórca
+      usługi może nią zarządzać, zmieniać konfigurację, dodawać nowych menedżerów oraz zarządzać obecnymi. Twórca usługi
+      może także bez dodatkowego potwierdzenia administratora platformy usunąć usługę.'
+      add_create_one_service_button: 'Pozwól na utworzenie jednej usługi'
+      add_create_multiple_services_button: 'Pozwól na tworzenie usług bez limitu'
+      remove_create_service_button: 'Przestań pozwalać użytkownikowi na stworzenie usługi'
+      no_permissions: 'Skontaktuj się z administratorem platformy aby stworzyć usługę.'
   language_and_region:
     header: 'Region i język'
     banner: 'Aktualnie ustawiony region to [{country}] a język to [{language}].'

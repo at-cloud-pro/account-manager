@@ -23,17 +23,42 @@ list:
 settings:
   sidebar:
     general: 'General'
+    privileges: 'Roles and privileges'
     language_and_region: 'Region and language'
   general:
     password:
       header: 'Your password'
       last_changed_alert: 'Your password has been changed last time [{date}].'
-      change_password_help: 'Copy about password change'
+      change_password_help: 'If you are suspecting that your password is leaked or not secure enough, we highly advise
+      to change it.'
       button: 'Change password'
     management:
       header: 'Danger zone'
       help: 'If you want to remove your account with all the data, click the button on the right. Platform admin will check out your billings and will remove your account if everything will be finalized.'
       button: 'Mark account for removal'
+  privileges:
+    admin:
+      header: 'Platform administrator privileges'
+      you_are_admin_banner: 'You have platform administrator privileges.'
+      user_is_admin_banner: 'This user has platform administrator privileges.'
+      privilege_description: 'Platform administrator can create and manage accounts. This role has access to all stats
+      and telemetry data, same as user-created profiles and the account configuration. Platform admin also has privilege
+      to create and manage services.'
+      add_admin_button: 'Add administrator privileges'
+      remove_admin_button: 'Remove administrator privileges'
+      no_permission_to_add: 'Contact one of our administrators to become an administrator too.'
+    service_creator:
+      header: 'Service creation roles'
+      user_is_admin_banner: 'Platform administrators have privileges to create unlimited amount of services.'
+      user_can_create_one_service_banner: 'This user is allowed to create service one service.'
+      user_can_create_multiple_services_banner: 'This user is allowed to create multiple services.'
+      role_description: 'Service creator role allows user to create service. Once the service is created, the creator
+      will be set as the service owner with all corresponding privileges. Service owner can add new managers, manage the
+      existing ones and even remove the service without further platform administrator allowance.'
+      add_create_one_service_button: 'Allow user to create service once'
+      add_create_multiple_services_button: 'Allow user to create services without limit'
+      remove_create_service_button: 'Stop allowing user to create more pages'
+      no_permissions: 'Contact platform administrator to create a service.'
   language_and_region:
     header: 'Language and region'
     banner: 'Current region is [{country}], current preferred language is [{language}].'

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Twig;
+namespace App\Common\UI\Twig\Function;
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
