@@ -5,7 +5,7 @@ on:
 env:
   PACKAGE_VERSION: "3.4.0"
 jobs:
-  releasable:
+  version:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 1
     steps:
