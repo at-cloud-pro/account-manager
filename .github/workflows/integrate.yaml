@@ -2,6 +2,8 @@ name: "integrate"
 on:
   pull_request:
     paths: [ "**", "!**.md" ]
+env:
+  PACKAGE_VERSION: "3.4.0"
 jobs:
   release:
     runs-on: "ubuntu-22.04"
