@@ -579,6 +579,9 @@
     "symfony/uid": {
         "version": "v6.0.3"
     },
+    "symfony/ux-twig-component": {
+        "version": "v2.9.1"
+    },
     "symfony/validator": {
         "version": "6.0",
         "recipe": {

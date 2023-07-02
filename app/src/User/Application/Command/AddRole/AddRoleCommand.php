@@ -9,12 +9,12 @@ use Symfony\Component\Uid\Uuid;
 
 final readonly class AddRoleCommand
 {
-    public Uuid $userId;
+    public Uuid $accountId;
     public UserRole $role;
 
-    public function __construct(Uuid $userId, UserRole $role)
+    public function __construct(Uuid $accountId, UserRole $role)
     {
-        $this->userId = $userId;
+        $this->accountId = $accountId;
         $this->role = $role;
     }
 }

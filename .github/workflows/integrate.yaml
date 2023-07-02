@@ -2,7 +2,16 @@ name: "integrate"
 on:
   pull_request:
     paths: [ "**", "!**.md" ]
+env:
+  PACKAGE_VERSION: "3.4.0"
 jobs:
+  version:
+    runs-on: "ubuntu-22.04"
+    timeout-minutes: 1
+    steps:
+      # Checkout repository
+      - { name: "Clone git repository", uses: "actions/checkout@v3" }
+      - { name: "Check if package version is not yet released", run: "./bin/ci/check-is-tag-free" }
   integrate:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 3
@@ -33,7 +42,7 @@ jobs:
       - { name: "CLI functional tests", run: "docker-compose exec -T app composer run-functional-tests" }
       - { name: "GUI functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite gui" }
       - { name: "API functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite api" }
-  audit:
+  security:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 3
     steps:

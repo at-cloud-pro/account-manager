@@ -1,0 +1,82 @@
+{% extends 'pages/account/settings/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_settings_dashboard_body %}
+    <div class="mb-4">
+        {{ component('SettingsHeader', { text: 'settings.privileges.admin.header'|trans }) }}
+        {% if 'ROLE_ADMIN' in account.roles %}
+            {% if account is same as app.user %}
+                {{ component('SettingsAlert', { text: 'settings.privileges.admin.you_are_admin_banner'|trans }) }}
+            {% else %}
+                {{ component('SettingsAlert', { text: 'settings.privileges.admin.user_is_admin_banner'|trans }) }}
+            {% endif %}
+        {% endif %}
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 my-3 text-muted">{{ 'settings.privileges.admin.privilege_description'|trans }}</p>
+            {% if is_granted('ROLE_ADMIN') %}
+                {% if 'ROLE_ADMIN' in account.roles %}
+                    {{ component('ButtonLink', {
+                        url: url('app.account.remove-role', {account: account.id, roleName: 'admin'}),
+                        text: 'settings.privileges.admin.remove_admin_button'|trans
+                    }) }}
+                {% else %}
+                    {{ component('ButtonLink', {
+                        url: url('app.account.add-role', {account: account.id, roleName: 'admin'}),
+                        text: 'settings.privileges.admin.add_admin_button'|trans
+                    }) }}
+                {% endif %}
+            {% else %}
+                <p class="text-danger w-25">{{ 'settings.privileges.admin.no_permission_to_add'|trans }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="mb-4">
+        {{ component('SettingsHeader', { text: 'settings.privileges.service_creator.header'|trans }) }}
+        {% if 'ROLE_ADMIN' in account.roles %}
+            {{ component('SettingsAlert', { text: 'settings.privileges.service_creator.user_is_admin_banner'|trans }) }}
+        {% elseif 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles or 'ROLE_SERVICE_CREATOR' in account.roles %}
+            {% if 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles %}
+                {{ component('SettingsAlert', { text: 'settings.privileges.service_creator.user_can_create_multiple_services_banner'|trans }) }}
+            {% else %}
+                {{ component('SettingsAlert', { text: 'settings.privileges.service_creator.user_can_create_one_service_banner'|trans }) }}
+            {% endif %}
+            <div class="w-100 d-flex align-items-center justify-content-between">
+                <p class="w-50 my-3 text-muted">{{ 'settings.privileges.service_creator.role_description'|trans }}</p>
+                {% if is_granted('ROLE_ADMIN') %}
+                    {% if 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles %}
+                        {{ component('ButtonLink', {
+                            url: url('app.account.remove-role', {account: account.id, roleName: 'create_service_unlimited'}),
+                            text: 'settings.privileges.service_creator.remove_create_service_button'|trans
+                        }) }}
+                    {% else %}
+                        {{ component('ButtonLink', {
+                            url: url('app.account.remove-role', {account: account.id, roleName: 'create_service_once'}),
+                            text: 'settings.privileges.service_creator.remove_create_service_button'|trans
+                        }) }}
+                    {% endif %}
+                {% else %}
+                    <p class="text-danger w-25">{{ 'settings.privileges.service_creator.no_permissions'|trans }}</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="w-100 d-flex align-items-center justify-content-between">
+                <p class="w-50 my-3 text-muted">{{ 'settings.privileges.service_creator.role_description'|trans }}</p>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <div class="d-flex align-content-end flex-column">
+                        {{ component('ButtonLink', {
+                            url: url('app.account.add-role', {account: account.id, roleName: 'create_service_once'}),
+                            text: 'settings.privileges.service_creator.add_create_one_service_button'|trans
+                        }) }}
+                        {{ component('ButtonLink', {
+                            url: url('app.account.add-role', {account: account.id, roleName: 'create_service_unlimited'}),
+                            text: 'settings.privileges.service_creator.add_create_multiple_services_button'|trans
+                        }) }}
+                    </div>
+
+                {% else %}
+                    <p class="text-danger w-25">{{ 'settings.privileges.service_creator.no_permissions'|trans }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

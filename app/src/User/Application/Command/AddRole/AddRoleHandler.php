@@ -26,12 +26,17 @@ final class AddRoleHandler
             UserRole::LimitlessServiceCreator,
         ];
 
-        $user = $this->userStore->get($command->userId);
+        $user = $this->userStore->get($command->accountId);
 
         $userIsAdmin = in_array(UserRole::Administrator, $user->listRoles());
 
         if ($userIsAdmin and in_array($command->role, $rolesAdminCannotHave)) {
             throw RoleRuleException::userOwningRoleCannotHaveAddedRole(UserRole::Administrator, $command->role);
+        }
+
+        if (UserRole::Administrator === $command->role) {
+            $user->removeRole(UserRole::ServiceCreator);
+            $user->removeRole(UserRole::LimitlessServiceCreator);
         }
 
         $user->addRole($command->role);
