@@ -42,7 +42,7 @@ jobs:
       - { name: "CLI functional tests", run: "docker-compose exec -T app composer run-functional-tests" }
       - { name: "GUI functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite gui" }
       - { name: "API functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite api" }
-  audit:
+  security:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 3
     steps:
