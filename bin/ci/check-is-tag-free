@@ -1,9 +1,9 @@
 #!/bin/bash
 
 if [ "$(git tag -l "$PACKAGE_VERSION")" ]; then
-    echo 'Given package version can be used as next release version'
+    echo "Package version '$PACKAGE_VERSION' can be used as next release version"
     exit 0
 else
-    echo 'Given package version is already in use and cannot be used as next release version'
+    echo "Package version '$PACKAGE_VERSION' is already in use and cannot be used as next release version"
     exit 1
 fi
