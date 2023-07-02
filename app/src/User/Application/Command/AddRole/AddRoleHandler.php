@@ -34,7 +34,7 @@ final class AddRoleHandler
             throw RoleRuleException::userOwningRoleCannotHaveAddedRole(UserRole::Administrator, $command->role);
         }
 
-        if($command->role === UserRole::Administrator){
+        if (UserRole::Administrator === $command->role) {
             $user->removeRole(UserRole::ServiceCreator);
             $user->removeRole(UserRole::LimitlessServiceCreator);
         }

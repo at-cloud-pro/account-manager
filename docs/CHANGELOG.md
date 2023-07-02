@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.3.0 (2023-07-02)
+### Added
+- platform administrators has easier way to manage account roles and privileges by new Privileges tab in account
+settings
+- (internal) added new Symfony UX components as desired way to scale frontend stack
+### Updated
+- updated Symfony dependencies
+
 ## 3.3.0 (2023-06-21)
 ### Added
 - user can select preferred language of communication (both user interface and e-mails) in dedicated settings page
