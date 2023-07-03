@@ -2,7 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## 3.3.0 (2023-07-02)
+## 3.5.0 (2023-07-03)
+### Added
+- installed PiwikPRO analytics suite for consent management and data tracking
+
+## 3.4.0 (2023-07-02)
 ### Added
 - platform administrators has easier way to manage account roles and privileges by new Privileges tab in account
 settings

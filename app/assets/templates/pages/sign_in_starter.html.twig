@@ -2,6 +2,7 @@
 
 {% block html %}
     <body style="min-height: 100vh" class="bg-light">
+    {% include 'pages/common/analytics/_' ~ app.environment ~ '.html.twig' %}
     {% block sign_in_body %}{% endblock %}
     </body>
 {% endblock %}
