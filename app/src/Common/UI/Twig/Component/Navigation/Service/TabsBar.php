@@ -8,10 +8,10 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent(
-    name: 'Navigation:Service:ServiceTabsBar',
-    template: 'components/navigation/service/ServiceTabsBar.html.twig'
+    name: 'Navigation:Service:TabsBar',
+    template: 'components/navigation/service/TabsBar.html.twig'
 )]
-final class ServiceTabsBar
+final class TabsBar
 {
     public Service|null $service;
 }

@@ -2,9 +2,9 @@
 
 {% block html %}
     <body style="min-height: 100vh">
-        {{ component('Navigation:Service:ServiceNavigation', {
-            service: service is defined and service is not null ? service : null
-        }) }}
+    {{ component('Navigation:Service:Navigation', {
+        service: service is defined and service is not null ? service : null
+    }) }}
     <div class="container">
         {% block service_dashboard_body %}
         {% endblock %}

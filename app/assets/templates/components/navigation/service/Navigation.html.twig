@@ -1,5 +1,5 @@
 <div class="bg-light border-bottom">
-    {{ component('Navigation:Scope', { service: this.service }) }}
+    {{ component('Navigation:Service:Scope', { service: this.service }) }}
     {% if app.current_route in [
         'app.service.view',
         'app.service.list-environments',
@@ -8,6 +8,6 @@
         'app.service.show-environment',
         'app.service.manager-settings'
     ] %}
-        {{ component('Navigation:Service:ServiceTabsBar', { service: this.service }) }}
+        {{ component('Navigation:Service:TabsBar', { service: this.service }) }}
     {% endif %}
 </div>

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Common\UI\Twig\Component\Navigation;
+namespace App\Common\UI\Twig\Component\Navigation\Service;
 
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent(
-    name: 'Navigation:Scope',
-    template: 'components/navigation/Scope.html.twig'
+    name: 'Navigation:Service:Scope',
+    template: 'components/navigation/service/Scope.html.twig'
 )]
-final class NavigationScope
+final class Scope
 {
     public Service|null $service;
 }
