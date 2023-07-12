@@ -9,7 +9,7 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent(
     name: 'Account:ProfileCard',
-    template: 'components/account/ProfileCard.html.twig'
+    template: 'components/domain/account/AccountProfileCard.html.twig'
 )]
 final class AccountProfileCard
 {

@@ -18,6 +18,12 @@
             ]
         }) }}
         {{ component('Navigation:Tab', {
+            url: url('app.service.profiles', {'service': this.service.id}),
+            text: 'tabs.profiles'|trans,
+            icon: 'bi-people',
+            highlightRoutes: ['app.service.profiles']
+        }) }}
+        {{ component('Navigation:Tab', {
             url: url('app.service.settings', {'service': this.service.id}),
             text: 'tabs.settings'|trans,
             icon: 'bi-gear',

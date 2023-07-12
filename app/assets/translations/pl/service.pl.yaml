@@ -4,6 +4,7 @@ nav:
 tabs:
   overview: 'Podsumowanie'
   environments: 'Środowiska'
+  profiles: 'Profile'
   settings: 'Ustawienia'
 
 list:
@@ -20,6 +21,21 @@ overview:
     use_jwt_token: 'Dodatkowo, aby uwierzytelnić się w imieniu zalogowanego użytkownika, użyj dostarczonego tokenu JWT:'
     example_curl: 'Przykładowe zapytanie z użyciem cURL:'
   about_service: 'O usłudze'
+
+profiles:
+  header: 'Profile'
+  card:
+    created_at: 'Utworzono {created_at}'
+    identifier_type: 'Rodzaj identyfikatora'
+    identifier_value: 'Wartość identyfikatora'
+    identifier:
+      email: 'Adres e-mail'
+      id: 'Unikalny identyfikator'
+    remove_profile: 'Usuń profil'
+  none:
+    header: 'Nie znaleziono żadnego profilu.'
+    body: 'Nikt nie logował się nigdy do tej usługi. Przekieruj użytkownika do ekranu logowania, gdy tylko się on
+    zaloguje zobaczysz tutaj jego profil.'
 
 settings:
   menu:

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Controller\Gui\Profile;
+namespace App\User\UI\Controller\Gui\Profile;
 
 use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
