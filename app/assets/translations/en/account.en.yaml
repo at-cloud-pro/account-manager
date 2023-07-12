@@ -31,6 +31,11 @@ profiles:
       email: 'E-mail address'
       id: 'Unique ID'
     remove_profile: 'Remove profile'
+  none:
+    header: 'No profiles found.'
+    body_3rd_party: 'This user never signed in to any external service. Once he will sign in into one, it will appear
+    here.'
+    body_self: 'You never signed in to any external service. Once you will sign into one, it will appear here.'
 
 settings:
   sidebar:

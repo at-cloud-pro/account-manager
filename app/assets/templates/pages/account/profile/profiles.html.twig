@@ -15,41 +15,21 @@
         {{ component('SettingsHeader', { text: 'profiles.header'|trans }) }}
         <div class="mt-4">
             <div class="row g-3">
-                {% for profile in account.profiles %}
-                    <div class="col-4">
-                        <div class="card">
-                            <div class="card-body">
-                                <span class="h5 mb-0 d-block">{{ profile.service.friendlyName }}</span>
-                                <span class="card-subtitle text-body-secondary h6 mt-0">
-                                    {{ 'profiles.card.created_at'|trans|replace({
-                                        '{created_at}': profile.createdAt|ago
-                                    })|raw }}
-                                </span>
-                            </div>
-                            <div class="card-body border-top">
-                                <div>
-                                    <span class="font-monospace d-block">
-                                        {{ ('profiles.card.identifier.'~profile.identifierType)|trans }}
-                                    </span>
-                                    <span class="d-block" style="font-size: 0.8em;">
-                                        {{ 'profiles.card.identifier_type'|trans }}
-                                    </span>
-                                </div>
-                                <div class="mt-2">
-                                    <span class="font-monospace d-block">{{ profile.identifierValue }}</span>
-                                    <span class="d-block" style="font-size: 0.8em;">
-                                        {{ 'profiles.card.identifier_value'|trans }}
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="card-body border-top">
-                                <a href="#" class="btn btn-sm btn-light border" title="{{ 'profiles.card.remove_profile'|trans }}">
-                                    <span class="bi bi-trash text-danger"></span>
-                                </a>
-                            </div>
-                        </div>
+                {% if account.profiles is not empty %}
+                    {% for profile in account.profiles %}
+                        {{ component('Account:ProfileCard', { profile: profile }) }}
+                    {% endfor %}
+                {% else %}
+                    <div class="col-3">
+                        <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
+                        {% if account is same as app.user %}
+                            <p>{{ 'profiles.none.body_self'|trans }}</p>
+                        {% else %}
+                            <p>{{ 'profiles.none.body_3rd_party'|trans }}</p>
+                        {% endif %}
                     </div>
-                {% endfor %}
+                {% endif %}
+
             </div>
         </div>
     </div>

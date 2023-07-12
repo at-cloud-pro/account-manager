@@ -37,8 +37,8 @@
             }(window, "ppms", ["tm", "cm"]);
         })(window, document, 'dataLayer', '0aeb8333-825b-43b5-8d4f-01a536d9455e');
     </script>
-    {% else %}
-        <script>
-            console.log('Analytics suite is loaded only in prod environment.');
-        </script>
+{% else %}
+    <script>
+        console.log('Analytics suite is loaded only in prod environment.');
+    </script>
 {% endif %}

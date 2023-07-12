@@ -31,6 +31,12 @@ profiles:
       email: 'Adres e-mail'
       id: 'Unikalny identyfikator'
     remove_profile: 'Usuń profil'
+  none:
+    header: 'Nie znaleziono żadnego profilu.'
+    body_3rd_party: 'Ten użytkownik nie logował się nigdy do zewnętrznej usługi. Gdy tylko się zaloguje, nowo utworzony
+    profil będzie tutaj widoczny.'
+    body_self: 'Nie logowałeś się nigdy do zewnętrznej usługi. Gdy tylko się zalogujesz, nowo utworzony profil będzie
+    tutaj widoczny.'
 
 settings:
   sidebar:

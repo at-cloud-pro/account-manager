@@ -1,0 +1,35 @@
+{% trans_default_domain 'account' %}
+
+<div class="col-4">
+    <div class="card">
+        <div class="card-body">
+            <span class="h5 mb-0 d-block">{{ this.profile.service.friendlyName }}</span>
+            <span class="card-subtitle text-body-secondary h6 mt-0">
+                {{ 'profiles.card.created_at'|trans|replace({
+                    '{created_at}': this.profile.createdAt|ago
+                })|raw }}
+            </span>
+        </div>
+        <div class="card-body border-top">
+            <div>
+                <span class="font-monospace d-block">
+                    {{ ('profiles.card.identifier.'~this.profile.identifierType)|trans }}
+                </span>
+                <span class="d-block" style="font-size: 0.8em;">
+                    {{ 'profiles.card.identifier_type'|trans }}
+                </span>
+            </div>
+            <div class="mt-2">
+                <span class="font-monospace d-block">{{ this.profile.identifierValue }}</span>
+                <span class="d-block" style="font-size: 0.8em;">
+                    {{ 'profiles.card.identifier_value'|trans }}
+                </span>
+            </div>
+        </div>
+        <div class="card-body border-top">
+            <a href="#" class="btn btn-sm btn-light border" title="{{ 'profiles.card.remove_profile'|trans }}">
+                <span class="bi bi-trash text-danger"></span>
+            </a>
+        </div>
+    </div>
+</div>

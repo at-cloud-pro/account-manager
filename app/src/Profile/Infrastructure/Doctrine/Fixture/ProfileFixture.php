@@ -48,7 +48,6 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         );
 
         $manager->persist($emailProfile);
-
         $manager->flush();
     }
 
