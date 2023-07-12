@@ -1,0 +1,56 @@
+{% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_dashboard_body %}
+    {% if app.user is not same as account %}
+        <div class="alert alert-light mt-4">
+            {{ 'overview.viewing_as_admin'|trans|replace({
+                '[': '<span class="fw-bold">',
+                ']': '</span>',
+                '{user}': app.user.name
+            })|raw }}
+        </div>
+    {% endif %}
+    <div class="mt-4">
+        {{ component('SettingsHeader', { text: 'profiles.header'|trans }) }}
+        <div class="mt-4">
+            <div class="row g-3">
+                {% for profile in account.profiles %}
+                    <div class="col-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <span class="h5 mb-0 d-block">{{ profile.service.friendlyName }}</span>
+                                <span class="card-subtitle text-body-secondary h6 mt-0">
+                                    {{ 'profiles.card.created_at'|trans|replace({
+                                        '{created_at}': profile.createdAt|ago
+                                    })|raw }}
+                                </span>
+                            </div>
+                            <div class="card-body border-top">
+                                <div>
+                                    <span class="font-monospace d-block">
+                                        {{ ('profiles.card.identifier.'~profile.identifierType)|trans }}
+                                    </span>
+                                    <span class="d-block" style="font-size: 0.8em;">
+                                        {{ 'profiles.card.identifier_type'|trans }}
+                                    </span>
+                                </div>
+                                <div class="mt-2">
+                                    <span class="font-monospace d-block">{{ profile.identifierValue }}</span>
+                                    <span class="d-block" style="font-size: 0.8em;">
+                                        {{ 'profiles.card.identifier_value'|trans }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body border-top">
+                                <a href="#" class="btn btn-sm btn-light border" title="{{ 'profiles.card.remove_profile'|trans }}">
+                                    <span class="bi bi-trash text-danger"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

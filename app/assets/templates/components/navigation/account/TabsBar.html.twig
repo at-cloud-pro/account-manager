@@ -12,6 +12,14 @@
             ]
         }) }}
         {{ component('Navigation:Tab', {
+            url: url('app.account.profiles', {account: account.id}),
+            text: 'tabs.profiles'|trans,
+            icon: 'bi-person-gear',
+            highlightRoutes: [
+                'app.account.profiles'
+            ]
+        }) }}
+        {{ component('Navigation:Tab', {
             url: url('app.account.settings', {userId: account.id}),
             text: 'tabs.settings'|trans,
             icon: 'bi-gear',

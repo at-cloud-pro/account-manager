@@ -3,6 +3,7 @@ nav:
 
 tabs:
   overview: 'Podsumowanie'
+  profiles: 'Profile'
   settings: 'Ustawienia'
 
 overview:
@@ -19,6 +20,17 @@ list:
     amount_of_elements_shown: 'Liczba elementów na stronie'
     previous: 'Poprzednia strona'
     next: 'Następna strona'
+
+profiles:
+  header: 'Profile'
+  card:
+    created_at: 'Utworzono {created_at}'
+    identifier_type: 'Rodzaj identyfikatora'
+    identifier_value: 'Wartość identyfikatora'
+    identifier:
+      email: 'Adres e-mail'
+      id: 'Unikalny identyfikator'
+    remove_profile: 'Usuń profil'
 
 settings:
   sidebar:
