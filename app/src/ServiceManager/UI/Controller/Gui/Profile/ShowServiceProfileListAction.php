@@ -18,6 +18,8 @@ final class ShowServiceProfileListAction extends AbstractController
     )]
     public function __invoke(Service $service): Response
     {
+        $this->denyAccessUnlessGranted('view', $service);
+
         return $this->render('pages/service/profile/profiles.html.twig', ['service' => $service]);
     }
 }

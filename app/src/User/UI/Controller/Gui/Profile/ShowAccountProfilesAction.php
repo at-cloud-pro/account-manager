@@ -18,6 +18,8 @@ final class ShowAccountProfilesAction extends AbstractController
     )]
     public function __invoke(User $account): Response
     {
+        $this->denyAccessUnlessGranted('account.view', $account);
+
         return $this->render('pages/account/profile/profiles.html.twig', ['account' => $account]);
     }
 }
