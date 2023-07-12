@@ -17,10 +17,12 @@
             <div class="row g-3">
                 {% if account.profiles is not empty %}
                     {% for profile in account.profiles %}
-                        {{ component('Account:ProfileCard', { profile: profile }) }}
+                        <div class="col-12 col-lg-6 col-xl-4">
+                            {{ component('Account:ProfileCard', { profile: profile }) }}
+                        </div>
                     {% endfor %}
                 {% else %}
-                    <div class="col-3">
+                    <div class="col-12 col-lg-6 col-xl-4">
                         <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
                         {% if account is same as app.user %}
                             <p>{{ 'profiles.none.body_self'|trans }}</p>
