@@ -15,6 +15,7 @@ services:
     exclude:
       - '../src/ServiceManager/Infrastructure/Doctrine/Entity/'
       - '../src/User/Infrastructure/Doctrine/Entity/'
+      - '../src/Profile/Infrastructure/Doctrine/Entity/'
   App\User\Infrastructure\Doctrine\Repository\UserRepository:
     # required for tests to work
     public: true
