@@ -26,7 +26,10 @@
         </div>
     </div>
     <div class="card-body border-top">
-        <a href="#" class="btn btn-sm btn-light border" title="{{ 'profiles.card.remove_profile'|trans }}">
+        <a href="{{ url('app.account.remove-profile', { account: this.profile.user.id, profile: this.profile.id }) }}"
+           class="btn btn-sm btn-light border"
+           title="{{ 'profiles.card.remove_profile'|trans }}"
+        >
             <span class="bi bi-trash text-danger"></span>
         </a>
     </div>

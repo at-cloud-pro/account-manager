@@ -15,5 +15,7 @@ final class Tab
     public string $icon;
     public string $url;
     public string $text;
+
+    /** @var string[] */
     public array $highlightRoutes;
 }
