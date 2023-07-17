@@ -17,7 +17,7 @@ user_menu:
   elements:
     account: 'Twoje konto'
     profiles: 'Twoje profile'
-    services: 'Twoje usługi'
+    settings: 'Ustawienia konta'
     sign_out: 'Wyloguj się'
     change_language_temporarily: 'Zmień tymczasowo język interfejsu klikając flagę:'
     change_language_permanent: 'Aby zmienić język trwale, przejdź do [ustawień języka i regionu].'

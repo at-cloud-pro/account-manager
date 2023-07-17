@@ -2,19 +2,9 @@
 
 {% block html %}
     <body style="min-height: 100vh">
-    <div class="bg-light border-bottom">
-        {% include 'pages/account/common/_nav.html.twig' %}
-        {% if app.current_route in [
-            'app.account.view',
-            'app.account.settings',
-            'app.account.language-and-region-settings',
-            'app.account.change-localization-settings',
-            'app.account.update-billing-data',
-            'app.account.privileges-settings'
-        ] %}
-            {% include 'pages/account/common/_tabs.html.twig' %}
-        {% endif %}
-    </div>
+    {{ component('Navigation:Account:Navigation', {
+        account: account is defined and account is not null ? account : null
+    }) }}
 
     <div class="container">
         {% block account_dashboard_body %}

@@ -18,11 +18,11 @@ class Profile
     #[ORM\Column(type: 'uuid')]
     private Uuid $id;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(inversedBy: 'profiles')]
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 
-    #[ORM\ManyToOne(cascade: ['remove'], inversedBy: 'profiles')]
+    #[ORM\ManyToOne(inversedBy: 'profiles')]
     #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
     private Service $service;
 

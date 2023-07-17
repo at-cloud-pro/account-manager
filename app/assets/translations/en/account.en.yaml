@@ -3,6 +3,7 @@ nav:
 
 tabs:
   overview: 'Overview'
+  profiles: 'Profiles'
   settings: 'Settings'
 
 overview:
@@ -19,6 +20,22 @@ list:
     amount_of_elements_shown: 'Amount of elements on page'
     previous: 'Previous page'
     next: 'Next page'
+
+profiles:
+  header: 'Profiles'
+  card:
+    created_at: 'Created {created_at}'
+    identifier_type: 'Identifier type'
+    identifier_value: 'Identifier value'
+    identifier:
+      email: 'E-mail address'
+      id: 'Unique ID'
+    remove_profile: 'Remove profile'
+  none:
+    header: 'No profiles found.'
+    body_3rd_party: 'This user never signed in to any external service. Once he will sign in into one, it will appear
+    here.'
+    body_self: 'You never signed in to any external service. Once you will sign into one, it will appear here.'
 
 settings:
   sidebar:

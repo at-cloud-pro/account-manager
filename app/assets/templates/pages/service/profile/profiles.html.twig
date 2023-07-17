@@ -1,0 +1,25 @@
+{% extends 'pages/service/_template.html.twig' %}
+{% trans_default_domain 'service' %}
+
+{% block service_dashboard_body %}
+    <div class="mt-4">
+        {{ component('SettingsHeader', { text: 'profiles.header'|trans }) }}
+        <div class="mt-4">
+            <div class="row g-3">
+                {% if service.profiles is not empty %}
+                    {% for profile in service.profiles %}
+                        <div class="col-12 col-lg-6 col-xl-4">
+                            {{ component('Service:ProfileCard', { profile: profile }) }}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 col-lg-6 col-xl-4">
+                        <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
+                        <p>{{ 'profiles.none.body'|trans }}</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

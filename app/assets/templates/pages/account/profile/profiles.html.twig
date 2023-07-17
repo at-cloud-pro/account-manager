@@ -1,0 +1,38 @@
+{% extends 'pages/account/_template.html.twig' %}
+{% trans_default_domain 'account' %}
+
+{% block account_dashboard_body %}
+    {% if app.user is not same as account %}
+        <div class="alert alert-light mt-4">
+            {{ 'overview.viewing_as_admin'|trans|replace({
+                '[': '<span class="fw-bold">',
+                ']': '</span>',
+                '{user}': app.user.name
+            })|raw }}
+        </div>
+    {% endif %}
+    <div class="mt-4">
+        {{ component('SettingsHeader', { text: 'profiles.header'|trans }) }}
+        <div class="mt-4">
+            <div class="row g-3">
+                {% if account.profiles is not empty %}
+                    {% for profile in account.profiles %}
+                        <div class="col-12 col-lg-6 col-xl-4">
+                            {{ component('Account:ProfileCard', { profile: profile }) }}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 col-lg-6 col-xl-4">
+                        <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
+                        {% if account is same as app.user %}
+                            <p>{{ 'profiles.none.body_self'|trans }}</p>
+                        {% else %}
+                            <p>{{ 'profiles.none.body_3rd_party'|trans }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

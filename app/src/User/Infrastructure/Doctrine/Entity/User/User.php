@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Entity\User;
 
+use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\User\Domain\Event\UserConfirmedEmailEvent;
 use App\User\Domain\Event\UserPasswordWasChangedEvent;
 use App\User\Domain\Event\UserWasCreatedEvent;
@@ -78,6 +79,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     )]
     private Collection $events;
 
+    #[ORM\OneToMany(
+        mappedBy: 'user',
+        targetEntity: Profile::class,
+        cascade: ['persist'],
+        orphanRemoval: true
+    )]
+    private Collection $profiles;
+
     #[ORM\Column(type: 'boolean')]
     private bool $emailConfirmed = false;
 
@@ -88,6 +97,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         // initialize events
         $this->events = new ArrayCollection();
+
+        // initialize profiles
+        $this->profiles = new ArrayCollection();
 
         // initialize roles
         $this->roles = [];
@@ -275,5 +287,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getCountry(): UserCountry
     {
         return UserCountry::from($this->country);
+    }
+
+    public function getProfiles(): Collection
+    {
+        return $this->profiles;
     }
 }

@@ -16,7 +16,7 @@ user_menu:
   elements:
     account: 'Your account'
     profiles: 'Your profiles'
-    services: 'Your services'
+    settings: 'Account settings'
     sign_out: 'Sign out'
     change_language_temporarily: 'Change interface language temporarily by clicking the flag:'
     change_language_permanent: 'To change language permanently go to [Language and region settings].'

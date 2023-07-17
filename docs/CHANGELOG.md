@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.6.0 (2023-07-17)
+### Added
+- service owners can see "Profiles" tab on their service dashboard allowing them to peek who signed in to their services
+- every user in its own dashboard can see the "Profiles" tab, so he can check out the services he signed in to
+- user can remove any profile he created
+- (internal) slight changes in test scenarios and personas related to profiles
+### Updated
+- updated Symfony dependencies
+
 ## 3.5.0 (2023-07-03)
 ### Added
 - installed PiwikPRO analytics suite for consent management and data tracking

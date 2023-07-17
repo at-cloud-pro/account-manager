@@ -2,20 +2,9 @@
 
 {% block html %}
     <body style="min-height: 100vh">
-    <div class="bg-light border-bottom">
-        {% include 'pages/service/common/_nav.html.twig' %}
-        {% if app.current_route in [
-            'app.service.view',
-            'app.service.list-environments',
-            'app.service.settings',
-            'app.service.settings',
-            'app.service.show-environment',
-            'app.service.manager-settings'
-        ] %}
-            {% include 'pages/service/common/_tabs.html.twig' %}
-        {% endif %}
-    </div>
-
+    {{ component('Navigation:Service:Navigation', {
+        service: service is defined and service is not null ? service : null
+    }) }}
     <div class="container">
         {% block service_dashboard_body %}
         {% endblock %}

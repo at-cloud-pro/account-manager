@@ -17,8 +17,8 @@ Feature:
     Scenario: I create profile using id
         Given I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
-            | email    | alice.doe@example.com |
-            | password | awesomealice           |
+            | email    | albert.doe@example.com |
+            | password | awesomealbert          |
         And I expect to be on url starting with "/en/profile/create"
         Then I submit the "create_profile" form with:
             | type | id |
@@ -26,7 +26,7 @@ Feature:
         And I see entity "Profile" in the database:
         """
         {
-            "user": "c8200823-04a2-4bb7-b0e1-563e02bb9dda",
+            "user": "a127c443-f049-4c56-9935-035f755146a5",
             "identifierType": "id"
         }
         """
@@ -34,8 +34,8 @@ Feature:
     Scenario: I create profile using email
         When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
-            | email    | alice.doe@example.com |
-            | password | awesomealice           |
+            | email    | albert.doe@example.com |
+            | password | awesomealbert          |
         And I expect to be on url starting with "/en/profile/create"
         Then I submit the "create_profile" form with:
             | type | email |
@@ -43,9 +43,9 @@ Feature:
         And I see entity "Profile" in the database:
         """
         {
-            "user": "c8200823-04a2-4bb7-b0e1-563e02bb9dda",
+            "user": "a127c443-f049-4c56-9935-035f755146a5",
             "identifierType": "email",
-            "identifierValue": "alice.doe@example.com"
+            "identifierValue": "albert.doe@example.com"
         }
         """
 

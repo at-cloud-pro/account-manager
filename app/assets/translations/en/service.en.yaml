@@ -4,6 +4,7 @@ nav:
 tabs:
   overview: 'Overview'
   environments: 'Environments'
+  profiles: 'Profiles'
   settings: 'Settings'
 
 list:
@@ -20,6 +21,21 @@ overview:
     use_jwt_token: 'Additionally, in order to identify as logged user, use provided JWT token:'
     example_curl: 'Example cURL request:'
   about_service: 'About'
+
+profiles:
+  header: 'Profiles'
+  card:
+    created_at: 'Created {created_at}'
+    identifier_type: 'Identifier type'
+    identifier_value: 'Identifier value'
+    identifier:
+      email: 'E-mail address'
+      id: 'Unique ID'
+    remove_profile: 'Remove profile'
+  none:
+    header: 'No profiles found.'
+    body: 'No one signed into this service. Redirect user to sign in page, once he will sign in you will see his
+    profile here immediately.'
 
 settings:
   menu:
