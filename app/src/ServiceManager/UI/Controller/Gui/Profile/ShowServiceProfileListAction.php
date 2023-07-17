@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Annotation\Route;
 final class ShowServiceProfileListAction extends AbstractController
 {
     #[Route(
-        '{_locale}/service/{service}/profiles',
+        '{_locale}/service/{service}/profile',
         name: 'app.service.profiles',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

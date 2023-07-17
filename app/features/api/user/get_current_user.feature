@@ -73,7 +73,7 @@ Feature:
         """
 
     Scenario: User has no created profile for the service
-        Given I am authenticated as "alice.doe@example.com"
+        Given I am authenticated as "albert.doe@example.com"
         Given I set up HTTP header "X-Sso-External-Service-Id" with value "942374d2-57d5-4deb-80c6-68713b3dbcd9"
         When I send a "GET" request to "/api/security/me"
         And I expect response status code to be 403
