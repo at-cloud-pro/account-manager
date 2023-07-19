@@ -53,21 +53,4 @@
             </div>
         </div>
     </div>
-{#    <div class="d-flex justify-content-end mt-4">#}
-{#        <a class="btn btn-sm btn-primary" href="{{ url('app.service.create-environment', {serviceId: service.id}) }}">#}
-{#            {{ 'environment_list.create_new_environment_button'|trans }}#}
-{#        </a>#}
-{#    </div>#}
-{#    <div class="border rounded rounded-4 mt-4 overflow-hidden">#}
-{#        {% for environment in service.environments %}#}
-{#            <div#}
-{#                class="d-flex align-items-center py-3 px-4{% if environment is not same as service.environments|last %} border-bottom{% endif %}">#}
-{#                <div class="me-4">#}
-{#                    <a href="{{ url('app.service.show-environment', {'serviceId': service.id, 'environmentId': environment.id}) }}"#}
-{#                       cla ss="d-block fw-bold text-decoration-none">{{ environment.name }}</a>#}
-{#                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ environment.host }}</span>#}
-{#                </div>#}
-{#            </div>#}
-{#        {% endfor %}#}
-{#    </div>#}
 {% endblock %}
