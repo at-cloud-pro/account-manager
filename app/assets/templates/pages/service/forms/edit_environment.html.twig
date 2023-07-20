@@ -36,7 +36,10 @@
                 class: 'form-floating',
             },
         }) }}
-
+        {{ form_row(form.type, {
+            label: 'edit_environment.fields.type.label',
+            help: 'edit_environment.fields.type.help',
+        }) }}
 
         <div class="d-flex justify-content-end">
             <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">

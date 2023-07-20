@@ -33,12 +33,14 @@ class ServiceEnvironment
     #[ORM\Column(length: 255)]
     private string $type;
 
-    public function __construct(Uuid $id, string $host, string $url, string $name)
+    public function __construct(Uuid $id, string $host, string $url, string $name, ServiceEnvironmentType $type)
     {
         $this->id = $id;
         $this->host = $host;
         $this->url = $url;
         $this->name = $name;
+
+        $this->type = $type->value;
     }
 
     public function getId(): Uuid

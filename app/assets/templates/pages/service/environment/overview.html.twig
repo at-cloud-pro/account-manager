@@ -39,7 +39,7 @@
     </div>
     <div>
         <h2 class="fs-5 mt-4 mb-3">{{ 'environment_overview.actions.header'|trans }}</h2>
-        <a href="{{ url('app.service.edit-environment', {serviceId: service.id, environmentId: environment.id}) }}"
+        <a href="{{ url('app.service.edit-environment', {service: service.id, environment: environment.id}) }}"
            class="btn btn-sm btn-light border">
             {{ 'environment_overview.actions.edit_button'|trans }}
         </a>

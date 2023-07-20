@@ -25,19 +25,13 @@ final class CreateEnvironmentAction extends AbstractController
     }
 
     #[Route(
-        '{_locale}/service/{serviceId}/environment/create',
+        '{_locale}/service/{service}/environment/create',
         name: 'app.service.create-environment',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    public function __invoke(Request $request, Uuid $serviceId): Response
+    public function __invoke(Request $request, Service $service): Response
     {
-        $service = $this->externalServiceStore->find($serviceId);
         $this->denyAccessUnlessGranted('view', $service);
-
-        // in case request is outdated and for example someone removed service right before
-        if (!$service instanceof Service) {
-            return $this->redirectToRoute('app.service.list');
-        }
 
         $initialData = new CreateEnvironmentData($service);
 
@@ -58,12 +52,13 @@ final class CreateEnvironmentAction extends AbstractController
             Uuid::v4(),
             $formData->host,
             $formData->url,
-            $formData->name
+            $formData->name,
+            $formData->type
         );
 
         $service->addEnvironment($environment);
         $this->externalServiceStore->save($service, true);
 
-        return $this->redirectToRoute('app.service.view', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.view', ['service' => $service->getId()]);
     }
 }

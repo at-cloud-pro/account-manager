@@ -42,6 +42,6 @@ final class RemoveEnvironmentAction extends AbstractController
         $service->removeEnvironment($environment);
         $this->serviceStore->save($service, true);
 
-        return $this->redirectToRoute('app.service.view', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.view', ['service' => $serviceId]);
     }
 }
