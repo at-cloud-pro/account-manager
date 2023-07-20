@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
 
+use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceEnvironmentRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
@@ -28,6 +29,9 @@ class ServiceEnvironment
     #[ORM\ManyToOne(inversedBy: 'environments')]
     #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
     private ?Service $service = null;
+
+    #[ORM\Column(length: 255)]
+    private string $type;
 
     public function __construct(Uuid $id, string $host, string $url, string $name)
     {
@@ -80,5 +84,15 @@ class ServiceEnvironment
     public function setService(?Service $service): void
     {
         $this->service = $service;
+    }
+
+    public function updateType(ServiceEnvironmentType $type): void
+    {
+        $this->type = $type->value;
+    }
+
+    public function getType(): ServiceEnvironmentType
+    {
+        return ServiceEnvironmentType::from($this->type);
     }
 }

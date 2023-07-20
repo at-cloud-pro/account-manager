@@ -11,8 +11,8 @@
         }) }}
         <div class="mt-4">
             <div class="row g-3">
-                {% if service.environments is not empty %}
-                    {% for environment in service.environments %}
+                {% if service.environments|filter(e => e.type.value == 'production') is not empty %}
+                    {% for environment in service.environments|filter(e => e.type.value == 'production') %}
                         <div class="col-12 col-lg-6 col-xl-4">
                             {{ component('Service:EnvironmentCard', { environment: environment }) }}
                         </div>
@@ -38,8 +38,8 @@
         {{ component('SettingsHeader', { text: 'Other environments' }) }}
         <div class="mt-4">
             <div class="row g-3">
-                {% if service.environments is not empty %}
-                    {% for environment in service.environments %}
+                {% if service.environments|filter(e => e.type.value == 'development') is not empty %}
+                    {% for environment in service.environments|filter(e => e.type.value == 'development') %}
                         <div class="col-12 col-lg-6 col-xl-4">
                             {{ component('Service:EnvironmentCard', { environment: environment }) }}
                         </div>
