@@ -7,5 +7,6 @@ namespace App\ServiceManager\Domain;
 enum ServiceEnvironmentType: string
 {
     case Production = 'production';
+
     case Development = 'development';
 }

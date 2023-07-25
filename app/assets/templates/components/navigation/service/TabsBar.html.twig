@@ -9,7 +9,7 @@
             highlightRoutes: ['app.service.view']
         }) }}
         {{ component('Navigation:Tab', {
-            url: url('app.service.list-environments', {'serviceId': this.service.id}),
+            url: url('app.service.list-environments', {'service': this.service.id}),
             text: 'tabs.environments'|trans,
             icon: 'bi-globe',
             highlightRoutes: [

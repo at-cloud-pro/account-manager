@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ServiceManager\Infrastructure\Doctrine\Fixture;
 
 use App\ServiceManager\Domain\ServiceBoardMemberType;
+use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
@@ -34,7 +35,8 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             Uuid::fromString('4958ec02-a358-415a-b423-8ec6bc13fa33'),
             'http://dev.mock-domain-1.com',
             '/mock-url-1',
-            'dev'
+            'dev',
+            ServiceEnvironmentType::Development
         );
 
         $env2 = new ServiceEnvironment(
@@ -42,6 +44,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             'https://mock-domain-1.com',
             '/mock-url-2',
             'prod',
+            ServiceEnvironmentType::Production
         );
 
         $service1->addEnvironment($env1);
@@ -82,20 +85,23 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             Uuid::fromString('bbf6febb-2276-450b-989d-c7322fd93f2a'),
             'http://localhost',
             '/mock-url-3',
-            'dev'
+            'dev',
+            ServiceEnvironmentType::Development
         );
         $env4 = new ServiceEnvironment(
             Uuid::fromString('9a3d5c2c-6d92-48fe-a97c-83ce6cb08f26'),
             'http://stage.mock-domain-2.com',
             '/mock-url-4',
-            'stage'
+            'stage',
+            ServiceEnvironmentType::Development
         );
 
         $env5 = new ServiceEnvironment(
             Uuid::fromString('33e3cc2f-a5fb-4b1b-a48c-7a194f131359'),
             'https://mock-domain-3.com',
             '/mock-url-5',
-            'prod'
+            'prod',
+            ServiceEnvironmentType::Production
         );
 
         $service2->addEnvironment($env3);
@@ -116,7 +122,8 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             Uuid::fromString('fab3a954-8c71-42c2-972f-127dd2e9d788'),
             'https://mock-domain-3.com',
             '/mock-url-6',
-            'prod'
+            'prod',
+            ServiceEnvironmentType::Production
         );
 
         $service3->addEnvironment($env6);

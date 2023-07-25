@@ -13,7 +13,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Uid\Uuid;
 
 final class EditEnvironmentAction extends AbstractController
 {
@@ -54,6 +53,9 @@ final class EditEnvironmentAction extends AbstractController
 
         $this->serviceEnvironmentRepository->add($environment, true);
 
-        return $this->redirectToRoute('app.service.view', ['service' => $service->getId()]);
+        return $this->redirectToRoute('app.service.show-environment', [
+            'service' => $service->getId(),
+            'environment' => $environment->getId(),
+        ]);
     }
 }

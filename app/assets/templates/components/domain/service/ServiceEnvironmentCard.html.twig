@@ -31,7 +31,7 @@
         </div>
     </div>
     <div class="card-body border-top d-flex justify-content-end">
-        <a href="{{ url('app.service.show-environment', {'serviceId': this.environment.service.id, 'environmentId': this.environment.id}) }}" class="btn btn-sm btn-light border stretched-link">
+        <a href="{{ url('app.service.show-environment', {'service': this.environment.service.id, 'environment': this.environment.id}) }}" class="btn btn-sm btn-light border">
             See the details
             <i class="bi bi-arrow-right"></i>
         </a>

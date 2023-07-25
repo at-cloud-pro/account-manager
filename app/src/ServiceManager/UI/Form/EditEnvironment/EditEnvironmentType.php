@@ -24,7 +24,7 @@ final class EditEnvironmentType extends AbstractType
             ->add('type', ChoiceType::class, [
                 'choice_label' => fn (ServiceEnvironmentType $type) => $type->value,
                 'choices' => ServiceEnvironmentType::cases(),
-                'expanded' => true
+                'expanded' => true,
             ])
             ->add('save', SubmitType::class)
         ;

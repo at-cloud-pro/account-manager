@@ -43,7 +43,7 @@
            class="btn btn-sm btn-light border">
             {{ 'environment_overview.actions.edit_button'|trans }}
         </a>
-        <a href="{{ url('app.service.remove-environment', {serviceId: service.id, environmentId: environment.id}) }}"
+        <a href="{{ url('app.service.remove-environment', {service: service.id, environment: environment.id}) }}"
            class="btn btn-sm text-danger btn-light border">
             {{ 'environment_overview.actions.remove_button'|trans }}
         </a>
