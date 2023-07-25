@@ -7,17 +7,17 @@ Project is maintained and aligned fully with PSR 12 PHP code syntax standard.
 Project has PHP CS Fixer installed to handle automatically all necessary changes in all files. You can run it simply
 with composer:
 ```shell
-composer run-lint-fix
+vendor/bin/php-cs-fixer fix --allow-risky=yes
 ```
 which is simple alias for command below:
 ```shell
-./vendor/bin/php-cs-fixer fix --allow-risky=yes
+vendor/bin/php-cs-fixer fix --allow-risky=yes
 ```
 
 Separate command is used in CI environment for testing if each file contains correct code. The below command is ran to
 check syntax:
 ```shell
-composer run-lint-check
+vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes
 ```
 
 ## Naming conventions
