@@ -81,6 +81,10 @@ environment_list:
   create_new_environment_button: 'Create new environment'
 
 environment_overview:
+  heading:
+    environment_type:
+      production: 'Production environment'
+      development: 'Test, staging or development environment'
   integration:
     header: 'Integration instruction'
     redirect_user_to: 'Redirect your potential user to this address:'

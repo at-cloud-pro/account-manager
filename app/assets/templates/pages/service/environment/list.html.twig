@@ -6,7 +6,7 @@
     <div class="mt-4">
         {{ component('SectionHeaderWithButton', {
             text: 'Production environments',
-            buttonUrl: '#',
+            buttonUrl: url('app.service.create-environment', {'service': service.id}),
             buttonText: 'Create new environment'
         }) }}
         <div class="mt-4">

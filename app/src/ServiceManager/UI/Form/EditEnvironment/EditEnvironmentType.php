@@ -23,6 +23,7 @@ final class EditEnvironmentType extends AbstractType
             ->add('url', TextType::class)
             ->add('type', ChoiceType::class, [
                 'choice_label' => fn (ServiceEnvironmentType $type) => 'edit_environment.fields.type.options.' . $type->value,
+                'choice_value' => fn (ServiceEnvironmentType|null $type) => $type->value ?? '',
                 'choices' => ServiceEnvironmentType::cases(),
                 'expanded' => true,
             ])

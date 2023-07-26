@@ -82,6 +82,10 @@ environment_list:
   create_new_environment_button: 'Utwórz nowe środowisko'
 
 environment_overview:
+  heading:
+    environment_type:
+      production: 'Środowisko produkcyjne'
+      development: 'Środowisko testowe, staging lub deweloperskie'
   integration:
     header: 'Instrukcja integracji'
     redirect_user_to: 'Przekieruj swojego potencjalnego użytkownika na adres:'
