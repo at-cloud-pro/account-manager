@@ -25,7 +25,7 @@
             <div
                 class="d-flex align-items-center py-3 px-4{% if service is not same as services|last %} border-bottom{% endif %}">
                 <div class="me-4">
-                    <a href="{{ url('app.service.view', {serviceId: service.id}) }}"
+                    <a href="{{ url('app.service.view', {service: service.id}) }}"
                        class="d-block fw-bold text-decoration-none">{{ service.friendlyName }}</a>
                     <span style="font-size: 0.8em;" class="d-block text-muted">{{ service.canonicalName }}</span>
                 </div>

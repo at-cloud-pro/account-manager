@@ -7,7 +7,7 @@ tests.
 Use the command below to run unit tests:
 
 ```
-docker compose run -e APP_ENV=test --rm app composer run-unit-tests
+docker compose run -e APP_ENV=test --rm app php bin/phpunit --do-not-cache-result --testsuite unit
 ```
 
 ## CLI functional tests
@@ -15,7 +15,7 @@ docker compose run -e APP_ENV=test --rm app composer run-unit-tests
 Use the command below to run CLI functional tests:
 
 ```
-docker compose run -e APP_ENV=test -it --rm app composer run-functional-tests
+docker compose run -e APP_ENV=test -it --rm app php bin/phpunit --do-not-cache-result --testsuite functional
 ```
 
 ## API functional tests

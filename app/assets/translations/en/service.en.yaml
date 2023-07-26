@@ -81,6 +81,10 @@ environment_list:
   create_new_environment_button: 'Create new environment'
 
 environment_overview:
+  heading:
+    environment_type:
+      production: 'Production environment'
+      development: 'Test, staging or development environment'
   integration:
     header: 'Integration instruction'
     redirect_user_to: 'Redirect your potential user to this address:'
@@ -106,6 +110,12 @@ create_new_environment:
       label: 'Redirection URL'
       help: 'The path that will be added right after host. Adding your own GET params to the path is not
       yet possible. Example: /after-login.'
+    type:
+      label: 'Environment type'
+      help: 'Insights and stats are available only for production environments.'
+      options:
+        production: 'Production'
+        development: 'Development'
     cancel: 'Cancel'
     submit: 'Save changes'
   form_errors:
@@ -126,6 +136,12 @@ edit_environment:
       label: 'Redirection URL'
       help: 'The path that will be added right after host. Adding your own GET params to the path is not
       yet possible. Example: /after-login.'
+    type:
+      label: 'Environment type'
+      help: 'Insights and stats are available only for production environments.'
+      options:
+        production: 'Production'
+        development: 'Tests, staging or development'
     cancel: 'Cancel'
     submit: 'Save changes'
 

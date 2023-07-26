@@ -3,13 +3,13 @@
 <nav class="navbar pt-2 pb-0 bg-light">
     <ul class="ms-3 fs-6 navbar-nav flex-row">
         {{ component('Navigation:Tab', {
-            url: url('app.service.view', {'serviceId': this.service.id}),
+            url: url('app.service.view', {'service': this.service.id}),
             text: 'tabs.overview'|trans,
             icon: 'bi-house-door',
             highlightRoutes: ['app.service.view']
         }) }}
         {{ component('Navigation:Tab', {
-            url: url('app.service.list-environments', {'serviceId': this.service.id}),
+            url: url('app.service.list-environments', {'service': this.service.id}),
             text: 'tabs.environments'|trans,
             icon: 'bi-globe',
             highlightRoutes: [

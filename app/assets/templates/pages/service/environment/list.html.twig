@@ -3,33 +3,54 @@
 {% trans_default_domain 'service' %}
 
 {% block service_dashboard_body %}
-    <div class="d-flex justify-content-end mt-4">
-        <a class="btn btn-sm btn-primary" href="{{ url('app.service.create-environment', {serviceId: service.id}) }}">
-            {{ 'environment_list.create_new_environment_button'|trans }}
-        </a>
-    </div>
-    <div class="border rounded rounded-4 mt-4 overflow-hidden">
-        <div class="bg-light d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
-            {#            <div class="d-flex align-items-center"> #}
-            {#                <a class="me-3 text-decoration-none" href="#"> #}
-            {#                    <span class="bi bi-power text-success"></span> #}
-            {#                    <strong class="text-dark">Active</strong> #}
-            {#                </a> #}
-            {#                <a class="text-decoration-none text-muted me-3" href="#"> #}
-            {#                    <span class="bi bi-power"></span> #}
-            {#                    <span>Inactive</span> #}
-            {#                </a> #}
-            {#            </div> #}
+    <div class="mt-4">
+        {{ component('SectionHeaderWithButton', {
+            text: 'Production environments',
+            buttonUrl: url('app.service.create-environment', {'service': service.id}),
+            buttonText: 'Create new environment'
+        }) }}
+        <div class="mt-4">
+            <div class="row g-3">
+                {% if service.environments|filter(e => e.type.value == 'production') is not empty %}
+                    {% for environment in service.environments|filter(e => e.type.value == 'production') %}
+                        <div class="col-12 col-lg-6 col-xl-4">
+                            {{ component('Service:EnvironmentCard', { environment: environment }) }}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 col-lg-6 col-xl-4">
+                        <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
+                        <p>{{ 'profiles.none.body'|trans }}</p>
+                    </div>
+                {% endif %}
+            </div>
         </div>
-        {% for environment in service.environments %}
-            <div
-                class="d-flex align-items-center py-3 px-4{% if environment is not same as service.environments|last %} border-bottom{% endif %}">
-                <div class="me-4">
-                    <a href="{{ url('app.service.show-environment', {'serviceId': service.id, 'environmentId': environment.id}) }}"
-                       class="d-block fw-bold text-decoration-none">{{ environment.name }}</a>
-                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ environment.host }}</span>
+        {#
+        {{ component('SettingsHeader', { text: 'Internal test environment' }) }}
+        <div class="mt-4">
+            <div class="row g-3">
+                <div class="col-12 col-lg-6 col-xl-4">
+                    {{ component('Service:EnvironmentCard', { environment: service.environments|first }) }}
                 </div>
             </div>
-        {% endfor %}
+        </div>
+        #}
+        {{ component('SettingsHeader', { text: 'Other environments' }) }}
+        <div class="mt-4">
+            <div class="row g-3">
+                {% if service.environments|filter(e => e.type.value == 'development') is not empty %}
+                    {% for environment in service.environments|filter(e => e.type.value == 'development') %}
+                        <div class="col-12 col-lg-6 col-xl-4">
+                            {{ component('Service:EnvironmentCard', { environment: environment }) }}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 col-lg-6 col-xl-4">
+                        <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
+                        <p>{{ 'profiles.none.body'|trans }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
     </div>
 {% endblock %}

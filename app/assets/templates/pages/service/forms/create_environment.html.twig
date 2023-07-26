@@ -36,10 +36,13 @@
                 class: 'form-floating',
             },
         }) }}
-
+        {{ form_row(form.type, {
+            label: 'create_new_environment.fields.type.label',
+            help: 'create_new_environment.fields.type.help',
+        }) }}
 
         <div class="d-flex justify-content-end">
-            <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">
+            <a href="{{ url('app.service.list-environments', {service: service.id}) }}" class="btn btn-light border me-2">
                 {{ 'create_new_environment.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {

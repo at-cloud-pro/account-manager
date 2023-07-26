@@ -82,6 +82,10 @@ environment_list:
   create_new_environment_button: 'Utwórz nowe środowisko'
 
 environment_overview:
+  heading:
+    environment_type:
+      production: 'Środowisko produkcyjne'
+      development: 'Środowisko testowe, staging lub deweloperskie'
   integration:
     header: 'Instrukcja integracji'
     redirect_user_to: 'Przekieruj swojego potencjalnego użytkownika na adres:'
@@ -108,6 +112,12 @@ create_new_environment:
       label: 'Adres URL przekierowania'
       help: 'Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania
         własnych parametrów GET zapytania. Przykład: /after-login.'
+    type:
+      label: 'Rodzaj środowiska'
+      help: 'Dane i telemetria zbierane są tylko dla środowisk produkcyjnych.'
+      options:
+        production: 'Produkcyjne'
+        development: 'Testowe, staging lub deweloperskie'
     cancel: 'Anuluj'
     submit: 'Stwórz nowe środowisko'
   form_errors:
@@ -129,6 +139,12 @@ edit_environment:
       label: 'Adres URL przekierowania'
       help: 'Ścieżka którą aplikacja wklei tuż po adresie serwera WWW. Na ten moment nie ma możliwości dodawania
         własnych parametrów GET zapytania. Przykład: /after-login.'
+    type:
+      label: 'Rodzaj środowiska'
+      help: 'Dane i telemetria zbierane są tylko dla środowisk produkcyjnych.'
+      options:
+        production: 'Produkcyjne'
+        development: 'Testowe, staging lub deweloperskie'
     cancel: 'Anuluj'
     submit: 'Zapisz zmiany'
 

@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: [ "**", "!**.md" ]
 env:
-  PACKAGE_VERSION: "3.6.0"
+  PACKAGE_VERSION: "3.7.0"
 jobs:
   version:
     runs-on: "ubuntu-22.04"
@@ -31,15 +31,15 @@ jobs:
       - { name: "Lint YAML translation files", run: "docker-compose exec -T app bin/console lint:yaml assets/translations" }
       - { name: "Lint Twig templates", run: "docker-compose exec -T app bin/console lint:twig assets/templates" }
       - { name: "Lint Doctrine schema", run: "docker-compose exec -T app bin/console doctrine:schema:validate --skip-sync -vvv --no-interaction" }
-      - { name: "Lint PHP source code", run: "docker-compose exec -T app composer run-lint-check" }
-      - { name: "Run code static analysis", run: "docker-compose exec -T app composer run-phpstan-analysis" }
+      - { name: "Lint PHP source code", run: "docker-compose exec -T app vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes" }
+      - { name: "Run code static analysis", run: "docker-compose exec -T app vendor/bin/phpstan analyse" }
 
       # Unit tests
-      - { name: "Unit tests", run: "docker-compose exec -T app composer run-unit-tests" }
+      - { name: "Unit tests", run: "docker-compose exec -T app php bin/phpunit --do-not-cache-result --testsuite unit" }
 
       # Functional tests
       - { name: "Prepare test environment", run: "bash bin/ci/prepare-test-env" }
-      - { name: "CLI functional tests", run: "docker-compose exec -T app composer run-functional-tests" }
+      - { name: "CLI functional tests", run: "docker-compose exec -T app php bin/phpunit --do-not-cache-result --testsuite functional" }
       - { name: "GUI functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite gui" }
       - { name: "API functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite api" }
   security:

@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.7.0 (2023-07-26)
+### Added
+- service environments now are differentiated between development and production
+- every service is development by default
+### Updated
+- updated Symfony to version 6.3
+- updated other dependencies
+### Fixed
+- user experience is optimized by adding additional cues in the interface
+- user experience is better now when abandoning the form
+- users will not be logged out after each update
+- (internal) JWT certs are passed now as env variable
+
 ## 3.6.0 (2023-07-17)
 ### Added
 - service owners can see "Profiles" tab on their service dashboard allowing them to peek who signed in to their services
@@ -115,7 +128,7 @@ settings
 ### Added
 - (internal) app switched from phpunit to behat and gherkin-based tests
 - (internal) fixtures upgrades to accommodate new test suite
-- modernized test suite to ensure highest delivery quality
+- modernized test suite to ensure the highest delivery quality
 
 ## 2.7.0 (2023-03-23)
 ### Added

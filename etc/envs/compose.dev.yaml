@@ -25,14 +25,14 @@ services:
       SENDGRID_API_KEY: "null://null"
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
-    ports: ["48080:80"]
+    ports: ["80:80"]
     volumes:
       - { type: volume, source: composer_cache, target: /root/.composer/cache }
       - { type: bind, source: ./app, target: /app }
       - { type: bind, source: ./docs, target: /app/docs }
     working_dir: /app
   mariadb:
-    ports: ["43306:3306"]
+    ports: ["3306:3306"]
 volumes:
   composer_cache:
     driver: local

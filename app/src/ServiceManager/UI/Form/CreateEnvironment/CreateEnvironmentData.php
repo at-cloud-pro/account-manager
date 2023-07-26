@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Form\CreateEnvironment;
 
+use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -20,6 +21,8 @@ final class CreateEnvironmentData
 
     #[Assert\NotBlank]
     public string $url;
+
+    public ServiceEnvironmentType $type;
 
     public Service $service;
 

@@ -4,43 +4,28 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Controller\Gui\Environment;
 
-use App\ServiceManager\Domain\Store\ServiceStoreInterface;
+use App\Common\UI\Controller\AbstractCommandBusAwareController;
+use App\ServiceManager\Application\Command\CreateEnvironment\CreateEnvironmentCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use App\ServiceManager\UI\Form\CreateEnvironment\CreateEnvironmentData;
 use App\ServiceManager\UI\Form\CreateEnvironment\CreateEnvironmentType;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Uid\Uuid;
 
-final class CreateEnvironmentAction extends AbstractController
+final class CreateEnvironmentAction extends AbstractCommandBusAwareController
 {
-    private ServiceStoreInterface $externalServiceStore;
-
-    public function __construct(ServiceStoreInterface $externalServiceStore)
-    {
-        $this->externalServiceStore = $externalServiceStore;
-    }
-
     #[Route(
-        '{_locale}/service/{serviceId}/environment/create',
+        '{_locale}/service/{service}/environment/create',
         name: 'app.service.create-environment',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    public function __invoke(Request $request, Uuid $serviceId): Response
+    public function __invoke(Request $request, Service $service): Response
     {
-        $service = $this->externalServiceStore->find($serviceId);
         $this->denyAccessUnlessGranted('view', $service);
 
-        // in case request is outdated and for example someone removed service right before
-        if (!$service instanceof Service) {
-            return $this->redirectToRoute('app.service.list');
-        }
-
         $initialData = new CreateEnvironmentData($service);
-
         $form = $this->createForm(CreateEnvironmentType::class, $initialData);
         $form->handleRequest($request);
 
@@ -53,17 +38,21 @@ final class CreateEnvironmentAction extends AbstractController
 
         /** @var CreateEnvironmentData $formData */
         $formData = $form->getData();
+        $newEnvironmentId = Uuid::v4();
 
-        $environment = new ServiceEnvironment(
-            Uuid::v4(),
+        $command = new CreateEnvironmentCommand(
+            $service->getId(),
+            $newEnvironmentId,
             $formData->host,
             $formData->url,
-            $formData->name
+            $formData->name,
+            $formData->type
         );
+        $this->do($command);
 
-        $service->addEnvironment($environment);
-        $this->externalServiceStore->save($service, true);
-
-        return $this->redirectToRoute('app.service.view', ['serviceId' => $serviceId]);
+        return $this->redirectToRoute('app.service.show-environment', [
+            'service' => $service->getId(),
+            'environment' => $newEnvironmentId,
+        ]);
     }
 }

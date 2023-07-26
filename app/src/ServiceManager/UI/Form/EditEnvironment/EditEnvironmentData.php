@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Form\EditEnvironment;
 
+use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use Symfony\Component\Uid\Uuid;
@@ -25,12 +26,15 @@ final class EditEnvironmentData
     #[Assert\NotBlank]
     public string $url;
 
+    public ServiceEnvironmentType $type;
+
     public function __construct(ServiceEnvironment $environment, Service $service)
     {
         $this->environmentId = $environment->getId();
         $this->name = $environment->getName();
         $this->host = $environment->getHost();
         $this->url = $environment->getUrl();
+        $this->type = $environment->getType();
 
         $this->service = $service;
     }

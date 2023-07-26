@@ -33,12 +33,12 @@ the most features we use Composer Scripts, defined in `scripts` tag in `./app/co
 Our process starts with extensive lint check - meaning we're checking if all white characters are exactly where they
 should be.
 ```shell
-composer run-lint-check
+vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes
 ```
 
 Then we're running static analysis with **PhpStan** tool.
 ```shell
-composer run-phpstan-analysis
+vendor/bin/phpstan analyse
 ```
 > Commands above are designed to fail the CI pipeline if any violation of code syntax or violation of a commonly-knew
 > good practice is found. You should run these commands before pushing a code into your branch, the checks in CI are
@@ -47,12 +47,12 @@ composer run-phpstan-analysis
 Now, when we are sure that our code meets the standards, we can proceed to run application tests.
 
 ```shell
-composer run-unit-tests
+php bin/phpunit --do-not-cache-result --testsuite unit
 ```
 As self-described - runs application unit tests.
 
 ```shell
-APP_ENV=test composer run-functional-tests
+APP_ENV=test composer php bin/phpunit --do-not-cache-result --testsuite functional
 ```
 Runs functional test suite.
 
