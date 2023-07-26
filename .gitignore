@@ -1,15 +1,4 @@
 #############################
-### System
-#############################
-*.bak
-*.swp
-*.tmp
-*~
-.DS_Store
-desktop.ini
-thumbs.db
-
-#############################
 ### IDE
 #############################
 # PhpStorm
@@ -20,9 +9,6 @@ thumbs.db
 #############################
 # Currently used profile
 /compose.override.yaml
-
-# Certs
-app/config/jwt/*.pem
 
 #############################
 ### PHP / Symfony
@@ -39,6 +25,3 @@ app/var
 
 # Front-end bundles
 app/public/bundles
-
-# Behat configuration file
-/behat.yml

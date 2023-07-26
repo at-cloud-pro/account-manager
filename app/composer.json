@@ -61,7 +61,6 @@
         "phpunit/phpunit": "^9.6",
         "symfony/browser-kit": "6.3.*",
         "symfony/css-selector": "6.3.*",
-        "symfony/maker-bundle": "^1.50",
         "symfony/phpunit-bridge": "6.3.*",
         "symfony/stopwatch": "6.3.*",
         "symfony/web-profiler-bundle": "6.3.*"
@@ -103,10 +102,7 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts",
-            "mkdir -p config/jwt",
-            "openssl genrsa -out config/jwt/private.pem 4096",
-            "openssl rsa -pubout -in config/jwt/private.pem -out config/jwt/public.pem"
+            "@auto-scripts"
         ],
         "post-update-cmd": [
             "@auto-scripts"
