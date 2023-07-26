@@ -39,6 +39,7 @@ final class EditEnvironmentAction extends AbstractController
         if (!$form->isSubmitted() || !$form->isValid()) {
             return $this->render('pages/service/forms/edit_environment.html.twig', [
                 'service' => $service,
+                'environment' => $environment,
                 'form' => $form->createView(),
             ]);
         }

@@ -42,7 +42,10 @@
         }) }}
 
         <div class="d-flex justify-content-end">
-            <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">
+            <a href="{{ url('app.service.show-environment', {
+                'service': service.id,
+                'environment': environment.id
+            }) }}" class="btn btn-light border me-2">
                 {{ 'edit_environment.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {

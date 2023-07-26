@@ -106,6 +106,12 @@ create_new_environment:
       label: 'Redirection URL'
       help: 'The path that will be added right after host. Adding your own GET params to the path is not
       yet possible. Example: /after-login.'
+    type:
+      label: 'Environment type'
+      help: 'Insights and stats are available only for production environments.'
+      options:
+        production: 'Production'
+        development: 'Development'
     cancel: 'Cancel'
     submit: 'Save changes'
   form_errors:
@@ -126,6 +132,12 @@ edit_environment:
       label: 'Redirection URL'
       help: 'The path that will be added right after host. Adding your own GET params to the path is not
       yet possible. Example: /after-login.'
+    type:
+      label: 'Environment type'
+      help: 'Insights and stats are available only for production environments.'
+      options:
+        production: 'Production'
+        development: 'Tests, staging or development'
     cancel: 'Cancel'
     submit: 'Save changes'
 
