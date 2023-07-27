@@ -1,29 +1,27 @@
 {% trans_default_domain 'landing' %}
 
 <nav class="container navbar sticky-top bg-light border-bottom w-100">
-    <a class="navbar-brand" href="/">
+    <a class="navbar-brand mx-2" href="/">
         <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="30" height="24">
         <span class="exo text-secondary">AT Cloud</span>
     </a>
 
     <div class="d-flex">
-        {#        <div class="dropdown"> #}
-        {#            <button class="btn btn-sm btn-primary dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false"> #}
-        {#                <span title="Change the website language" class="bi bi-translate"></span> #}
-        {#            </button> #}
-        {#            <ul class="dropdown-menu" style="border-color: #40bf7e"> #}
-        {#                <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'en'}) }}"> #}
-        {#                        🇺🇸 English #}
-        {#                    </a></li> #}
-        {#                <li><a class="dropdown-item" href="{{ url('app.landing', {'_locale': 'pl'}) }}"> #}
-        {#                        🇵🇱 Polski #}
-        {#                    </a></li> #}
-        {#            </ul> #}
-        {#        </div> #}
-        {% if app.request.attributes.get('_route') is not same as 'app.sign_in' %}
-            <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
-                {{ 'landing.nav.sign_in_button'|trans }}
-            </a>
+        {% if app.current_route not in ['app.sign_in'] %}
+            {% if app.user is not null %}
+                <div class="d-flex align-items-center">
+                    <a class="mx-2 btn btn-sm btn-primary border-0" href="{{ url('app.account.view', { account: app.user }) }}">
+                        <span class="me-1 bi bi-person text-white"></span>
+                        <span class="text-white">{{ app.user.name }}</span>
+                        <span class="ms-1 bi bi-arrow-up-right text-white"></span>
+                    </a>
+                </div>
+            {% else %}
+                <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
+                    <span>{{ 'landing.nav.sign_in_button'|trans }}</span>
+                    <span class="ms-1 bi bi-arrow-up-right text-white"></span>
+                </a>
+            {% endif %}
         {% endif %}
     </div>
 </nav>
