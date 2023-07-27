@@ -1,9 +1,13 @@
 {% trans_default_domain 'landing' %}
 
-<div class="px-4 pt-5 pb-md-2 py-lg-5 my-lg-5 text-center">
-    <img class="d-block mx-auto mb-4" src="/image/at_cloud_logo.svg" alt="" width="72" height="57">
-    <h1 class="display-5 fw-bold exo">{{ 'landing.hero.title'|trans }}</h1>
-    <div class="col-lg-6 mx-auto">
-        <p class="lead mb-4">{{ 'landing.hero.content'|trans|replace({'[': '<span class="fw-bold">', ']': '</span>'})|raw }}</p>
+<div class="px-4 pt-5 pb-md-2 py-lg-5 my-lg-5">
+    <div class="d-flex flex-shrink-1 justify-content-center align-items-center my-5" style="min-height: 25vh">
+        <div class="bg-morphic flex-shrink-1 d-flex justify-content-center align-items-center m-4" style="width: 100px; height: 100px">
+            <img class="w-100 h-100 p-3" src="/image/at_cloud_logo_bw.svg">
+        </div>
+        <h1 class="exo text-start m-4 lh-1">
+            <span class="d-block display-1 text-secondary lh-1">AT Cloud</span>
+            <span class="d-block display-4 text-secondary lh-1">Account manager</span>
+        </h1>
     </div>
 </div>

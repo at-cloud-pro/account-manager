@@ -3,10 +3,6 @@ landing:
     page_title: "Nowoczesne zarządzanie użytkownikami dla Twojego biznesu"
   nav:
     sign_in_button: "Zaloguj się"
-  hero:
-    title: "Nowoczesne zarządzanie dla Twojego biznesu"
-    content: "Usprawnij procesy kontroli dostępu i uwierzytelniania w Twojej organizacji dzięki naszym nowoczesnym
-    rozwiązaniom [IAM] (zarządzanie tożsamością i autoryzacją dostępu) oraz [SSO] (ujednolicony system logowania)."
   management:
     title: "[Zarządzaj użytkownikami] wygodnie jak nigdy wcześniej"
     content: "Rozumiemy, że zarządzanie kontami użytkowników i zapewnienie bezpiecznego dostępu jest kluczowe dla

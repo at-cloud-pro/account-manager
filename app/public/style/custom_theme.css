@@ -10,6 +10,11 @@
     color: var(--brand-color-text);
 }
 
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 /* Bootstrap Button */
 .btn-primary {
     background-color: #40bf7e;
@@ -99,4 +104,11 @@
 
 .disabled>.page-link {
     color: gray!important;
+}
+
+.bg-morphic {
+    border-radius: 1rem;
+    background: linear-gradient(145deg, #79d2a4, #339864);
+    box-shadow:  10px 10px 30px #d3d4d5,
+    -10px -10px 30px #ffffff;
 }
