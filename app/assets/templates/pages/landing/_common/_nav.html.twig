@@ -10,16 +10,16 @@
         {% if app.current_route not in ['app.sign_in'] %}
             {% if app.user is not null %}
                 <div class="d-flex align-items-center">
-                    <a class="mx-2 btn btn-sm btn-primary border-0" href="{{ url('app.account.view', { account: app.user }) }}">
-                        <span class="fa-regular fa-user text-white me-2"></span>
-                        <span class="text-white">{{ app.user.name }}</span>
-                        <span class="fa-regular fa-arrow-up-right ms-1 text-white"></span>
+                    <a class="mx-2 btn btn-sm btn-primary" href="{{ url('app.account.view', { account: app.user }) }}">
+                        <span class="fa-regular fa-user me-2"></span>
+                        <span>{{ app.user.name }}</span>
+                        <span class="fa-regular fa-arrow-up-right ms-1"></span>
                     </a>
                 </div>
             {% else %}
-                <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
-                    <span class="text-white">{{ 'landing.nav.sign_in_button'|trans }}</span>
-                    <span class="fa-regular fa-arrow-up-right ms-1 text-white"></span>
+                <a class="btn btn-sm btn-gradient border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
+                    <span>{{ 'landing.nav.sign_in_button'|trans }}</span>
+                    <span class="fa-regular fa-arrow-up-right ms-1"></span>
                 </a>
             {% endif %}
         {% endif %}

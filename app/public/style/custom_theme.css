@@ -7,7 +7,7 @@
 
 /* Default text body color */
 * {
-    color: var(--brand-color-text);
+    color: inherit; !important;
 }
 
 body {
