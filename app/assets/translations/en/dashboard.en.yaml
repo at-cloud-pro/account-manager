@@ -1,5 +1,4 @@
 app_menu:
-  title: 'App menu'
   close_button: 'Close menu'
   elements:
     home: 'Home'

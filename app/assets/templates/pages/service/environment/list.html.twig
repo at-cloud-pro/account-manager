@@ -9,7 +9,7 @@
             buttonUrl: url('app.service.create-environment', {'service': service.id}),
             buttonText: 'Create new environment'
         }) }}
-        <div class="mt-4">
+        <div class="mb-4">
             <div class="row g-3">
                 {% if service.environments|filter(e => e.type.value == 'production') is not empty %}
                     {% for environment in service.environments|filter(e => e.type.value == 'production') %}
@@ -36,7 +36,7 @@
         </div>
         #}
         {{ component('SettingsHeader', { text: 'Other environments' }) }}
-        <div class="mt-4">
+        <div class="mb-4">
             <div class="row g-3">
                 {% if service.environments|filter(e => e.type.value == 'development') is not empty %}
                     {% for environment in service.environments|filter(e => e.type.value == 'development') %}

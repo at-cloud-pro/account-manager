@@ -112,3 +112,10 @@ body {
     box-shadow:  10px 10px 30px #d3d4d5,
     -10px -10px 30px #ffffff;
 }
+
+.bg-morphic-sm {
+    border-radius: 5px;
+    background: linear-gradient(145deg, #79d2a4, #339864);
+    box-shadow:  3px 3px 10px #d3d4d5,
+    -5px -5px 15px #ffffff;
+}

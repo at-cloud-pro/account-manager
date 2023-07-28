@@ -1,12 +1,17 @@
 {% trans_default_domain 'dashboard' %}
 
-<div class="offcanvas offcanvas-start border-0 rounded-end-4" style="width: 300px" tabindex="-1" id="app-menu-offcanvas"
+<div class="offcanvas offcanvas-start border-0 rounded-end-3" style="width: 300px" tabindex="-1" id="app-menu-offcanvas"
      aria-labelledby="app-menu-label">
     <div class="offcanvas-header">
-        <div class="ms-1" id="#button-left-menu">
-            <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="40" height="32">
+        <div class="d-flex justify-content-center align-items-center">
+            <div class="my-1 bg-morphic-sm flex-shrink-1 d-flex justify-content-center align-items-center" style="width: 33px; height: 33px" id="#button-left-menu">
+                <img class="w-100 h-100 p-1" src="/image/at_cloud_logo_bw.svg" alt="AT Cloud logo">
+            </div>
+            <h2 class="ms-3 offcanvas-title exo text-secondary" id="app-menu-label">
+                <span class="fs-5 d-block lh-sm">AT Cloud</span>
+                <span class="fs-6 d-block lh-sm">Account Manager</span>
+            </h2>
         </div>
-        <h2 class="offcanvas-title visually-hidden" id="app-menu-label">{{ 'app_menu.title'|trans }}</h2>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas"
                 aria-label="{{ 'app_menu.close_button'|trans }}"></button>
     </div>
