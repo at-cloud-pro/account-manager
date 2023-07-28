@@ -5,7 +5,7 @@
         {{ component('Navigation:Tab', {
             url: url('app.account.view', {userId: account.id}),
             text: 'tabs.overview'|trans,
-            icon: 'bi-house-door',
+            icon: 'fa-house',
             highlightRoutes: [
                 'app.account.view',
                 'app.account.update-billing-data'
@@ -14,7 +14,7 @@
         {{ component('Navigation:Tab', {
             url: url('app.account.profiles', {account: account.id}),
             text: 'tabs.profiles'|trans,
-            icon: 'bi-person-gear',
+            icon: 'fa-user-gear',
             highlightRoutes: [
                 'app.account.profiles'
             ]
@@ -22,7 +22,7 @@
         {{ component('Navigation:Tab', {
             url: url('app.account.settings', {userId: account.id}),
             text: 'tabs.settings'|trans,
-            icon: 'bi-gear',
+            icon: 'fa-gear',
             highlightRoutes: [
                 'app.account.settings',
                 'app.account.language-and-region-settings',

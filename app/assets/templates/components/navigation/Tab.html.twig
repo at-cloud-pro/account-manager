@@ -1,14 +1,14 @@
 {% if app.current_route in this.highlightRoutes %}
     <li class="h-100 border-bottom border-3 mx-1 pb-2" style="border-color: #40bf7e !important;">
         <a class="btn btn-sm btn-light border-0 rounded-3 fw-bold" href="{{ this.url }}">
-            <span class="bi {{ this.icon }} me-1"></span>
+            <span class="fa-regular {{ this.icon }} me-1"></span>
             <span>{{ this.text }}</span>
         </a>
     </li>
 {% else %}
     <li class="mx-1 pb-2">
         <a class="btn btn-sm btn-light border-0 rounded-3" href="{{ this.url }}">
-            <span class="bi {{ this.icon }} me-1"></span>
+            <span class="fa-regular {{ this.icon }} me-1"></span>
             <span>{{ this.text }}</span>
         </a>
     </li>

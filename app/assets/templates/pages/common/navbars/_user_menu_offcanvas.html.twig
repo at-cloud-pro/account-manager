@@ -13,20 +13,21 @@
     <div class="offcanvas-body pb-5">
         <a class="btn btn-sm btn-white w-100 text-start my-1"
            href="{{ url('app.account.view', {userId: app.user.id}) }}">
-            <span class="bi bi-person text-secondary"></span>
+            <span class="fa-regular fa-house-user text-secondary"></span>
             <span class="ms-2 text-secondary">{{ 'user_menu.elements.account'|trans }}</span>
         </a>
         <hr>
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.account.profiles', {account: app.user.id}) }}">
-            <span class="bi bi-person-gear text-secondary"></span>
+            <span class="fa-regular fa-square-user text-secondary"></span>
             <span class="ms-2 text-secondary">{{ 'user_menu.elements.profiles'|trans }}</span>
         </a>
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.account.settings', {userId: app.user.id}) }}">
-            <span class="bi bi-gear text-secondary"></span>
+            <span class="fa-regular fa-gear text-secondary"></span>
             <span class="ms-2 text-secondary">{{ 'user_menu.elements.settings'|trans }}</span>
         </a>
         <hr>
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.sign_out') }}">
+            <span class="fa-regular fa-right-from-bracket text-danger"></span>
             <span class="ms-2 text-danger">{{ 'user_menu.elements.sign_out'|trans }}</span>
         </a>
     </div>
