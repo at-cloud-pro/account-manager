@@ -11,6 +11,11 @@ overview:
   viewing_as_admin: 'Przeglądasz tego użytkownika jako [{user}] (administrator). To [nie] jest Twoje konto.'
   billing_data:
     header: 'Dane rozliczeniowe'
+    company_name: 'Osoba / nazwa firmy'
+    address: 'Adres'
+    tax_identifier: 'Numer NIP'
+    court_registry_identifier: 'Numer KRS'
+    no_data: 'brak danych'
   main:
     all_set: 'Wszystko w porządku.'
 
