@@ -3,6 +3,7 @@ landing:
     page_title: "Modern, sleek account manager"
   nav:
     sign_in_button: "Sign in"
+    sign_out_button: "Sign out"
   management:
     title: "[Manage your users] like never before"
     content: "We understand that managing user accounts and ensuring secure access is critical to business success, and

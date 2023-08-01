@@ -3,6 +3,7 @@ landing:
     page_title: "Nowoczesne zarządzanie użytkownikami dla Twojego biznesu"
   nav:
     sign_in_button: "Zaloguj się"
+    sign_out_button: "Wyloguj się"
   management:
     title: "[Zarządzaj użytkownikami] wygodnie jak nigdy wcześniej"
     content: "Rozumiemy, że zarządzanie kontami użytkowników i zapewnienie bezpiecznego dostępu jest kluczowe dla

@@ -9,11 +9,17 @@
     <div class="d-flex">
         {% if app.current_route not in ['app.sign_in'] %}
             {% if app.user is not null %}
-                <div class="d-flex align-items-center">
-                    <a class="mx-2 btn btn-sm btn-primary" href="{{ url('app.account.view', { account: app.user }) }}">
+                <div class="d-flex align-items-center mx-2">
+                    <a class="me-1 btn btn-sm btn-primary" href="{{ url('app.account.view', { account: app.user }) }}">
                         <span class="fa-regular fa-user me-2"></span>
                         <span>{{ app.user.name }}</span>
                         <span class="fa-regular fa-arrow-up-right ms-1"></span>
+                    </a>
+                    <a class="btn btn-sm btn-outline-danger"
+                       title="{{ 'landing.nav.sign_out_button'|trans }}"
+                       href="{{ url('app.sign_out') }}"
+                    >
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     </a>
                 </div>
             {% else %}
