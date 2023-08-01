@@ -14,10 +14,10 @@ For the backend we're using PHP and Symfony in versions given below:
 Our frontend is generated with the PHP server (server-side rendering). We are using some vendors to create
 human interfaces faster.
 
-| Vendor          | Version |
-|-----------------|---------|
-| Bootstrap       | 5.3.1   |
-| Bootstrap Icons | 1.10.3  |
+| Vendor           | Version |
+|------------------|---------|
+| Bootstrap        | 5.3.1   |
+| Font Awesome Pro | 6.4.0   |
 
 ## Development
 All the necessary information about the development you can find [here](./docs/DEVELOPMENT.md).

@@ -65,7 +65,7 @@
                 {% if service.board|length > 1 %}
                     <a href="{{ url('app.service.change-owner', {'service': service.id}) }}"
                        class="btn btn-light text-danger border w-100">
-                        <span aria-hidden="true" class="bi bi-archive text-danger"></span>
+                        <span aria-hidden="true" class="fa-regular fa-archive text-danger"></span>
                         {{ 'settings.managers.change_owner.button'|trans }}
                     </a>
                 {% else %}

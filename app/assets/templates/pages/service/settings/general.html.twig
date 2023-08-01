@@ -11,7 +11,6 @@
                 <a class="btn btn-light border w-25 my-3"
                    href="{{ url('app.service.disable', {service: service.id}) }}"
                 >
-                    <span aria-hidden="true" class="bi bi-archive"></span>
                     <span>{{ 'settings.general.disable_service.button'|trans }}</span>
                 </a>
             </div>
@@ -21,7 +20,6 @@
                 <a class="btn btn-light text-success border w-25 my-3"
                    href="{{ url('app.service.enable', {service: service.id}) }}"
                 >
-                    <span aria-hidden="true" class="bi bi-archive"></span>
                     <span>{{ 'settings.general.enable_service.button'|trans }}</span>
                 </a>
             </div>
@@ -35,7 +33,6 @@
                href="{{ path('app.service.remove', {
                    'service': service.id
                }) }}">
-                <span aria-hidden="true" class="bi bi-trash text-danger"></span>
                 <span class="text-danger">{{ 'settings.general.remove_service.button'|trans }}</span>
             </a>
         </div>
