@@ -11,7 +11,7 @@ jobs:
     steps:
       # Checkout repository
       - { name: "Clone git repository", uses: "actions/checkout@v3" }
-      - { name: "Check if package version is not yet released", run: "./bin/ci/check-is-tag-free" }
+      - { name: "Check if package version is not yet released", run: "./bin/ci/check-is-tag-free ${{ env.PACKAGE_VERSION }}" }
   integrate:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 3
@@ -42,7 +42,7 @@ jobs:
       - { name: "CLI functional tests", run: "docker-compose exec -T app php bin/phpunit --do-not-cache-result --testsuite functional" }
       - { name: "GUI functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite gui" }
       - { name: "API functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite api" }
-  security:
+  audit:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 3
     steps:
