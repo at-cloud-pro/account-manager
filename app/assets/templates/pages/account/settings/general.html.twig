@@ -12,11 +12,8 @@
 
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 my-3 text-muted">{{ 'settings.general.password.change_password_help'|trans }}</p>
-            <a class="btn btn-light text-danger border w-25 my-3"
-               href="{{ url('app.account.change_password') }}"
-            >
-                <span aria-hidden="true" class="bi bi-archive"></span>
-                <span>{{ 'settings.general.password.button'|trans }}</span>
+            <a class="btn btn-light border w-25 my-3" href="{{ url('app.account.change_password') }}">
+                {{ 'settings.general.password.button'|trans }}
             </a>
         </div>
     </div>
@@ -25,11 +22,8 @@
         <hr>
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 my-3 text-muted">{{ 'settings.general.management.help'|trans }}</p>
-            <a class="btn btn-light text-danger border w-25 my-3"
-               href="{{ url('app.account.mark_for_removal') }}"
-            >
-                <span aria-hidden="true" class="bi bi-archive"></span>
-                <span>{{ 'settings.general.management.button'|trans }}</span>
+            <a class="btn btn-light text-danger border w-25 my-3" href="{{ url('app.account.mark_for_removal') }}">
+                {{ 'settings.general.management.button'|trans }}
             </a>
         </div>
     </div>
