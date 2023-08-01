@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.8.1 (2023-08-02)
+### Fixed
+- fixed automatic deploy script
+
 ## 3.8.0 (2023-08-01)
 ### Updated
 - unified frontend components

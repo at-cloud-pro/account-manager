@@ -1,6 +1,6 @@
 FROM ghcr.io/archi-tektur/caddy-php:2.2.0 AS app
 
-ENV APP_VERSION="3.8.0"
+ENV APP_VERSION="3.8.1"
 
 COPY ./app /app
 COPY ./docs /app/docs
