@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.8.0 (2023-08-01)
+### Updated
+- unified frontend components
+- updated Symfony dependencies
+### Changed
+- new icon provider is chosen
+- (internal) FontAwesome is our new icon provider
+- non admin users are now not seeing the management section in the app that led to 403 errors
+
 ## 3.7.0 (2023-07-26)
 ### Added
 - service environments now are differentiated between development and production
