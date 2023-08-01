@@ -26,28 +26,32 @@
                 </li>
             </ul>
             <hr>
-            <div>
-                <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
-                    {{ 'app_menu.elements.management_header'|trans }}
-                </h3>
-                <ul class="navbar-nav pe-3">
-                    <li class="nav-item">
-                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.service.list') }}">
-                            <span class="fa-fw fa-regular fa-window"></span>
-                            <span class="ms-2">{{ 'app_menu.elements.all_services'|trans }}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.list') }}">
-                            <span class="fa-fw fa-regular fa-users"></span>
-                            <span class="ms-2">{{ 'app_menu.elements.all_users'|trans }}</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <hr>
-            <span class="text-uppercase fw-bold"
-                  style="font-size: 0.7em;">{{ 'app_menu.elements.resources_header'|trans }}</span>
+            {% if is_granted('ROLE_ADMIN') %}
+                <div>
+                    <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+                        {{ 'app_menu.elements.management_header'|trans }}
+                    </h3>
+                    <ul class="navbar-nav pe-3">
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.service.list') }}">
+                                <span class="fa-fw fa-regular fa-window"></span>
+                                <span class="ms-2">{{ 'app_menu.elements.all_services'|trans }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.list') }}">
+                                <span class="fa-fw fa-regular fa-users"></span>
+                                <span class="ms-2">{{ 'app_menu.elements.all_users'|trans }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <hr>
+            {% endif %}
+
+            <span class="text-uppercase fw-bold" style="font-size: 0.7em;">
+                {{ 'app_menu.elements.resources_header'|trans }}
+            </span>
             <ul class="navbar-nav pe-3">
                 <li class="nav-item">
                     <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.docs') }}">
@@ -59,7 +63,9 @@
         </div>
         <footer style="font-size: 0.7em;">
             <div class="text-muted mb-1">&copy; 2023 AT Cloud by Oskar Barcz</div>
-            <div class="text-muted mb-1">Version: {{ app_version }}-{{ app.environment }}</div>
+            <div class="text-muted mb-1">
+                {{ 'app_menu.footer.version'|trans }}: {{ app_version }}-{{ app.environment }}
+            </div>
             <div>
                 <a class="text-decoration-none text-primary pe-1" href="{{ url('app.landing') }}">
                     {{ 'app_menu.footer.about'|trans }}
