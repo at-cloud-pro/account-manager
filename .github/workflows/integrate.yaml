@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 1
     steps:
       # Checkout repository
-      - { name: "Clone git repository", uses: "actions/checkout@v3" }
+      - { name: "Clone git repository", uses: "actions/checkout@v3", with: { fetch-depth: 0 } }
       - { name: "Check if package version is not yet released", run: "./bin/ci/check-is-tag-free ${{ env.PACKAGE_VERSION }}" }
   integrate:
     runs-on: "ubuntu-22.04"

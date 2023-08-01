@@ -64,7 +64,11 @@
         <footer style="font-size: 0.7em;">
             <div class="text-muted mb-1">&copy; 2023 AT Cloud by Oskar Barcz</div>
             <div class="text-muted mb-1">
-                {{ 'app_menu.footer.version'|trans }}: {{ app_version }}-{{ app.environment }}
+                {% if app.environment == 'prod' %}
+                    {{ 'app_menu.footer.version'|trans }}: {{ app_version }}
+                {% else %}
+                    {{ 'app_menu.footer.version'|trans }}: {{ app_version }}-{{ app.environment }}
+                {% endif %}
             </div>
             <div>
                 <a class="text-decoration-none text-primary pe-1" href="{{ url('app.landing') }}">
