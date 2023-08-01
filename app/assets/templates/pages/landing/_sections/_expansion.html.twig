@@ -1,11 +1,11 @@
 {% trans_default_domain 'landing' %}
 
 <div class="px-4 mt-5 text-center border-bottom">
-    <h2 class="display-4 fw-bold exo my-3">
+    <h2 class="display-4 fw-bold exo my-3 text-dark-brand">
         {{ 'landing.expansion.title'|trans|replace({'[': '<span class="text-primary">', ']': '</span>'})|raw }}
     </h2>
     <div class="col-lg-6 mx-auto">
-        <p class="my-5">{{ 'landing.expansion.content'|trans }}</p>
+        <p class="my-5 lead text-dark-brand">{{ 'landing.expansion.content'|trans }}</p>
         <a href="{{ url('app.changelog') }}" class="btn btn-primary btn-lg">
             {{ 'landing.expansion.see_the_changelog'|trans }}
         </a>

@@ -5,13 +5,13 @@
         {{ component('Navigation:Tab', {
             url: url('app.service.view', {'service': this.service.id}),
             text: 'tabs.overview'|trans,
-            icon: 'bi-house-door',
+            icon: 'fa-house',
             highlightRoutes: ['app.service.view']
         }) }}
         {{ component('Navigation:Tab', {
             url: url('app.service.list-environments', {'service': this.service.id}),
             text: 'tabs.environments'|trans,
-            icon: 'bi-globe',
+            icon: 'fa-globe',
             highlightRoutes: [
                 'app.service.list-environments',
                 'app.service.show-environment'
@@ -20,13 +20,13 @@
         {{ component('Navigation:Tab', {
             url: url('app.service.profiles', {'service': this.service.id}),
             text: 'tabs.profiles'|trans,
-            icon: 'bi-people',
+            icon: 'fa-users',
             highlightRoutes: ['app.service.profiles']
         }) }}
         {{ component('Navigation:Tab', {
             url: url('app.service.settings', {'service': this.service.id}),
             text: 'tabs.settings'|trans,
-            icon: 'bi-gear',
+            icon: 'fa-gear',
             highlightRoutes: [
                 'app.service.settings',
                 'app.service.manager-settings'

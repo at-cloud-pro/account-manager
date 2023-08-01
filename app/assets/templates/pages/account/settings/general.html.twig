@@ -3,22 +3,17 @@
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
-        <h2 class="fs-5">{{ 'settings.general.password.header'|trans }}</h2>
-        <hr>
-        <div class="border rounded-3 bg-light p-3 my-3">
-            {{ 'settings.general.password.last_changed_alert'|trans|replace({
-                '[': '<span class="fw-bold">',
-                ']': '</span>',
-                '{date}': account.passwordLastChange|ago
-            })|raw }}
-        </div>
+        {{ component('SettingsHeader', { text: 'settings.general.password.header'|trans }) }}
+        {{ component('SettingsAlert', { text: 'settings.general.password.last_changed_alert'|trans|replace({
+            '[': '<span class="fw-bold">',
+            ']': '</span>',
+            '{date}': account.passwordLastChange|ago
+        }) }) }}
+
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 my-3 text-muted">{{ 'settings.general.password.change_password_help'|trans }}</p>
-            <a class="btn btn-light text-danger border w-25 my-3"
-               href="{{ url('app.account.change_password') }}"
-            >
-                <span aria-hidden="true" class="bi bi-archive"></span>
-                <span>{{ 'settings.general.password.button'|trans }}</span>
+            <a class="btn btn-light border w-25 my-3" href="{{ url('app.account.change_password') }}">
+                {{ 'settings.general.password.button'|trans }}
             </a>
         </div>
     </div>
@@ -27,11 +22,8 @@
         <hr>
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 my-3 text-muted">{{ 'settings.general.management.help'|trans }}</p>
-            <a class="btn btn-light text-danger border w-25 my-3"
-               href="{{ url('app.account.mark_for_removal') }}"
-            >
-                <span aria-hidden="true" class="bi bi-archive"></span>
-                <span>{{ 'settings.general.management.button'|trans }}</span>
+            <a class="btn btn-light text-danger border w-25 my-3" href="{{ url('app.account.mark_for_removal') }}">
+                {{ 'settings.general.management.button'|trans }}
             </a>
         </div>
     </div>

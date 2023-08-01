@@ -1,5 +1,4 @@
 app_menu:
-  title: 'Menu aplikacji'
   close_button: 'Zamknij menu'
   elements:
     home: 'Strona główna'
@@ -11,6 +10,7 @@ app_menu:
   footer:
     about: 'O aplikacji'
     changelog: 'Dziennik zmian'
+    version: 'Wersja'
 
 user_menu:
   close_button: 'Zamknij menu'

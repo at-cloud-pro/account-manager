@@ -14,7 +14,7 @@
            data-phpunit-hook="current-user">
             <div class="bg-primary rounded me-3 d-flex align-items-center justify-content-center"
                  style="width: 2rem; height: 2rem;">
-                <span class="bi bi-person text-white"></span>
+                <span class="fa-solid fa-user text-white"></span>
             </div>
             <div class="text-start">
                 <span class="d-block fw-bold">{{ app.user.name }}</span>
@@ -31,16 +31,10 @@
     {% if (users_from_session_filtered is not empty) %}
         {% for user in users_from_session_filtered %}
             <a href="{{ url('app.sign_in', {fill_with_email: user.email, show_sign_in_form: true}) }}"
-               class="btn btn-light shadow-sm d-flex d-block m-2 p-3" data-phpunit-hook="remembered-cookie-user">
-                <div class="bg-secondary rounded-circle me-3"
-                     style="width: 40px; height: 40px; display: flex; justify-content: center; align-items: center">
-                     <span style="color: #F8F9FA; font-weight: bold; font-size: 1.2em;">
-                        {% if user.name|split(' ')|length is same as 2 %}
-                            {{ user.name|split(' ')[0]|first }}{{ user.name|split(' ')[1]|first }}
-                        {% else %}
-                            {{ user.name[0] }}{{ user.name[1] }}
-                        {% endif %}
-                    </span>
+               class="btn btn-light border d-flex d-block m-2 p-3 d-flex align-items-center" data-phpunit-hook="remembered-cookie-user">
+                <div class="bg-secondary rounded me-3 d-flex align-items-center justify-content-center"
+                     style="width: 2rem; height: 2rem;">
+                    <span class="fa-solid fa-user text-white"></span>
                 </div>
 
                 <div class="text-start">

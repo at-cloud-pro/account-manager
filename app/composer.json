@@ -1,5 +1,6 @@
 {
-    "version": "3.7.0",
+    "version": "3.8.0",
+    "name": "at-cloud-pro/account-manager",
     "description": "The single sign-on server and identity access management service for AT Cloud services",
     "type": "project",
     "license": "proprietary",

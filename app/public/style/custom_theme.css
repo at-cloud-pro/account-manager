@@ -7,7 +7,16 @@
 
 /* Default text body color */
 * {
-    color: var(--brand-color-text);
+    color: inherit; !important;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.text-dark-brand {
+    color: var(--brand-color-text); !important;
 }
 
 /* Bootstrap Button */
@@ -99,4 +108,18 @@
 
 .disabled>.page-link {
     color: gray!important;
+}
+
+.bg-morphic {
+    border-radius: 1rem;
+    background: linear-gradient(145deg, #79d2a4, #339864);
+    box-shadow:  10px 10px 30px #d3d4d5,
+    -10px -10px 30px #ffffff;
+}
+
+.bg-morphic-sm {
+    border-radius: 5px;
+    background: linear-gradient(145deg, #79d2a4, #339864);
+    box-shadow:  3px 3px 10px #d3d4d5,
+    -5px -5px 15px #ffffff;
 }

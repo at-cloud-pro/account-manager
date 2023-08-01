@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\User\Infrastructure\Doctrine\Entity\User;
 
-final class UserBillingData
+final readonly class UserBillingData
 {
-    public readonly string|null $address;
-    public readonly string|null $companyName;
-    public readonly string|null $taxIdentifier;
-    public readonly string|null $courtRegistryIdentifier;
+    public string|null $address;
+    public string|null $companyName;
+    public string|null $taxIdentifier;
+    public string|null $courtRegistryIdentifier;
 
     public function __construct(string|null $address, string|null $companyName, string|null $taxId, string|null $courtRegistryId)
     {
@@ -17,5 +17,14 @@ final class UserBillingData
         $this->companyName = $companyName;
         $this->taxIdentifier = $taxId;
         $this->courtRegistryIdentifier = $courtRegistryId;
+    }
+
+    public function isEmpty(): bool
+    {
+        return
+            empty($this->address)
+            && empty($this->companyName)
+            && empty($this->taxIdentifier)
+            && empty($this->courtRegistryIdentifier);
     }
 }
