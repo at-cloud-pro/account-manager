@@ -10,5 +10,5 @@ jobs:
       - name: "Deploy to DigitalOcean"
         uses: "digitalocean/app_action@v1.1.5"
         with:
-          app_name: "account-manager"
+          app_name: "at-cloud-account-manager"
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
