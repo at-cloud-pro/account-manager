@@ -2,7 +2,7 @@
 
 <div class="d-flex flex-column">
     {% if app.current_route is same as 'app.service.settings' %}
-        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark fw-bold text-decoration-none w-100"
            href="{{ url('app.service.settings', {'service': service.id}) }}">
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
@@ -11,7 +11,7 @@
             </div>
         </a>
     {% else %}
-        <a class="d-flex align-items-center text-secondary text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
            href="{{ url('app.service.settings', {'service': service.id}) }}">
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">
@@ -22,7 +22,7 @@
     {% endif %}
     <hr>
     {% if app.current_route is same as 'app.service.manager-settings' %}
-        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark fw-bold text-decoration-none w-100"
            href="{{ url('app.service.settings', {'service': service.id}) }}">
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
@@ -31,7 +31,7 @@
             </div>
         </a>
     {% else %}
-        <a class="d-flex align-items-center text-secondary text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
            href="{{ url('app.service.manager-settings', {'service': service.id}) }}">
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">

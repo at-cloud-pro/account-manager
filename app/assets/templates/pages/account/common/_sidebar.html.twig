@@ -2,7 +2,7 @@
 
 <div class="d-flex flex-column">
     {% if app.current_route is same as 'app.account.settings' %}
-        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark fw-bold text-decoration-none w-100"
            href="{{ url('app.account.settings', {'userId': account.id}) }}">
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
@@ -11,7 +11,7 @@
             </div>
         </a>
     {% else %}
-        <a class="d-flex align-items-center text-secondary text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
            href="{{ url('app.account.settings', {'userId': account.id}) }}">
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">
@@ -22,7 +22,7 @@
     {% endif %}
 
     {% if app.current_route is same as 'app.account.privileges-settings' %}
-        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark fw-bold text-decoration-none w-100"
            href="{{ url('app.account.privileges-settings', {'account': account.id}) }}">
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
@@ -31,7 +31,7 @@
             </div>
         </a>
     {% else %}
-        <a class="d-flex align-items-center text-secondary text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
            href="{{ url('app.account.privileges-settings', {'account': account.id}) }}">
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">
@@ -42,7 +42,7 @@
     {% endif %}
     <hr>
     {% if app.current_route is same as 'app.account.language-and-region-settings' %}
-        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark fw-bold text-decoration-none w-100"
            href="{{ url('app.account.language-and-region-settings', {'account': account.id}) }}">
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-light w-100">
@@ -51,7 +51,7 @@
             </div>
         </a>
     {% else %}
-        <a class="d-flex align-items-center text-secondary text-decoration-none w-100"
+        <a class="d-flex align-items-center text-dark text-decoration-none w-100"
            href="{{ url('app.account.language-and-region-settings', {'account': account.id}) }}">
             <div class="d-inline-block bg-white me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
             <div class="px-2 py-1 rounded bg-white w-100">
