@@ -22,9 +22,9 @@ final readonly class UserBillingData
     public function isEmpty(): bool
     {
         return
-            empty($this->address) &&
-            empty($this->companyName) &&
-            empty($this->taxIdentifier) &&
-            empty($this->courtRegistryIdentifier);
+            empty($this->address)
+            && empty($this->companyName)
+            && empty($this->taxIdentifier)
+            && empty($this->courtRegistryIdentifier);
     }
 }

@@ -10,8 +10,7 @@
                 <p class="w-50 my-3 text-muted">{{ 'settings.general.disable_service.label'|trans }}</p>
                 <a class="btn btn-light border w-25 my-3"
                    href="{{ url('app.service.disable', {service: service.id}) }}"
-                >
-                    <span>{{ 'settings.general.disable_service.button'|trans }}</span>
+                >{{ 'settings.general.disable_service.button'|trans }}
                 </a>
             </div>
         {% else %}
