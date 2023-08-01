@@ -10,6 +10,8 @@ app_menu:
   footer:
     about: 'About'
     changelog: 'Changelog'
+    version: 'Version'
+
 user_menu:
   close_button: 'Close menu'
   elements:
