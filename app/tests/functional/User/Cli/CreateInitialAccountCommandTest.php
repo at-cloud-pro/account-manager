@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\functional\User\Cli;
 
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
+use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -13,7 +13,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\User\UI\Command\CreateInitialAccountCommand
+ * @covers \App\AccountManager\UI\Command\CreateInitialAccountCommand
  */
 final class CreateInitialAccountCommandTest extends KernelTestCase
 {
@@ -27,7 +27,7 @@ final class CreateInitialAccountCommandTest extends KernelTestCase
 
         $container = $kernel->getContainer();
 
-        /** @var \App\User\Infrastructure\Doctrine\Repository\UserRepository $userRepository */
+        /** @var \App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository $userRepository */
         $userRepository = $container->get(UserRepository::class);
 
         $this->userRepository = $userRepository;

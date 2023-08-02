@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Controller\Gui\Callback;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Profile\Infrastructure\Doctrine\Repository\ProfileRepository;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Controller\Gui\Service;
 
+use App\AccountManager\Domain\UserRole;
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\ServiceManager\Application\Command\DisableService\DisableServiceCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\User\Domain\UserRole;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;

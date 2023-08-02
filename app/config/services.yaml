@@ -14,9 +14,9 @@ services:
     resource: '../src/'
     exclude:
       - '../src/ServiceManager/Infrastructure/Doctrine/Entity/'
-      - '../src/User/Infrastructure/Doctrine/Entity/'
+      - '../src/AccountManager/Infrastructure/Doctrine/Entity/'
       - '../src/Profile/Infrastructure/Doctrine/Entity/'
-  App\User\Infrastructure\Doctrine\Repository\UserRepository:
+  App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository:
     # required for tests to work
     public: true
   App\Common\Infrastructure\Symfony\Listener\Request\Api\FailApiRequestWhenHeaderNotSet:

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\helper\mock;
 
-use App\User\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
 use Symfony\Component\Uid\Uuid;
 
 class MockUserFactory

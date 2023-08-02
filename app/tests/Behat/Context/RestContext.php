@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Behat\Context;
 
+use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
 use App\Tests\Behat\Helper\JsonTraverseTrait;
 use App\Tests\Behat\Helper\StructureTraversePath;
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Step\Given;

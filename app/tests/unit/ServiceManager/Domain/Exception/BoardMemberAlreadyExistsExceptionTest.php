@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Domain\Exception;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\CreateService;
 
+use App\AccountManager\Domain\Store\UserStoreInterface;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Application\Command\CreateService\CreateServiceCommand;
 use App\ServiceManager\Application\Command\CreateService\CreateServiceHandler;
 use App\ServiceManager\Application\Event\ServiceWasCreatedEvent;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\User\Domain\Store\UserStoreInterface;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Uid\Uuid;

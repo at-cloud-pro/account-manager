@@ -1,0 +1,296 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\AccountManager\Infrastructure\Doctrine\Entity\User;
+
+use App\AccountManager\Domain\Event\UserConfirmedEmailEvent;
+use App\AccountManager\Domain\Event\UserPasswordWasChangedEvent;
+use App\AccountManager\Domain\Event\UserWasCreatedEvent;
+use App\AccountManager\Domain\Event\UserWasMarkedToBeRemovedEvent;
+use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Domain\UserAppLanguage;
+use App\AccountManager\Domain\UserCountry;
+use App\AccountManager\Domain\UserRole;
+use App\AccountManager\Infrastructure\Doctrine\Entity\Event\UserEvent;
+use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
+use App\Profile\Infrastructure\Doctrine\Entity\Profile;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Uid\Uuid;
+
+#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[UniqueEntity('email')]
+class User implements UserInterface, PasswordAuthenticatedUserInterface
+{
+    #[ORM\Id]
+    #[ORM\Column(type: 'uuid', unique: true)]
+    private Uuid $id;
+
+    #[ORM\Column(length: 180, unique: true)]
+    private string $email;
+
+    #[ORM\Column(length: 255)]
+    private string $name;
+
+    /** @var string[] */
+    #[ORM\Column(type: 'json')]
+    private array $roles;
+
+    #[ORM\Column]
+    private string $password;
+
+    #[ORM\Column]
+    private \DateTimeImmutable $createdAt;
+
+    #[ORM\Column(length: 255)]
+    private string $registrationSource;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $passwordLastChange = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingAddress = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingCompanyName = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingTaxIdentifier = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private string|null $billingCourtRegistryIdentifier = null;
+
+    #[ORM\Column(length: 5)]
+    private string $appLanguage;
+
+    #[ORM\Column(length: 2)]
+    private string $country;
+
+    #[ORM\OneToMany(
+        mappedBy: 'user',
+        targetEntity: UserEvent::class,
+        cascade: ['persist'],
+        orphanRemoval: true
+    )]
+    private Collection $events;
+
+    #[ORM\OneToMany(
+        mappedBy: 'user',
+        targetEntity: Profile::class,
+        cascade: ['persist'],
+        orphanRemoval: true
+    )]
+    private Collection $profiles;
+
+    #[ORM\Column(type: 'boolean')]
+    private bool $emailConfirmed = false;
+
+    /** @param UserRole[] $roles */
+    public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
+    {
+        $now = new \DateTimeImmutable();
+
+        // initialize events
+        $this->events = new ArrayCollection();
+
+        // initialize profiles
+        $this->profiles = new ArrayCollection();
+
+        // initialize roles
+        $this->roles = [];
+        $this->addRole(UserRole::User);
+
+        // launch creation event
+        $event = new UserWasCreatedEvent($this, $email, $registrationSource, $now);
+        $this->record($event);
+
+        $this->id = $id;
+        $this->name = $name;
+        $this->email = $email;
+        $this->registrationSource = $registrationSource->value;
+
+        foreach ($roles as $role) {
+            $this->addRole($role);
+        }
+
+        $this->createdAt = $now;
+
+        $this->setAppLanguage(UserAppLanguage::default());
+        $this->setCountry(UserCountry::default());
+    }
+
+    public function eraseCredentials(): void
+    {
+    }
+
+    public function changePassword(string $newHashedPassword): void
+    {
+        $now = new \DateTimeImmutable();
+
+        $event = new UserPasswordWasChangedEvent($this, $now);
+        $this->record($event);
+
+        $this->password = $newHashedPassword;
+        $this->passwordLastChange = $now;
+    }
+
+    public function markAccountForRemoval(User $initiator): void
+    {
+        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new \DateTimeImmutable());
+        $this->record($event);
+
+        $this->addRole(UserRole::UserToBeRemoved);
+    }
+
+    public function unmark(User $initiator): void
+    {
+        $event = new UserWasMarkedToBeRemovedEvent($this, $initiator, new \DateTimeImmutable());
+        $this->record($event);
+
+        $this->removeRole(UserRole::UserToBeRemoved);
+    }
+
+    public function confirmEmailAddress(\DateTimeImmutable $occurredOn): void
+    {
+        $event = new UserConfirmedEmailEvent($this, $occurredOn);
+        $this->record($event);
+
+        $this->emailConfirmed = true;
+    }
+
+    public function updateBillingData(UserBillingData $billingData): void
+    {
+        $this->billingAddress = $billingData->address;
+        $this->billingCompanyName = $billingData->companyName;
+        $this->billingTaxIdentifier = $billingData->taxIdentifier;
+        $this->billingCourtRegistryIdentifier = $billingData->courtRegistryIdentifier;
+    }
+
+    public function getBillingData(): UserBillingData
+    {
+        return new UserBillingData(
+            $this->billingAddress,
+            $this->billingCompanyName,
+            $this->billingTaxIdentifier,
+            $this->billingCourtRegistryIdentifier
+        );
+    }
+
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setEvents(Collection $events): void
+    {
+        $this->events = $events;
+    }
+
+    /** @return Collection<UserEvent> */
+    public function getEvents(): Collection
+    {
+        return $this->events;
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /** @return string[] */
+    public function getRoles(): array
+    {
+        return $this->roles;
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return $this->email;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function getRegistrationSource(): string
+    {
+        return $this->registrationSource;
+    }
+
+    public function getPasswordLastChange(): ?\DateTimeImmutable
+    {
+        return $this->passwordLastChange;
+    }
+
+    private function record(UserEvent $event): void
+    {
+        $this->events->add($event);
+    }
+
+    public function addRole(UserRole $role): void
+    {
+        $this->roles = array_unique([...$this->getRoles(), $role->value]);
+    }
+
+    public function removeRole(UserRole $role): void
+    {
+        $this->roles = array_diff($this->roles, [$role->value]);
+    }
+
+    public function hasRole(UserRole $role): bool
+    {
+        return in_array($role, $this->listRoles());
+    }
+
+    /** @return UserRole[] */
+    public function listRoles(): array
+    {
+        return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
+    }
+
+    public function isEmailConfirmed(): bool
+    {
+        return $this->emailConfirmed;
+    }
+
+    public function setAppLanguage(UserAppLanguage $appLanguage): void
+    {
+        $this->appLanguage = $appLanguage->value;
+    }
+
+    public function getAppLanguage(): UserAppLanguage
+    {
+        return UserAppLanguage::from($this->appLanguage);
+    }
+
+    public function setCountry(UserCountry $country): void
+    {
+        $this->country = $country->value;
+    }
+
+    public function getCountry(): UserCountry
+    {
+        return UserCountry::from($this->country);
+    }
+
+    public function getProfiles(): Collection
+    {
+        return $this->profiles;
+    }
+}

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Command\AddBoardMember;
 
+use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
-use App\User\Domain\Store\UserStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

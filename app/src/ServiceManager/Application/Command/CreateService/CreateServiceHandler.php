@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Command\CreateService;
 
+use App\AccountManager\Domain\Store\UserStoreInterface;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\Internal\CurrentTimeTrait;
 use App\ServiceManager\Application\Event\ServiceWasCreatedEvent;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\User\Domain\Store\UserStoreInterface;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Uid\Uuid;

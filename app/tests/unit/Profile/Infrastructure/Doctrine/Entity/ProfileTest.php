@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\Profile\Infrastructure\Doctrine\Entity;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 

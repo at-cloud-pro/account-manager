@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Query;
 
+use App\AccountManager\Domain\UserRole;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 
 final readonly class ListServicesQuery
 {

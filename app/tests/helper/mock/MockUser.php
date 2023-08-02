@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\helper\mock;
 
-use App\User\Domain\Service\UserFactory\UserRegistrationSource;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Uid\Uuid;
 
 final class MockUser extends User

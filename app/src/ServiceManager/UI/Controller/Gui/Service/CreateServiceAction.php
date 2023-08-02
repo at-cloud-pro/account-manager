@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\UI\Controller\Gui\Service;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\UI\Controller\AbstractCommandBusAwareController;
 use App\ServiceManager\Application\Command\CreateService\CreateServiceCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\UI\Form\CreateService\CreateServiceData;
 use App\ServiceManager\UI\Form\CreateService\CreateServiceType;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;

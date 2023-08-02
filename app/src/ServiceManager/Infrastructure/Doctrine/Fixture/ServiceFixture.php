@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Infrastructure\Doctrine\Fixture;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Query;
 
+use App\AccountManager\Domain\UserRole;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Application\Query\ListServicesQuery;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
-use App\User\Domain\UserRole;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 
 /**
