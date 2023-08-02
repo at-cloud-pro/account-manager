@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Form\CreateService;
+namespace App\ServiceManager\UI\Form\Data;
 
 use App\Common\Infrastructure\Symfony\Validator\Constraints\UniqueEntityField;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;

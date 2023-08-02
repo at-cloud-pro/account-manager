@@ -2,23 +2,27 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\ChangePassword;
+namespace App\AccountManager\UI\Form;
 
+use App\AccountManager\UI\Form\Data\SignUpFormData;
 use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-final class ChangePasswordType extends AbstractType
+final class SignUpFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('currentPassword', PasswordType::class)
-            ->add('newPassword', RepeatedType::class, ['type' => PasswordType::class])
+            ->add('name', TextType::class)
+            ->add('email', EmailType::class)
+            ->add('password', RepeatedType::class, ['type' => PasswordType::class])
             ->add('save', SubmitType::class)
         ;
     }
@@ -26,8 +30,8 @@ final class ChangePasswordType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => ChangePasswordData::class,
-            'translation_domain' => TranslationDomain::ACCOUNT,
+            'data_class' => SignUpFormData::class,
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
         ]);
     }
 }

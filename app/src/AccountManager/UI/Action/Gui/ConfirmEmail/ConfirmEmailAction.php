@@ -8,15 +8,15 @@ use App\AccountManager\Domain\Service\EmailVerification\ConfirmationEmailSenderI
 use App\AccountManager\Domain\Service\EmailVerification\EmailVerifierInterface;
 use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
-use App\AccountManager\UI\Form\ConfirmUserEmail\ConfirmEmailData;
-use App\AccountManager\UI\Form\ConfirmUserEmail\ConfirmEmailType;
-use App\Common\UI\Action\AbstractCommandBusAwareAction;
+use App\AccountManager\UI\Form\ConfirmEmailType;
+use App\AccountManager\UI\Form\Data\ConfirmEmailData;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-final class ConfirmEmailAction extends AbstractCommandBusAwareAction
+final class ConfirmEmailAction extends AbstractController
 {
     private EmailVerifierInterface $emailVerifier;
     private ConfirmationEmailSenderInterface $emailSender;

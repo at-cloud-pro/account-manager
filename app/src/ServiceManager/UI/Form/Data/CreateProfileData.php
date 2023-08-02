@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Form\CreateProfile;
+namespace App\ServiceManager\UI\Form\Data;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

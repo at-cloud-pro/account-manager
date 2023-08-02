@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\ChangeLocalizationSettings;
+namespace App\AccountManager\UI\Form;
 
 use App\AccountManager\Domain\UserAppLanguage;
 use App\AccountManager\Domain\UserCountry;
+use App\AccountManager\UI\Form\Data\ChangeLocalizationSettingsData;
 use App\Common\UI\Translation\TranslationDomain;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;

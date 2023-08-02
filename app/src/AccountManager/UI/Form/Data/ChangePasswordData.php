@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\ChangePassword;
+namespace App\AccountManager\UI\Form\Data;
 
 use Symfony\Component\Security\Core\Validator\Constraints as SecurityAssert;
 use Symfony\Component\Validator\Constraints as Assert;

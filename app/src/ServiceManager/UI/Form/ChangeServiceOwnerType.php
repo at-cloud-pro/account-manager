@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Form\ChangeServiceOwner;
+namespace App\ServiceManager\UI\Form;
 
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
+use App\ServiceManager\UI\Form\Data\ChangeServiceOwnerData;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;

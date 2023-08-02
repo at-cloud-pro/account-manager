@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\AccountManager\UI\Action\Gui\SignIn;
 
 use App\AccountManager\UI\Cookie\RememberedUserStore\RememberedUserStoreInterface;
-use App\AccountManager\UI\Form\LoginForm\SignInFormData;
-use App\AccountManager\UI\Form\LoginForm\SignInFormType;
+use App\AccountManager\UI\Form\Data\SignInFormData;
+use App\AccountManager\UI\Form\SignInFormType;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\Exception\AbstractCallbackHandlerException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

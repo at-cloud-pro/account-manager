@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\ChangeLocalizationSettings;
+namespace App\AccountManager\UI\Form\Data;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 

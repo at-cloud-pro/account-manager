@@ -2,16 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Form\CreateEnvironment;
+namespace App\ServiceManager\UI\Form\Data;
 
 use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
+use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
-final class CreateEnvironmentData
+final class EditEnvironmentData
 {
+    public readonly Uuid $environmentId;
+    public readonly Service $service;
+
     #[Assert\NotBlank]
     #[Assert\Length(min: 2, max: 32)]
     public string $name;
@@ -24,10 +28,14 @@ final class CreateEnvironmentData
 
     public ServiceEnvironmentType $type;
 
-    public Service $service;
-
-    public function __construct(Service $service)
+    public function __construct(ServiceEnvironment $environment, Service $service)
     {
+        $this->environmentId = $environment->getId();
+        $this->name = $environment->getName();
+        $this->host = $environment->getHost();
+        $this->url = $environment->getUrl();
+        $this->type = $environment->getType();
+
         $this->service = $service;
     }
 
@@ -37,9 +45,9 @@ final class CreateEnvironmentData
         $startsWithSlash = str_starts_with($this->url, '/');
 
         if (!$startsWithSlash) {
-            $context->buildViolation('create_new_environment.form_errors.url_must_starts_with_slash')
+            $context->buildViolation('error.form.url_must_starts_with_slash')
                 ->atPath('url')
-                ->setTranslationDomain('service')
+                ->setTranslationDomain('error')
                 ->addViolation()
             ;
         }
@@ -50,15 +58,22 @@ final class CreateEnvironmentData
     {
         $envs = $this->service->getEnvironments();
 
-        $envNames = $envs->map(fn (ServiceEnvironment $env) => $env->getName());
+        $matchingEnvs = $envs->filter(fn (ServiceEnvironment $env) => $env->getName() === $this->name);
 
-        if (!$envNames->contains($this->name)) {
+        if (0 === $matchingEnvs->count()) {
             return;
         }
 
-        $context->buildViolation('create_new_environment.form_errors.env_name_must_be_unique_in_service')
+        /** @var Service $existing */
+        $existing = $matchingEnvs->getValues()[0];
+
+        if ($this->environmentId === $existing->getId()) {
+            return;
+        }
+
+        $context->buildViolation('error.form.env_name_must_be_unique_in_service')
             ->atPath('name')
-            ->setTranslationDomain('service')
+            ->setTranslationDomain('error')
             ->addViolation()
         ;
     }

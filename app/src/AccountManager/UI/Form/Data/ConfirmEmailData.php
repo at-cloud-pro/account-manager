@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\ConfirmUserEmail;
+namespace App\AccountManager\UI\Form\Data;
 
 use App\AccountManager\Infrastructure\Symfony\Validator\Constraint\EmailVerificationCodeIsCorrect;
 use Symfony\Component\Validator\Constraints as Assert;

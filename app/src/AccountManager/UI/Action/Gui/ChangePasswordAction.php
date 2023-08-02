@@ -6,8 +6,8 @@ namespace App\AccountManager\UI\Action\Gui;
 
 use App\AccountManager\Domain\Service\UserPasswordChanger\PasswordChangerInterface;
 use App\AccountManager\Domain\UserRole;
-use App\AccountManager\UI\Form\ChangePassword\ChangePasswordData;
-use App\AccountManager\UI\Form\ChangePassword\ChangePasswordType;
+use App\AccountManager\UI\Form\ChangePasswordType;
+use App\AccountManager\UI\Form\Data\ChangePasswordData;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

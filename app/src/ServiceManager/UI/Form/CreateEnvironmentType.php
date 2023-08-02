@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Form\CreateEnvironment;
+namespace App\ServiceManager\UI\Form;
 
 use App\ServiceManager\Domain\ServiceEnvironmentType;
+use App\ServiceManager\UI\Form\Data\CreateEnvironmentData;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;

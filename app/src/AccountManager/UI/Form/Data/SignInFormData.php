@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\LoginForm;
+namespace App\AccountManager\UI\Form\Data;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

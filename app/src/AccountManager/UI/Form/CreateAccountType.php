@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Form\CreateAccountAsAdmin;
+namespace App\AccountManager\UI\Form;
 
+use App\AccountManager\UI\Form\Data\CreateAccountData;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;

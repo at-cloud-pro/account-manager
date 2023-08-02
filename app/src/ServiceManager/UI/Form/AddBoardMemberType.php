@@ -2,21 +2,22 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Form\CreateService;
+namespace App\ServiceManager\UI\Form;
 
+use App\Common\UI\Translation\TranslationDomain;
+use App\ServiceManager\UI\Form\Data\AddBoardMemberData;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-final class CreateServiceType extends AbstractType
+final class AddBoardMemberType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('friendlyName', TextType::class)
-            ->add('canonicalName', TextType::class)
+            ->add('email', EmailType::class)
             ->add('save', SubmitType::class)
         ;
     }
@@ -24,8 +25,8 @@ final class CreateServiceType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => CreateServiceData::class,
-            'translation_domain' => 'service',
+            'data_class' => AddBoardMemberData::class,
+            'translation_domain' => TranslationDomain::SERVICE,
         ]);
     }
 }
