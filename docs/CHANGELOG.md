@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.9.0 (2023-08-02)
+### Changed
+- (internal) change massively how application layer folder structure looks
+- (internal) change how forms and form data objects folder structure looks
+
 ## 3.8.1 (2023-08-02)
 ### Fixed
 - fixed automatic deploy script
