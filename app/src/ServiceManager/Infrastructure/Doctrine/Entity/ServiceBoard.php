@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceBoardRepository;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 

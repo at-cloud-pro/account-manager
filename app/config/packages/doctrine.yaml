@@ -10,23 +10,18 @@ doctrine:
     mappings:
       User:
         is_bundle: false
-        dir: '%kernel.project_dir%/src/User/Infrastructure/Doctrine/Entity'
-        prefix: 'App\User\Infrastructure\Doctrine\Entity'
+        dir: '%kernel.project_dir%/src/AccountManager/Infrastructure/Doctrine/Entity'
+        prefix: 'App\AccountManager\Infrastructure\Doctrine\Entity'
         alias: User
       Service:
         is_bundle: false
         dir: '%kernel.project_dir%/src/ServiceManager/Infrastructure/Doctrine/Entity'
         prefix: 'App\ServiceManager\Infrastructure\Doctrine\Entity'
         alias: Service
-      Profile:
-        is_bundle: false
-        dir: '%kernel.project_dir%/src/Profile/Infrastructure/Doctrine/Entity'
-        prefix: 'App\Profile\Infrastructure\Doctrine\Entity'
-        alias: Profile
       UserEvents:
         is_bundle: false
-        dir: '%kernel.project_dir%/src/User/Domain/Event'
-        prefix: 'App\User\Domain\Event'
+        dir: '%kernel.project_dir%/src/AccountManager/Domain/Event'
+        prefix: 'App\AccountManager\Domain\Event'
         alias: UserEvent
 
 when@prod:

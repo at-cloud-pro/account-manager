@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Domain\Store;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Uid\Uuid;
 
 /**

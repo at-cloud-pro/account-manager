@@ -1,30 +1,20 @@
-common:
-  resource:
-    path: ../src/Common/UI/Controller
-    namespace: App\Common\UI\Controller
-  type: attribute
 landing:
   resource:
-    path: ../src/Landing/UI/Controller
-    namespace: App\Landing\UI\Controller
+    path: ../src/Landing/UI/Action
+    namespace: App\Landing\UI\Action
   type: attribute
-user:
+account:
   resource:
-    path: ../src/User/UI/Controller
-    namespace: App\User\UI\Controller
-  type: attribute
-profile:
-  resource:
-    path: ../src/Profile/UI/Controller
-    namespace: App\Profile\UI\Controller
+    path: ../src/AccountManager/UI/Action
+    namespace: App\AccountManager\UI\Action
   type: attribute
 service:
   resource:
-    path: ../src/ServiceManager/UI/Controller
-    namespace: App\ServiceManager\UI\Controller
+    path: ../src/ServiceManager/UI/Action
+    namespace: App\ServiceManager\UI\Action
   type: attribute
 health:
   resource:
-    path: ../src/HealthCheck/UI/Controller
-    namespace: App\HealthCheck\UI\Controller
+    path: ../src/HealthCheck/UI/Action
+    namespace: App\HealthCheck\UI\Action
   type: attribute

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Common\Domain\Service\Mailer\EmailBuilder;
 
-use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Mime\Address;
 
 abstract class AbstractEmailBuilder

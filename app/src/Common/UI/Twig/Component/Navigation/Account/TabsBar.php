@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Common\UI\Twig\Component\Navigation\Account;
 
-use App\User\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent(

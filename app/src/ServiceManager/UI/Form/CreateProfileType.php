@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ServiceManager\UI\Form;
+
+use App\Common\UI\Translation\TranslationDomain;
+use App\ServiceManager\UI\Form\Data\CreateProfileData;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+final class CreateProfileType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('type', ChoiceType::class, [
+                'choices' => [
+                    'create_profile.fields.type.values.id' => 'id',
+                    'create_profile.fields.type.values.email' => 'email',
+                ],
+                'expanded' => true,
+            ])
+            ->add('save', SubmitType::class, [
+                'label' => 'create_profile.fields.submit',
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => CreateProfileData::class,
+            'translation_domain' => TranslationDomain::AUTHORIZATION,
+        ]);
+    }
+}

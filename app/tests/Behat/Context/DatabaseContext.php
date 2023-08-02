@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Behat\Context;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
+use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use App\Tests\Behat\Helper\EntityFqcnMap;
-use App\User\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
-use App\User\Infrastructure\Doctrine\Entity\User\User;
-use App\User\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
-use App\User\Infrastructure\Doctrine\Repository\UserRepository;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Step\Given;
