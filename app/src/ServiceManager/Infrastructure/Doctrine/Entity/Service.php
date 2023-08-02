@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
-use App\Profile\Infrastructure\Doctrine\Entity\Profile;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceRepository;

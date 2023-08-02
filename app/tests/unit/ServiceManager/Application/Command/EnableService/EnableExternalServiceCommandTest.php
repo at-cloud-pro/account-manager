@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\EnableService;
 
-use App\ServiceManager\Application\Command\EnableService\EnableServiceCommand;
+use App\ServiceManager\Application\Command\EnableServiceCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\EnableService\EnableServiceCommand
+ * @covers \App\ServiceManager\Application\Command\EnableServiceCommand
  */
 final class EnableExternalServiceCommandTest extends TestCase
 {

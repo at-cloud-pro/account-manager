@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\CreateService;
 
-use App\ServiceManager\Application\Command\CreateService\CreateServiceCommand;
+use App\ServiceManager\Application\Command\CreateServiceCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\CreateService\CreateServiceCommand
+ * @covers \App\ServiceManager\Application\Command\CreateServiceCommand
  */
 final class CreateServiceCommandTest extends TestCase
 {

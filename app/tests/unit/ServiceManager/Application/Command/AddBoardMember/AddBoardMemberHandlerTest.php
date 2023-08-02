@@ -6,8 +6,8 @@ namespace App\Tests\unit\ServiceManager\Application\Command\AddBoardMember;
 
 use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
-use App\ServiceManager\Application\Command\AddBoardMember\AddBoardMemberCommand;
-use App\ServiceManager\Application\Command\AddBoardMember\AddBoardMemberHandler;
+use App\ServiceManager\Application\Command\AddBoardMemberCommand;
+use App\ServiceManager\Application\Command\Handler\AddBoardMemberHandler;
 use App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
@@ -18,7 +18,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\AddBoardMember\AddBoardMemberHandler
+ * @covers \App\ServiceManager\Application\Command\Handler\AddBoardMemberHandler
  */
 final class AddBoardMemberHandlerTest extends TestCase
 {

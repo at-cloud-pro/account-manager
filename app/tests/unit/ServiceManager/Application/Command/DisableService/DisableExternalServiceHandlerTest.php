@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\DisableService;
 
-use App\ServiceManager\Application\Command\DisableService\DisableServiceCommand;
-use App\ServiceManager\Application\Command\DisableService\DisableServiceHandler;
+use App\ServiceManager\Application\Command\DisableServiceCommand;
+use App\ServiceManager\Application\Command\Handler\DisableServiceHandler;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
@@ -15,7 +15,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\DisableService\DisableServiceHandler
+ * @covers \App\ServiceManager\Application\Command\Handler\DisableServiceHandler
  */
 final class DisableExternalServiceHandlerTest extends TestCase
 {

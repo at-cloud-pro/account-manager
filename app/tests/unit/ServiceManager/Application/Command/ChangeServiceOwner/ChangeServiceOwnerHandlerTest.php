@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\ChangeServiceOwner;
 
-use App\ServiceManager\Application\Command\ChangeServiceOwner\ChangeServiceOwnerCommand;
-use App\ServiceManager\Application\Command\ChangeServiceOwner\ChangeServiceOwnerHandler;
+use App\ServiceManager\Application\Command\ChangeServiceOwnerCommand;
+use App\ServiceManager\Application\Command\Handler\ChangeServiceOwnerHandler;
 use App\ServiceManager\Domain\Store\ServiceBoardStoreInterface;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
@@ -15,7 +15,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\ChangeServiceOwner\ChangeServiceOwnerHandler
+ * @covers \App\ServiceManager\Application\Command\Handler\ChangeServiceOwnerHandler
  */
 final class ChangeServiceOwnerHandlerTest extends TestCase
 {

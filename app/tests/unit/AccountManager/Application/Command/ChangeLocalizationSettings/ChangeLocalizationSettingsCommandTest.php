@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\AccountManager\Application\Command\ChangeLocalizationSettings;
 
-use App\AccountManager\Application\Command\ChangeLocalizationSettings\ChangeLocalizationSettingsCommand;
+use App\AccountManager\Application\Command\ChangeLocalizationSettingsCommand;
 use App\AccountManager\Domain\UserAppLanguage;
 use App\AccountManager\Domain\UserCountry;
 use PHPUnit\Framework\TestCase;
@@ -13,7 +13,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\AccountManager\Application\Command\ChangeLocalizationSettings\ChangeLocalizationSettingsCommand
+ * @covers \App\AccountManager\Application\Command\ChangeLocalizationSettingsCommand
  */
 final class ChangeLocalizationSettingsCommandTest extends TestCase
 {

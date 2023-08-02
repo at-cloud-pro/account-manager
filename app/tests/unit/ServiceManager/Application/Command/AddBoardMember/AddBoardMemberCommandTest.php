@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\AddBoardMember;
 
-use App\ServiceManager\Application\Command\AddBoardMember\AddBoardMemberCommand;
+use App\ServiceManager\Application\Command\AddBoardMemberCommand;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\AddBoardMember\AddBoardMemberCommand
+ * @covers \App\ServiceManager\Application\Command\AddBoardMemberCommand
  */
 final class AddBoardMemberCommandTest extends TestCase
 {

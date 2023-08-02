@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\AccountManager\Application\Command\UpdateBillingData;
 
-use App\AccountManager\Application\Command\UpdateBillingData\UpdateBillingDataCommand;
-use App\AccountManager\Application\Command\UpdateBillingData\UpdateBillingDataHandler;
+use App\AccountManager\Application\Command\Handler\UpdateBillingDataHandler;
+use App\AccountManager\Application\Command\UpdateBillingDataCommand;
 use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\UserBillingData;
@@ -15,7 +15,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\AccountManager\Application\Command\UpdateBillingData\UpdateBillingDataHandler
+ * @covers \App\AccountManager\Application\Command\Handler\UpdateBillingDataHandler
  */
 final class UpdateBillingDataHandlerTest extends TestCase
 {

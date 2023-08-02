@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\ChangeServiceOwner;
 
-use App\ServiceManager\Application\Command\ChangeServiceOwner\ChangeServiceOwnerCommand;
+use App\ServiceManager\Application\Command\ChangeServiceOwnerCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\ChangeServiceOwner\ChangeServiceOwnerCommand
+ * @covers \App\ServiceManager\Application\Command\ChangeServiceOwnerCommand
  */
 final class ChangeServiceOwnerCommandTest extends TestCase
 {

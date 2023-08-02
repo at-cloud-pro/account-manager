@@ -6,8 +6,8 @@ namespace App\Tests\unit\ServiceManager\Application\Command\CreateService;
 
 use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
-use App\ServiceManager\Application\Command\CreateService\CreateServiceCommand;
-use App\ServiceManager\Application\Command\CreateService\CreateServiceHandler;
+use App\ServiceManager\Application\Command\CreateServiceCommand;
+use App\ServiceManager\Application\Command\Handler\CreateServiceHandler;
 use App\ServiceManager\Application\Event\ServiceWasCreatedEvent;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
@@ -16,7 +16,7 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * @covers \App\ServiceManager\Application\Command\CreateService\CreateServiceHandler
+ * @covers \App\ServiceManager\Application\Command\Handler\CreateServiceHandler
  *
  * @internal
  */

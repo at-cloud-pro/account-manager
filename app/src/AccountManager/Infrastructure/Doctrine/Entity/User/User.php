@@ -14,7 +14,7 @@ use App\AccountManager\Domain\UserCountry;
 use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
-use App\Profile\Infrastructure\Doctrine\Entity\Profile;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

@@ -18,11 +18,6 @@ doctrine:
         dir: '%kernel.project_dir%/src/ServiceManager/Infrastructure/Doctrine/Entity'
         prefix: 'App\ServiceManager\Infrastructure\Doctrine\Entity'
         alias: Service
-      Profile:
-        is_bundle: false
-        dir: '%kernel.project_dir%/src/Profile/Infrastructure/Doctrine/Entity'
-        prefix: 'App\Profile\Infrastructure\Doctrine\Entity'
-        alias: Profile
       UserEvents:
         is_bundle: false
         dir: '%kernel.project_dir%/src/AccountManager/Domain/Event'

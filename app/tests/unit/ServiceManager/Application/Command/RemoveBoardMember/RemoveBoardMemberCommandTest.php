@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\RemoveBoardMember;
 
-use App\ServiceManager\Application\Command\RemoveBoardMember\RemoveBoardMemberCommand;
+use App\ServiceManager\Application\Command\RemoveBoardMemberCommand;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\RemoveBoardMember\RemoveBoardMemberCommand
+ * @covers \App\ServiceManager\Application\Command\RemoveBoardMemberCommand
  */
 final class RemoveBoardMemberCommandTest extends TestCase
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\EnableService;
 
-use App\ServiceManager\Application\Command\EnableService\EnableServiceCommand;
-use App\ServiceManager\Application\Command\EnableService\EnableServiceHandler;
+use App\ServiceManager\Application\Command\EnableServiceCommand;
+use App\ServiceManager\Application\Command\Handler\EnableServiceHandler;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
@@ -15,7 +15,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\EnableService\EnableServiceHandler
+ * @covers \App\ServiceManager\Application\Command\Handler\EnableServiceHandler
  */
 final class EnableExternalServiceHandlerTest extends TestCase
 {

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\ServiceManager\Application\Command\DisableService;
 
-use App\ServiceManager\Application\Command\DisableService\DisableServiceCommand;
+use App\ServiceManager\Application\Command\DisableServiceCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * @internal
  *
- * @covers \App\ServiceManager\Application\Command\DisableService\DisableServiceCommand
+ * @covers \App\ServiceManager\Application\Command\DisableServiceCommand
  */
 final class DisableExternalServiceCommandTest extends TestCase
 {

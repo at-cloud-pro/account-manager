@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\unit\AccountManager\Application\Command\ChangeLocalizationSettings;
 
-use App\AccountManager\Application\Command\ChangeLocalizationSettings\ChangeLocalizationSettingsCommand;
-use App\AccountManager\Application\Command\ChangeLocalizationSettings\ChangeLocalizationSettingsHandler;
+use App\AccountManager\Application\Command\ChangeLocalizationSettingsCommand;
+use App\AccountManager\Application\Command\Handler\ChangeLocalizationSettingsHandler;
 use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\AccountManager\Domain\UserAppLanguage;
 use App\AccountManager\Domain\UserCountry;
@@ -16,7 +16,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @internal
  *
- * @covers \App\AccountManager\Application\Command\ChangeLocalizationSettings\ChangeLocalizationSettingsHandler
+ * @covers \App\AccountManager\Application\Command\Handler\ChangeLocalizationSettingsHandler
  */
 class ChangeLocalizationSettingsHandlerTest extends TestCase
 {
