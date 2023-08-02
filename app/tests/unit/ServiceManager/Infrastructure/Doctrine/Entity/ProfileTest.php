@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\Profile\Infrastructure\Doctrine\Entity;
+namespace App\Tests\unit\ServiceManager\Infrastructure\Doctrine\Entity;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;

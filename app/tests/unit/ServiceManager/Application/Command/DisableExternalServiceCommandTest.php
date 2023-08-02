@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\DisableService;
+namespace App\Tests\unit\ServiceManager\Application\Command;
 
 use App\ServiceManager\Application\Command\DisableServiceCommand;
 use Monolog\Test\TestCase;

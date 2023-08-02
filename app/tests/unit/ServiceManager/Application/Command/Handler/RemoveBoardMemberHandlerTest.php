@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\RemoveBoardMember;
+namespace App\Tests\unit\ServiceManager\Application\Command\Handler;
 
 use App\ServiceManager\Application\Command\Handler\RemoveBoardMemberHandler;
 use App\ServiceManager\Application\Command\RemoveBoardMemberCommand;

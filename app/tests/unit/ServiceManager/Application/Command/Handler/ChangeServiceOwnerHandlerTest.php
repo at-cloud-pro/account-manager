@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\ChangeServiceOwner;
+namespace App\Tests\unit\ServiceManager\Application\Command\Handler;
 
 use App\ServiceManager\Application\Command\ChangeServiceOwnerCommand;
 use App\ServiceManager\Application\Command\Handler\ChangeServiceOwnerHandler;

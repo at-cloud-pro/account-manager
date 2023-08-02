@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\AccountManager\Application\Command\UpdateBillingData;
+namespace App\Tests\unit\AccountManager\Application\Command\Handler;
 
 use App\AccountManager\Application\Command\Handler\UpdateBillingDataHandler;
 use App\AccountManager\Application\Command\UpdateBillingDataCommand;

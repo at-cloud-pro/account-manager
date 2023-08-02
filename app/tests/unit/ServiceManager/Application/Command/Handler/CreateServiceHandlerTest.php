@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\CreateService;
+namespace App\Tests\unit\ServiceManager\Application\Command\Handler;
 
 use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;

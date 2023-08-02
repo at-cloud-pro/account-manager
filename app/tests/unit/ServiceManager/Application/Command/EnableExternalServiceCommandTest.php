@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\EnableService;
+namespace App\Tests\unit\ServiceManager\Application\Command;
 
 use App\ServiceManager\Application\Command\EnableServiceCommand;
 use Monolog\Test\TestCase;

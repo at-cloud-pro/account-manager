@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\CreateService;
+namespace App\Tests\unit\ServiceManager\Application\Command;
 
 use App\ServiceManager\Application\Command\CreateServiceCommand;
 use Monolog\Test\TestCase;

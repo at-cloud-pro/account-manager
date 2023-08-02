@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\AccountManager\Application\Command\ChangeLocalizationSettings;
+namespace App\Tests\unit\AccountManager\Application\Command\Handler;
 
 use App\AccountManager\Application\Command\ChangeLocalizationSettingsCommand;
 use App\AccountManager\Application\Command\Handler\ChangeLocalizationSettingsHandler;
