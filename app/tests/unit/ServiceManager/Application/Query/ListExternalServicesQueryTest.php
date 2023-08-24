@@ -10,11 +10,6 @@ use App\ServiceManager\Application\Query\ListServicesQuery;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Query\ListServicesQuery
- */
 final class ListExternalServicesQueryTest extends TestCase
 {
     public function testListExternalServicesQueryForAdmin(): void

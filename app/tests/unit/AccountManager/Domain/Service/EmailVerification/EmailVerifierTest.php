@@ -14,11 +14,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
-/**
- * @covers \App\AccountManager\Domain\Service\EmailVerification\EmailVerifier
- *
- * @internal
- */
 final class EmailVerifierTest extends TestCase
 {
     public function testBehaviorWhenCodeIsWrong(): void

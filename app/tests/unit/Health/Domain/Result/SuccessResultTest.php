@@ -8,11 +8,6 @@ use App\HealthCheck\Domain\Result\SuccessResult;
 use App\Tests\unit\Health\Infrastructure\Checker\TestChecker;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\HealthCheck\Domain\Result\SuccessResult
- */
 final class SuccessResultTest extends TestCase
 {
     public function testIsHealthy(): void

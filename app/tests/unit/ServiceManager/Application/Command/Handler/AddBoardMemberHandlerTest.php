@@ -15,11 +15,6 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\Handler\AddBoardMemberHandler
- */
 final class AddBoardMemberHandlerTest extends TestCase
 {
     public function testInvokeAddsBoardMemberToService(): void

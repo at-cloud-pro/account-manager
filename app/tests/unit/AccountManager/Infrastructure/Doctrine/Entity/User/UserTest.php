@@ -9,11 +9,6 @@ use App\Tests\helper\mock\MockUserFactory;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Infrastructure\Doctrine\Entity\User\User
- */
 final class UserTest extends TestCase
 {
     public function testUserCanBeMarkedForRemoval(): void

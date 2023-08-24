@@ -8,11 +8,6 @@ use App\ServiceManager\Application\Command\EnableServiceCommand;
 use Monolog\Test\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\EnableServiceCommand
- */
 final class EnableExternalServiceCommandTest extends TestCase
 {
     public function testConstructor(): void

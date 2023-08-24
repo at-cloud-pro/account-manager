@@ -6,11 +6,6 @@ namespace App\Tests\unit\Common\Domain\CallbackHandler\ServiceRequest;
 
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequest
- */
 final class ServiceRequestTest extends TestCase
 {
     public function testSimpleCreator(): void

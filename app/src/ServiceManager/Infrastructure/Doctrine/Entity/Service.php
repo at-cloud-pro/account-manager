@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
+use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory;
+use App\ServiceManager\Domain\Authorization\Strategy\AllowAllAuthorizationStrategy;
+use App\ServiceManager\Domain\Authorization\Strategy\ServiceAuthorizationStrategyInterface;
+use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceRepository;
@@ -54,6 +59,13 @@ class Service
     )]
     private Collection $board;
 
+    #[ORM\Column(length: 255)]
+    private string $authorizationType;
+
+    /** @var mixed[] */
+    #[ORM\Column(type: 'json')]
+    private array $authorizationContext;
+
     public function __construct(Uuid $id, string $friendlyName, string $canonicalName, User $creator)
     {
         $this->id = $id;
@@ -74,6 +86,11 @@ class Service
             ServiceBoardMemberType::Owner
         );
         $this->board->add($owner);
+
+        $authorizationContext = new AuthorizationContext();
+        $defaultAuthorizationStrategy = new AllowAllAuthorizationStrategy($authorizationContext);
+
+        $this->setAuthorizationStrategy($defaultAuthorizationStrategy);
     }
 
     public function getId(): Uuid
@@ -191,5 +208,22 @@ class Service
 
         $newOwner->makeOwner();
         $this->board->add($newOwner);
+    }
+
+    public function setAuthorizationStrategy(ServiceAuthorizationStrategyInterface $context): void
+    {
+        $this->authorizationType = $context->getType()->value;
+        $this->authorizationContext = $context->getContext()->toArray();
+    }
+
+    public function getAuthorizationStrategy(): ServiceAuthorizationStrategyInterface
+    {
+        $authorizationType = AuthorizationType::from($this->authorizationType);
+        $authorizationContext = AuthorizationContext::fromArray($this->authorizationContext);
+
+        return AuthorizationStrategyFactory::createFromTypeAndContext(
+            $authorizationType,
+            $authorizationContext
+        );
     }
 }

@@ -10,11 +10,6 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\UI\Command\CreateInitialAccountCommand
- */
 final class CreateInitialAccountCommandTest extends KernelTestCase
 {
     private Application $application;

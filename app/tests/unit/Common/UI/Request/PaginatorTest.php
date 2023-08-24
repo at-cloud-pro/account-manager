@@ -7,11 +7,6 @@ namespace App\Tests\unit\Common\UI\Request;
 use App\Common\UI\Request\Paginator;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\Common\UI\Request\Paginator
- */
 final class PaginatorTest extends TestCase
 {
     public function testCreateOnStandardData(): void

@@ -8,11 +8,6 @@ use App\Common\UI\Request\Pagination;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
-/**
- * @internal
- *
- * @covers \App\Common\UI\Request\Pagination
- */
 final class PaginationTest extends TestCase
 {
     public function testFromRequest(): void

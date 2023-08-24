@@ -13,7 +13,9 @@ $config
     ->setRules([
         '@PhpCsFixer' => true,
         'declare_strict_types' => true,
-        'ordered_class_elements' => false
+        'ordered_class_elements' => false,
+        'php_unit_test_class_requires_covers' => false,
+        'php_unit_internal_class' => false,
     ])
     ->setFinder($finder);
 

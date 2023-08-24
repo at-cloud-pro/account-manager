@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.10.0 (2023-08-24)
+### Updated
+- updated project dependencies
+- security improvements regarding account manager role
+### Changed
+- (internal) implement corrected test code standard
+
 ## 3.9.0 (2023-08-02)
 ### Changed
 - (internal) change massively how application layer folder structure looks

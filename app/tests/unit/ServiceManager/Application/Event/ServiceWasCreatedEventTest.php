@@ -8,11 +8,6 @@ use App\ServiceManager\Application\Event\ServiceWasCreatedEvent;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Event\ServiceWasCreatedEvent
- */
 final class ServiceWasCreatedEventTest extends TestCase
 {
     public function testServiceWasCreatedEventProperties(): void

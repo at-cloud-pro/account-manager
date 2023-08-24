@@ -10,11 +10,6 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException
- */
 final class BoardMemberAlreadyExistsExceptionTest extends TestCase
 {
     public function testProperMessageCreation(): void

@@ -11,11 +11,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/**
- * @covers \App\HealthCheck\Infrastructure\Checker\ApiDocChecker
- *
- * @internal
- */
 final class ApiDocCheckerTest extends TestCase
 {
     public function testCorrectStatusOnServiceLive(): void

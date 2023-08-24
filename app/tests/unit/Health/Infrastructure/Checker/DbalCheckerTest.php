@@ -11,11 +11,6 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \App\HealthCheck\Infrastructure\Checker\DbalChecker
- *
- * @internal
- */
 final class DbalCheckerTest extends TestCase
 {
     public function testCorrectStatusOnServiceLive(): void

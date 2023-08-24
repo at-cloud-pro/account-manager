@@ -12,11 +12,6 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\Handler\DisableServiceHandler
- */
 final class DisableExternalServiceHandlerTest extends TestCase
 {
     public function testDisableExternalServiceWhenExists(): void
