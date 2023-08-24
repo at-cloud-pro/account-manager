@@ -10,11 +10,13 @@ final class AuthorizationContext
     {
     }
 
+    /** @return mixed[] */
     public function toArray(): array
     {
         return [];
     }
 
+    /** @param mixed[] $array */
     public static function fromArray(array $array): self
     {
         return new self();

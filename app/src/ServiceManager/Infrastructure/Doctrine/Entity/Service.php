@@ -62,6 +62,7 @@ class Service
     #[ORM\Column(length: 255)]
     private string $authorizationType;
 
+    /** @var mixed[] */
     #[ORM\Column(type: 'json')]
     private array $authorizationContext;
 
