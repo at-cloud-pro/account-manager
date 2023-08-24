@@ -10,11 +10,6 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\UserBillingData;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Application\Command\UpdateBillingDataCommand
- */
 final class UpdateBillingDataCommandTest extends TestCase
 {
     public function testConstructor(): void

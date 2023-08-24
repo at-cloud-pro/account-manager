@@ -15,11 +15,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @covers \App\ServiceManager\Application\Command\Handler\CreateServiceHandler
- *
- * @internal
- */
 final class CreateServiceHandlerTest extends TestCase
 {
     public function testInvoke(): void

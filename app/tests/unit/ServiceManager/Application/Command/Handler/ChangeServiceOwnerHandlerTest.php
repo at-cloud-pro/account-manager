@@ -12,11 +12,6 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\Handler\ChangeServiceOwnerHandler
- */
 final class ChangeServiceOwnerHandlerTest extends TestCase
 {
     public function testChangeServiceOwner(): void

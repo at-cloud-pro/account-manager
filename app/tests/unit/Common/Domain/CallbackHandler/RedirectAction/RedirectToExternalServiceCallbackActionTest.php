@@ -6,11 +6,6 @@ namespace App\Tests\unit\Common\Domain\CallbackHandler\RedirectAction;
 
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\Common\Domain\Service\CallbackHandler\RedirectAction\RedirectToExternalServiceCallbackAction
- */
 final class RedirectToExternalServiceCallbackActionTest extends TestCase
 {
     public function testUrlIsGeneratedCorrectlyFromMockData(): void

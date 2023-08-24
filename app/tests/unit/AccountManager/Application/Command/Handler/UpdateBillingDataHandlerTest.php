@@ -12,11 +12,6 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\UserBillingData;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Application\Command\Handler\UpdateBillingDataHandler
- */
 final class UpdateBillingDataHandlerTest extends TestCase
 {
     public function testCorrectMethodsAreUsed(): void

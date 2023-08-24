@@ -13,12 +13,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Application\Command\Handler\ChangeLocalizationSettingsHandler
- */
-class ChangeLocalizationSettingsHandlerTest extends TestCase
+final class ChangeLocalizationSettingsHandlerTest extends TestCase
 {
     public function testCommandHappyPath(): void
     {

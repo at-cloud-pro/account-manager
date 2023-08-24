@@ -11,11 +11,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/**
- * @internal
- *
- * @covers \App\HealthCheck\Infrastructure\Checker\AppChecker
- */
 final class AppCheckerTest extends TestCase
 {
     public function testCorrectStatusOnServiceLive(): void

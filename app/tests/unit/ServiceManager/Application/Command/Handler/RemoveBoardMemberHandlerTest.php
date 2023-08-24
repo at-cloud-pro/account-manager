@@ -11,11 +11,6 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\Handler\RemoveBoardMemberHandler
- */
 final class RemoveBoardMemberHandlerTest extends TestCase
 {
     public function testInvokeRemovesBoardMemberFromStore(): void

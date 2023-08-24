@@ -8,11 +8,6 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmE
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode
- */
 final class VerifyEmailCodeTest extends TestCase
 {
     public function testMarkingUserAsEmailVerified(): void

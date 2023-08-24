@@ -8,11 +8,6 @@ use App\ServiceManager\Application\Command\RemoveBoardMemberCommand;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\RemoveBoardMemberCommand
- */
 final class RemoveBoardMemberCommandTest extends TestCase
 {
     public function testConstructor(): void

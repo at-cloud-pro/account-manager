@@ -14,13 +14,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\Serializer\SerializerInterface;
 
-/**
- * @interal
- *
- * @covers \App\AccountManager\UI\Cookie\RememberedUserStore\RememberedUserCookiesStore
- *
- * @internal
- */
 final class RememberedUserCookiesStoreTest extends TestCase
 {
     public function testGetRememberedUsersFromRequestOnceCookieIsSet(): void

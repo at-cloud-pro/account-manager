@@ -10,11 +10,6 @@ use App\AccountManager\Domain\UserCountry;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Application\Command\ChangeLocalizationSettingsCommand
- */
 final class ChangeLocalizationSettingsCommandTest extends TestCase
 {
     public function testConstructor(): void

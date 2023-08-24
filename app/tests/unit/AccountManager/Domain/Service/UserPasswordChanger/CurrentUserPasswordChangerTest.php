@@ -16,11 +16,6 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Domain\Service\UserPasswordChanger\PasswordChanger
- */
 final class CurrentUserPasswordChangerTest extends TestCase
 {
     public function testPasswordIsChangingCorrectly(): void

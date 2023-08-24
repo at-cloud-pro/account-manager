@@ -8,11 +8,6 @@ use App\HealthCheck\Domain\HealthCheckResult;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @covers \App\HealthCheck\Domain\HealthCheckResult
- */
 final class HealthCheckResultTest extends TestCase
 {
     public function testCorrectAssignments(): void

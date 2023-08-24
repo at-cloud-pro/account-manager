@@ -8,11 +8,6 @@ use App\ServiceManager\Application\Command\AddBoardMemberCommand;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
-/**
- * @internal
- *
- * @covers \App\ServiceManager\Application\Command\AddBoardMemberCommand
- */
 final class AddBoardMemberCommandTest extends TestCase
 {
     public function testConstructor(): void

@@ -16,11 +16,6 @@ use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 
-/**
- * @internal
- *
- * @covers \App\AccountManager\Domain\Service\EmailVerification\ConfirmationEmailSender
- */
 final class ConfirmationEmailSenderTest extends TestCase
 {
     public function testSendVerificationEmail(): void

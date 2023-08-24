@@ -11,11 +11,6 @@ use App\Tests\unit\Health\Infrastructure\Checker\TestChecker;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
 final class HealthCheckServiceTest extends TestCase
 {
     public function testAllSuccessServiceUse(): void
