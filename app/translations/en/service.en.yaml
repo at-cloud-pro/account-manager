@@ -37,6 +37,29 @@ profiles:
     body: 'No one signed into this service. Redirect user to sign in page, once he will sign in you will see his
     profile here immediately.'
 
+authorization:
+  current_authorization_type:
+    heading: 'Current authorization type'
+    description:
+      allow_all: 'Currently, all users are allowed except those filtered out by the criteria below.'
+      deny_all: 'Currently, no users are allowed except those pointed in the criteria below.'
+    button: 'Change type'
+  filters:
+    heading: 'Current authorization type'
+
+change_authorization_type:
+  header: 'Change authorization mode'
+  fields:
+    type:
+      label: 'Select the approach you will take on accepting users in your service'
+      help: 'Changes to authorization takes effect immediately.'
+      values:
+        allow_all: 'Allow every user, except for the ones filtered out. You will be able to set criteria for excepting
+         users right after selecting this option.'
+        deny_all: 'Deny every user, except for the ones pointed in. You will be able to set criteria for accepting
+         users right after selecting this option.'
+    cancel: 'Cancel'
+    submit: 'Save changes'
 settings:
   menu:
     general: 'General'

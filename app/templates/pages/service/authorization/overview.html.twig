@@ -1,0 +1,34 @@
+{% extends 'pages/service/_template.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block service_dashboard_body %}
+    <div class="mt-4">
+        {{ component('SettingsHeader', { text: 'authorization.current_authorization_type.heading'|trans }) }}
+        <div class="pb-5">
+            {% if service.authorizationStrategy.type.value == 'allow_all' %}
+                <img
+                    src="{{ asset('image/undraw/around_the_world.svg') }}"
+                    style="max-height: 200px"
+                    alt="Illustration showing that everyone is allowed"
+                    class="d-block mx-auto my-5"
+                >
+            {% else %}
+                <img
+                    src="{{ asset('image/undraw/moonlight.svg') }}"
+                    style="max-height: 200px"
+                    alt="Illustration showing that everyone is allowed"
+                    class="d-block mx-auto my-5"
+                >
+            {% endif %}
+            <div class="m-auto text-center">
+                <p>{{ ('authorization.current_authorization_type.description.'~service.authorizationStrategy.type.value)|trans }}</p>
+                <a class="d-block mx-auto btn btn-light border w-25 my-3"
+                   href="{{ url('app.service.change-service-authorization-type', {service: service.id}) }}"
+                >{{ 'authorization.current_authorization_type.button'|trans }}</a>
+            </div>
+        </div>
+        {{ component('SettingsHeader', { text: 'Filter out certain users' }) }}
+
+    </div>
+{% endblock %}

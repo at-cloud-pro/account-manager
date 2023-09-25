@@ -19,7 +19,7 @@ final class AuthorizationOverviewAction extends AbstractController
     public function __invoke(Service $service): Response
     {
         return $this->render('pages/service/authorization/overview.html.twig', [
-            'service' => $service
+            'service' => $service,
         ]);
     }
 }
