@@ -2,8 +2,7 @@ twig:
   default_path: '%kernel.project_dir%/templates'
   form_themes: [ 'bootstrap_5_layout.html.twig' ]
   paths:
-    '%kernel.project_dir%/assets/styles': styles
-    '%kernel.project_dir%/assets/templates': ~
+    '%kernel.project_dir%/templates/styles': styles
   globals:
     app_version: '%app.version%'
 

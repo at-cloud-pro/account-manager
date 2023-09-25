@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: [ "**", "!**.md" ]
 env:
-  PACKAGE_VERSION: "3.10.0"
+  PACKAGE_VERSION: "3.11.0"
 jobs:
   version:
     runs-on: "ubuntu-22.04"
@@ -28,8 +28,8 @@ jobs:
       - { name: "Check JWT configuration", run: "docker-compose exec -T app bin/console lexik:jwt:check-config" }
       - { name: "Lint Symfony service container", run: "docker-compose exec -T app bin/console lint:container" }
       - { name: "Lint YAML config files", run: "docker-compose exec -T app bin/console lint:yaml config" }
-      - { name: "Lint YAML translation files", run: "docker-compose exec -T app bin/console lint:yaml assets/translations" }
-      - { name: "Lint Twig templates", run: "docker-compose exec -T app bin/console lint:twig assets/templates" }
+      - { name: "Lint YAML translation files", run: "docker-compose exec -T app bin/console lint:yaml translations" }
+      - { name: "Lint Twig templates", run: "docker-compose exec -T app bin/console lint:twig templates" }
       - { name: "Lint Doctrine schema", run: "docker-compose exec -T app bin/console doctrine:schema:validate --skip-sync -vvv --no-interaction" }
       - { name: "Lint PHP source code", run: "docker-compose exec -T app vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes" }
       - { name: "Run code static analysis", run: "docker-compose exec -T app vendor/bin/phpstan analyse" }
