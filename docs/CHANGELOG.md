@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.11.0 (2023-09-25)
+### Updated
+- updated project dependencies
+### Changed
+- (internal) flatten translations and templates directories
+
 ## 3.10.0 (2023-08-24)
 ### Updated
 - updated project dependencies

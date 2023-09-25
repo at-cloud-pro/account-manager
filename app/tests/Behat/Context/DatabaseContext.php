@@ -18,9 +18,7 @@ use PHPUnit\Framework\Assert;
 
 final class DatabaseContext implements Context
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
-    {
-    }
+    public function __construct(private readonly EntityManagerInterface $entityManager) {}
 
     #[Given('I have in a database the verification code :code for user :user_email')]
     public function iHaveInDatabaseVerificationCode(string $code, string $userEmail): void
