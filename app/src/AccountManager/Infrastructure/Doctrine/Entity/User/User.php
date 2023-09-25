@@ -124,9 +124,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->setCountry(UserCountry::default());
     }
 
-    public function eraseCredentials(): void
-    {
-    }
+    public function eraseCredentials(): void {}
 
     public function changePassword(string $newHashedPassword): void
     {

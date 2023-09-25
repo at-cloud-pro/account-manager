@@ -6,9 +6,7 @@ namespace App\ServiceManager\Domain\Authorization\Context;
 
 final class AuthorizationContext
 {
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     /** @return mixed[] */
     public function toArray(): array
