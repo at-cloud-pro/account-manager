@@ -24,6 +24,14 @@
             highlightRoutes: ['app.service.profiles']
         }) }}
         {{ component('Navigation:Tab', {
+            url: url('app.service.authorization', {'service': this.service.id}),
+            text: 'Access management',
+            icon: 'fa-user-shield',
+            highlightRoutes: [
+                'app.service.authorization'
+            ]
+        }) }}
+        {{ component('Navigation:Tab', {
             url: url('app.service.settings', {'service': this.service.id}),
             text: 'tabs.settings'|trans,
             icon: 'fa-gear',
