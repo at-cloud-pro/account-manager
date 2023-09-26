@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Command\Handler;
 
-use App\ServiceManager\Application\Command\ChangeServiceAuthorizationTypeCommand;
+use App\ServiceManager\Application\Command\ChangeServiceAuthorizationStrategyCommand;
 use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-final readonly class ChangeServiceAuthorizationTypeHandler
+final readonly class ChangeServiceAuthorizationStrategyHandler
 {
     private ServiceStoreInterface $serviceStore;
 
@@ -20,7 +20,7 @@ final readonly class ChangeServiceAuthorizationTypeHandler
         $this->serviceStore = $serviceStore;
     }
 
-    public function __invoke(ChangeServiceAuthorizationTypeCommand $command): void
+    public function __invoke(ChangeServiceAuthorizationStrategyCommand $command): void
     {
         $service = $this->serviceStore->get($command->serviceId);
 

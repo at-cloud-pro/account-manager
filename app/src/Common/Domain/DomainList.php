@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Common\Domain;
+
+final class DomainList
+{
+    /** @var Domain[] */
+    private array $domains = [];
+
+    public function add(Domain $domain): void
+    {
+        $this->domains[] = $domain;
+    }
+
+    /** @return Domain[] */
+    public function toArray(): array
+    {
+        return $this->domains;
+    }
+}

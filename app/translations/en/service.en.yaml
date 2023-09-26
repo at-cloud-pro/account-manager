@@ -47,19 +47,44 @@ authorization:
   filters:
     heading: 'Current authorization type'
 
-change_authorization_type:
-  header: 'Change authorization mode'
-  fields:
-    type:
-      label: 'Select the approach you will take on accepting users in your service'
-      help: 'Changes to authorization takes effect immediately.'
-      values:
-        allow_all: 'Allow every user, except for the ones filtered out. You will be able to set criteria for excepting
-         users right after selecting this option.'
-        deny_all: 'Deny every user, except for the ones pointed in. You will be able to set criteria for accepting
-         users right after selecting this option.'
-    cancel: 'Cancel'
-    submit: 'Save changes'
+authorization_wizard:
+  header: 'Authorization wizard'
+  choose_authorization_type:
+    header: 'Choose authorization mode'
+    fields:
+      type:
+        label: 'Select the approach you will take on accepting users in your service'
+        help: 'You will be able to set criteria for allowing and denying access to users on the next step.'
+        values:
+          allow_all: 'Allow every user, except for the ones filtered out'
+          deny_all: 'Deny every user, except for the ones pointed in'
+      cancel: 'Abandon changes'
+      submit: 'Proceed to next step'
+  fill_context:
+    header: 'Fill the authorization settings'
+    allow_all_description: 'You chosen to [allow every user]. Now, you can specify the criteria for filtering out users
+      below.'
+    deny_all_description: 'You chosen to [deny every user]. Now, you can specify the criteria for allowing to sign in for
+     users below.'
+    fields:
+      deny_all:
+        emails:
+          label: 'Allow users with these e-mail addresses to sign in'
+          help: 'Put each e-mail address in new line.'
+        email_domains:
+          label: 'Allow users with these e-mail domains to sign in'
+          help: 'Put each domain in a new line. Example: example.com, example.org.'
+      allow_all:
+        emails:
+          label: 'Deny users with these e-mail address to sign in'
+          help: 'Put each e-mail address in new line.'
+        email_domains:
+          label: 'Deny users with these e-mail domains to sign in'
+          help: 'Put each domain in a new line. Example: example.com, example.org.'
+      cancel: 'Abandon changes'
+      submit: 'Proceed to summary'
+    emails:
+      header: 'Criteria based on user e-mail address'
 settings:
   menu:
     general: 'General'

@@ -1,0 +1,35 @@
+<div class="my-4 d-flex">
+    {% if app.current_route == 'app.service.start-authorization-wizard' %}
+        <div class="d-flex align-items-center">
+            <span class="d-flex align-items-center justify-content-center bg-primary text-white rounded-circle flex-shrink-0" style="width: 2em; height: 2em;">1</span>
+            <span class="ms-2 lh-sm fw-bold">Authorization type</span>
+        </div>
+    {% else %}
+        <div class="d-flex align-items-center">
+            <span class="d-flex align-items-center justify-content-center bg-secondary text-white rounded-circle flex-shrink-0" style="width: 2em; height: 2em;">1</span>
+            <span class="ms-2 lh-sm">Authorization type</span>
+        </div>
+    {% endif %}
+    {% if app.current_route == 'app.service.authorization-wizard-fill-context' %}
+        <div class="d-flex align-items-center ms-3">
+            <span class="d-flex align-items-center justify-content-center bg-primary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
+            <span class="ms-2 lh-sm fw-bold">Additional setup</span>
+        </div>
+    {% else %}
+        <div class="d-flex align-items-center ms-3">
+            <span class="d-flex align-items-center justify-content-center bg-secondary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
+            <span class="ms-2 lh-sm">Additional setup</span>
+        </div>
+    {% endif %}
+    {% if app.current_route == 'app.service.authorization-wizard-submit' %}
+        <div class="d-flex align-items-center ms-3">
+            <span class="d-flex align-items-center justify-content-center bg-primary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">3</span>
+            <span class="ms-2 lh-sm fw-bold">Summary</span>
+        </div>
+    {% else %}
+        <div class="d-flex align-items-center ms-3">
+            <span class="d-flex align-items-center justify-content-center bg-secondary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">3</span>
+            <span class="ms-2 lh-sm">Summary</span>
+        </div>
+    {% endif %}
+</div>

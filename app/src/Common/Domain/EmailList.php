@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Common\Domain;
+
+final class EmailList
+{
+    /** @var Email[] */
+    private array $emails = [];
+
+    public function add(Email $email): void
+    {
+        $this->emails[] = $email;
+    }
+
+    /** @return Email[] */
+    public function toArray(): array
+    {
+        return $this->emails;
+    }
+}
