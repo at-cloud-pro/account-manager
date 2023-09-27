@@ -23,6 +23,10 @@ final class EmailListToArrayTransformer implements DataTransformerInterface
     {
         $emailList = new EmailList();
 
+        if (null === $value || '' === $value) {
+            return $emailList;
+        }
+
         foreach (explode("\n", $value) as $email) {
             $email = new Email(trim($email));
             $emailList->add($email);

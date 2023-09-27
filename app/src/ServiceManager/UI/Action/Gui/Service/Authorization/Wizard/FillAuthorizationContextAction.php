@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Authorization\Wizard;
+namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\Wizard;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationContextBuilder;
@@ -17,12 +17,12 @@ use Symfony\Component\Routing\Annotation\Route;
 final class FillAuthorizationContextAction extends AbstractCommandBusAwareAction
 {
     private AuthorizationWizardState $authorizationWizardState;
-    private AuthorizationContextBuilder $authotizationContextBuilder;
+    private AuthorizationContextBuilder $authorizationContextBuilder;
 
     public function __construct(AuthorizationWizardState $authorizationWizardState, AuthorizationContextBuilder $authorizationContextBuilder)
     {
         $this->authorizationWizardState = $authorizationWizardState;
-        $this->authotizationContextBuilder = $authorizationContextBuilder;
+        $this->authorizationContextBuilder = $authorizationContextBuilder;
     }
 
     #[Route(
@@ -44,7 +44,7 @@ final class FillAuthorizationContextAction extends AbstractCommandBusAwareAction
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('pages/service/forms/fill_authorization_context.html.twig', [
+            return $this->render('pages/service/authorization/wizard/fill_authorization_context.html.twig', [
                 'form' => $form->createView(),
                 'service' => $service,
                 'type' => $this->authorizationWizardState->getType(),
@@ -54,7 +54,7 @@ final class FillAuthorizationContextAction extends AbstractCommandBusAwareAction
         /** @var AuthorizationContextData $submittedFormData */
         $submittedFormData = $form->getData();
 
-        $context = $this->authotizationContextBuilder
+        $context = $this->authorizationContextBuilder
             ->addEmails($submittedFormData->emails)
             ->addEmailDomains($submittedFormData->emailDomains)
             ->getInstance()

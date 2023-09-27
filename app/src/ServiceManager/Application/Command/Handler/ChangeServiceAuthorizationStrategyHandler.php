@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ServiceManager\Application\Command\Handler;
 
 use App\ServiceManager\Application\Command\ChangeServiceAuthorizationStrategyCommand;
-use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -24,8 +23,10 @@ final readonly class ChangeServiceAuthorizationStrategyHandler
     {
         $service = $this->serviceStore->get($command->serviceId);
 
-        $context = new AuthorizationContext();
-        $strategy = AuthorizationStrategyFactory::createFromTypeAndContext($command->type, $context);
+        $strategy = AuthorizationStrategyFactory::createFromTypeAndContext(
+            $command->type,
+            $command->context
+        );
 
         $service->setAuthorizationStrategy($strategy);
         $this->serviceStore->save($service);

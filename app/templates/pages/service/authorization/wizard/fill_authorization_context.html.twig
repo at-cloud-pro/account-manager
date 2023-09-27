@@ -1,0 +1,54 @@
+{% extends 'pages/service/authorization/wizard/_authorization_wizard_template.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block service_authorization_wizard_body %}
+    <p class="alert alert-light">
+        {% if type.value == 'allow_all' %}
+            {{ 'authorization_wizard.fill_context.allow_all_description'|trans|replace({
+                '[': '<strong>',
+                ']': '</strong>'
+            })|raw }}
+        {% elseif type.value == 'deny_all' %}
+            {{ 'authorization_wizard.fill_context.deny_all_description'|trans|replace({
+                '[': '<strong>',
+                ']': '</strong>'
+            })|raw }}
+        {% endif %}
+    </p>
+
+    {{ form_start(form) }}
+    <h2 class="h4 pt-2 mb-3">{{ 'authorization_wizard.fill_context.emails.header'|trans }}</h2>
+    {% if type.value == 'allow_all' %}
+        {{ form_row(form.emails, {
+            label: 'authorization_wizard.fill_context.fields.allow_all.emails.label',
+            help: 'authorization_wizard.fill_context.fields.allow_all.emails.help'
+        }) }}
+        {{ form_row(form.emailDomains, {
+            label: 'authorization_wizard.fill_context.fields.allow_all.email_domains.label',
+            help: 'authorization_wizard.fill_context.fields.allow_all.email_domains.help'
+        }) }}
+    {% elseif type.value == 'deny_all' %}
+        {{ form_row(form.emails, {
+            label: 'authorization_wizard.fill_context.fields.deny_all.emails.label',
+            help: 'authorization_wizard.fill_context.fields.deny_all.emails.help'
+        }) }}
+        {{ form_row(form.emailDomains, {
+            label: 'authorization_wizard.fill_context.fields.deny_all.email_domains.label',
+            help: 'authorization_wizard.fill_context.fields.deny_all.email_domains.help'
+        }) }}
+    {% endif %}
+
+    <div class="d-flex justify-content-end">
+        <a href="{{ url('app.service.abandon-authorization-wizard', {'service': service.id}) }}"
+           class="btn btn-light border me-2">
+            {{ 'authorization_wizard.fill_context.fields.cancel'|trans }}
+        </a>
+        {{ form_widget(form.save, {
+            label: 'authorization_wizard.fill_context.fields.submit'
+        }) }}
+    </div>
+
+    {{ form_rest(form) }}
+    {{ form_end(form) }}
+{% endblock %}

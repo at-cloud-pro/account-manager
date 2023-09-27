@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Authorization\Wizard;
+namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\Wizard;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
@@ -36,7 +36,7 @@ final class ChooseServiceAuthorizationTypeAction extends AbstractCommandBusAware
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('pages/service/forms/choose_authorization_type.html.twig', [
+            return $this->render('pages/service/authorization/wizard/choose_authorization_type.html.twig', [
                 'form' => $form->createView(),
                 'service' => $service,
             ]);

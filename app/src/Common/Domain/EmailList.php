@@ -19,4 +19,9 @@ final class EmailList
     {
         return $this->emails;
     }
+
+    public function isEmpty(): bool
+    {
+        return empty($this->emails);
+    }
 }

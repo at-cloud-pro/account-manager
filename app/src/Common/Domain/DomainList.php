@@ -19,4 +19,9 @@ final class DomainList
     {
         return $this->domains;
     }
+
+    public function isEmpty(): bool
+    {
+        return empty($this->domains);
+    }
 }

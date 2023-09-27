@@ -23,6 +23,10 @@ final class DomainListToArrayTransformer implements DataTransformerInterface
     {
         $domainList = new DomainList();
 
+        if (null === $value || '' === $value) {
+            return $domainList;
+        }
+
         foreach (explode("\n", $value) as $domain) {
             $domain = new Domain(trim($domain));
             $domainList->add($domain);

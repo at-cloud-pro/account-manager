@@ -1,0 +1,14 @@
+{% extends 'pages/form_starter.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block form_body %}
+    <h1 class="mb-4 h2">{{ 'authorization_wizard.header'|trans }}</h1>
+    <div class="mt-2">
+        {% include 'pages/service/common/_authorization_wizard_service_context.html.twig' %}
+        {% include 'pages/service/common/_authorization_wizard_progress.html.twig' %}
+
+        {% block service_authorization_wizard_body %}
+        {% endblock %}
+    </div>
+{% endblock %}

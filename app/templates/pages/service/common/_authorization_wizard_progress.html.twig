@@ -1,35 +1,44 @@
+{% trans_default_domain 'service' %}
+
 <div class="my-4 d-flex">
     {% if app.current_route == 'app.service.start-authorization-wizard' %}
         <div class="d-flex align-items-center">
-            <span class="d-flex align-items-center justify-content-center bg-primary text-white rounded-circle flex-shrink-0" style="width: 2em; height: 2em;">1</span>
-            <span class="ms-2 lh-sm fw-bold">Authorization type</span>
+            <span class="d-flex align-items-center justify-content-center bg-primary text-white fw-bold rounded-circle flex-shrink-0" style="width: 2em; height: 2em;">1</span>
+            <span class="ms-2 lh-sm fw-bold">{{ 'authorization_wizard.steps.authorization_type'|trans }}</span>
         </div>
     {% else %}
         <div class="d-flex align-items-center">
-            <span class="d-flex align-items-center justify-content-center bg-secondary text-white rounded-circle flex-shrink-0" style="width: 2em; height: 2em;">1</span>
-            <span class="ms-2 lh-sm">Authorization type</span>
+            <span class="d-flex align-items-center justify-content-center bg-secondary text-white fw-bold rounded-circle flex-shrink-0" style="width: 2em; height: 2em;">1</span>
+            <span class="ms-2 lh-sm">{{ 'authorization_wizard.steps.authorization_type'|trans }}</span>
         </div>
     {% endif %}
-    {% if app.current_route == 'app.service.authorization-wizard-fill-context' %}
+
+    {% if app.current_route == 'app.service.start-authorization-wizard' %}
+    <div class="d-flex align-items-center ms-3">
+        <span class="d-flex align-items-center justify-content-center border border-secondary text-secondary fw-bold rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
+        <span class="ms-2 lh-sm">{{ 'authorization_wizard.steps.additional_setup'|trans }}</span>
+    </div>
+    {% elseif app.current_route == 'app.service.authorization-wizard-fill-context' %}
         <div class="d-flex align-items-center ms-3">
-            <span class="d-flex align-items-center justify-content-center bg-primary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
-            <span class="ms-2 lh-sm fw-bold">Additional setup</span>
+            <span class="d-flex align-items-center justify-content-center bg-primary text-white fw-bold rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
+            <span class="ms-2 lh-sm fw-bold">{{ 'authorization_wizard.steps.additional_setup'|trans }}</span>
         </div>
     {% else %}
         <div class="d-flex align-items-center ms-3">
-            <span class="d-flex align-items-center justify-content-center bg-secondary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
-            <span class="ms-2 lh-sm">Additional setup</span>
+            <span class="d-flex align-items-center justify-content-center bg-secondary text-white fw-bold rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">2</span>
+            <span class="ms-2 lh-sm">{{ 'authorization_wizard.steps.additional_setup'|trans }}</span>
         </div>
     {% endif %}
+
     {% if app.current_route == 'app.service.authorization-wizard-submit' %}
         <div class="d-flex align-items-center ms-3">
-            <span class="d-flex align-items-center justify-content-center bg-primary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">3</span>
-            <span class="ms-2 lh-sm fw-bold">Summary</span>
+            <span class="d-flex align-items-center justify-content-center bg-primary text-white fw-bold rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">3</span>
+            <span class="ms-2 lh-sm fw-bold">{{ 'authorization_wizard.steps.summary'|trans }}</span>
         </div>
     {% else %}
         <div class="d-flex align-items-center ms-3">
-            <span class="d-flex align-items-center justify-content-center bg-secondary text-white rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">3</span>
-            <span class="ms-2 lh-sm">Summary</span>
+            <span class="d-flex align-items-center justify-content-center border border-secondary text-secondary fw-bold rounded-circle flex-shrink-1" style="width: 2em; height: 2em;">3</span>
+            <span class="ms-2 lh-sm">{{ 'authorization_wizard.steps.summary'|trans }}</span>
         </div>
     {% endif %}
 </div>

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Authorization;
+namespace App\ServiceManager\UI\Action\Gui\Service\Authorization;
 
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

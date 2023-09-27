@@ -1,0 +1,87 @@
+{% extends 'pages/service/authorization/wizard/_authorization_wizard_template.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block service_authorization_wizard_body %}
+    <h2 class="h4 pt-2 mb-3">{{ 'authorization_wizard.summary.header'|trans }}</h2>
+
+    <div class="alert alert-light">
+        {% if context.emailDomains.empty and context.emails.empty %}
+            {% if type.value == 'allow_all' %}
+                {{ 'authorization_wizard.summary.summary.allow_all'|trans|replace({
+                    '[': '<strong>',
+                    ']': '</strong>'
+                })|raw }}
+            {% elseif type.value == 'deny_all' %}
+                {{ 'authorization_wizard.summary.summary.deny_all'|trans|replace({
+                    '[': '<strong>',
+                    ']': '</strong>'
+                })|raw }}
+            {% endif %}
+        {% else %}
+            {% if type.value == 'allow_all' %}
+                {{ 'authorization_wizard.summary.summary.allow_all_except'|trans|replace({
+                    '[': '<strong>',
+                    ']': '</strong>'
+                })|raw }}
+            {% elseif type.value == 'deny_all' %}
+                {{ 'authorization_wizard.summary.summary.deny_all_except'|trans|replace({
+                    '[': '<strong>',
+                    ']': '</strong>'
+                })|raw }}
+            {% endif %}
+            <ul>
+                {% if context.emails.empty == false %}
+                    <li class="mt-2">{{ 'authorization_wizard.summary.summary.emails'|trans }}
+                        <ul>
+                            {% for email in context.emails.toArray  %}
+                                <li class="fst-italic">{{ email.toString }}</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endif %}
+                {% if context.emailDomains.empty == false %}
+                    <li class="mt-2">{{ 'authorization_wizard.summary.summary.email_domains'|trans }}
+                        <ul>
+                            {% for domain in context.emailDomains.toArray %}
+                                <li class="fst-italic">{{ domain.toString }}</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endif %}
+            </ul>
+        {% endif %}
+    </div>
+    <div class="d-flex justify-content-end">
+        <a href="{{ url('app.service.abandon-authorization-wizard', {'service': service.id}) }}"
+           class="btn btn-light border me-2">
+            {{ 'authorization_wizard.summary.button.cancel'|trans }}
+        </a>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+            {{ 'authorization_wizard.summary.button.confirm'|trans }}
+        </button>
+    </div>
+
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">
+                        {{ 'authorization_wizard.summary.modal.heading'|trans }}
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">{{ 'authorization_wizard.summary.modal.content'|trans }}</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light border me-2" data-bs-dismiss="modal">
+                        {{ 'authorization_wizard.summary.modal.button.back'|trans }}
+                    </button>
+                    <a href="{{ url('app.service.authorization-wizard-confirm-new-settings', {'service': service.id}) }}"
+                       class="btn btn-primary">
+                        {{ 'authorization_wizard.summary.modal.button.save_changes'|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

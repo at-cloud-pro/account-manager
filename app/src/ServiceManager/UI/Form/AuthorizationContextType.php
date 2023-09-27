@@ -18,8 +18,8 @@ final class AuthorizationContextType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('emails', EmailListType::class)
-            ->add('emailDomains', DomainListType::class)
+            ->add('emails', EmailListType::class, ['required' => false])
+            ->add('emailDomains', DomainListType::class, ['required' => false])
             ->add('save', SubmitType::class)
         ;
     }
