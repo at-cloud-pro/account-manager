@@ -21,6 +21,7 @@ final class SignInErrorAction extends AbstractController
             'no-callback-params',
             'service-not-recognized',
             'service-disabled',
+            'not-authorized',
         ];
 
         if (!in_array($errorKey, $allowedErrorKeys)) {

@@ -7,6 +7,7 @@ namespace App\Tests\unit\AccountManager\UI\Cookie;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Cookie\RememberedUserStore\RememberedUserCookieFlyweight;
 use App\AccountManager\UI\Cookie\RememberedUserStore\RememberedUserCookiesStore;
+use App\Common\Domain\Email;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\Request;
@@ -78,7 +79,7 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('getEmail')
-            ->willReturn('john.doe@example.com')
+            ->willReturn(new Email('john.doe@example.com'))
         ;
         $userMock
             ->method('getName')
@@ -115,7 +116,7 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('getEmail')
-            ->willReturn('john.doe@example.com')
+            ->willReturn(new Email('john.doe@example.com'))
         ;
         $userMock
             ->method('getName')
@@ -161,7 +162,7 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->method('getEmail')
-            ->willReturn('john.doe@example.com')
+            ->willReturn(new Email('john.doe@example.com'))
         ;
         $userMock
             ->method('getName')

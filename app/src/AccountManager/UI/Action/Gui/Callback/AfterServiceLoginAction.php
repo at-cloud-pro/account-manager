@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Callback;
+namespace App\AccountManager\UI\Action\Gui\Callback;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ProfileRepository;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -36,6 +37,7 @@ final class AfterServiceLoginAction extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
+        /** @var Service $service */
         $service = $this->callbackSessionStore->getService();
 
         $profile = $this->profileRepository->findOneBy([

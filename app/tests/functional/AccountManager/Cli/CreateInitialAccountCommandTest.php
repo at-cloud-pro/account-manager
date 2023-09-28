@@ -43,7 +43,7 @@ final class CreateInitialAccountCommandTest extends KernelTestCase
         self::assertNotNull($account);
 
         // check email
-        [$uuid, $domain] = explode('@', $account->getEmail());
+        [$uuid, $domain] = explode('@', $account->getEmail()->toString());
 
         self::assertTrue(Uuid::isValid($uuid));
         self::assertSame('example.com', $domain);

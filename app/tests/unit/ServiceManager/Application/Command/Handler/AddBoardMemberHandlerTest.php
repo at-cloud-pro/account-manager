@@ -6,6 +6,7 @@ namespace App\Tests\unit\ServiceManager\Application\Command\Handler;
 
 use App\AccountManager\Domain\Store\UserStoreInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\Common\Domain\Email;
 use App\ServiceManager\Application\Command\AddBoardMemberCommand;
 use App\ServiceManager\Application\Command\Handler\AddBoardMemberHandler;
 use App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException;
@@ -63,7 +64,7 @@ final class AddBoardMemberHandlerTest extends TestCase
         $user = $this->createStub(User::class);
         $user
             ->method('getEmail')
-            ->willReturn('test@example.com')
+            ->willReturn(new Email('test@example.com'))
         ;
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);

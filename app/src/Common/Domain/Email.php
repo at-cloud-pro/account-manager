@@ -28,4 +28,9 @@ final readonly class Email
 
         return new Domain($domain);
     }
+
+    public function equals(self $email): bool
+    {
+        return $this->email === $email->toString();
+    }
 }

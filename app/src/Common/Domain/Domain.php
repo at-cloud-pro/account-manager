@@ -21,4 +21,9 @@ final class Domain
     {
         return $this->domain;
     }
+
+    public function equals(self $domain): bool
+    {
+        return $this->domain === $domain->toString();
+    }
 }

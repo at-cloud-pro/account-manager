@@ -50,6 +50,6 @@ final class ServiceTest extends TestCase
         $authorizationContext = $service->getAuthorizationStrategy();
 
         self::assertEquals(AuthorizationType::DENY_ALL, $authorizationContext->getType());
-        self::assertEquals([], $authorizationContext->getContext()->toArray());
+        self::assertEquals(['emails' => [], 'emailDomains' => []], $authorizationContext->getContext()->toArray());
     }
 }

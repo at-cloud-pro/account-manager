@@ -24,4 +24,15 @@ final class DomainList
     {
         return empty($this->domains);
     }
+
+    public function has(Domain $domain): bool
+    {
+        foreach ($this->domains as $existingDomain) {
+            if ($existingDomain->equals($domain)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

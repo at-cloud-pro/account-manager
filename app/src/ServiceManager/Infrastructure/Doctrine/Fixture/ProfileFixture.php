@@ -45,7 +45,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
             $john,
             $mockService2,
             'email',
-            $john->getEmail(),
+            $john->getEmail()->toString(),
             new \DateTimeImmutable()
         );
 
@@ -67,7 +67,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
             $alice,
             $mockService2,
             'email',
-            $alice->getEmail(),
+            $alice->getEmail()->toString(),
             new \DateTimeImmutable()
         );
 

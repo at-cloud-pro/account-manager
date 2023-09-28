@@ -14,7 +14,7 @@ final class PasswordChangedEmailBuilder
     {
         $email = new TemplatedEmail();
 
-        $address = new Address($user->getEmail(), $user->getName());
+        $address = new Address($user->getEmail()->toString(), $user->getName());
 
         $email
             ->to($address)

@@ -18,14 +18,14 @@
             </div>
             <div class="text-start">
                 <span class="d-block fw-bold">{{ app.user.name }}</span>
-                <span class="d-block text-secondary fst-italic" style="font-size: 0.8em;">{{ app.user.email }}</span>
+                <span class="d-block text-secondary fst-italic" style="font-size: 0.8em;">{{ app.user.email.toString }}</span>
             </div>
         </a>
     {% endif %}
 
     {# Users retrieved from cookies #}
     {% set users_from_session_filtered = users_from_session|filter(
-        user => user.email is not same as app.user.email|default(null)
+        user => user.email.toString is not same as app.user.email.toString|default(null)
     ) %}
 
     {% if (users_from_session_filtered is not empty) %}

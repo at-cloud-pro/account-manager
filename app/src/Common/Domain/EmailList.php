@@ -24,4 +24,15 @@ final class EmailList
     {
         return empty($this->emails);
     }
+
+    public function has(Email $email): bool
+    {
+        foreach ($this->emails as $existingEmail) {
+            if ($existingEmail->equals($email)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

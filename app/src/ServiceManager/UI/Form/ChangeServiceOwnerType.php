@@ -42,6 +42,6 @@ final class ChangeServiceOwnerType extends AbstractType
 
     private function getLabel(ServiceBoard $board): string
     {
-        return "{$board->getUser()->getName()} ({$board->getUser()->getEmail()})";
+        return "{$board->getUser()->getName()} ({$board->getUser()->getEmail()->toString()})";
     }
 }

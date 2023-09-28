@@ -24,13 +24,13 @@ final class RememberedUserCookiesStore implements RememberedUserStoreInterface
     {
         $rememberedUsers = $this->getRememberedUsersFromRequest($request);
 
-        $usersWithSameEmail = array_filter($rememberedUsers, fn (RememberedUserCookieFlyweight $cookieUser) => $cookieUser->email === $user->getEmail());
+        $usersWithSameEmail = array_filter($rememberedUsers, fn (RememberedUserCookieFlyweight $cookieUser) => $cookieUser->email === $user->getEmail()->toString());
 
         if (0 !== count($usersWithSameEmail)) {
             return $response;
         }
 
-        $rememberedUsers[] = new RememberedUserCookieFlyweight($user->getName(), $user->getEmail());
+        $rememberedUsers[] = new RememberedUserCookieFlyweight($user->getName(), $user->getEmail()->toString());
 
         $json = $this->serializer->serialize($rememberedUsers, 'json');
 
