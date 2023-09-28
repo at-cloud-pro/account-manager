@@ -37,15 +37,10 @@ profiles:
     body: 'No one signed into this service. Redirect user to sign in page, once he will sign in you will see his
     profile here immediately.'
 
-authorization:
-  current_authorization_type:
-    heading: 'Current authorization type'
-    description:
-      allow_all: 'Currently, all users are allowed except those filtered out by the criteria below.'
-      deny_all: 'Currently, no users are allowed except those pointed in the criteria below.'
-    button: 'Change type'
-  filters:
-    heading: 'Current authorization type'
+authorization_overview:
+  heading: 'Criteria-based authorization'
+  wizard_description: 'To configure how users are allowed to sign in to your service, use our authorization wizard.'
+  launch_wizard_button: 'Launch authorization wizard'
 
 authorization_wizard:
   header: 'Authorization wizard'
