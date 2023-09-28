@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.12.0 (2023-09-29)
+### Added
+- added authorization overview in service details page
+- added authorization wizard allowing service owners to configure authorization policy
+### Updated
+- updated project dependencies
+- user overview page now has cute image instead of boring alert
+### Fixed
+- fixed bug where sending email crashed the application
+- fixed bug where app version displayed in menu was blocked at 3.1.0
+- fixed few translation bugs
+
+
 ## 3.11.0 (2023-09-25)
 ### Updated
 - updated project dependencies
