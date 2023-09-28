@@ -19,7 +19,7 @@
                     <div class="me-4">
                         <span class="d-block fw-bold text-decoration-none">{{ member.user.name }}</span>
                         <span style="font-size: 0.8em;" class="d-block text-muted">
-                        {{ member.user.email }} &bull; {{ ('settings.managers.managers.list.'~member.boardMemberType.value)|trans }}
+                        {{ member.user.email.toString }} &bull; {{ ('settings.managers.managers.list.'~member.boardMemberType.value)|trans }}
                     </span>
                     </div>
                     <a href="{{ url('app.service.remove-board-member', {
@@ -50,7 +50,7 @@
             '[': '<span class="fw-bold">',
             ']': '</span>',
             '{owner_name}': service.owner.name,
-            '{owner_email}': service.owner.email,
+            '{owner_email}': service.owner.email.toString,
         })|raw }}
     </div>
     <div>

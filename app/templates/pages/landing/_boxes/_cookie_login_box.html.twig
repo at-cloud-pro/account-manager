@@ -25,7 +25,7 @@
 
     {# Users retrieved from cookies #}
     {% set users_from_session_filtered = users_from_session|filter(
-        user => user.email.toString is not same as app.user.email.toString|default(null)
+        user => user.email is not same as app.user.email.toString|default(null)
     ) %}
 
     {% if (users_from_session_filtered is not empty) %}
