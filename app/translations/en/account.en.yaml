@@ -8,7 +8,7 @@ tabs:
 
 overview:
   name_you: 'You'
-  viewing_as_admin: 'You are viewing this user as [{user}] (admin). This is [no] your account.'
+  viewing_as_admin: 'You are viewing this user as [{user}] (admin). This is [not] your account.'
   billing_data:
     header: 'Billing data'
     company_name: 'Person / company name'
