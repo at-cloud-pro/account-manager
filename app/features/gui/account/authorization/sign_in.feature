@@ -14,7 +14,7 @@ Feature:
         | email                  | john.doe@example.com |
         | password               | awesomejoe           |
         | shouldUserBeRemembered | 1                    |
-        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect cookie "remembered_users" is sent with content:
         """
         [
@@ -31,7 +31,7 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
-        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect not having any cookies
 
     Scenario: User login once with wrong data than with correct data
@@ -44,7 +44,7 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
-        Then I expect to be on url starting with "https://mock-domain-1.com/mock-url-2?token="
+        Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
 
 
     Scenario: User login to sso and is redirected to confirm email
