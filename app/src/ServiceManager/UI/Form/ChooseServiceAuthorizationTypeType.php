@@ -6,7 +6,6 @@ namespace App\ServiceManager\UI\Form;
 
 use App\Common\UI\Translation\TranslationDomain;
 use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
-use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\UI\Form\Data\ChooseServiceAuthorizationTypeData;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -25,7 +24,7 @@ final class ChooseServiceAuthorizationTypeType extends AbstractType
                     'authorization_wizard.choose_authorization_type.fields.type.values.deny_all' => AuthorizationType::DENY_ALL,
                 ],
                 'choice_value' => fn (AuthorizationType|null $type) => $type->value ?? null,
-                'expanded' => true
+                'expanded' => true,
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'authorization_wizard.choose_authorization_type.fields.submit',
