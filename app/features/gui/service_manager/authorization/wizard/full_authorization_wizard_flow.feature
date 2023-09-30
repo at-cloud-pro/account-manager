@@ -17,7 +17,7 @@ Feature:
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/submit"
         And I expect response status code to be 200
         Then I click "Save and apply changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I see entity "Service" in the database:
         """
@@ -42,7 +42,7 @@ Feature:
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/submit"
         And I expect response status code to be 200
         Then I click "Save and apply changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I see entity "Service" in the database:
         """
@@ -67,7 +67,7 @@ Feature:
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/submit"
         And I expect response status code to be 200
         Then I click "Save and apply changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I see entity "Service" in the database:
         """
@@ -92,7 +92,7 @@ Feature:
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/submit"
         And I expect response status code to be 200
         Then I click "Save and apply changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I see entity "Service" in the database:
         """
@@ -108,7 +108,7 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/choose-authorization-type"
         Then I expect response status code to be 200
         And I click "Abandon changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I do not see entity "Service" in the database:
         """
@@ -128,7 +128,7 @@ Feature:
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/fill-context"
         And I expect response status code to be 200
         And I click "Abandon changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I do not see entity "Service" in the database:
         """
@@ -153,7 +153,7 @@ Feature:
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization-wizard/submit"
         And I expect response status code to be 200
         And I click "Abandon changes"
-        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/authorization"
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
         And I expect response status code to be 200
         And I do not see entity "Service" in the database:
         """
