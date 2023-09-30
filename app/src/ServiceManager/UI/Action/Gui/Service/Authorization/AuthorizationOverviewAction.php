@@ -13,7 +13,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AuthorizationOverviewAction extends AbstractController
 {
     #[Route(
-        '/{_locale}/service/{service}/authorization',
+        '/{_locale}/service/{service}/access-management',
         name: 'app.service.authorization',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
