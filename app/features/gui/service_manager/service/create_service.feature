@@ -8,8 +8,8 @@ Feature:
         When I go to "/en/service/create"
         Then I expect response status code to be 200
         When I submit the "create_service" form with:
-            | friendlyName   | New Test Service |
-            | canonicalName  | new_test_service |
+            | friendlyName  | New Test Service |
+            | canonicalName | new_test_service |
         Then I expect to be on "/en/service"
         And I see entity "Service" in the database:
         """
@@ -33,8 +33,8 @@ Feature:
         When I go to "/en/service/create"
         Then I expect response status code to be 200
         When I submit the "create_service" form with:
-            | friendlyName   | New Test Service 1 |
-            | canonicalName  | new_test_service_1 |
+            | friendlyName  | New Test Service 1 |
+            | canonicalName | new_test_service_1 |
         Then I expect to be on "/en/service"
         And I see entity "Service" in the database:
         """
@@ -47,8 +47,8 @@ Feature:
         When I go to "/en/service/create"
         Then I expect response status code to be 200
         When I submit the "create_service" form with:
-            | friendlyName   | New Test Service 2 |
-            | canonicalName  | new_test_service_2 |
+            | friendlyName  | New Test Service 2 |
+            | canonicalName | new_test_service_2 |
         Then I expect to be on "/en/service"
         And I see entity "Service" in the database:
         """
@@ -73,8 +73,8 @@ Feature:
         When I go to "/en/service/create"
         Then I expect response status code to be 200
         When I submit the "create_service" form with:
-            | friendlyName   | New Test Service |
-            | canonicalName  | new_test_service |
+            | friendlyName  | New Test Service |
+            | canonicalName | new_test_service |
         Then I expect to be on "/en/service"
         Then I see entity "Service" in the database:
         """

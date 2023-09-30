@@ -175,6 +175,8 @@ final class TestActorsFixture extends Fixture
             UserRegistrationSource::FromAppFixtures
         );
 
+        $karen->confirmEmailAddress(new \DateTimeImmutable());
+
         $manager->persist($karen);
         $this->setReference($karen->getEmail()->toString(), $karen);
 

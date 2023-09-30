@@ -15,6 +15,10 @@ Feature:
         Then I expect response status code to be 200
 
     Scenario:
+        When I go to "/en/error/not-authorized"
+        Then I expect response status code to be 200
+
+    Scenario:
         When I go to "/en/error/some-undefined-error"
         Then I expect response status code to be 404
 

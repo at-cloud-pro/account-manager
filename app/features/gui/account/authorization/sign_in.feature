@@ -11,9 +11,9 @@ Feature:
         Given I follow redirects
         When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
-        | email                  | john.doe@example.com |
-        | password               | awesomejoe           |
-        | shouldUserBeRemembered | 1                    |
+            | email                  | john.doe@example.com |
+            | password               | awesomejoe           |
+            | shouldUserBeRemembered | 1                    |
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect cookie "remembered_users" is sent with content:
         """
@@ -39,7 +39,7 @@ Feature:
         When I go to "/en/authorize?service=mock_service_1"
         Then I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
-            | password | wrongPassword           |
+            | password | wrongPassword        |
         Then I expect to be on "/en/authorize"
         Then I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
@@ -59,8 +59,8 @@ Feature:
         Given I follow redirects
         When I go to "/en/authorize?service=sso"
         Then I submit the "sign_in_form" form with:
-            | email                  | alice.doe@example.com |
-            | password               | awesomealice          |
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
         Then I expect to be on "/en/account"
 
     Scenario: User can skip login to sso form once logged in
@@ -157,3 +157,43 @@ Feature:
         Given I follow redirects
         When I go to "/en/authorize?service=mock_service_3"
         Then I expect to be on "/en/error/service-disabled"
+
+    Scenario: User tries to log in to the service that disallows it basing on email
+        Given I follow redirects
+        When I go to "/en/authorize?service=mock_service_4"
+        Then I submit the "sign_in_form" form with:
+            | email    | albert.doe@example.com |
+            | password | awesomealbert          |
+        Then I expect to be on "/en/error/not-authorized"
+
+    Scenario: User tries to log in to the service that disallows it basing on email domain
+        Given I follow redirects
+        When I go to "/en/authorize?service=mock_service_4"
+        Then I submit the "sign_in_form" form with:
+            | email    | karen@another-example.com |
+            | password | awesomekaren              |
+        Then I expect to be on url starting with "/en/error/not-authorized"
+
+    Scenario: User tries to log in to the service that allows it basing on email
+        Given I follow redirects
+        When I go to "/en/authorize?service=mock_service_5"
+        Then I submit the "sign_in_form" form with:
+            | email    | albert.doe@example.com |
+            | password | awesomealbert          |
+        Then I expect to be on url starting with "/en/profile/create"
+
+    Scenario: User tries to log in to the service that allows it basing on email domain
+        Given I follow redirects
+        When I go to "/en/authorize?service=mock_service_5"
+        Then I submit the "sign_in_form" form with:
+            | email    | karen@another-example.com |
+            | password | awesomekaren              |
+        Then I expect to be on "/en/profile/create"
+
+    Scenario: User tries to log in to the service that disallows it for everyone
+        Given I follow redirects
+        When I go to "/en/authorize?service=mock_service_6"
+        Then I submit the "sign_in_form" form with:
+            | email    | albert.doe@example.com |
+            | password | awesomealbert          |
+        Then I expect to be on "/en/error/not-authorized"
