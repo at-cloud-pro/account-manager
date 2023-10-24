@@ -172,7 +172,7 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | karen@another-example.com |
             | password | awesomekaren              |
-        Then I expect to be on url starting with "/en/error/not-authorized"
+        Then I expect to be on "/en/error/not-authorized"
 
     Scenario: User tries to log in to the service that allows it basing on email
         Given I follow redirects
@@ -180,7 +180,7 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | albert.doe@example.com |
             | password | awesomealbert          |
-        Then I expect to be on url starting with "/en/profile/create"
+        Then I expect to be on "/en/profile/create"
 
     Scenario: User tries to log in to the service that allows it basing on email domain
         Given I follow redirects
