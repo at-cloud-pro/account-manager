@@ -8,7 +8,7 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/board/add-member"
         Then I expect response status code to be 200
         When I submit the "add_board_member" form with:
-            | email   | rick.doe@example.com |
+            | email | rick.doe@example.com |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/managers"
         And I see entity "ServiceBoard" in the database:
         """
@@ -25,7 +25,7 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/board/add-member"
         Then I expect response status code to be 200
         When I submit the "add_board_member" form with:
-            | email   | rick.doe@example.com |
+            | email | rick.doe@example.com |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/managers"
         And I see entity "ServiceBoard" in the database:
         """
@@ -42,7 +42,7 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/board/add-member"
         Then I expect response status code to be 200
         When I submit the "add_board_member" form with:
-            | email   | rick.doe@example.com |
+            | email | rick.doe@example.com |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/managers"
         And I see entity "ServiceBoard" in the database:
         """
@@ -59,7 +59,7 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/board/add-member"
         Then I expect response status code to be 200
         When I submit the "add_board_member" form with:
-            | email   | albert.doe@example.com |
+            | email | albert.doe@example.com |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/managers?error=board_member_already_exist"
 
     Scenario: As a normal user I am not allowed to see the form

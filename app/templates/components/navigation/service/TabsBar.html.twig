@@ -1,7 +1,7 @@
 {% trans_default_domain 'service' %}
 
-<nav class="navbar pt-2 pb-0 bg-light">
-    <ul class="ms-3 fs-6 navbar-nav flex-row">
+<nav class="navbar pt-2 pb-0 bg-light overflow-auto">
+    <ul class="ms-3 fs-6 navbar-nav flex-row flex-shrink-0 overflow-auto">
         {{ component('Navigation:Tab', {
             url: url('app.service.view', {'service': this.service.id}),
             text: 'tabs.overview'|trans,
@@ -24,6 +24,14 @@
             highlightRoutes: ['app.service.profiles']
         }) }}
         {{ component('Navigation:Tab', {
+            url: url('app.service.authorization', {'service': this.service.id}),
+            text: 'tabs.access_management'|trans,
+            icon: 'fa-user-shield',
+            highlightRoutes: [
+                'app.service.authorization'
+            ]
+        }) }}
+        {{ component('Navigation:Tab', {
             url: url('app.service.settings', {'service': this.service.id}),
             text: 'tabs.settings'|trans,
             icon: 'fa-gear',
@@ -33,25 +41,11 @@
             ]
         }) }}
 
-        {#
-        {{ component('Navigation:Tab', {
-            url: 'todo',
-            text: 'Access management',
-            icon: 'bi-person-gear',
-            highlightRoutes: []
-        }) }}
-        {{ component('Navigation:Tab', {
-            url: 'todo',
-            text: 'Profiles',
-            icon: 'bi-people',
-            highlightRoutes: []
-        }) }}
-        {{ component('Navigation:Tab', {
-            url: 'todo',
-            text: 'Insights',
-            icon: 'bi-graph-up',
-            highlightRoutes: []
-        }) }}
-        #}
+{#        {{ component('Navigation:Tab', { #}
+{#            url: 'todo',#}
+{#            text: 'Insights',#}
+{#            icon: 'bi-graph-up',#}
+{#            highlightRoutes: []#}
+{#        }) }}#}
     </ul>
 </nav>

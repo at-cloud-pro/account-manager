@@ -13,5 +13,5 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 )]
 final class Navigation
 {
-    public User|null $account = null;
+    public null|User $account = null;
 }

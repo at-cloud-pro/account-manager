@@ -1,0 +1,9 @@
+{% trans_default_domain 'service' %}
+
+<div class="alert alert-primary">
+    {{ 'authorization_wizard.current_service_context'|trans|replace({
+        '[': '<strong>',
+        '{service_name}': service.friendlyName,
+        ']': '</strong>'
+    })|raw }}
+</div>

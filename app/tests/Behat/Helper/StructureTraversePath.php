@@ -14,7 +14,7 @@ final class StructureTraversePath
         $this->elements = $elements;
     }
 
-    public static function fromString(string $path, string|null $prefix = null): self
+    public static function fromString(string $path, null|string $prefix = null): self
     {
         $trimmedPath = null === $prefix ? $path : self::trimPrefix($path, $prefix);
 

@@ -14,6 +14,7 @@ use App\AccountManager\Domain\UserCountry;
 use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
+use App\Common\Domain\Email;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -54,16 +55,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?\DateTimeImmutable $passwordLastChange = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingAddress = null;
+    private null|string $billingAddress = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingCompanyName = null;
+    private null|string $billingCompanyName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingTaxIdentifier = null;
+    private null|string $billingTaxIdentifier = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingCourtRegistryIdentifier = null;
+    private null|string $billingCourtRegistryIdentifier = null;
 
     #[ORM\Column(length: 5)]
     private string $appLanguage;
@@ -205,9 +206,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->id;
     }
 
-    public function getEmail(): string
+    public function getEmail(): Email
     {
-        return $this->email;
+        return new Email($this->email);
     }
 
     /** @return string[] */

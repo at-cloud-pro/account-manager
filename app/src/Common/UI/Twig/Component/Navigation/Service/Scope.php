@@ -13,5 +13,5 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 )]
 final class Scope
 {
-    public Service|null $service;
+    public null|Service $service;
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\unit\ServiceManager\Domain\Exception;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\Common\Domain\Email;
 use App\ServiceManager\Domain\Exception\BoardMemberAlreadyExistsException;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use PHPUnit\Framework\TestCase;
@@ -22,7 +23,7 @@ final class BoardMemberAlreadyExistsExceptionTest extends TestCase
         $user = $this->createStub(User::class);
         $user
             ->method('getEmail')
-            ->willReturn('test@example.com')
+            ->willReturn(new Email('test@example.com'))
         ;
 
         $exception = new BoardMemberAlreadyExistsException($service, $user);

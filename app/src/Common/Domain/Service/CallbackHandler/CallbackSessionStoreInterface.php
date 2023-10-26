@@ -19,5 +19,5 @@ interface CallbackSessionStoreInterface
     /**
      * @return null|Service null when redirecting to SSO Admin Panel, service if redirecting to service
      */
-    public function getService(): Service|null;
+    public function getService(): null|Service;
 }

@@ -5,7 +5,7 @@
     <div class="offcanvas-header">
         <div class="ms-1">
             <strong>{{ app.user.name }}</strong>
-            <span class="text-muted">{{ app.user.email }}</span>
+            <span class="text-muted">{{ app.user.email.toString }}</span>
         </div>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas"
                 aria-label="{{ 'user_menu.close_button'|trans }}"></button>

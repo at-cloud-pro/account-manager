@@ -22,7 +22,7 @@
                     {% endif %}
                 </h1>
                 <span class="mt-0 fs-6 text-muted">
-                    {{ account.email }}
+                    {{ account.email.toString }}
                     <span class="fa-solid fa-check text-success"></span>
                 </span>
                 <hr>
@@ -36,7 +36,7 @@
                 </h2>
                 <div class="bg-light border rounded py-2 px-3 mt-3">
                     {% if account.billingData.empty %}
-                        <span class="fst-italic text-muted">brak danych</span>
+                        <span class="fst-italic text-muted">{{ 'overview.billing_data.no_data'|trans }}</span>
                     {% endif %}
                     {% if account.billingData.companyName %}
                         <div class="my-1 lh-sm">
@@ -82,7 +82,10 @@
             </div>
         </div>
         <div class="col-9">
-            <div class="alert alert-primary border-0">{{ 'overview.main.all_set'|trans }}</div>
+            <div class="py-5 text-center">
+                <img class="mt-5" src="{{ asset('image/undraw/walking_outside.svg') }}" style="height: 250px" alt="">
+                <h1 class="h4 mt-5 fw-bold">{{ 'overview.main.all_set'|trans }}</h1>
+            </div>
         </div>
     </div>
 {% endblock %}

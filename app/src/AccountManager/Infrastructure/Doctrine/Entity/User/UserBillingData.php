@@ -6,12 +6,12 @@ namespace App\AccountManager\Infrastructure\Doctrine\Entity\User;
 
 final readonly class UserBillingData
 {
-    public string|null $address;
-    public string|null $companyName;
-    public string|null $taxIdentifier;
-    public string|null $courtRegistryIdentifier;
+    public null|string $address;
+    public null|string $companyName;
+    public null|string $taxIdentifier;
+    public null|string $courtRegistryIdentifier;
 
-    public function __construct(string|null $address, string|null $companyName, string|null $taxId, string|null $courtRegistryId)
+    public function __construct(null|string $address, null|string $companyName, null|string $taxId, null|string $courtRegistryId)
     {
         $this->address = $address;
         $this->companyName = $companyName;

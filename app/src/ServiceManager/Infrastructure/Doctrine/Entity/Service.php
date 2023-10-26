@@ -178,10 +178,10 @@ class Service
 
     public function hasBoardMember(User $user): bool
     {
-        return $this->board->exists(fn ($i, ServiceBoard $board) => $board->getUser()->getEmail() === $user->getEmail());
+        return $this->board->exists(fn ($i, ServiceBoard $board) => $board->getUser()->getEmail()->toString() === $user->getEmail()->toString());
     }
 
-    public function getOwner(): User|null
+    public function getOwner(): null|User
     {
         /** @var Collection<Service> $owners */
         $owners = $this->board->filter(

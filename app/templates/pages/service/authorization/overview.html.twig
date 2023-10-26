@@ -1,0 +1,75 @@
+{% extends 'pages/service/_template.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block service_dashboard_body %}
+    <div class="mt-4">
+        {{ component('SettingsHeader', { text: 'authorization_overview.heading'|trans }) }}
+
+        <div class="row">
+            <div class="col-12 col-md-4 col-xl-3">
+                <img
+                    src="{{ asset('image/undraw/setup_wizard.svg') }}"
+                    style="max-height: 200px"
+                    alt="Illustration"
+                    class="d-block mx-auto my-5"
+                >
+                <div class="m-auto text-center">
+                    <p>{{ 'authorization_overview.wizard_description'|trans }}</p>
+                    <a class="d-inline-block mx-auto btn btn-light border mb-3"
+                       href="{{ url('app.service.start-authorization-wizard', {service: service.id}) }}"
+                    >{{ 'authorization_overview.launch_wizard_button'|trans }}</a>
+                </div>
+            </div>
+            <div class="col-12 col-md-8 col-xl-6 mt-4 mt-md-0">
+                <div class="alert alert-light h-100">
+                    {% if service.authorizationStrategy.context.emailDomains.empty and service.authorizationStrategy.context.emails.empty %}
+                        {% if service.authorizationStrategy.type.value == 'allow_all' %}
+                            {{ 'authorization_wizard.summary.summary.allow_all'|trans|replace({
+                                '[': '<strong>',
+                                ']': '</strong>'
+                            })|raw }}
+                        {% elseif service.authorizationStrategy.type.value == 'deny_all' %}
+                            {{ 'authorization_wizard.summary.summary.deny_all'|trans|replace({
+                                '[': '<strong>',
+                                ']': '</strong>'
+                            })|raw }}
+                        {% endif %}
+                    {% else %}
+                        {% if service.authorizationStrategy.type.value == 'allow_all' %}
+                            {{ 'authorization_wizard.summary.summary.allow_all_except'|trans|replace({
+                                '[': '<strong>',
+                                ']': '</strong>'
+                            })|raw }}
+                        {% elseif service.authorizationStrategy.type.value == 'deny_all' %}
+                            {{ 'authorization_wizard.summary.summary.deny_all_except'|trans|replace({
+                                '[': '<strong>',
+                                ']': '</strong>'
+                            })|raw }}
+                        {% endif %}
+                        <ul>
+                            {% if service.authorizationStrategy.context.emails.empty == false %}
+                                <li class="mt-2">{{ 'authorization_wizard.summary.summary.emails'|trans }}
+                                    <ul>
+                                        {% for email in service.authorizationStrategy.context.emails.toArray  %}
+                                            <li class="fst-italic">{{ email.toString }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                            {% endif %}
+                            {% if service.authorizationStrategy.context.emailDomains.empty == false %}
+                                <li class="mt-2">{{ 'authorization_wizard.summary.summary.email_domains'|trans }}
+                                    <ul>
+                                        {% for domain in service.authorizationStrategy.context.emailDomains.toArray %}
+                                            <li class="fst-italic">{{ domain.toString }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

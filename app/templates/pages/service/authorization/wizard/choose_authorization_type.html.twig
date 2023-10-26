@@ -1,0 +1,24 @@
+{% extends 'pages/service/authorization/wizard/_authorization_wizard_template.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block service_authorization_wizard_body %}
+    {{ form_start(form) }}
+    {{ form_row(form.type, {
+        label: 'authorization_wizard.choose_authorization_type.fields.type.label',
+        help: 'authorization_wizard.choose_authorization_type.fields.type.help'
+    }) }}
+
+    <div class="d-flex mt-4 justify-content-end">
+        <a href="{{ url('app.service.abandon-authorization-wizard', {'service': service.id}) }}"
+           class="btn btn-light border me-2">
+            {{ 'authorization_wizard.choose_authorization_type.fields.cancel'|trans }}
+        </a>
+        {{ form_widget(form.save, {
+            label: 'authorization_wizard.choose_authorization_type.fields.submit'
+        }) }}
+    </div>
+
+    {{ form_rest(form) }}
+    {{ form_end(form) }}
+{% endblock %}

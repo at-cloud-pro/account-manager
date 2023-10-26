@@ -23,6 +23,8 @@ sign_in_error:
     no_callback_params: 'No callback params found.'
     service_not_recognized: 'Return host is not recognized.'
     external_service_disabled: 'Service you try to sign in to is disabled by service owner.'
+    not_authorized: 'You are not authorized to sign in to this service. Authorization rules are configured by service
+    owner.'
 
 sign_up:
   page_title: 'AT Cloud | Sign on'

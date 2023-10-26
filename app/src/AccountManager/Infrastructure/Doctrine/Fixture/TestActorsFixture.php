@@ -34,7 +34,7 @@ final class TestActorsFixture extends Fixture
         $john->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($john);
-        $this->setReference($john->getEmail(), $john);
+        $this->setReference($john->getEmail()->toString(), $john);
 
         $alice = $this->userFactory->createNew(
             Uuid::fromString('c8200823-04a2-4bb7-b0e1-563e02bb9dda'),
@@ -48,7 +48,7 @@ final class TestActorsFixture extends Fixture
         $alice->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($alice);
-        $this->setReference($alice->getEmail(), $alice);
+        $this->setReference($alice->getEmail()->toString(), $alice);
 
         $rick = $this->userFactory->createNew(
             Uuid::fromString('44a556d0-64fb-45dd-b320-082fc02ab8af'),
@@ -63,7 +63,7 @@ final class TestActorsFixture extends Fixture
         $rick->markAccountForRemoval($john);
 
         $manager->persist($rick);
-        $this->setReference($rick->getEmail(), $rick);
+        $this->setReference($rick->getEmail()->toString(), $rick);
 
         $susan = $this->userFactory->createNew(
             Uuid::fromString('d18634c0-30ad-4f0a-904d-ba9347617b08'),
@@ -77,7 +77,7 @@ final class TestActorsFixture extends Fixture
         $susan->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($susan);
-        $this->setReference($susan->getEmail(), $susan);
+        $this->setReference($susan->getEmail()->toString(), $susan);
 
         $carl = $this->userFactory->createNew(
             Uuid::fromString('b2f9fde9-4628-44de-aad1-de5bbd906107'),
@@ -92,7 +92,7 @@ final class TestActorsFixture extends Fixture
         $carl->addRole(UserRole::ServiceCreator);
 
         $manager->persist($carl);
-        $this->setReference($carl->getEmail(), $carl);
+        $this->setReference($carl->getEmail()->toString(), $carl);
 
         $lisa = $this->userFactory->createNew(
             Uuid::fromString('21fc8b47-30b3-4671-b979-5905247ca199'),
@@ -107,7 +107,7 @@ final class TestActorsFixture extends Fixture
         $lisa->addRole(UserRole::LimitlessServiceCreator);
 
         $manager->persist($lisa);
-        $this->setReference($lisa->getEmail(), $lisa);
+        $this->setReference($lisa->getEmail()->toString(), $lisa);
 
         $thomas = $this->userFactory->createNew(
             Uuid::fromString('ca4eec95-1816-48a6-8714-805e289240cf'),
@@ -122,7 +122,7 @@ final class TestActorsFixture extends Fixture
         $thomas->addRole(UserRole::Administrator);
 
         $manager->persist($thomas);
-        $this->setReference($thomas->getEmail(), $thomas);
+        $this->setReference($thomas->getEmail()->toString(), $thomas);
 
         $albert = $this->userFactory->createNew(
             Uuid::fromString('a127c443-f049-4c56-9935-035f755146a5'),
@@ -136,7 +136,7 @@ final class TestActorsFixture extends Fixture
         $albert->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($albert);
-        $this->setReference($albert->getEmail(), $albert);
+        $this->setReference($albert->getEmail()->toString(), $albert);
 
         $rita = $this->userFactory->createNew(
             Uuid::fromString('b0ecc3be-f6a8-4ef3-86c9-263c7c3c9b17'),
@@ -150,7 +150,7 @@ final class TestActorsFixture extends Fixture
         $rita->confirmEmailAddress(new \DateTimeImmutable());
 
         $manager->persist($rita);
-        $this->setReference($rita->getEmail(), $rita);
+        $this->setReference($rita->getEmail()->toString(), $rita);
 
         $stephen = $this->userFactory->createNew(
             Uuid::fromString('5d0173be-b2e1-4699-b29b-f17b96bc8898'),
@@ -162,7 +162,23 @@ final class TestActorsFixture extends Fixture
         );
 
         $manager->persist($stephen);
-        $this->setReference($stephen->getEmail(), $stephen);
+        $this->setReference($stephen->getEmail()->toString(), $stephen);
+
+        $manager->flush();
+
+        $karen = $this->userFactory->createNew(
+            Uuid::fromString('cb684816-3a1f-4e27-b25a-2c19da58442f'),
+            'Karen AnotherDoe',
+            'karen@another-example.com',
+            'awesomekaren',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $karen->confirmEmailAddress(new \DateTimeImmutable());
+
+        $manager->persist($karen);
+        $this->setReference($karen->getEmail()->toString(), $karen);
 
         $manager->flush();
     }

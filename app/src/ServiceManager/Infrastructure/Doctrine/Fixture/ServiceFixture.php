@@ -6,6 +6,14 @@ namespace App\ServiceManager\Infrastructure\Doctrine\Fixture;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Fixture\TestActorsFixture;
+use App\Common\Domain\Domain;
+use App\Common\Domain\DomainList;
+use App\Common\Domain\Email;
+use App\Common\Domain\EmailList;
+use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
+use App\ServiceManager\Domain\Authorization\Factory\AuthorizationContextBuilder;
+use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory;
+use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Domain\ServiceStatus;
@@ -24,11 +32,29 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         /** @var User $susanTheServiceOwner */
         $susanTheServiceOwner = $this->getReference('susan.doe@example.com', User::class);
 
+        $this->loadMockService1($manager, $susanTheServiceOwner);
+        $this->loadMockService2($manager, $susanTheServiceOwner);
+        $this->loadMockService3($manager, $susanTheServiceOwner);
+        $this->loadMockService4($manager, $susanTheServiceOwner);
+        $this->loadMockService5($manager, $susanTheServiceOwner);
+        $this->loadMockService6($manager, $susanTheServiceOwner);
+
+        $manager->flush();
+    }
+
+    /** @return class-string[] */
+    public function getDependencies(): array
+    {
+        return [TestActorsFixture::class];
+    }
+
+    public function loadMockService1(ObjectManager $manager, User $owner): void
+    {
         $service1 = new Service(
             Uuid::fromString('942374d2-57d5-4deb-80c6-68713b3dbcd9'),
             'Mock MockService 1',
             'mock_service_1',
-            $susanTheServiceOwner
+            $owner
         );
 
         $env1 = new ServiceEnvironment(
@@ -41,7 +67,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $env2 = new ServiceEnvironment(
             Uuid::fromString('a0c2c599-6f8c-481c-8f7b-1c4a2c64da24'),
-            'https://mock-domain-1.com',
+            'https://mock-domain-2.com',
             '/mock-url-2',
             'prod',
             ServiceEnvironmentType::Production
@@ -73,12 +99,15 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $manager->persist($albertMember);
         $manager->persist($ritaMember);
+    }
 
+    public function loadMockService2(ObjectManager $manager, User $owner): void
+    {
         $service2 = new Service(
             Uuid::fromString('e01ab6f5-782d-4af2-a188-56d14958d986'),
             'Mock MockService 2',
             'mock_service_2',
-            $susanTheServiceOwner,
+            $owner,
         );
 
         $env3 = new ServiceEnvironment(
@@ -90,7 +119,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         );
         $env4 = new ServiceEnvironment(
             Uuid::fromString('9a3d5c2c-6d92-48fe-a97c-83ce6cb08f26'),
-            'http://stage.mock-domain-2.com',
+            'http://stage.mock-domain-4.com',
             '/mock-url-4',
             'stage',
             ServiceEnvironmentType::Development
@@ -98,7 +127,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $env5 = new ServiceEnvironment(
             Uuid::fromString('33e3cc2f-a5fb-4b1b-a48c-7a194f131359'),
-            'https://mock-domain-3.com',
+            'https://mock-domain-5.com',
             '/mock-url-5',
             'prod',
             ServiceEnvironmentType::Production
@@ -110,17 +139,20 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $manager->persist($service2);
         $this->addReference($service2->getId()->toRfc4122(), $service2);
+    }
 
+    public function loadMockService3(ObjectManager $manager, User $owner): void
+    {
         $service3 = new Service(
             Uuid::fromString('f855f0dc-cca5-41b6-abe7-3510acbca887'),
             'Mock MockService 3',
             'mock_service_3',
-            $susanTheServiceOwner
+            $owner
         );
 
         $env6 = new ServiceEnvironment(
             Uuid::fromString('fab3a954-8c71-42c2-972f-127dd2e9d788'),
-            'https://mock-domain-3.com',
+            'https://mock-domain-6.com',
             '/mock-url-6',
             'prod',
             ServiceEnvironmentType::Production
@@ -128,15 +160,106 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $service3->addEnvironment($env6);
         $service3->updateStatus(ServiceStatus::inactive());
+
         $manager->persist($service3);
         $this->addReference($service3->getId()->toRfc4122(), $service3);
-
-        $manager->flush();
     }
 
-    /** @return class-string[] */
-    public function getDependencies(): array
+    public function loadMockService4(ObjectManager $manager, User $owner): void
     {
-        return [TestActorsFixture::class];
+        $service4 = new Service(
+            Uuid::fromString('1fb2619a-8aa5-4928-9f98-953fac7b283c'),
+            'Mock MockService 4',
+            'mock_service_4',
+            $owner
+        );
+
+        $env7 = new ServiceEnvironment(
+            Uuid::fromString('e76247fa-362b-4223-8fe5-b889741d5678'),
+            'https://mock-domain-7.com',
+            '/mock-url-7',
+            'prod',
+            ServiceEnvironmentType::Production
+        );
+        $service4->addEnvironment($env7);
+
+        $emailListForService4 = new EmailList();
+        $emailListForService4->add(new Email('albert.doe@example.com'));
+        $domainListForService4 = new DomainList();
+        $domainListForService4->add(new Domain('another-example.com'));
+        $strategyForService4 = AuthorizationStrategyFactory::createFromTypeAndContext(
+            AuthorizationType::ALLOW_ALL,
+            (new AuthorizationContextBuilder())
+                ->addEmails($emailListForService4)
+                ->addEmailDomains($domainListForService4)
+                ->getInstance()
+        );
+        $service4->setAuthorizationStrategy($strategyForService4);
+
+        $manager->persist($service4);
+        $this->addReference($service4->getId()->toRfc4122(), $service4);
+    }
+
+    public function loadMockService5(ObjectManager $manager, User $owner): void
+    {
+        $service5 = new Service(
+            Uuid::fromString('b1e007d5-f401-484d-b733-8a7a24d326cf'),
+            'Mock MockService 5',
+            'mock_service_5',
+            $owner
+        );
+
+        $env8 = new ServiceEnvironment(
+            Uuid::fromString('8f6c0366-0623-40c6-80f9-674918cbdbde'),
+            'https://mock-domain-8.com',
+            '/mock-url-8',
+            'prod',
+            ServiceEnvironmentType::Production
+        );
+        $service5->addEnvironment($env8);
+
+        $emailListForService5 = new EmailList();
+        $emailListForService5->add(new Email('albert.doe@example.com'));
+        $domainListForService5 = new DomainList();
+        $domainListForService5->add(new Domain('another-example.com'));
+        $strategyForService5 = AuthorizationStrategyFactory::createFromTypeAndContext(
+            AuthorizationType::DENY_ALL,
+            (new AuthorizationContextBuilder())
+                ->addEmails($emailListForService5)
+                ->addEmailDomains($domainListForService5)
+                ->getInstance()
+        );
+        $service5->setAuthorizationStrategy($strategyForService5);
+
+        $manager->persist($service5);
+        $this->addReference($service5->getId()->toRfc4122(), $service5);
+    }
+
+    public function loadMockService6(ObjectManager $manager, User $owner): void
+    {
+        $service6 = new Service(
+            Uuid::fromString('2cd114f0-9b94-40d3-a18c-01ab2ce93f53'),
+            'Mock MockService 6',
+            'mock_service_6',
+            $owner
+        );
+
+        $env9 = new ServiceEnvironment(
+            Uuid::fromString('e1f07a2a-c1fe-4679-af08-4aed18d1b4bf'),
+            'https://mock-domain-9.com',
+            '/mock-url-9',
+            'prod',
+            ServiceEnvironmentType::Production
+        );
+        $service6->addEnvironment($env9);
+
+        $strategyForService6 = AuthorizationStrategyFactory::createFromTypeAndContext(
+            AuthorizationType::DENY_ALL,
+            new AuthorizationContext()
+        );
+        $service6->setAuthorizationStrategy($strategyForService6);
+
+        $manager->persist($service6);
+        $this->addReference($service6->getId()->toRfc4122(), $service6);
     }
 }

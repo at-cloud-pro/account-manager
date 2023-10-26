@@ -8,6 +8,7 @@ use App\AccountManager\Domain\Service\EmailVerification\ConfirmationEmailSender;
 use App\AccountManager\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
+use App\Common\Domain\Email;
 use App\Common\Domain\Service\DateTime\DateTimeFactoryInterface;
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumber;
 use App\Common\Domain\Service\RandomNumberGenerator\RandomNumberGeneratorInterface;
@@ -45,7 +46,7 @@ final class ConfirmationEmailSenderTest extends TestCase
 
         $userMock
             ->method('getEmail')
-            ->willReturn('test@example.com')
+            ->willReturn(new Email('test@example.com'))
         ;
 
         $expectedMail = (new TemplatedEmail())

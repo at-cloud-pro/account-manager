@@ -13,6 +13,6 @@ final class BoardMemberAlreadyExistsException extends \RuntimeException
     {
         $message = 'Board member already exists for this service. (userEmail: %s, serviceId: %s)';
 
-        parent::__construct(sprintf($message, $user->getEmail(), $service->getId()));
+        parent::__construct(sprintf($message, $user->getEmail()->toString(), $service->getId()));
     }
 }

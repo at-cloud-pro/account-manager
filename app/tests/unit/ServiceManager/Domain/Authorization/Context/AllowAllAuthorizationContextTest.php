@@ -24,6 +24,9 @@ final class AllowAllAuthorizationContextTest extends TestCase
         $context = new AuthorizationContext();
         $sut = new AllowAllAuthorizationStrategy($context);
 
-        self::assertSame([], $sut->getContext()->toArray());
+        self::assertSame([
+            'emails' => [],
+            'emailDomains' => [],
+        ], $sut->getContext()->toArray());
     }
 }

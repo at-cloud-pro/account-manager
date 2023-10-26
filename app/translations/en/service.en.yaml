@@ -5,6 +5,7 @@ tabs:
   overview: 'Overview'
   environments: 'Environments'
   profiles: 'Profiles'
+  access_management: 'Access management'
   settings: 'Settings'
 
 list:
@@ -36,6 +37,76 @@ profiles:
     header: 'No profiles found.'
     body: 'No one signed into this service. Redirect user to sign in page, once he will sign in you will see his
     profile here immediately.'
+
+authorization_overview:
+  heading: 'Criteria-based authorization'
+  wizard_description: 'To configure how users are allowed to sign in to your service, use our authorization wizard.'
+  launch_wizard_button: 'Launch authorization wizard'
+
+authorization_wizard:
+  header: 'Authorization wizard'
+  current_service_context: 'Currently you are changing settings for [{service_name}] service.'
+  steps:
+    authorization_type: 'Authorization type'
+    additional_setup: 'Additional setup'
+    summary: 'Summary'
+  choose_authorization_type:
+    fields:
+      type:
+        label: 'Select the approach you will take on accepting users in your service'
+        help: 'You will be able to set criteria for allowing and denying access to users on the next step.'
+        values:
+          allow_all: 'Allow every user, except for the ones filtered out'
+          deny_all: 'Deny every user, except for the ones pointed in'
+      cancel: 'Abandon changes'
+      submit: 'Proceed to next step'
+  fill_context:
+    header: 'Fill the authorization settings'
+    allow_all_description: 'You chosen to [allow every user]. Now, you can specify the criteria for filtering out users
+      below.'
+    deny_all_description: 'You chosen to [deny every user]. Now, you can specify the criteria for allowing to sign in for
+     users below.'
+    fields:
+      deny_all:
+        emails:
+          label: 'Allow users with these e-mail addresses to sign in:'
+          help: 'Put each e-mail address in new line. You can leave this field empty if you want to allow users with any
+          e-mail address to sign in.'
+        email_domains:
+          label: 'Allow users with these e-mail domains to sign in:'
+          help: 'Put each domain in a new line. Example: example.com, example.org. You can leave this field empty if you
+          want to allow users with any e-mail domain to sign in.'
+      allow_all:
+        emails:
+          label: 'Deny users with these e-mail address to sign in:'
+          help: 'Put each e-mail address in new line. You can leave this field empty if you want to deny users with
+          every e-mail address to sign in.'
+        email_domains:
+          label: 'Deny users with these e-mail domains to sign in:'
+          help: 'Put each domain in a new line. Example: example.com, example.org. You can leave this field empty if you
+          want to deny users with every e-mail domain to sign in.'
+      cancel: 'Abandon changes'
+      submit: 'Proceed to summary'
+    emails:
+      header: 'Criteria based on user e-mail address'
+  summary:
+    header: 'New authorization summary'
+    summary:
+      allow_all: '[Everyone can sign in to your service.]'
+      allow_all_except: '[Everyone can sign in to your service], except:'
+      deny_all: '[No one can sign in to your service.]'
+      deny_all_except: '[No one can sign in to your service], except:'
+      emails: 'users with these e-mail addresses:'
+      email_domains: 'users with these e-mail domains:'
+    button:
+      cancel: 'Abandon changes'
+      confirm: 'Save changes'
+    modal:
+      heading: 'Confirm setup'
+      content: 'Are you sure you want to apply these settings? Changes will be applied immediately.'
+      button:
+        back: 'Back'
+        save_changes: 'Save and apply changes'
 
 settings:
   menu:

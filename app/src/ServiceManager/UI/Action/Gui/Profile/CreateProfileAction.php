@@ -56,7 +56,7 @@ final class CreateProfileAction extends AbstractController
         $externalService = $this->callbackSessionStore->getService();
 
         $identifierType = $formData->type;
-        $identifierValue = 'id' === $identifierType ? Uuid::v4()->toRfc4122() : $user->getEmail();
+        $identifierValue = 'id' === $identifierType ? Uuid::v4()->toRfc4122() : $user->getEmail()->toString();
 
         $profile = new Profile(Uuid::v4(), $user, $externalService, $identifierType, $identifierValue, new \DateTimeImmutable());
         $this->profileRepository->add($profile, true);

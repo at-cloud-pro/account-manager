@@ -32,7 +32,7 @@
                 <div class="me-4">
                     <a href="{{ url('app.account.view', {userId: account.id}) }}"
                        class="d-block fw-bold text-decoration-none">{{ account.name }}</a>
-                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ account.email }}</span>
+                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ account.email.toString }}</span>
                 </div>
             </div>
         {% endfor %}

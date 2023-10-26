@@ -11,6 +11,6 @@ abstract class AbstractEmailBuilder
 {
     protected static function getAddressFromUser(User $user): Address
     {
-        return new Address($user->getEmail(), $user->getName());
+        return new Address($user->getEmail()->toString(), $user->getName());
     }
 }

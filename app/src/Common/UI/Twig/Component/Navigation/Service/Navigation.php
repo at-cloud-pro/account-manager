@@ -13,5 +13,5 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 )]
 final class Navigation
 {
-    public Service|null $service = null;
+    public null|Service $service = null;
 }
