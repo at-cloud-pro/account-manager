@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## 3.12.0 (2023-09-29)
+## 3.12.0 (2023-10-26)
 ### Added
 - added authorization overview in service details page
 - added authorization wizard allowing service owners to configure authorization policy
