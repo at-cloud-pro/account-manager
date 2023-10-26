@@ -45,7 +45,7 @@ final class ServiceRepository extends ServiceEntityRepository implements Service
         }
     }
 
-    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): ServiceEnvironment|null
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): null|ServiceEnvironment
     {
         $service = $this->findOneBy(['canonicalName' => $canonicalName]);
 

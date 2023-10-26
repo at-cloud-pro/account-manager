@@ -7,6 +7,7 @@ namespace App\Common\UI\Form\Transformer;
 use App\Common\Domain\Email;
 use App\Common\Domain\EmailList;
 use Symfony\Component\Form\DataTransformerInterface;
+use Symfony\Component\Form\Exception\TransformationFailedException;
 
 final class EmailListToArrayTransformer implements DataTransformerInterface
 {
@@ -27,9 +28,13 @@ final class EmailListToArrayTransformer implements DataTransformerInterface
             return $emailList;
         }
 
-        foreach (explode("\n", $value) as $email) {
-            $email = new Email(trim($email));
-            $emailList->add($email);
+        try {
+            foreach (explode("\n", $value) as $email) {
+                $email = new Email(trim($email));
+                $emailList->add($email);
+            }
+        } catch (\InvalidArgumentException) {
+            throw new TransformationFailedException();
         }
 
         return $emailList;

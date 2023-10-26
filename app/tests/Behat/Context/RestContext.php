@@ -24,7 +24,7 @@ final class RestContext implements Context
     private readonly KernelBrowser $browser;
     private readonly UserRepository $userRepository;
 
-    private Response|null $response = null;
+    private null|Response $response = null;
 
     /** @var array<string, string> */
     private array $headers = [];
@@ -141,7 +141,7 @@ final class RestContext implements Context
     }
 
     /** @return null|mixed[] */
-    private function getResponseContentAsArray(): array|null
+    private function getResponseContentAsArray(): null|array
     {
         Assert::notNull($this->response, 'Response does not exist. Did you sent the request?');
         Assert::notNull($this->response->getContent(), 'Response content is null.');

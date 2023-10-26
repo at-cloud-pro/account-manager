@@ -23,7 +23,7 @@ final class ChangeServiceOwnerType extends AbstractType
         $builder
             ->add('newOwner', ChoiceType::class, [
                 'choices' => $service->getBoard(),
-                'choice_filter' => fn (ServiceBoard|null $board) => null !== $board && !$board->isOwner(),
+                'choice_filter' => fn (null|ServiceBoard $board) => null !== $board && !$board->isOwner(),
                 'choice_value' => fn (ServiceBoard $board) => $board->getId(),
                 'choice_label' => fn (ServiceBoard $board) => $this->getLabel($board),
             ])

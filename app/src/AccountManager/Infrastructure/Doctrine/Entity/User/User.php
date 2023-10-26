@@ -55,16 +55,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?\DateTimeImmutable $passwordLastChange = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingAddress = null;
+    private null|string $billingAddress = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingCompanyName = null;
+    private null|string $billingCompanyName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingTaxIdentifier = null;
+    private null|string $billingTaxIdentifier = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private string|null $billingCourtRegistryIdentifier = null;
+    private null|string $billingCourtRegistryIdentifier = null;
 
     #[ORM\Column(length: 5)]
     private string $appLanguage;

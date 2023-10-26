@@ -13,5 +13,5 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 )]
 final class TabsBar
 {
-    public User|null $account;
+    public null|User $account;
 }

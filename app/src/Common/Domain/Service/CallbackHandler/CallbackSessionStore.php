@@ -105,7 +105,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
         );
     }
 
-    public function getService(): Service|null
+    public function getService(): null|Service
     {
         $session = $this->requestStack->getSession();
 
