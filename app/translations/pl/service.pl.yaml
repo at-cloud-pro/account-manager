@@ -5,6 +5,7 @@ tabs:
   overview: 'Podsumowanie'
   environments: 'Środowiska'
   profiles: 'Profile'
+  access_management: 'Zarządzanie dostępem'
   settings: 'Ustawienia'
 
 list:
@@ -36,6 +37,76 @@ profiles:
     header: 'Nie znaleziono żadnego profilu.'
     body: 'Nikt nie logował się nigdy do tej usługi. Przekieruj użytkownika do ekranu logowania, gdy tylko się on
     zaloguje zobaczysz tutaj jego profil.'
+
+authorization_overview:
+  heading: 'Dostęp oparty o kryteria'
+  wizard_description: 'Aby skonfigurować ustawienia dostępu oparte o kryteria, użyj kreatora poniżej.'
+  launch_wizard_button: 'Uruchom kreator ustawień dostępu'
+
+authorization_wizard:
+  header: 'Kreator ustawień dostępu'
+  current_service_context: 'Obecnie zmieniasz ustawienia dla usługi [{service_name}].'
+  steps:
+    authorization_type: 'Typ dostępu'
+    additional_setup: 'Uzupełnij kryteria'
+    summary: 'Podsumowanie'
+  choose_authorization_type:
+    fields:
+      type:
+        label: 'Wybierz podejście przyznawania dostępu użytkownikom do usługi'
+        help: 'Będziesz mógł uzupełnić kryteria pozwalające lub blokujące dostęp w następnym kroku.'
+        values:
+          allow_all: 'Pozwól na dostęp każdemu użytkownikowi, poza tymi zdefiniowanymi w kryteriach'
+          deny_all: 'Nie pozwalaj na dostęp nikomu, poza użytkownikami zdefiniowanymi w kryteriach'
+      cancel: 'Porzuć zmiany'
+      submit: 'Przejdź do następnego kroku'
+  fill_context:
+    header: 'Uzupełnij kontekst dostępu'
+    allow_all_description: 'Dostęp do usługi będzie mieć [każdy użytkownik]. Wybierz teraz kryteria na podstawie których
+    wybrane osoby nie będą mogły się zalogować.'
+    deny_all_description: 'Dostępu do usługi nie będzie mieć [żaden użytkownik]. Wybierz teraz kryteria na podstawie
+    których wybrane osoby będą mogły się zalogować.'
+    fields:
+      deny_all:
+        emails:
+          label: 'Pozwól osobom z tymi adresami e-mail na dostęp do usługi:'
+          help: 'Wstaw każdy adres e-mail w nowej linii. Możesz zostawić to pole puste jeżeli nie chcesz nikomu odbierać
+          dostępu do usługi na podstawie tego kryterium.'
+        email_domains:
+          label: 'Pozwól osobom z adresami e-mail pochodzącymi z tych domen na dostęp do usługi:'
+          help: 'Wstaw każdą domenę adresu e-mail w nowej linii. Możesz zostawić to pole puste jeżeli nie chcesz nikomu
+          odbierać dostępu do usługi na podstawie tego kryterium.'
+      allow_all:
+        emails:
+          label: 'Odbierz osobom z tymi adresami e-mail dostęp do usługi:'
+          help: 'Wstaw każdy adres e-mail w nowej linii. Możesz zostawić to pole puste jeżeli nie chcesz nikomu pozwalać
+          na dostęp do usługi na podstawie tego kryterium.'
+        email_domains:
+          label: 'Odbierz osobom z adresami e-mail pochodzącymi z tych domen dostęp do usługi:'
+          help: 'Wstaw każdą domenę adresu e-mail w nowej linii. Możesz zostawić to pole puste jeżeli nie chcesz nikomu
+          pozwalać na dostęp do usługi na podstawie tego kryterium.'
+      cancel: 'Porzuć zmiany'
+      submit: 'Przejdź do podsumowania'
+    emails:
+      header: 'Kryteria oparte o adres e-mail'
+  summary:
+    header: 'Podsumowanie nowych ustawień'
+    summary:
+      allow_all: '[Każdy użytkownik może się zalogować do tej usługi.]'
+      allow_all_except: '[Każdy może się zalogować do tej usługi], z wyjątkiem:'
+      deny_all: '[Żaden użytkownik nie może się zalogować do usługi.]'
+      deny_all_except: '[Żaden użytkownik nie może się zalogować do usługi], z wyjątkiem:'
+      emails: 'użytkownicy z następującymi adresami e-mail:'
+      email_domains: 'użytkownicy z adresami e-mail z następujących domen:'
+    button:
+      cancel: 'Porzuć zmiany'
+      confirm: 'Zapisz zmiany'
+    modal:
+      heading: 'Potwierdź ustawienia'
+      content: 'Jesteś pewien że chcesz zastosować te ustawienia? Zmiany mają efekt natychmiast.'
+      button:
+        back: 'Wróć'
+        save_changes: 'Zapisz i zastosuj ustawienia'
 
 settings:
   menu:

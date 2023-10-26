@@ -5,6 +5,7 @@ tabs:
   overview: 'Overview'
   environments: 'Environments'
   profiles: 'Profiles'
+  access_management: 'Access management'
   settings: 'Settings'
 
 list:
@@ -44,13 +45,12 @@ authorization_overview:
 
 authorization_wizard:
   header: 'Authorization wizard'
-  current_service_context: 'Current service context:'
+  current_service_context: 'Currently you are changing settings for [{service_name}] service.'
   steps:
     authorization_type: 'Authorization type'
     additional_setup: 'Additional setup'
     summary: 'Summary'
   choose_authorization_type:
-    header: 'Choose authorization mode'
     fields:
       type:
         label: 'Select the approach you will take on accepting users in your service'

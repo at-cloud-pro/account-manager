@@ -25,7 +25,7 @@
         }) }}
         {{ component('Navigation:Tab', {
             url: url('app.service.authorization', {'service': this.service.id}),
-            text: 'Access management',
+            text: 'tabs.access_management'|trans,
             icon: 'fa-user-shield',
             highlightRoutes: [
                 'app.service.authorization'
@@ -41,25 +41,11 @@
             ]
         }) }}
 
-        {#
-        {{ component('Navigation:Tab', {
-            url: 'todo',
-            text: 'Access management',
-            icon: 'bi-person-gear',
-            highlightRoutes: []
-        }) }}
-        {{ component('Navigation:Tab', {
-            url: 'todo',
-            text: 'Profiles',
-            icon: 'bi-people',
-            highlightRoutes: []
-        }) }}
-        {{ component('Navigation:Tab', {
-            url: 'todo',
-            text: 'Insights',
-            icon: 'bi-graph-up',
-            highlightRoutes: []
-        }) }}
-        #}
+{#        {{ component('Navigation:Tab', { #}
+{#            url: 'todo',#}
+{#            text: 'Insights',#}
+{#            icon: 'bi-graph-up',#}
+{#            highlightRoutes: []#}
+{#        }) }}#}
     </ul>
 </nav>
