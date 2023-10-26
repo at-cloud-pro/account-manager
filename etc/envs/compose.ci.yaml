@@ -1,7 +1,6 @@
 services:
   app:
     environment:
-      PHP_OPCACHE_ENABLE: "false"
       APP_ENV: "test"
       JWT_PASSPHRASE: "NotSoSafe"
   mariadb:

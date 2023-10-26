@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4a2642bd07db6544838835e7d8ff498f",
+    "content-hash": "9082e1bbcfc1a3ac22e2e7da4c4a6c1c",
     "packages": [
         {
             "name": "doctrine/annotations",
@@ -11702,7 +11702,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": [],
-    "prefer-stable": true,
+    "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": "8.2.*",
@@ -11711,5 +11711,5 @@
         "ext-iconv": "*"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.6.0"
 }

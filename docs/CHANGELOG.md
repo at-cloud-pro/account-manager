@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## 3.12.0 (2023-10-26)
 ### Added
+- [internal] added php acpu extension
+- clean codebase from dead code
+
+## 3.12.0 (2023-10-26)
+### Added
 - added authorization overview in service details page
 - added authorization wizard allowing service owners to configure authorization policy
 ### Updated

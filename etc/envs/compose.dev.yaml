@@ -2,7 +2,6 @@ services:
   app:
     user: "0"
     environment:
-      PHP_OPCACHE_ENABLE: "false"
       # Logs
       CADDY_LOG_OUTPUT: "file var/log/caddy.log"
       CADDY_LOG_LEVEL: "INFO"
