@@ -2,7 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## 3.12.0 (2023-10-26)
+## 3.13.1 (2023-11-7)
+### Added
+- fix not working profiles page on user screen
+
+## 3.13.0 (2023-10-26)
 ### Added
 - [internal] added php acpu extension
 - clean codebase from dead code
