@@ -9,8 +9,8 @@ RUN composer install
 
 RUN chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/var/log \
-&& chmod --recursive a+w /app/var/log
+&& chown --recursive www-data:www-data /app/var \
+&& chmod --recursive a+w /app/var
 
 ENV APP_ENV="prod"
 
