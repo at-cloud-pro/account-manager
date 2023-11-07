@@ -9,7 +9,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-final class UserWasMarkedToBeRemovedEvent extends UserEvent
+class UserWasMarkedToBeRemovedEvent extends UserEvent
 {
     public function __construct(User $user, User $initiator, \DateTimeImmutable $changedAt)
     {

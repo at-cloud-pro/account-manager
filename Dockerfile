@@ -1,6 +1,6 @@
 FROM ghcr.io/archi-tektur/caddy-php:2.3.0 AS app
 
-ENV APP_VERSION="3.13.0"
+ENV APP_VERSION="3.13.1"
 
 COPY ./app /app
 COPY ./docs /app/docs
@@ -9,8 +9,8 @@ RUN composer install
 
 RUN chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/var/log \
-&& chmod --recursive a+w /app/var/log
+&& chown --recursive www-data:www-data /app/var \
+&& chmod --recursive a+w /app/var
 
 ENV APP_ENV="prod"
 

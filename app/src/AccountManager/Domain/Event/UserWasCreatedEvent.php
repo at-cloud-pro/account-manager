@@ -10,7 +10,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-final class UserWasCreatedEvent extends UserEvent
+class UserWasCreatedEvent extends UserEvent
 {
     public function __construct(User $user, string $email, UserRegistrationSource $source, \DateTimeImmutable $changedAt)
     {

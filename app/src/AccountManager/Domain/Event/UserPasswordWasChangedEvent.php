@@ -9,7 +9,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-final class UserPasswordWasChangedEvent extends UserEvent
+class UserPasswordWasChangedEvent extends UserEvent
 {
     public function __construct(User $user, \DateTimeImmutable $changedAt)
     {
