@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.13.2 (2023-11-7)
+### Added
+- fix not working database migration
+
 ## 3.13.1 (2023-11-7)
 ### Added
 - fix not working profiles page on user screen

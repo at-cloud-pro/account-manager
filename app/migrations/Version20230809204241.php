@@ -19,8 +19,9 @@ final class Version20230809204241 extends AbstractMigration
         $this->addSql('
             ALTER TABLE external_service
                 ADD authorization_type VARCHAR(255) NOT NULL DEFAULT \'allow_all\',
-                ADD authorization_context LONGTEXT NOT NULL COMMENT \'(DC2Type:json)\' DEFAULT \'[]\'
+                ADD authorization_context LONGTEXT NOT NULL COMMENT \'(DC2Type:json)\'
         ');
+        $this->addSql('UPDATE external_service SET authorization_context = \'[]\'');
     }
 
     public function down(Schema $schema): void
