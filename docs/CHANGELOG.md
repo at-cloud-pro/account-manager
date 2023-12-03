@@ -2,18 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.14.0 (2023-12-03)
+### Changed
+- (internal) change mariadb database to mysql to match production
+- (internal) update caddy image and implement php 8.3
+
 ## 3.13.2 (2023-11-7)
-### Added
+### Fixed
 - fix not working database migration
 
 ## 3.13.1 (2023-11-7)
-### Added
+### Fixed
 - fix not working profiles page on user screen
 - fix the writing to cache error
 
 ## 3.13.0 (2023-10-26)
 ### Added
-- [internal] added php acpu extension
+- (internal) added php acpu extension
 - clean codebase from dead code
 
 ## 3.12.0 (2023-10-26)
