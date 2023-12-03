@@ -3,5 +3,5 @@ services:
     environment:
       APP_ENV: "test"
       JWT_PASSPHRASE: "NotSoSafe"
-  mariadb:
+  database:
     ports: ["3306"]
