@@ -7,8 +7,9 @@ For the backend we're using PHP and Symfony in versions given below:
 
 | Vendor  | Version |
 |---------|---------|
-| PHP     | 8.2     |
+| PHP     | 8.3     |
 | Symfony | 6.3     |
+| MySQL   | 8.2.0   |
 
 ### Frontend
 Our frontend is generated with the PHP server (server-side rendering). We are using some vendors to create
