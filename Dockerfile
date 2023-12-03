@@ -5,7 +5,7 @@ ENV APP_VERSION="3.14.1"
 COPY ./app /app
 COPY ./docs /app/docs
 
-RUN composer update
+RUN composer install
 
 RUN chmod --recursive a+r /app \
 && chmod --recursive a+x /app/bin/* \
