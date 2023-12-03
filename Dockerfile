@@ -1,6 +1,6 @@
-FROM ghcr.io/archi-tektur/caddy-php:2.3.0 AS app
+FROM ghcr.io/at-cloud-pro/caddy-php:3.0.0 AS app
 
-ENV APP_VERSION="3.13.2"
+ENV APP_VERSION="3.14.0"
 
 COPY ./app /app
 COPY ./docs /app/docs
