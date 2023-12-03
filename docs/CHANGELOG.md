@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.14.1 (2023-12-03)
+### Fixed
+- (internal) fix CI job names
+
 ## 3.14.0 (2023-12-03)
 ### Changed
 - (internal) change mariadb database to mysql to match production
