@@ -41,7 +41,7 @@ jobs:
 
       # functional tests
       - { name: "Prepare test environment", run: "bash bin/ci/prepare-test-env" }
-      - { name: "CLI functional tests", run: "docker-compose exec -T app php bin/phpunit --do-not-cache-result --testsuite functional" }
+      - { name: "CLI functional tests", run: "docker-compose exec -T app vendor/bin/phpunit --do-not-cache-result --testsuite functional" }
       - { name: "UI functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite gui" }
       - { name: "API functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite api" }
   audit:
