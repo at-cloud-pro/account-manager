@@ -96,7 +96,6 @@ final class BrowserContext implements Context
 
     /**
      * @param non-empty-string $url
-     * @return void
      */
     #[Then('I expect to be on url starting with :url')]
     public function iExpectToBeOnUrlStartingWith(string $url): void
