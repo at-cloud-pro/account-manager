@@ -37,7 +37,7 @@ jobs:
       - { name: "Run code static analysis", run: "docker-compose exec -T app vendor/bin/phpstan analyse" }
 
       # unit tests
-      - { name: "Unit tests", run: "docker-compose exec -T app php bin/phpunit --do-not-cache-result --testsuite unit" }
+      - { name: "Unit tests", run: "docker-compose exec -T app vendor/bin/phpunit --do-not-cache-result --testsuite unit" }
 
       # functional tests
       - { name: "Prepare test environment", run: "bash bin/ci/prepare-test-env" }
