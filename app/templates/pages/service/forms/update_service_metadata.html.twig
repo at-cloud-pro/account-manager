@@ -1,0 +1,50 @@
+{% extends 'pages/form_starter.html.twig' %}
+{% trans_default_domain 'service' %}
+{% block form_body %}
+    <h2 class="my-3">{{ 'update_service_metadata.header'|trans }}</h2>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.description, {
+            label: 'update_service_metadata.fields.description.label',
+            help: 'update_service_metadata.fields.description.help',
+            attr: {
+                placeholder: 'update_service_metadata.fields.description.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.tags, {
+            label: 'update_service_metadata.fields.tags.label',
+            help: 'update_service_metadata.fields.tags.help',
+            attr: {
+                placeholder: 'update_service_metadata.fields.tags.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.url, {
+            label: 'update_service_metadata.fields.url.label',
+            help: 'update_service_metadata.fields.url.help',
+            attr: {
+                placeholder: 'update_service_metadata.fields.url.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('app.service.list') }}" class="btn btn-light border me-2">
+                {{ 'update_service_metadata.fields.cancel'|trans }}
+            </a>
+            {{ form_widget(form.save, {
+                label: 'update_service_metadata.fields.submit'
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

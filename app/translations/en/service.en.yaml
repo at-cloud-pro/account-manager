@@ -23,6 +23,7 @@ overview:
     example_curl: 'Example cURL request:'
   about:
     header: 'About'
+    edit: 'Edit service description, url and tags'
     no_description: 'no description provided'
     no_url: 'no website provided'
     no_tags: 'no tags provided'
@@ -264,3 +265,20 @@ add_board_member:
       help: 'If user with given e-mail address will be found, he will be added as manager.'
     cancel: 'Cancel'
     submit: 'Add new manager'
+
+update_service_metadata:
+  header: 'Update service metadata'
+  fields:
+    description:
+      label: 'Description'
+      help: 'Description will be visible for the end user and on yours service list. The description should be short
+        and concise. You may not provide any description but then the end user will see only service name.'
+    tags:
+      label: 'Tags'
+      help: 'Tags will allow you to differentiate services on the list. Tags are not visible for the end user. You can
+      add multiple tags by separating them with comma. You may leave this field empty.'
+    url:
+      label: 'Service link'
+      help: 'URL displayed near your service name. It will be visible for the end user, you may leave this field empty.'
+    cancel: 'Cancel'
+    submit: 'Save changes'

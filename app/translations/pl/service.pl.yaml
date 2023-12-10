@@ -23,6 +23,7 @@ overview:
     example_curl: 'Przykładowe zapytanie z użyciem cURL:'
   about:
     header: 'O usłudze'
+    edit_button: 'Edytuj opis, adres url i tagi usługi'
     no_description: 'nie dodano opisu'
     no_url: 'nie dodano adresu url'
     no_tags: 'nie dodano tagów'
@@ -268,3 +269,21 @@ add_board_member:
       help: 'Jeżeli znajdziemy użytkownika z podanym adresem e-mail, zostanie on menedżerem usługi.'
     cancel: 'Anuluj'
     submit: 'Dodaj nową osobę zarządzającą'
+
+update_service_metadata:
+  header: 'Edycja metadanych usługi'
+  fields:
+    description:
+      label: 'Opis usługi'
+      help: 'Opis usługi będzie wyświetlony użytkownikowi końcowemu oraz na liście usług. Opis powinien być krótki i
+      zwięzły. Możesz pozostawić to pole puste, ale wtedy użytkownik końcowy zobaczy tylko nazwę usługi.'
+    tags:
+      label: 'Tagi'
+      help: 'Tagi pozwalają Ci rozróżnić usługi na liście usług, nie są widoczne dla użytkowników końcowych. Aby dodać
+      kilka tagów, rozdziel je przecinkiem. Możesz pozostawić to pole puste.'
+    url:
+      label: 'Adres URL'
+      help: 'Adres URL wyświetlany obok Twojego profilu, będzie widoczny dla użytkowników końcowych. Możesz pozostawić
+      to pole puste.'
+    cancel: 'Anuluj'
+    submit: 'Zapisz zmiany'
