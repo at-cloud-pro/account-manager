@@ -13,7 +13,6 @@ use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final class CreateServiceHandler
@@ -39,13 +38,13 @@ final class CreateServiceHandler
         $user = $this->userStore->get($command->creatorId);
 
         $service = new Service(
-            Uuid::v4(),
+            $command->id,
             $command->friendlyName,
             $command->canonicalName,
             $user
         );
 
-        $this->externalServiceStore->save($service, true);
+        $this->externalServiceStore->save($service);
 
         /** @var User $owner */
         $owner = $service->getOwner();

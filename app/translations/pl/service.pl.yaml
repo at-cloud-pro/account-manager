@@ -231,6 +231,18 @@ create_new_service:
         przekierowywać Twojego użytkownika na nasz ekran logowania, z parametrem którego wartość tutaj podasz. W ten
         sposób będziemy wiedzieć gdzie przekierować użytkownika. Parametr ten zawierać może tylko małe litery, myślnik
         (-) oraz podkreślenie (_). Długość nazwy systemowej musi mieścić się w przedziale od 8 do 64 znaków.'
+    description:
+      label: 'Opis usługi'
+      help: 'Opis usługi będzie wyświetlony użytkownikowi końcowemu oraz na liście usług. Opis powinien być krótki i
+      zwięzły. Możesz pozostawić to pole puste, ale wtedy użytkownik końcowy zobaczy tylko nazwę usługi.'
+    tags:
+      label: 'Tagi'
+      help: 'Tagi pozwalają Ci rozróżnić usługi na liście usług, nie są widoczne dla użytkowników końcowych. Aby dodać
+      kilka tagów, rozdziel je przecinkiem. Możesz pozostawić to pole puste.'
+    url:
+      label: 'Adres URL'
+      help: 'Adres URL wyświetlany obok Twojego profilu, będzie widoczny dla użytkowników końcowych. Możesz pozostawić
+      to pole puste.'
     cancel: 'Anuluj'
     submit: 'Stwórz nową usługę'
 

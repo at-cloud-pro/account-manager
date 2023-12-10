@@ -24,6 +24,37 @@
                 class: 'form-floating',
             },
         }) }}
+        {{ form_row(form.description, {
+            label: 'create_new_service.fields.description.label',
+            help: 'create_new_service.fields.description.help',
+            attr: {
+                placeholder: 'create_new_service.fields.description.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.tags, {
+            label: 'create_new_service.fields.tags.label',
+            help: 'create_new_service.fields.tags.help',
+            attr: {
+                placeholder: 'create_new_service.fields.tags.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+        {{ form_row(form.url, {
+            label: 'create_new_service.fields.url.label',
+            help: 'create_new_service.fields.url.help',
+            attr: {
+                placeholder: 'create_new_service.fields.url.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
 
 
         <div class="d-flex justify-content-end">
