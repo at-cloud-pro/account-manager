@@ -23,7 +23,7 @@ overview:
     example_curl: 'Przykładowe zapytanie z użyciem cURL:'
   about:
     header: 'O usłudze'
-    edit_button: 'Edytuj opis, adres url i tagi usługi'
+    edit: 'Edytuj opis, adres url i tagi usługi'
     no_description: 'nie dodano opisu'
     no_url: 'nie dodano adresu url'
     no_tags: 'nie dodano tagów'
