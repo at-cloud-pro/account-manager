@@ -7,6 +7,7 @@ namespace App\ServiceManager\UI\Action\Gui\Service;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Application\Command\CreateServiceCommand;
+use App\ServiceManager\Application\Command\UpdateServiceMetadataCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\UI\Form\CreateServiceType;
 use App\ServiceManager\UI\Form\Data\CreateServiceData;
@@ -38,13 +39,22 @@ final class CreateServiceAction extends AbstractCommandBusAwareAction
         /** @var CreateServiceData $formData */
         $formData = $form->getData();
 
+        $newServiceId = Uuid::v4();
         $createServiceCommand = new CreateServiceCommand(
-            Uuid::v4(),
+            $newServiceId,
             $formData->canonicalName,
             $formData->friendlyName,
             $currentUser->getId()
         );
         $this->do($createServiceCommand);
+
+        $updateServiceMetadataCommand = new UpdateServiceMetadataCommand(
+            $newServiceId,
+            $formData->description,
+            $formData->tags,
+            $formData->url
+        );
+        $this->do($updateServiceMetadataCommand);
 
         return $this->redirectToRoute('app.service.list');
     }

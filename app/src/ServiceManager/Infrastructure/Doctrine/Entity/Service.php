@@ -10,8 +10,16 @@ use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory
 use App\ServiceManager\Domain\Authorization\Strategy\AllowAllAuthorizationStrategy;
 use App\ServiceManager\Domain\Authorization\Strategy\ServiceAuthorizationStrategyInterface;
 use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
+use App\ServiceManager\Domain\Description\AbstractServiceDescription;
+use App\ServiceManager\Domain\Description\EmptyServiceDescription;
+use App\ServiceManager\Domain\Description\ServiceDescription;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceStatus;
+use App\ServiceManager\Domain\ServiceTag;
+use App\ServiceManager\Domain\ServiceTagList;
+use App\ServiceManager\Domain\Url\AbstractServiceUrl;
+use App\ServiceManager\Domain\Url\EmptyServiceUrl;
+use App\ServiceManager\Domain\Url\ServiceUrl;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -34,6 +42,13 @@ class Service
 
     #[ORM\Column(type: 'boolean')]
     private bool $status;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private null|string $description = null;
+
+    /** @var string[] */
+    #[ORM\Column(type: 'json')]
+    private array $tags = [];
 
     #[ORM\OneToMany(
         mappedBy: 'service',
@@ -65,6 +80,9 @@ class Service
     /** @var mixed[] */
     #[ORM\Column(type: 'json')]
     private array $authorizationContext;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private null|string $url = null;
 
     public function __construct(Uuid $id, string $friendlyName, string $canonicalName, User $creator)
     {
@@ -225,5 +243,66 @@ class Service
             $authorizationType,
             $authorizationContext
         );
+    }
+
+    public function setTags(ServiceTagList $tags): void
+    {
+        $flatList = [];
+
+        foreach ($tags->toArray() as $tag) {
+            $flatList[] = $tag->toString();
+        }
+
+        $this->tags = $flatList;
+    }
+
+    public function getTags(): ServiceTagList
+    {
+        $list = new ServiceTagList();
+        foreach ($this->tags as $tag) {
+            $list->add(new ServiceTag($tag));
+        }
+
+        return $list;
+    }
+
+    public function setDescription(AbstractServiceDescription $description): void
+    {
+        if ($description instanceof EmptyServiceDescription) {
+            $this->description = null;
+
+            return;
+        }
+
+        $this->description = $description->getText();
+    }
+
+    public function getDescription(): AbstractServiceDescription
+    {
+        if (null === $this->description) {
+            return new EmptyServiceDescription();
+        }
+
+        return new ServiceDescription($this->description);
+    }
+
+    public function setUrl(AbstractServiceUrl $url): void
+    {
+        if ($url instanceof EmptyServiceUrl) {
+            $this->url = null;
+
+            return;
+        }
+
+        $this->url = $url->getText();
+    }
+
+    public function getUrl(): AbstractServiceUrl
+    {
+        if (null === $this->url) {
+            return new EmptyServiceUrl();
+        }
+
+        return new ServiceUrl($this->url);
     }
 }

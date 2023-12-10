@@ -14,9 +14,12 @@ use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationContextBuilder;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory;
 use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
+use App\ServiceManager\Domain\Description\ServiceDescription;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Domain\ServiceStatus;
+use App\ServiceManager\Domain\ServiceTag;
+use App\ServiceManager\Domain\ServiceTagList;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
@@ -56,6 +59,14 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             'mock_service_1',
             $owner
         );
+
+        $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
+        $service1->setDescription($description);
+
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service1->setTags($tagsList);
 
         $env1 = new ServiceEnvironment(
             Uuid::fromString('4958ec02-a358-415a-b423-8ec6bc13fa33'),
@@ -110,6 +121,13 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             $owner,
         );
 
+        $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
+        $service2->setDescription($description);$tagsList = new ServiceTagList();
+
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service2->setTags($tagsList);
+
         $env3 = new ServiceEnvironment(
             Uuid::fromString('bbf6febb-2276-450b-989d-c7322fd93f2a'),
             'http://localhost',
@@ -150,6 +168,14 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             $owner
         );
 
+        $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
+        $service3->setDescription($description);
+
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service3->setTags($tagsList);
+
         $env6 = new ServiceEnvironment(
             Uuid::fromString('fab3a954-8c71-42c2-972f-127dd2e9d788'),
             'https://mock-domain-6.com',
@@ -173,6 +199,14 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             'mock_service_4',
             $owner
         );
+
+        $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
+        $service4->setDescription($description);
+
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service4->setTags($tagsList);
 
         $env7 = new ServiceEnvironment(
             Uuid::fromString('e76247fa-362b-4223-8fe5-b889741d5678'),
@@ -209,6 +243,14 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             $owner
         );
 
+        $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
+        $service5->setDescription($description);
+
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service5->setTags($tagsList);
+
         $env8 = new ServiceEnvironment(
             Uuid::fromString('8f6c0366-0623-40c6-80f9-674918cbdbde'),
             'https://mock-domain-8.com',
@@ -243,6 +285,14 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             'mock_service_6',
             $owner
         );
+
+        $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
+        $service6->setDescription($description);
+
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service6->setTags($tagsList);
 
         $env9 = new ServiceEnvironment(
             Uuid::fromString('e1f07a2a-c1fe-4679-af08-4aed18d1b4bf'),
