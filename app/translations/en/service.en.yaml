@@ -21,7 +21,11 @@ overview:
     http_header_value: 'Header value'
     use_jwt_token: 'Additionally, in order to identify as logged user, use provided JWT token:'
     example_curl: 'Example cURL request:'
-  about_service: 'About'
+  about:
+    header: 'About'
+    no_description: 'no description provided'
+    no_url: 'no website provided'
+    no_tags: 'no tags provided'
 
 profiles:
   header: 'Profiles'

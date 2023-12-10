@@ -21,7 +21,11 @@ overview:
     http_header_value: 'Wartość w nagłówku'
     use_jwt_token: 'Dodatkowo, aby uwierzytelnić się w imieniu zalogowanego użytkownika, użyj dostarczonego tokenu JWT:'
     example_curl: 'Przykładowe zapytanie z użyciem cURL:'
-  about_service: 'O usłudze'
+  about:
+    header: 'O usłudze'
+    no_description: 'nie dodano opisu'
+    no_url: 'nie dodano adresu url'
+    no_tags: 'nie dodano tagów'
 
 profiles:
   header: 'Profile'
