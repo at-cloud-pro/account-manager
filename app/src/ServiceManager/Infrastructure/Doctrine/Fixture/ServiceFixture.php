@@ -122,7 +122,8 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         );
 
         $description = new ServiceDescription('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend tortor non ornare feugiat. Vestibulum varius at eros id accumsan.');
-        $service2->setDescription($description);$tagsList = new ServiceTagList();
+        $service2->setDescription($description);
+        $tagsList = new ServiceTagList();
 
         $tagsList->add(new ServiceTag('fixture-data'));
         $tagsList->add(new ServiceTag('example-tag'));
