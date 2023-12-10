@@ -40,7 +40,7 @@ docker compose build
 It may take few seconds, when it's completed proceed with running the container:
 
 ```shell
-docker-compose up --detach
+docker compose up --detach
 ```
 
 Remember that you have installed the vendors in an image, however while creating container you've replaced built app
@@ -48,21 +48,20 @@ folder with empty one (repository has no `vendor` folder intentionally). So, we 
 configuration:
 
 ```shell
-docker-compose exec app bash -ce "
+docker compose exec app bash -ce "
     composer install
     chown -R $(id -u):$(id -g) .
   "
 ```
 
-Now you're all set, you can visit the [localhost with port 38080](http://localhost:38080), you should
-see the Symfony default application web page.
+Now you're all set, you can visit the [localhost](http://localhost), you should see the project landing page.
 
 ## Entering the app's container
 
 If for some reason you'd like to enter the container, use the command below.
 
 ```shell
-docker-compose exec app bash
+docker compose exec app bash
 ```
 
 ## Removing local environment
@@ -70,5 +69,5 @@ docker-compose exec app bash
 You can remove local environment using the command below:
 
 ```shell
-docker-compose down --remove-orphans
+docker compose down
 ```
