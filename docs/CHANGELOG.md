@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.15.0 (2023-12-03)
+### Updated
+- updated Symfony to version 6.4
+- updated PHPUnit to version 10.5
+- updated Symfony Recipes config files
+
 ## 3.14.1 (2023-12-03)
 ### Fixed
 - (internal) fix CI job names
