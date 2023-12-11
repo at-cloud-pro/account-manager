@@ -24,10 +24,47 @@
         {% for service in services %}
             <div
                 class="d-flex align-items-center py-3 px-4{% if service is not same as services|last %} border-bottom{% endif %}">
-                <div class="me-4">
-                    <a href="{{ url('app.service.view', {service: service.id}) }}"
-                       class="d-block fw-bold text-decoration-none">{{ service.friendlyName }}</a>
-                    <span style="font-size: 0.8em;" class="d-block text-muted">{{ service.canonicalName }}</span>
+                <div class="me-4 row">
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <div class="mb-3 mb-xl-0">
+                            <a class="text-decoration-none text-dark fw-bold"
+                               href="{{ url('app.service.view', {service: service.id}) }}"
+                            >
+                                <span class="fa-fw fa-regular fa-window"></span>
+                                <span>{{ service.friendlyName }}</span>
+                            </a>
+                            <small class="d-block text-secondary">
+                                <span>Owned by </span>
+                                {% if is_granted('account.view', service.owner) %}
+                                    <a class="text-primary"
+                                       href="{{ url('app.account.view', {userId: service.owner.id}) }}"
+                                    >{{ service.owner.name }}</a>
+                                {% else %}
+                                    <span>{{ service.owner.name }}</span>
+                                {% endif %}
+                            </small>
+                            <small class="d-block text-secondary">
+                                {{ service.board|length }} {{ 'list.element.board_members'|trans({count: service.board|length}) }},
+                                {{ service.environments|length }} {{ 'list.element.environments'|trans({count: service.environments|length}) }}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-4">
+                        {% if service.description.getText != null %}
+                            <div class="mb-3 mb-xl-0 lh-sm">
+                                <small class="text-secondary">{{ service.description.getText }}</small>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-12 col-xl-4">
+                        {% if service.tags.isEmpty == false %}
+                            <div>
+                                {% for tag in service.tags.toArray %}
+                                    <small class="badge border border-secondary-subtle rounded-pill bg-white text-bg-light">{{ tag.toString }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         {% endfor %}

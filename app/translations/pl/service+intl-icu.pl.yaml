@@ -10,6 +10,19 @@ tabs:
 
 list:
   create_new_service_button: 'Stwórz nową usługę'
+  element:
+    board_members: >-
+      {count, plural,
+          one   {osoba zarządzająca}
+          few   {osoby zarządzające}
+          other {osób zarządzających}
+      }
+    environments: >-
+      {count, plural,
+          one   {środowisko}
+          few   {środowiska}
+          other {środowisk}
+      }
 
 overview:
   service_is_turned_on: 'Twoja usługa jest aktywna i obecnie każdy może się do niej zalogować.'
