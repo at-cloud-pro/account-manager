@@ -5,7 +5,7 @@ on:
     paths: [ "**", "!**.md" ]
 env:
   PACKAGE_NAME: "ghcr.io/at-cloud-pro/account-manager"
-  PACKAGE_VERSION: "3.15.0"
+  PACKAGE_VERSION: "3.16.0"
 jobs:
   release:
     runs-on: "ubuntu-22.04"
