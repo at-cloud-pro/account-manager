@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.16.0 (2023-12-11)
+### Added
+- service now have description, tags and visible url
+- service managers can change description, tags, visible url
+### Updated
+- updated project dependencies
+### Fixed
+- service list view is now responsive on mobile devices
+- service overview is now responsive on mobile devices
+
 ## 3.15.0 (2023-12-03)
 ### Updated
 - updated Symfony to version 6.4
