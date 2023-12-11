@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\ServiceManager\Infrastructure\Doctrine\Entity;
+namespace App\Tests\unit\ServiceManager\Infrastructure\Doctrine\Entity;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
