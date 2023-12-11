@@ -10,6 +10,17 @@ tabs:
 
 list:
   create_new_service_button: 'Create new service'
+  element:
+    board_members: >-
+      {count, plural,
+          one   {board member}
+          other {board members}
+      }
+    environments: >-
+      {count, plural,
+          one   {environment}
+          other {environments}
+      }
 
 overview:
   service_is_turned_on: 'Your service is turned on and anyone can sign in.'

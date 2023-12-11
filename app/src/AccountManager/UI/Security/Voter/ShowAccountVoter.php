@@ -11,7 +11,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 final class ShowAccountVoter extends Voter
 {
-    private const ATTRIBUTE = 'account.view';
+    private const string ATTRIBUTE = 'account.view';
 
     protected function supports(string $attribute, mixed $subject): bool
     {
