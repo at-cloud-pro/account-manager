@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\unit\ServiceManager\Application\Command\Handler;
+namespace App\Tests\Unit\ServiceManager\Application\Command\Handler;
 
 use App\ServiceManager\Application\Command\EnableServiceCommand;
 use App\ServiceManager\Application\Command\Handler\EnableServiceHandler;

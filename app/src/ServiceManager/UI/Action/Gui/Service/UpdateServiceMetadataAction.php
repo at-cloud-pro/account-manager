@@ -30,7 +30,10 @@ final class UpdateServiceMetadataAction extends AbstractCommandBusAwareAction
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('pages/service/forms/update_service_metadata.html.twig', ['form' => $form->createView()]);
+            return $this->render('pages/service/forms/update_service_metadata.html.twig', [
+                'form' => $form->createView(),
+                'service' => $service,
+            ]);
         }
 
         /** @var UpdateServiceMetadataData $formData */
