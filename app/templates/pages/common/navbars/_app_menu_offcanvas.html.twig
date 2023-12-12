@@ -62,7 +62,7 @@
             </ul>
         </div>
         <footer style="font-size: 0.7em;">
-            <div class="text-muted mb-1">&copy; 2023 AT Cloud by Oskar Barcz</div>
+            <div class="text-muted mb-1">&copy; 2022-{{ 'now'|date('Y') }} AT Cloud by Oskar Barcz</div>
             <div class="text-muted mb-1">
                 {% if app.environment == 'prod' %}
                     {{ 'app_menu.footer.version'|trans }}: {{ app_version }}
