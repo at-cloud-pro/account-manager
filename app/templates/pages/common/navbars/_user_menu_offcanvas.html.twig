@@ -18,13 +18,13 @@
             </small>
             <ul class="navbar-nav pe-3">
                 <li class="nav-item">
-                    <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.view', {account: app.user.id}) }}">
+                    <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start" href="{{ url('app.account.view', {account: app.user.id}) }}">
                         <span class="fa-fw fa-regular fa-house-user"></span>
                         <span class="ms-2">{{ 'user_menu.elements.your_account.overview'|trans }}</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.settings', {userId: app.user.id}) }}">
+                    <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start" href="{{ url('app.account.settings', {userId: app.user.id}) }}">
                         <span class="fa-fw fa-regular fa-gear"></span>
                         <span class="ms-2">{{ 'user_menu.elements.your_account.settings'|trans }}</span>
                     </a>
@@ -40,7 +40,7 @@
             <ul class="navbar-nav pe-3">
                 {% for profile in app.user.profiles %}
                     <li class="nav-item">
-                        <a class="btn btn-sm btn-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: profile.service.id}) }}">
+                        <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: profile.service.id}) }}">
                             <span class="fa-fw fa-regular fa-window"></span>
                             <span class="ms-2">
                                     <span>{{ profile.service.friendlyName }}</span>
@@ -61,7 +61,7 @@
                 <ul class="navbar-nav pe-3">
                     {% for board in app.user.servicesUserIsInBoard %}
                         <li class="nav-item">
-                            <a class="btn btn-sm btn-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: board.service.id}) }}">
+                            <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: board.service.id}) }}">
                                 <span class="fa-fw fa-regular fa-window"></span>
                                 <span class="ms-2">
                                     <span>{{ board.service.friendlyName }}</span>
@@ -73,7 +73,7 @@
                         </li>
                     {% endfor %}
                     <li class="nav-item">
-                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.service.list') }}">
+                        <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start" href="{{ url('app.service.list') }}">
                             <span class="fa-fw fa-regular fa-window-restore"></span>
                             <span class="ms-2">{{ 'user_menu.elements.managed_services.view_all_services'|trans }}</span>
                         </a>
@@ -83,7 +83,7 @@
             <hr>
         {% endif %}
 
-        <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.sign_out') }}">
+        <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start my-1" href="{{ url('app.sign_out') }}">
             <span class="fa-regular fa-right-from-bracket text-danger"></span>
             <span class="ms-2 text-danger">{{ 'user_menu.elements.sign_out'|trans }}</span>
         </a>
