@@ -13,9 +13,9 @@
     <hr class="mx-3" />
     <div class="offcanvas-body pt-1 pb-5">
         <div>
-            <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+            <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">
                 {{ 'user_menu.elements.your_account.heading'|trans }}
-            </h3>
+            </small>
             <ul class="navbar-nav pe-3">
                 <li class="nav-item">
                     <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.view', {account: app.user.id}) }}">
@@ -34,9 +34,9 @@
         <hr>
 
         <div>
-            <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+            <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">
                 {{ 'user_menu.elements.recent_sign_ins.heading'|trans }}
-            </h3>
+            </small>
             <ul class="navbar-nav pe-3">
                 {% for profile in app.user.profiles %}
                     <li class="nav-item">
@@ -55,9 +55,9 @@
 
         {% if app.user.servicesUserIsInBoard is not empty %}
             <div>
-                <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+                <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">
                     {{ 'user_menu.elements.managed_services.heading'|trans }}
-                </h3>
+                </small>
                 <ul class="navbar-nav pe-3">
                     {% for board in app.user.servicesUserIsInBoard %}
                         <li class="nav-item">
