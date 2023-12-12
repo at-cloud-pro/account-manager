@@ -18,7 +18,7 @@ class ServiceBoard
     #[ORM\Column(type: 'uuid', unique: true)]
     private Uuid $id;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(inversedBy: 'boards')]
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 

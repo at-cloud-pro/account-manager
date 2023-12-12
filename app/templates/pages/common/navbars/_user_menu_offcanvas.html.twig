@@ -2,30 +2,87 @@
 
 <div class="offcanvas offcanvas-end border-0 rounded-start-3" style="width: 300px" tabindex="-1"
      id="user-menu-offcanvas" aria-labelledby="user-menu-label">
-    <div class="offcanvas-header">
+    <div class="offcanvas-header pb-1">
         <div class="ms-1">
             <strong>{{ app.user.name }}</strong>
-            <span class="text-muted">{{ app.user.email.toString }}</span>
+            <small class="d-block text-secondary">{{ app.user.email.toString }}</small>
         </div>
         <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas"
                 aria-label="{{ 'user_menu.close_button'|trans }}"></button>
     </div>
-    <div class="offcanvas-body pb-5">
-        <a class="btn btn-sm btn-white w-100 text-start my-1"
-           href="{{ url('app.account.view', {userId: app.user.id}) }}">
-            <span class="fa-regular fa-house-user text-secondary"></span>
-            <span class="ms-2 text-secondary">{{ 'user_menu.elements.account'|trans }}</span>
-        </a>
+    <hr class="mx-3" />
+    <div class="offcanvas-body pt-1 pb-5">
+        <div>
+            <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+                {{ 'user_menu.elements.your_account.heading'|trans }}
+            </h3>
+            <ul class="navbar-nav pe-3">
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.view', {account: app.user.id}) }}">
+                        <span class="fa-fw fa-regular fa-house-user"></span>
+                        <span class="ms-2">{{ 'user_menu.elements.your_account.overview'|trans }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.account.settings', {userId: app.user.id}) }}">
+                        <span class="fa-fw fa-regular fa-gear"></span>
+                        <span class="ms-2">{{ 'user_menu.elements.your_account.settings'|trans }}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
         <hr>
-        <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.account.profiles', {account: app.user.id}) }}">
-            <span class="fa-regular fa-square-user text-secondary"></span>
-            <span class="ms-2 text-secondary">{{ 'user_menu.elements.profiles'|trans }}</span>
-        </a>
-        <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.account.settings', {userId: app.user.id}) }}">
-            <span class="fa-regular fa-gear text-secondary"></span>
-            <span class="ms-2 text-secondary">{{ 'user_menu.elements.settings'|trans }}</span>
-        </a>
+
+        <div>
+            <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+                {{ 'user_menu.elements.recent_sign_ins.heading'|trans }}
+            </h3>
+            <ul class="navbar-nav pe-3">
+                {% for profile in app.user.profiles %}
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: profile.service.id}) }}">
+                            <span class="fa-fw fa-regular fa-window"></span>
+                            <span class="ms-2">
+                                    <span>{{ profile.service.friendlyName }}</span>
+                                    <small class="d-block text-secondary">{{ 'user_menu.elements.recent_sign_ins.time'|trans }}</small>
+                                </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
         <hr>
+
+        {% if app.user.servicesUserIsInBoard is not empty %}
+            <div>
+                <h3 class="text-uppercase fw-bold pb-1" style="font-size: 0.7em;">
+                    {{ 'user_menu.elements.managed_services.heading'|trans }}
+                </h3>
+                <ul class="navbar-nav pe-3">
+                    {% for board in app.user.servicesUserIsInBoard %}
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: board.service.id}) }}">
+                                <span class="fa-fw fa-regular fa-window"></span>
+                                <span class="ms-2">
+                                    <span>{{ board.service.friendlyName }}</span>
+                                    <small class="d-block text-secondary">
+                                        {{ ('user_menu.elements.managed_services.role.'~board.boardMemberType.value) |trans }}
+                                    </small>
+                                </span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-white w-100 text-start" href="{{ url('app.service.list') }}">
+                            <span class="fa-fw fa-regular fa-window-restore"></span>
+                            <span class="ms-2">{{ 'user_menu.elements.managed_services.view_all_services'|trans }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <hr>
+        {% endif %}
+
         <a class="btn btn-sm btn-white w-100 text-start my-1" href="{{ url('app.sign_out') }}">
             <span class="fa-regular fa-right-from-bracket text-danger"></span>
             <span class="ms-2 text-danger">{{ 'user_menu.elements.sign_out'|trans }}</span>
@@ -33,7 +90,7 @@
     </div>
     <footer class="p-3">
         <hr>
-        <p class="" style="font-size: 0.7em;">{{ 'user_menu.elements.change_language_temporarily'|trans }}</p>
+        <p class="mb-1" style="font-size: 0.7em;">{{ 'user_menu.elements.change_language_temporarily'|trans }}</p>
         <a class="text-decoration-none pe-1" href="{{ url(
             app.current_route,
             app.current_route_parameters|merge({'_locale': 'en'})
@@ -42,7 +99,7 @@
             app.current_route,
             app.current_route_parameters|merge({'_locale': 'pl'})
         ) }}" title="{{ 'user_menu.elements.select_language.pl'|trans }}">🇵🇱</a>
-        <p class="mt-3" style="font-size: 0.7em;">
+        <p class="mt-1" style="font-size: 0.7em;">
             {{ 'user_menu.elements.change_language_permanent'|trans|replace({
                 '[': '<a class="text-primary" href="' ~ url('app.account.language-and-region-settings', { account: app.user.id }) ~ '">',
                 ']': '</a>'
