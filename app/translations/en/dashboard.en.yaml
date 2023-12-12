@@ -3,8 +3,8 @@ app_menu:
   elements:
     home: 'Home'
     management_header: 'Management'
-    all_services: 'Services'
-    all_users: 'Users'
+    all_services: 'Manage services'
+    all_users: 'Manage users'
     resources_header: 'Resources'
     api_docs: 'API documentation'
   footer:

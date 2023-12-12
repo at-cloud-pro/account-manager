@@ -2,9 +2,9 @@ app_menu:
   close_button: 'Zamknij menu'
   elements:
     home: 'Strona główna'
-    management_header: 'Zarządzanie'
-    all_services: 'Usługi'
-    all_users: 'Użytkownicy'
+    management_header: 'Administracja'
+    all_services: 'Zarządzaj usługami'
+    all_users: 'Zarządzaj użytkownikami'
     resources_header: 'Zasoby'
     api_docs: 'Dokumentacja API'
   footer:
