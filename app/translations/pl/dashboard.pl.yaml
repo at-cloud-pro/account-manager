@@ -15,9 +15,19 @@ app_menu:
 user_menu:
   close_button: 'Zamknij menu'
   elements:
-    account: 'Twoje konto'
-    profiles: 'Twoje profile'
-    settings: 'Ustawienia konta'
+    your_account:
+      heading: 'Twoje konto'
+      overview: 'Podsumowanie'
+      settings: 'Ustawienia konta'
+    recent_sign_ins:
+      heading: 'Ostatnie logowania'
+      time: 'Ostatnio zalogowano się {time}'
+    managed_services:
+      heading: 'Usługi którymi zarządzasz'
+      role:
+        owner: 'Właściciel'
+        manager: 'Zarządzający'
+      view_all_services: 'Zobacz wszystkie usługi'
     sign_out: 'Wyloguj się'
     change_language_temporarily: 'Zmień tymczasowo język interfejsu klikając flagę:'
     change_language_permanent: 'Aby zmienić język trwale, przejdź do [ustawień języka i regionu].'

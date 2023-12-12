@@ -16,6 +16,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use App\Common\Domain\Email;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -80,6 +81,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     )]
     private Collection $events;
 
+    /** @var Collection<ServiceBoard> */
+    #[ORM\OneToMany(
+        mappedBy: 'user',
+        targetEntity: ServiceBoard::class
+    )]
+    private Collection $boards;
+
     #[ORM\OneToMany(
         mappedBy: 'user',
         targetEntity: Profile::class,
@@ -96,14 +104,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $now = new \DateTimeImmutable();
 
-        // initialize events
         $this->events = new ArrayCollection();
-
-        // initialize profiles
         $this->profiles = new ArrayCollection();
-
-        // initialize roles
+        $this->boards = new ArrayCollection();
         $this->roles = [];
+
+        // each user has initial role
         $this->addRole(UserRole::User);
 
         // launch creation event
@@ -291,5 +297,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getProfiles(): Collection
     {
         return $this->profiles;
+    }
+
+    /** @return Collection<ServiceBoard> */
+    public function getServicesUserIsInBoard(): Collection
+    {
+        return $this->boards;
     }
 }

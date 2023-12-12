@@ -15,9 +15,19 @@ app_menu:
 user_menu:
   close_button: 'Close menu'
   elements:
-    account: 'Your account'
-    profiles: 'Your profiles'
-    settings: 'Account settings'
+    your_account:
+      heading: 'Your account'
+      overview: 'Overview'
+      settings: 'Account settings'
+    recent_sign_ins:
+      heading: 'Recent sign-ins'
+      time: 'Last logged in {time}'
+    managed_services:
+      heading: 'Services you manage'
+      role:
+        owner: 'Owner'
+        manager: 'Manager'
+      view_all_services: 'View all services'
     sign_out: 'Sign out'
     change_language_temporarily: 'Change interface language temporarily by clicking the flag:'
     change_language_permanent: 'To change language permanently go to [Language and region settings].'
