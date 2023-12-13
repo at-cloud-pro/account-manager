@@ -21,7 +21,6 @@ user_menu:
       settings: 'Ustawienia konta'
     recent_sign_ins:
       heading: 'Ostatnie logowania'
-      time: 'Ostatnio zalogowano się {time}'
     managed_services:
       heading: 'Usługi którymi zarządzasz'
       role:

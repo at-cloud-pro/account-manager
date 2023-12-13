@@ -21,7 +21,6 @@ user_menu:
       settings: 'Account settings'
     recent_sign_ins:
       heading: 'Recent sign-ins'
-      time: 'Last logged in {time}'
     managed_services:
       heading: 'Services you manage'
       role:

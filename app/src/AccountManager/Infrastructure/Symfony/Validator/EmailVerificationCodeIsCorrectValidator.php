@@ -45,7 +45,6 @@ final class EmailVerificationCodeIsCorrectValidator extends ConstraintValidator
             ['createdAt' => 'DESC']
         );
 
-        // we're good
         if ($codeEntity instanceof ConfirmEmailCode) {
             return;
         }

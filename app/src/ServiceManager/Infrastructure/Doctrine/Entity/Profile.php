@@ -34,6 +34,9 @@ class Profile
     #[ORM\Column]
     private readonly \DateTimeImmutable $createdAt;
 
+    #[ORM\Column]
+    private \DateTimeImmutable $lastUsedAt;
+
     public function __construct(Uuid $id, User $user, Service $service, string $identifierType, string $identifierValue, \DateTimeImmutable $createdAt)
     {
         $this->id = $id;
@@ -42,6 +45,7 @@ class Profile
         $this->identifierType = $identifierType;
         $this->identifierValue = $identifierValue;
         $this->createdAt = $createdAt;
+        $this->lastUsedAt = $createdAt;
     }
 
     public function getId(): Uuid
@@ -72,5 +76,15 @@ class Profile
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function use(\DateTimeImmutable $usedAt): void
+    {
+        $this->lastUsedAt = $usedAt;
+    }
+
+    public function getLastUsedAt(): \DateTimeImmutable
+    {
+        return $this->lastUsedAt;
     }
 }
