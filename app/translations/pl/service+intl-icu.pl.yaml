@@ -11,6 +11,7 @@ tabs:
 list:
   create_new_service_button: 'Stwórz nową usługę'
   element:
+    owned_by: "Zarządzane przez"
     board_members: >-
       {count, plural,
           one   {osoba zarządzająca}

@@ -27,14 +27,14 @@
                 <div class="me-4 row">
                     <div class="col-12 col-md-6 col-xl-4">
                         <div class="mb-3 mb-xl-0">
-                            <a class="text-decoration-none text-dark fw-bold"
+                            <a class="d-inline-block pb-2 pb-md-0 text-decoration-none text-dark fw-bold"
                                href="{{ url('app.service.view', {service: service.id}) }}"
                             >
                                 <span class="fa-fw fa-regular fa-window"></span>
                                 <span>{{ service.friendlyName }}</span>
                             </a>
                             <small class="d-block text-secondary">
-                                <span>Owned by </span>
+                                <span>{{ 'list.element.owned_by'|trans }} </span>
                                 {% if is_granted('account.view', service.owner) %}
                                     <a class="text-primary"
                                        href="{{ url('app.account.view', {userId: service.owner.id}) }}"
@@ -58,7 +58,7 @@
                     </div>
                     <div class="col-12 col-xl-4">
                         {% if service.tags.isEmpty == false %}
-                            <div>
+                            <div class="d-inline-block pb-2 pb-md-0">
                                 {% for tag in service.tags.toArray %}
                                     <small class="badge border border-secondary-subtle rounded-pill bg-white text-bg-light">{{ tag.toString }}</small>
                                 {% endfor %}
