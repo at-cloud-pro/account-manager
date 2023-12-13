@@ -43,9 +43,11 @@
                         <a class="btn btn-sm text-dark btn-outline-light border-white w-100 text-start d-flex align-items-center" href="{{ url('app.service.view', {service: profile.service.id}) }}">
                             <span class="fa-fw fa-regular fa-window"></span>
                             <span class="ms-2">
-                                    <span>{{ profile.service.friendlyName }}</span>
-                                    <small class="d-block text-secondary">{{ 'user_menu.elements.recent_sign_ins.time'|trans }}</small>
-                                </span>
+                                <span>{{ profile.service.friendlyName }}</span>
+                                <small class="d-block text-secondary">
+                                    {{ profile.lastUsedAt|ago }}
+                                </small>
+                            </span>
                         </a>
                     </li>
                 {% endfor %}

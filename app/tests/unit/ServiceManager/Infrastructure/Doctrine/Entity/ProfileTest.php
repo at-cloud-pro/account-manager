@@ -37,4 +37,27 @@ final class ProfileTest extends TestCase
         $this->assertEquals($identifierValue, $profile->getIdentifierValue());
         $this->assertEquals($createdAt, $profile->getCreatedAt());
     }
+
+    public function testUse(): void
+    {
+        $uuid = Uuid::v4();
+        $user = $this->createStub(User::class);
+        $externalService = $this->createStub(Service::class);
+        $identifierType = 'email';
+        $identifierValue = 'test@example.com';
+        $createdAt = new \DateTimeImmutable();
+
+        $profile = new Profile(
+            $uuid,
+            $user,
+            $externalService,
+            $identifierType,
+            $identifierValue,
+            $createdAt
+        );
+
+        $profile->use(new \DateTimeImmutable('2021-01-01 00:00:00'));
+
+        $this->assertEquals(new \DateTimeImmutable('2021-01-01 00:00:00'), $profile->getLastUsedAt());
+    }
 }
