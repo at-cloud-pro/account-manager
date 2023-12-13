@@ -11,6 +11,7 @@ tabs:
 list:
   create_new_service_button: 'Create new service'
   element:
+    owned_by: "Owned by"
     board_members: >-
       {count, plural,
           one   {board member}
