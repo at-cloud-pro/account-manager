@@ -7,8 +7,12 @@
     }) }}
     <div class="w-100 bg-light">
         <div class="container-sm py-4">
-            <div class="w-50 mx-auto border rounded bg-white p-4">
-                {% block form_body %}{% endblock %}
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <div class="border rounded bg-white p-4">
+                        {% block form_body %}{% endblock %}
+                    </div>
+                </div>
             </div>
         </div>
     </div>
