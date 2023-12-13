@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.17.0 (2023-12-14)
+### Added
+- profile now stores information when did the user signed in to the service last time
+- added hover effect on nav elements
+- added dynamic year copyright in footer
+### Updated
+- restyled and improved ux of app menu
+- redesigned and improved ux of user menu
+- updated styles for mobile devices, now whole admin panel is responsive
+- updated project dependencies
+### Fixed
+- fixed translation in service list
+- optimized performance of database schema by using json instead of text
+
 ## 3.16.0 (2023-12-11)
 ### Added
 - service now have description, tags and visible url
