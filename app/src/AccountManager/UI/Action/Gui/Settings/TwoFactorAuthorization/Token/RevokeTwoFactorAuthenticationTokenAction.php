@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\AccountManager\UI\Action\Gui\Settings\TwoFactorAuthorization\Token;
+
+use App\AccountManager\Application\Command\RevokeTwoFactorAuthorizationTokenCommand;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\Common\UI\Action\AbstractCommandBusAwareAction;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class RevokeTwoFactorAuthenticationTokenAction extends AbstractCommandBusAwareAction
+{
+    #[Route(
+        '/{_locale}/account/{account}/settings/two-factor-authorization/token/revoke',
+        name: 'app.account.revoke-2fa-token',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
+    public function __invoke(User $account): Response
+    {
+        $command = new RevokeTwoFactorAuthorizationTokenCommand($account->getId());
+        $this->do($command);
+
+        return $this->redirectToRoute('app.account.2fa-settings', [
+            'account' => $account->getId(),
+        ]);
+    }
+}

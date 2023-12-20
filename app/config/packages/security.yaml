@@ -25,10 +25,15 @@ security:
         check_path: app.sign_in
         username_parameter: 'sign_in_form[email]'
         password_parameter: 'sign_in_form[password]'
+      two_factor:
+        auth_form_path: 2fa_login
+        check_path: 2fa_login_check
   access_control:
     - { path: '^(%app.supported_locale%)/account', roles: ROLE_USER }
     - { path: '^(%app.supported_locale%)/service', roles: ROLE_USER }
     - { path: '^(%app.supported_locale%)/authorize', roles: PUBLIC_ACCESS }
+    - { path: '^(%app.supported_locale%)/sign-out', role: PUBLIC_ACCESS }
+    - { path: '^/2fa', role: IS_AUTHENTICATED_2FA_IN_PROGRESS }
     - { path: '^/api/health', roles: PUBLIC_ACCESS }
     - { path: '^/api(?!/doc|doc.json$)', roles: IS_AUTHENTICATED_FULLY }
 

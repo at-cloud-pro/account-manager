@@ -45,6 +45,7 @@ profiles:
 settings:
   sidebar:
     general: 'General'
+    two_factor_authorization: 'Two-factor authentication'
     privileges: 'Roles and privileges'
     language_and_region: 'Region and language'
   general:
@@ -58,6 +59,45 @@ settings:
       header: 'Danger zone'
       help: 'If you want to remove your account with all the data, click the button on the right. Platform admin will check out your billings and will remove your account if everything will be finalized.'
       button: 'Mark account for removal'
+  two_factor_authorization:
+    description: '[Two-factor authentication] is a measure adding an extra layer of security to your account. It means you need two
+    different ways to prove you are who you say you are before you can access your account. Typically, this includes
+    something you know, like your password, and something you have, like a code sent to your phone or a hardware key.
+    This way, even if someone gets your password, they cannot access your account without the second piece of
+    verification, making your account more secure.'
+    app:
+      header: 'Two-factor authentication with code generator app'
+      already_configured: 'Two-factor authentication with code generator app is already configured for this account.'
+      description: 'Using code generator app to generate one-time tokens is the most secure way to protect your account.
+      You will need to enter the code from the app every time you will sign in. The code will be generated for you in
+      an external authorization app like Google Authenticator or Authy.'
+      button_enable: 'Configure'
+      button_revoke: 'Revoke'
+      wizard:
+        start_configuring:
+          header: 'Configure two-factor authentication'
+          description:
+            header: 'You can configure two-factor authentication using one of the following methods:'
+            list_step_1: 'Go to your device app store: Open the App Store (iOS) or Google Play Store (Android) on your
+            smartphone or tablet.'
+            list_step_2: 'Search for "Google Authenticator": In the search bar of the app store, type "Google Authenticator"
+            and press enter.'
+            list_step_3: 'Install the app: Find the official Google Authenticator app in the search results and tap on it.
+            Then, tap the "Install" or "Download" button to install the app on your device.'
+            footer: 'Google Authenticator is used only as example. You can use any app that supports TOTP standard. If
+            application is present on your device continue to the next step. Prepare your phone, you will have five
+            minutes to scan code.'
+          button_cancel: 'Cancel'
+          button_continue: 'I have an app'
+        scan_qr_code:
+          header: 'Configure two-factor authentication'
+          description_by_code: 'Scan the QR code using your authenticator app. Once it will scan the code correctly, the
+           app will show you codes regenerated every 30 seconds. Enter the code from the authenticator app below to
+           confirm that your setup is correct.'
+          form:
+            code:
+              label: 'Enter code from authenticator app'
+            submit: 'Check code'
   privileges:
     admin:
       header: 'Platform administrator privileges'

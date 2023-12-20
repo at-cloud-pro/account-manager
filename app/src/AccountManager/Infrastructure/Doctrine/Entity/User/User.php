@@ -14,12 +14,16 @@ use App\AccountManager\Domain\UserCountry;
 use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Entity\Event\UserEvent;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
+use App\AccountManager\Infrastructure\Google\GoogleTwoFactorTokenConfiguration;
 use App\Common\Domain\Email;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Scheb\TwoFactorBundle\Model\Totp\TotpConfiguration;
+use Scheb\TwoFactorBundle\Model\Totp\TotpConfigurationInterface;
+use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -27,7 +31,7 @@ use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[UniqueEntity('email')]
-class User implements UserInterface, PasswordAuthenticatedUserInterface
+class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFactorInterface
 {
     #[ORM\Id]
     #[ORM\Column(type: 'uuid', unique: true)]
@@ -98,6 +102,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: 'boolean')]
     private bool $emailConfirmed = false;
+
+    #[ORM\Column(type: 'string', nullable: true)]
+    private ?string $totpSecret;
 
     /** @param UserRole[] $roles */
     public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
@@ -303,5 +310,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getServicesUserIsInBoard(): Collection
     {
         return $this->boards;
+    }
+
+    public function isTotpAuthenticationEnabled(): bool
+    {
+        return (bool) $this->totpSecret;
+    }
+
+    public function setTotpSecret(?string $totpSecret): void
+    {
+        $this->totpSecret = $totpSecret;
+    }
+
+    public function getTotpAuthenticationUsername(): string
+    {
+        return $this->email;
+    }
+
+    public function getTotpAuthenticationConfiguration(): ?TotpConfigurationInterface
+    {
+        /** @var string $secret */
+        $secret = $this->totpSecret;
+
+        return new TotpConfiguration(
+            $secret,
+            GoogleTwoFactorTokenConfiguration::ALGORITHM,
+            GoogleTwoFactorTokenConfiguration::PERIOD,
+            GoogleTwoFactorTokenConfiguration::DIGITS
+        );
     }
 }

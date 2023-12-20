@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\AccountManager\UI\Action\Gui\Settings\TwoFactorAuthorization\Token;
+
+use App\AccountManager\Application\Command\CreateTwoFactorAuthorizationTokenCommand;
+use App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQuery;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\UI\Form\ConfirmTwoFactorAuthenticationCodeType;
+use App\Common\UI\Action\AbstractCommandBusAwareAction;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class ShowQrCodeAction extends AbstractCommandBusAwareAction
+{
+    #[Route(
+        '/{_locale}/account/me/settings/two-factor-authorization/token/show-qr-code',
+        name: 'app.account.show-2fa-qr-code',
+        requirements: ['_locale' => '%app.supported_locale%']
+    )]
+    public function __invoke(Request $request, CheckTwoFactorAuthorizationCodeQuery $query): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        $form = $this->createForm(ConfirmTwoFactorAuthenticationCodeType::class);
+        $form->handleRequest($request);
+
+        if (!$form->isSubmitted() || !$form->isValid()) {
+            if (!$form->isSubmitted()) {
+                $command = new CreateTwoFactorAuthorizationTokenCommand($user->getId());
+                $this->do($command);
+            }
+
+            return $this->render('pages/account/settings/two_factor_authorization/token/show_code.html.twig', [
+                'form' => $form->createView(),
+            ]);
+        }
+
+        return $this->redirectToRoute('app.account.2fa-settings', [
+            'account' => $user->getId(),
+        ]);
+    }
+}
