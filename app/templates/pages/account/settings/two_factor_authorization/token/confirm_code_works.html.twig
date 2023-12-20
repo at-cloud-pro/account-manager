@@ -1,0 +1,14 @@
+{% extends 'pages/form_starter.html.twig' %}
+{% trans_default_domain 'account' %}
+
+
+{% block form_body %}
+    <h2 class="my-3">Confirm that code works</h2>
+    <div class="my-2">
+
+        <form action="{{ url('app.account.confirm-two-factor-auth-token', { account: account.id }) }}" method="get">
+            <input type="text" name="code">
+            <input type="submit" value="Sprawdź kod">
+        </form>
+    </div>
+{% endblock %}

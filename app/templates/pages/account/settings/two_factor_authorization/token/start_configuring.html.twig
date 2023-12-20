@@ -1,0 +1,27 @@
+{% extends 'pages/form_starter.html.twig' %}
+{% trans_default_domain 'account' %}
+
+
+{% block form_body %}
+    <h2 class="my-3">{{ 'settings.two_factor_authorization.app.wizard.start_configuring.header'|trans }}</h2>
+    <p>{{ 'settings.two_factor_authorization.app.wizard.start_configuring.description.header'|trans }}</p>
+    <ol>
+        <li class="mb-2">{{ 'settings.two_factor_authorization.app.wizard.start_configuring.description.list_step_1'|trans }}</li>
+        <li class="mb-2">{{ 'settings.two_factor_authorization.app.wizard.start_configuring.description.list_step_2'|trans }}</li>
+        <li class="mb-2">{{ 'settings.two_factor_authorization.app.wizard.start_configuring.description.list_step_3'|trans }}</li>
+    </ol>
+
+    <p>
+        {{ 'settings.two_factor_authorization.app.wizard.start_configuring.description.footer'|trans }}
+    </p>
+
+    <div class="d-flex justify-content-end">
+        <a class="btn btn-outline-dark border me-2"
+           href="{{ url('app.account.2fa-settings', {account: app.user.id}) }}">
+            {{ 'settings.two_factor_authorization.app.wizard.start_configuring.button_cancel'|trans }}
+        </a>
+        <a class="btn btn-primary" href="{{ url('app.account.show-2fa-qr-code') }}">
+            {{ 'settings.two_factor_authorization.app.wizard.start_configuring.button_continue'|trans }}
+        </a>
+    </div>
+{% endblock %}

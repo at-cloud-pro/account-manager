@@ -2,6 +2,10 @@ FROM ghcr.io/at-cloud-pro/caddy-php:3.0.0 AS app
 
 ENV APP_VERSION="3.17.0"
 
+RUN apt-get update -y  \
+&& apt-get install -y sendmail libpng-dev \
+&& docker-php-ext-install gd
+
 COPY ./app /app
 COPY ./docs /app/docs
 

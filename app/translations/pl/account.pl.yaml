@@ -46,6 +46,7 @@ profiles:
 settings:
   sidebar:
     general: 'Ogólne'
+    two_factor_authorization: 'Autoryzacja dwuskładnikowa'
     privileges: 'Role i uprawnienia'
     language_and_region: 'Region i język'
   general:
