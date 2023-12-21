@@ -1,0 +1,13 @@
+{% trans_default_domain 'flashes' %}
+
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">
+        {{ message|trans }}
+    </div>
+{% endfor %}
+
+{% for message in app.flashes('warning') %}
+    <div class="alert alert-warning">
+        {{ message|trans }}
+    </div>
+{% endfor %}

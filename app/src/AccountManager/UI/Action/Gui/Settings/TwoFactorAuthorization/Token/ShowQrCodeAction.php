@@ -8,7 +8,9 @@ use App\AccountManager\Application\Command\CreateTwoFactorAuthorizationTokenComm
 use App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQuery;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Form\ConfirmTwoFactorAuthenticationCodeType;
+use App\AccountManager\UI\Session\FlashMessages;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
+use App\Common\UI\Session\FlashTypes;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -38,6 +40,8 @@ final class ShowQrCodeAction extends AbstractCommandBusAwareAction
                 'form' => $form->createView(),
             ]);
         }
+
+        $this->addFlash(FlashTypes::SUCCESS, FlashMessages::TWO_FACTOR_AUTHENTICATION_ENABLED);
 
         return $this->redirectToRoute('app.account.2fa-settings', [
             'account' => $user->getId(),
