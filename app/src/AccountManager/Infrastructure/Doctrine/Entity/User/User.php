@@ -8,6 +8,7 @@ use App\AccountManager\Domain\Event\UserConfirmedEmailEvent;
 use App\AccountManager\Domain\Event\UserPasswordWasChangedEvent;
 use App\AccountManager\Domain\Event\UserWasCreatedEvent;
 use App\AccountManager\Domain\Event\UserWasMarkedToBeRemovedEvent;
+use App\AccountManager\Domain\Exception\CannotGenerateQrCodeException;
 use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
 use App\AccountManager\Domain\UserAppLanguage;
 use App\AccountManager\Domain\UserCountry;
@@ -104,7 +105,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     private bool $emailConfirmed = false;
 
     #[ORM\Column(type: 'string', nullable: true)]
-    private ?string $totpSecret;
+    private null|string $totpSecret = null;
+
+    #[ORM\Column(nullable: true)]
+    private null|\DateTimeImmutable $totpSecretSetAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private null|\DateTimeImmutable $totpSuccessfullyConfiguredAt = null;
 
     /** @param UserRole[] $roles */
     public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)
@@ -314,12 +321,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     public function isTotpAuthenticationEnabled(): bool
     {
-        return (bool) $this->totpSecret;
+        return null !== $this->totpSecret && null !== $this->totpSuccessfullyConfiguredAt;
     }
 
-    public function setTotpSecret(?string $totpSecret): void
+    public function configureTwoFactorAuthorization(string $secret): void
     {
-        $this->totpSecret = $totpSecret;
+        $this->totpSecret = $secret;
+        $this->totpSecretSetAt = new \DateTimeImmutable();
+    }
+
+    public function revokeTwoFactorAuthorization(): void
+    {
+        $this->totpSecret = null;
+        $this->totpSuccessfullyConfiguredAt = null;
+        $this->totpSecretSetAt = null;
+    }
+
+    /** @throws CannotGenerateQrCodeException */
+    public function getTotpQrCodeValidity(): \DateTimeImmutable
+    {
+        if (!$this->totpSecretSetAt) {
+            throw CannotGenerateQrCodeException::notSetUp();
+        }
+
+        return $this->totpSecretSetAt->modify('+5 minutes');
+    }
+
+    public function confirmTwoFactorAuthorizationSetupSuccess(): void
+    {
+        $this->totpSuccessfullyConfiguredAt = new \DateTimeImmutable();
     }
 
     public function getTotpAuthenticationUsername(): string
