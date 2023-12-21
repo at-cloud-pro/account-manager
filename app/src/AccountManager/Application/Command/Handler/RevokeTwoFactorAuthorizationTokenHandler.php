@@ -17,7 +17,7 @@ final readonly class RevokeTwoFactorAuthorizationTokenHandler
     {
         $user = $this->userStore->get($command->userId);
 
-        $user->setTotpSecret(null);
+        $user->revokeTwoFactorAuthorization();
 
         $this->userStore->store($user);
     }

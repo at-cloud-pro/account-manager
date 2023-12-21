@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\AccountManager\UI\Action\Gui\Settings\TwoFactorAuthorization\Token;
 
+use App\AccountManager\Application\Command\ConfirmTwoFactorAuthorizationSetupCommand;
 use App\AccountManager\Application\Command\CreateTwoFactorAuthorizationTokenCommand;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Form\ConfirmTwoFactorAuthenticationCodeType;
@@ -39,6 +40,9 @@ final class ShowQrCodeAction extends AbstractCommandBusAwareAction
                 'form' => $form->createView(),
             ]);
         }
+
+        $command = new ConfirmTwoFactorAuthorizationSetupCommand($user->getId());
+        $this->do($command);
 
         $this->addFlash(FlashTypes::SUCCESS, FlashMessages::TWO_FACTOR_AUTHENTICATION_ENABLED);
 
