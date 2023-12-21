@@ -67,7 +67,8 @@ settings:
     verification, making your account more secure.'
     app:
       header: 'Two-factor authentication with code generator app'
-      already_configured: 'Two-factor authentication with code generator app is already configured for this account.'
+      already_configured: 'Two-factor authentication with code generator app is configured for this account.'
+      cannot_configure_for_3rd_party: 'You cannot configure two-factor authentication for someone else account.'
       description: 'Using code generator app to generate one-time tokens is the most secure way to protect your account.
       You will need to enter the code from the app every time you will sign in. The code will be generated for you in
       an external authorization app like Google Authenticator or Authy.'

@@ -3,8 +3,6 @@
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
-        <h2 class="fs-5">{{ 'settings.two_factor_authorization.app.header'|trans }}</h2>
-        <hr>
         <div class="row my-5 gx-5">
             <div class="col-6">
                 <div class="w-100 h-100 d-flex align-items-center justify-content-center">
@@ -18,6 +16,8 @@
                 })|raw }}
             </div>
         </div>
+        <h2 class="fs-5">{{ 'settings.two_factor_authorization.app.header'|trans }}</h2>
+        <hr>
         {% if account.totpAuthenticationEnabled %}
             <div class="border rounded-3 bg-light p-3 my-3">
                 {{ 'settings.two_factor_authorization.app.already_configured'|trans }}
@@ -32,10 +32,21 @@
                     {{ 'settings.two_factor_authorization.app.button_revoke'|trans }}
                 </a>
             {% else %}
-                <a class="btn btn-outline-secondary w-25 my-3"
-                   href="{{ url('app.account.start-configuring-2fa-with-token') }}">
-                    {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
-                </a>
+                {% if app.user.id.equals(account.id) %}
+                    <a class="btn btn-outline-secondary w-25 my-3"
+                       href="{{ url('app.account.start-configuring-2fa-with-token') }}">
+                        {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
+                    </a>
+                {% else %}
+                    <div class="text-center w-50">
+                        <button class="btn btn-outline-secondary my-3" disabled>
+                            {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
+                        </button>
+                        <small class="d-block text-danger w-75 mx-auto">
+                            {{ 'settings.two_factor_authorization.app.cannot_configure_for_3rd_party'|trans }}
+                        </small>
+                    </div>
+                {% endif %}
             {% endif %}
         </div>
     </div>
