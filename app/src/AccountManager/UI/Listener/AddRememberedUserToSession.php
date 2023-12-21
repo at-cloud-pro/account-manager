@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\AccountManager\UI\Listener;
 
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Cookie\RememberedUserStore\RememberedUserStoreInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent as SignInSuccessEvent;
 
-#[AsEventListener(event: SignInSuccessEvent::class)]
-final class AddRememberedUserToSession
+#[AsEventListener]
+final readonly class AddRememberedUserToSession
 {
-    private readonly RememberedUserStoreInterface $rememberedUserStore;
+    private RememberedUserStoreInterface $rememberedUserStore;
 
     public function __construct(RememberedUserStoreInterface $rememberedUserStore)
     {
@@ -25,7 +26,7 @@ final class AddRememberedUserToSession
 
         $loginFormData = $request->request->all();
 
-        if (null === $response || !is_array($loginFormData['sign_in_form'])) {
+        if (null === $response || !is_array($loginFormData['sign_in_form'] ?? null)) {
             return;
         }
 
@@ -35,7 +36,7 @@ final class AddRememberedUserToSession
             return;
         }
 
-        /** @var \App\AccountManager\Infrastructure\Doctrine\Entity\User\User $user */
+        /** @var User $user */
         $user = $event->getUser();
         $modifiedResponse = $this->rememberedUserStore->rememberUserInResponse($user, $request, $response);
 

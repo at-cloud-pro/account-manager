@@ -1,0 +1,15 @@
+{% extends 'pages/sign_in_starter.html.twig' %}
+
+{% trans_default_domain 'authorization' %}
+
+{% block title %}{{ 'sign_in.page_title'|trans }}{% endblock %}
+
+{% block sign_in_body %}
+    {% include 'pages/landing/_common/_nav.html.twig' %}
+    <div class="container mt-5" style="width: 25rem">
+        {% include 'pages/landing/_boxes/_2fa_form.html.twig' %}
+{#        {% if service_name is not null %}#}
+{#            {% include 'pages/landing/_boxes/_redirection_notice_box.html.twig' %}#}
+{#        {% endif %}#}
+    </div>
+{% endblock %}

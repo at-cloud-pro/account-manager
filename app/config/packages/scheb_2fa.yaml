@@ -5,19 +5,18 @@ scheb_two_factor:
     totp:
       enabled: true
       issuer: AT Cloud
-
-services:
-  App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQuery: ~
-  App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQueryInterface: '@App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQuery'
+      template: pages/landing/sign_in_2fa.html.twig
 
 # omit 2FA on dev environment
 when@dev:
   services:
-    App\Tests\Fake\FakeCheckTwoFactorAuthorizationCodeQuery: ~
-    App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQueryInterface: '@App\Tests\Fake\FakeCheckTwoFactorAuthorizationCodeQuery'
+    scheb_two_factor.security.totp_authenticator:
+      class: 'App\Tests\Fake\FakeTotpAuthenticator'
+    Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface: '@scheb_two_factor.security.totp_authenticator'
 
 # omit 2FA on test environment
 when@test:
   services:
-    App\Tests\Fake\FakeCheckTwoFactorAuthorizationCodeQuery: ~
-    App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQueryInterface: '@App\Tests\Fake\FakeCheckTwoFactorAuthorizationCodeQuery'
+    scheb_two_factor.security.totp_authenticator:
+      class: 'App\Tests\Fake\FakeTotpAuthenticator'
+    Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface: '@scheb_two_factor.security.totp_authenticator'
