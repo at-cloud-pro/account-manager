@@ -23,7 +23,7 @@
 
     <hr>
 
-    {% if app.current_route is same as 'app.account.two-factor-authorization-settings' %}
+    {% if app.current_route is same as 'app.account.2fa-settings' %}
         <a class="d-flex align-items-center text-dark fw-bold text-decoration-none w-100"
            href="{{ url('app.account.2fa-settings', {'account': account.id}) }}">
             <div class="d-inline-block bg-primary me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>

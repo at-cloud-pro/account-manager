@@ -1,0 +1,3 @@
+flashes:
+  account_manager:
+    2fa_enabled: 'Pomyślnie włączono uwierzytelnianie dwuskładnikowe.'
