@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\AccountManager\UI\Action\Gui\Settings\TwoFactorAuthorization\Token;
 
 use App\AccountManager\Application\Command\CreateTwoFactorAuthorizationTokenCommand;
-use App\AccountManager\Application\Query\CheckTwoFactorAuthorizationCodeQuery;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Form\ConfirmTwoFactorAuthenticationCodeType;
 use App\AccountManager\UI\Session\FlashMessages;
@@ -22,7 +21,7 @@ final class ShowQrCodeAction extends AbstractCommandBusAwareAction
         name: 'app.account.show-2fa-qr-code',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    public function __invoke(Request $request, CheckTwoFactorAuthorizationCodeQuery $query): Response
+    public function __invoke(Request $request): Response
     {
         /** @var User $user */
         $user = $this->getUser();

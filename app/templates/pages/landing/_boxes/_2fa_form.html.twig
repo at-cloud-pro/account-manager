@@ -1,0 +1,50 @@
+{% trans_default_domain 'authorization' %}
+
+<div class="mx-auto bg-white rounded p-3 my-2 border" data-phpunit-hook="sign-in-form">
+    <h1 class="fs-3 mt-2 mb-4 text-center exo fw-bold">{{ 'sign_in.header'|trans }}</h1>
+
+    {# Let the user select the authentication method #}
+    {% if availableTwoFactorProviders|length > 1 %}
+        <p>{{ "choose_provider"|trans({}, 'SchebTwoFactorBundle') }}:
+            {% for provider in availableTwoFactorProviders %}
+                <a href="{{ path("2fa_login", {"preferProvider": provider}) }}">{{ provider }}</a>
+            {% endfor %}
+        </p>
+    {% endif %}
+
+    <form class="form" action="{{ checkPathUrl ? checkPathUrl: path(checkPathRoute) }}" method="post">
+        <div class="form-floating">
+            <input
+                type="text"
+                id="_auth_code"
+                name="{{ authCodeParameterName }}"
+                required="required"
+                autocomplete="one-time-code"
+                autofocus
+                placeholder="Enter code from the application"
+                class="form-control{% if authenticationError %} is-invalid{% endif %}"
+                inputmode="numeric"
+                pattern="[0-9]*"
+            >
+            <label for="_auth_code" class="form-label required">Enter code from the application</label>
+            {% if authenticationError %}
+                <div class="invalid-feedback d-block">
+                    {{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if displayTrustedOption %}
+            <p class="widget"><label for="_trusted"><input id="_trusted" type="checkbox" name="{{ trustedParameterName }}" /> {{ "trusted"|trans({}, 'SchebTwoFactorBundle') }}</label></p>
+        {% endif %}
+        {% if isCsrfProtectionEnabled %}
+            <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+        {% endif %}
+
+        <div class="d-flex justify-content-end">
+            <a class="btn btn-outline-dark border me-2" href="{{ logoutPath }}">{{ "cancel"|trans({}, 'SchebTwoFactorBundle') }}</a>
+            <input class="btn btn-primary" type="submit" value="{{ "login"|trans({}, 'SchebTwoFactorBundle') }}" />
+        </div>
+    </form>
+
+</div>

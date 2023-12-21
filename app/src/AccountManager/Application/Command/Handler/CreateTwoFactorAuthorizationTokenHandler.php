@@ -6,13 +6,13 @@ namespace App\AccountManager\Application\Command\Handler;
 
 use App\AccountManager\Application\Command\CreateTwoFactorAuthorizationTokenCommand;
 use App\AccountManager\Domain\Store\UserStoreInterface;
-use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticator;
+use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
 final readonly class CreateTwoFactorAuthorizationTokenHandler
 {
-    public function __construct(private TotpAuthenticator $totpAuthenticator, private UserStoreInterface $userStore) {}
+    public function __construct(private TotpAuthenticatorInterface $totpAuthenticator, private UserStoreInterface $userStore) {}
 
     public function __invoke(CreateTwoFactorAuthorizationTokenCommand $command): void
     {
