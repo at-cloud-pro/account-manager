@@ -7,7 +7,7 @@
     </a>
 
     <div class="d-flex">
-        {% if app.current_route not in ['app.authorization.sign-in-form'] %}
+        {% if app.current_route not in ['app.authorization.sign-in-form', 'app.authorization.sign-in-2fa`'] %}
             {% if app.user is not null %}
                 <div class="d-flex align-items-center mx-2">
                     <a class="me-1 btn btn-sm btn-primary" href="{{ url('app.account.view', { account: app.user }) }}">
