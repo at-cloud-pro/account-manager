@@ -2,11 +2,11 @@
 {% trans_default_domain 'service' %}
 
 {% block account_dashboard_body %}
-    <div class="row gx-5 mt-4">
-        <div class="col-3">
+    <div class="row gx-4 gx-xl-5 mt-4">
+        <div class="col-12 col-md-4 col-xl-3 mb-4 mb-md-0">
             {% include 'pages/account/common/_sidebar.html.twig' %}
         </div>
-        <div class="col-9">
+        <div class="col-12 col-md-8 col-xl-9">
             {% include 'pages/account/common/_flashes.html.twig' %}
             {% block account_settings_dashboard_body %}
             {% endblock %}

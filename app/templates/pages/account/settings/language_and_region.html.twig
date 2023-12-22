@@ -13,12 +13,16 @@
                 ']': '</span>',
             })|raw }}
         </div>
-        <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">{{ 'settings.language_and_region.description'|trans }}</p>
-            <a class="btn btn-light border w-25 my-3{% if is_granted('account.change_localization_settings', account) != true %} disabled{% endif %}"
-               href="{{ url('app.account.change-localization-settings', {account: account.id}) }}">
-                {{ 'settings.language_and_region.change_language_and_region'|trans }}
-            </a>
+
+        <div class="row align-items-center justify-content-between">
+            <p class="col-12 col-lg-6 my-3">{{ 'settings.language_and_region.description'|trans }}</p>
+            <div class="col-12 col-lg-4">
+                <div class="text-center">
+                    <a class="btn border btn-light my-3" href="{{ url('app.account.change-localization-settings', {account: account.id}) }}">
+                        {{ 'settings.language_and_region.change_language_and_region'|trans }}
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 {% endblock %}

@@ -11,23 +11,31 @@
                 {{ component('SettingsAlert', { text: 'settings.privileges.admin.user_is_admin_banner'|trans }) }}
             {% endif %}
         {% endif %}
-        <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">{{ 'settings.privileges.admin.privilege_description'|trans }}</p>
-            {% if is_granted('ROLE_ADMIN') %}
-                {% if 'ROLE_ADMIN' in account.roles %}
-                    {{ component('ButtonLink', {
-                        url: url('app.account.remove-role', {account: account.id, roleName: 'admin'}),
-                        text: 'settings.privileges.admin.remove_admin_button'|trans
-                    }) }}
-                {% else %}
-                    {{ component('ButtonLink', {
-                        url: url('app.account.add-role', {account: account.id, roleName: 'admin'}),
-                        text: 'settings.privileges.admin.add_admin_button'|trans
-                    }) }}
-                {% endif %}
-            {% else %}
-                <p class="text-danger w-25">{{ 'settings.privileges.admin.no_permission_to_add'|trans }}</p>
-            {% endif %}
+
+        <div class="row align-items-center justify-content-between">
+            <p class="col-12 col-lg-6 my-3">{{ 'settings.privileges.admin.privilege_description'|trans }}</p>
+            <div class="col-12 col-lg-4">
+                <div class="text-center">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        {% if 'ROLE_ADMIN' in account.roles %}
+                            <a class="btn border btn-light my-3" href="{{ url('app.account.remove-role', {account: account.id, roleName: 'admin'}) }}">
+                                {{ 'settings.privileges.admin.remove_admin_button'|trans }}
+                            </a>
+                        {% else %}
+                            <a class="btn border btn-light my-3" href="{{ url('app.account.add-role', {account: account.id, roleName: 'admin'}) }}">
+                                {{ 'settings.privileges.admin.add_admin_button'|trans }}
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <button class="btn btn-light border my-3" disabled>
+                            {{ 'settings.privileges.admin.add_admin_button'|trans }}
+                        </button>
+                        <small class="d-block text-danger">
+                            {{ 'settings.privileges.admin.no_permission_to_add'|trans }}
+                        </small>
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
     <div class="mb-4">
@@ -74,7 +82,9 @@
                     </div>
 
                 {% else %}
-                    <p class="text-danger w-25">{{ 'settings.privileges.service_creator.no_permissions'|trans }}</p>
+                    <small class="d-block text-danger">
+                        {{ 'settings.privileges.service_creator.no_permissions'|trans }}
+                    </small>
                 {% endif %}
             </div>
         {% endif %}
