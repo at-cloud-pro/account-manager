@@ -29,7 +29,7 @@ final class SignInAction extends AbstractController
 
     #[Route(
         '/{_locale}/authorize',
-        name: 'app.sign_in',
+        name: 'app.authorization.sign-in-form',
         requirements: ['_locale' => '%app.supported_locale%'],
         defaults: ['_locale' => 'en']
     )]
