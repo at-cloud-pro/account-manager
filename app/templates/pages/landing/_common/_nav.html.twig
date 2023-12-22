@@ -7,7 +7,7 @@
     </a>
 
     <div class="d-flex">
-        {% if app.current_route not in ['app.sign_in'] %}
+        {% if app.current_route not in ['app.authorization.sign-in-form'] %}
             {% if app.user is not null %}
                 <div class="d-flex align-items-center mx-2">
                     <a class="me-1 btn btn-sm btn-primary" href="{{ url('app.account.view', { account: app.user }) }}">
@@ -23,7 +23,7 @@
                     </a>
                 </div>
             {% else %}
-                <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.sign_in', {service: 'sso'}) }}">
+                <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.authorization.sign-in-form', {service: 'sso'}) }}">
                     <span>{{ 'landing.nav.sign_in_button'|trans }}</span>
                     <span class="fa-regular fa-arrow-up-right ms-1"></span>
                 </a>

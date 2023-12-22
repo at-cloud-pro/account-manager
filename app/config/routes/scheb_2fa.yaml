@@ -1,7 +1,7 @@
-2fa_login:
-    path: /2fa
+app.authorization.sign-in-2fa:
+    path: "{_locale}/authorize/two-factor-authorization"
     defaults:
         _controller: "scheb_two_factor.form_controller::form"
 
-2fa_login_check:
-    path: /2fa_check
+app.authorization.sign-in-check-2fa:
+    path: "{_locale}/authorize/check-two-factor-authorization"

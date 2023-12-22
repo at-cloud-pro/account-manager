@@ -20,7 +20,7 @@ final class RedirectToConfirmEmailListener
 
     private const ALLOWED_URLS_WITHOUT_EMAIL_BEING_CONFIRMED = [
         'app.landing',
-        'app.sign_in',
+        'app.authorization.sign-in-form',
         'app.generic_error_page',
         'app.sign_out',
         'app.changelog',
