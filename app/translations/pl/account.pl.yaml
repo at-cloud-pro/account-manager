@@ -60,6 +60,49 @@ settings:
       help: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia i
       jeżeli wszystko będzie w porządku-konto oraz wszystkie dane z nim powiązane zostaną usunięte z systemu.'
       button: 'Zgłoś konto do usunięcia'
+  two_factor_authorization:
+    description: '[Autoryzacja dwuskładnikowa] to środek zwiększający poziom bezpieczeństwa Twojego konta. Oznacza to,
+    że będziesz potrzebujesz dwóch różnych składników aby udowodnić, że jesteś tym za kogo się podajesz zanim uzyskasz
+    dostęp do swojego konta. Zazwyczaj obejmuje to coś, co wiesz, jak np. hasło, i coś, co posiadasz, jak kod wysłany na
+    Twój telefon lub klucz sprzętowy. W ten sposób, nawet jeśli ktoś pozna Twoje hasło, nie będzie mógł uzyskać dostępu
+    do Twojego konta bez drugiego elementu weryfikacji, co sprawia, że Twoje konto jest bardziej bezpieczne.'
+    app:
+      header: 'Autoryzacja dwuetapowa z użyciem aplikacji autoryzacyjnej'
+      already_configured: 'Autoryzacja dwuskładnikowa z użyciem aplikacji autoryzacyjnej jest skonfigurowana dla tego
+      konta.'
+      cannot_configure_for_3rd_party: 'Nie możesz konfigurować autoryzacji dwuskładnikowej innego użytkownika.'
+      description: 'Korzystanie z aplikacji do generowania jednorazowych kodów jest najbardziej bezpiecznym sposobem
+      ochrony Twojego konta. Będziesz musiał wprowadzić kod z aplikacji za każdym razem, gdy będziesz się logować. Kod
+      zostanie wygenerowany dla Ciebie w zewnętrznej aplikacji autoryzacyjnej, takiej jak Google Authenticator lub
+      Authy.'
+      button_enable: 'Konfiguruj'
+      button_revoke: 'Wyłącz'
+      wizard:
+        start_configuring:
+          header: 'Konfiguruj autoryzację dwuskładnikową'
+          description:
+            header: 'Możesz skonfigurować uwierzytelnianie dwuetapowe, używając jednej z poniższych metod:'
+            list_step_1: 'Przejdź do sklepu z aplikacjami na swoim urządzeniu: Otwórz AppStore (iOS) lub Google Play
+            Store (Android) na swoim smartfonie lub tablecie.'
+            list_step_2: 'Wyszukaj "Google Authenticator": W pasku wyszukiwania sklepu z aplikacjami wpisz "Google
+            Authenticator" i naciśnij Enter.'
+            list_step_3: 'Zainstaluj aplikację: Znajdź oficjalną aplikację Google Authenticator w wynikach wyszukiwania
+            i dotknij jej. Następnie dotknij przycisku "Instaluj" lub "Pobierz", aby zainstalować aplikację na swoim
+            urządzeniu.'
+            footer: 'Google Authenticator jest używany tylko jako przykład. Możesz użyć dowolnej aplikacji obsługującej
+            standard TOTP. Jeśli masz aplikację już zainstalowaną na swoim urządzeniu, przejdź do następnego kroku.
+            Przygotuj swój telefon, będziesz miał pięć minut na zeskanowanie kodu.'
+          button_cancel: 'Anuluj'
+          button_continue: 'Mam aplikację, kontynuuj'
+        scan_qr_code:
+          header: 'Konfiguruj autoryzację dwuskładnikową'
+          description_by_code: 'Zeskanuj kod QR za pomocą swojej aplikacji autoryzującej. Po poprawnym zeskanowaniu
+          kodu, aplikacja będzie generować kody co 30 sekund. Wprowadź kod z aplikacji autoryzującej poniżej, aby
+          potwierdzić poprawność konfiguracji.'
+          form:
+            code:
+              label: 'Wprowadź kod z aplikacji'
+            submit: 'Sprawdź kod'
   privileges:
     admin:
       header: 'Uprawnienia administratora platformy'

@@ -1,3 +1,4 @@
 flashes:
   account_manager:
-    2fa_enabled: 'Pomyślnie włączono uwierzytelnianie dwuskładnikowe.'
+    2fa_enabled: 'Autoryzacja dwuskładnikowa została włączona.'
+    2fa_disabled: 'Autoryzacja dwuskładnikowa została wyłączona.'

@@ -1,16 +1,12 @@
 {% trans_default_domain 'authorization' %}
 
 <div class="mx-auto bg-white rounded p-3 my-2 border" data-phpunit-hook="sign-in-form">
-    <h1 class="fs-3 mt-2 mb-4 text-center exo fw-bold">{{ 'sign_in.header'|trans }}</h1>
+    <h1 class="fs-3 mt-2 mb-4 text-center exo fw-bold">{{ 'sign_in_2fa.header'|trans }}</h1>
 
-    {# Let the user select the authentication method #}
-    {% if availableTwoFactorProviders|length > 1 %}
-        <p>{{ "choose_provider"|trans({}, 'SchebTwoFactorBundle') }}:
-            {% for provider in availableTwoFactorProviders %}
-                <a href="{{ path("2fa_login", {"preferProvider": provider}) }}">{{ provider }}</a>
-            {% endfor %}
-        </p>
-    {% endif %}
+    <div>
+        <img class="img-fluid px-5 my-4" src="{{ asset('image/undraw/two_factor_authorization.svg') }}" alt="">
+        <p class="text-center">{{ 'sign_in_2fa.description'|trans }}</p>
+    </div>
 
     <form class="form" action="{{ checkPathUrl ? checkPathUrl: path(checkPathRoute) }}" method="post">
         <div class="form-floating">
@@ -21,12 +17,12 @@
                 required="required"
                 autocomplete="one-time-code"
                 autofocus
-                placeholder="Enter code from the application"
+                placeholder="{{ "sign_in_2fa.fields.code"|trans }}"
                 class="form-control{% if authenticationError %} is-invalid{% endif %}"
                 inputmode="numeric"
                 pattern="[0-9]*"
             >
-            <label for="_auth_code" class="form-label required">Enter code from the application</label>
+            <label for="_auth_code" class="form-label required">{{ "sign_in_2fa.fields.code"|trans }}</label>
             {% if authenticationError %}
                 <div class="invalid-feedback d-block">
                     {{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}
@@ -35,15 +31,15 @@
         </div>
 
         {% if displayTrustedOption %}
-            <p class="widget"><label for="_trusted"><input id="_trusted" type="checkbox" name="{{ trustedParameterName }}" /> {{ "trusted"|trans({}, 'SchebTwoFactorBundle') }}</label></p>
+            <p class="widget"><label for="_trusted"><input id="_trusted" type="checkbox" name="{{ trustedParameterName }}" />{{ "sign_in_2fa.fields.code"|trans }}</label></p>
         {% endif %}
         {% if isCsrfProtectionEnabled %}
             <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
         {% endif %}
 
         <div class="d-flex justify-content-end">
-            <a class="btn btn-outline-dark border me-2" href="{{ logoutPath }}">{{ "cancel"|trans({}, 'SchebTwoFactorBundle') }}</a>
-            <input class="btn btn-primary" type="submit" value="{{ "login"|trans({}, 'SchebTwoFactorBundle') }}" />
+            <a class="btn btn-outline-dark border me-2" href="{{ logoutPath }}">{{ "sign_in_2fa.fields.cancel"|trans }}</a>
+            <input class="btn btn-primary" type="submit" value="{{ "sign_in_2fa.fields.submit"|trans }}" />
         </div>
     </form>
 
