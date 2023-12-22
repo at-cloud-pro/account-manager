@@ -12,6 +12,15 @@ sign_in:
   select_account: 'Wybierz konto'
   user_logged_out: 'wylogowano'
 
+sign_in_2fa:
+  page_title: 'AT Cloud | Wprowadź kod z aplikacji autoryzacyjnej'
+  header: 'Autoryzacja dwuskładnikowa'
+  description: 'Autoryzacja dwuskładnikowa chroni Twoje konto przed nieautoryzowanym dostępem.'
+  fields:
+    code: 'Wprowadź kod z aplikacji'
+    cancel: 'Anuluj'
+    submit: 'Sprawdź kod'
+
 sign_in_error:
   page_title: 'AT Cloud | Wystąpił błąd'
   header: 'Wystąpił błąd'

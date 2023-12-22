@@ -13,6 +13,15 @@ sign_in:
   select_account: 'Choose an account'
   user_logged_out: 'signed out'
 
+sign_in_2fa:
+  page_title: 'AT Cloud | Enter two-factor authentication code'
+  header: 'Two-factor authorization'
+  description: 'Two-factor authorization protects your account from unauthorized access.'
+  fields:
+    code: 'Enter code from the application'
+    cancel: 'Cancel'
+    submit: 'Check code'
+
 sign_in_error:
   page_title: 'AT Cloud | An error occurred'
   header: 'An error occurred'
