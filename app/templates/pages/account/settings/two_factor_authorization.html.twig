@@ -3,13 +3,13 @@
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
-        <div class="row my-5 gx-5">
-            <div class="col-6">
+        <div class="row my-5 gy-4 gy-lg-0 gx-lg-5 mt-0">
+            <div class="col-12 col-lg-6">
                 <div class="w-100 h-100 d-flex align-items-center justify-content-center">
-                    <img src="{{ asset('image/undraw/two_factor_authorization.svg') }}" height="180" alt="">
+                    <img class="img-fluid px-5" src="{{ asset('image/undraw/two_factor_authorization.svg') }}" height="180" alt="">
                 </div>
             </div>
-            <div class="col-6">
+            <div class="col-12 col-lg-6">
                 {{ 'settings.two_factor_authorization.description'|trans|replace({
                     '[': '<strong>',
                     ']': '</strong>'
@@ -24,30 +24,32 @@
             </div>
         {% endif %}
 
-        <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">{{ 'settings.two_factor_authorization.app.description'|trans }}</p>
-            {% if account.totpAuthenticationEnabled %}
-                <a class="btn btn-outline-danger w-25 my-3"
-                   href="{{ url('app.account.revoke-2fa-token', {account: account.id}) }}">
-                    {{ 'settings.two_factor_authorization.app.button_revoke'|trans }}
-                </a>
-            {% else %}
-                {% if app.user.id.equals(account.id) %}
-                    <a class="btn btn-outline-secondary w-25 my-3"
-                       href="{{ url('app.account.start-configuring-2fa-with-token') }}">
-                        {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
-                    </a>
-                {% else %}
-                    <div class="text-center w-50">
-                        <button class="btn btn-outline-secondary my-3" disabled>
-                            {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
-                        </button>
-                        <small class="d-block text-danger w-75 mx-auto">
-                            {{ 'settings.two_factor_authorization.app.cannot_configure_for_3rd_party'|trans }}
-                        </small>
-                    </div>
-                {% endif %}
-            {% endif %}
+        <div class="row align-items-center justify-content-between">
+            <p class="col-12 col-lg-6 my-3 text-muted">{{ 'settings.two_factor_authorization.app.description'|trans }}</p>
+            <div class="col-12 col-lg-4">
+                <div class="text-center">
+                    {% if account.totpAuthenticationEnabled %}
+                        <a class="btn btn-light border text-danger my-3"
+                           href="{{ url('app.account.revoke-2fa-token', {account: account.id}) }}">
+                            {{ 'settings.two_factor_authorization.app.button_revoke'|trans }}
+                        </a>
+                    {% else %}
+                        {% if app.user.id.equals(account.id) %}
+                            <a class="btn btn-light border my-3"
+                               href="{{ url('app.account.start-configuring-2fa-with-token') }}">
+                                {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
+                            </a>
+                        {% else %}
+                            <button class="btn btn-light border my-3" disabled>
+                                {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
+                            </button>
+                            <small class="d-block text-danger mx-auto">
+                                {{ 'settings.two_factor_authorization.app.cannot_configure_for_3rd_party'|trans }}
+                            </small>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
 {% endblock %}

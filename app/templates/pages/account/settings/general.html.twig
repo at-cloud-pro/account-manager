@@ -10,21 +10,30 @@
             '{date}': account.passwordLastChange|ago
         }) }) }}
 
-        <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">{{ 'settings.general.password.change_password_help'|trans }}</p>
-            <a class="btn btn-light border w-25 my-3" href="{{ url('app.account.change_password') }}">
-                {{ 'settings.general.password.button'|trans }}
-            </a>
+        <div class="row align-items-center justify-content-between">
+            <p class="col-12 col-lg-6 my-3">{{ 'settings.general.password.change_password_help'|trans }}</p>
+            <div class="col-12 col-lg-3">
+                <div class="text-center">
+                    <a class="btn border btn-light my-3" href="{{ url('app.account.change_password') }}">
+                        {{ 'settings.general.password.button'|trans }}
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
     <div class="mb-5">
         <h2 class="fs-5 text-danger">{{ 'settings.general.management.header'|trans }}</h2>
         <hr>
-        <div class="w-100 d-flex align-items-center justify-content-between">
-            <p class="w-50 my-3 text-muted">{{ 'settings.general.management.help'|trans }}</p>
-            <a class="btn btn-light text-danger border w-25 my-3" href="{{ url('app.account.mark_for_removal') }}">
-                {{ 'settings.general.management.button'|trans }}
-            </a>
+        <div class="row align-items-center justify-content-between">
+            <p class="w-50 my-3">{{ 'settings.general.management.help'|trans }}</p>
+            <div class="col-12 col-lg-3">
+                <div class="text-center">
+                    <a class="btn border btn-light text-danger my-3"
+                       href="{{ url('app.account.mark_for_removal') }}">
+                        {{ 'settings.general.management.button'|trans }}
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 {% endblock %}
