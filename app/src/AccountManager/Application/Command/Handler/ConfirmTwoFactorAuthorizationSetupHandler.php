@@ -17,7 +17,7 @@ final readonly class ConfirmTwoFactorAuthorizationSetupHandler
     {
         $user = $this->userStore->get($command->userId);
 
-        $user->confirmTwoFactorAuthorizationSetupSuccess();
+        $user->confirmTwoFactorAuthenticationSetupSuccess();
 
         $this->userStore->store($user);
     }

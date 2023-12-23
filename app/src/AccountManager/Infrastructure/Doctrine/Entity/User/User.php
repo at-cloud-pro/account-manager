@@ -324,7 +324,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
         return null !== $this->totpSecret && null !== $this->totpSuccessfullyConfiguredAt;
     }
 
-    public function configureTwoFactorAuthorization(string $secret): void
+    public function configureTwoFactorAuthentication(string $secret): void
     {
         $this->totpSecret = $secret;
         $this->totpSecretSetAt = new \DateTimeImmutable();
@@ -347,7 +347,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
         return $this->totpSecretSetAt->modify('+5 minutes');
     }
 
-    public function confirmTwoFactorAuthorizationSetupSuccess(): void
+    public function confirmTwoFactorAuthenticationSetupSuccess(): void
     {
         $this->totpSuccessfullyConfiguredAt = new \DateTimeImmutable();
     }

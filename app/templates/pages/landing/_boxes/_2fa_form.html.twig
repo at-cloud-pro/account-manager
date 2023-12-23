@@ -8,7 +8,7 @@
         <p class="text-center">{{ 'sign_in_2fa.description'|trans }}</p>
     </div>
 
-    <form class="form" action="{{ checkPathUrl ? checkPathUrl: path(checkPathRoute) }}" method="post">
+    <form class="form" name="2fa_form" action="{{ checkPathUrl ? checkPathUrl: path(checkPathRoute) }}" method="post">
         <div class="form-floating">
             <input
                 type="text"
@@ -39,7 +39,7 @@
 
         <div class="d-flex justify-content-end">
             <a class="btn btn-outline-dark border me-2" href="{{ logoutPath }}">{{ "sign_in_2fa.fields.cancel"|trans }}</a>
-            <input class="btn btn-primary" type="submit" value="{{ "sign_in_2fa.fields.submit"|trans }}" />
+            <input id="2fa_form_submit" class="btn btn-primary" type="submit" value="{{ "sign_in_2fa.fields.submit"|trans }}" />
         </div>
     </form>
 

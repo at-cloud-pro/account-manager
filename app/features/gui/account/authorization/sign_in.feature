@@ -14,6 +14,8 @@ Feature:
             | email                  | john.doe@example.com |
             | password               | awesomejoe           |
             | shouldUserBeRemembered | 1                    |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "123456"
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect cookie "remembered_users" is sent with content:
         """
@@ -31,6 +33,8 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "123456"
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect not having any cookies
 
@@ -44,6 +48,8 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "123456"
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
 
 
@@ -61,6 +67,8 @@ Feature:
         Then I submit the "sign_in_form" form with:
             | email    | alice.doe@example.com |
             | password | awesomealice          |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "123456"
         Then I expect to be on "/en/account"
 
     Scenario: User can skip login to sso form once logged in

@@ -12,6 +12,8 @@ Feature:
         Given I submit the "sign_in_form" form with:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "123456"
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
 
     Scenario: I create profile using id

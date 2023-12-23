@@ -13,6 +13,8 @@ use Symfony\Component\Uid\Uuid;
 
 final class TestActorsFixture extends Fixture
 {
+    private const string EXAMPLE_2FA_SECRET = 'FDFF3DET2XMVDDBPWCRNBKE22KZUAL4R2RREMPWU2CLJ3B4DLVMQ';
+
     private readonly UserFactoryInterface $userFactory;
 
     public function __construct(UserFactoryInterface $userFactory)
@@ -32,6 +34,8 @@ final class TestActorsFixture extends Fixture
         );
 
         $john->confirmEmailAddress(new \DateTimeImmutable());
+        $john->configureTwoFactorAuthentication(self::EXAMPLE_2FA_SECRET);
+        $john->confirmTwoFactorAuthenticationSetupSuccess();
 
         $manager->persist($john);
         $this->setReference($john->getEmail()->toString(), $john);
@@ -46,6 +50,8 @@ final class TestActorsFixture extends Fixture
         );
 
         $alice->confirmEmailAddress(new \DateTimeImmutable());
+        $alice->configureTwoFactorAuthentication(self::EXAMPLE_2FA_SECRET);
+        $alice->confirmTwoFactorAuthenticationSetupSuccess();
 
         $manager->persist($alice);
         $this->setReference($alice->getEmail()->toString(), $alice);
@@ -75,6 +81,8 @@ final class TestActorsFixture extends Fixture
         );
 
         $susan->confirmEmailAddress(new \DateTimeImmutable());
+        $susan->configureTwoFactorAuthentication(self::EXAMPLE_2FA_SECRET);
+        $susan->confirmTwoFactorAuthenticationSetupSuccess();
 
         $manager->persist($susan);
         $this->setReference($susan->getEmail()->toString(), $susan);
@@ -120,6 +128,8 @@ final class TestActorsFixture extends Fixture
 
         $thomas->confirmEmailAddress(new \DateTimeImmutable());
         $thomas->addRole(UserRole::Administrator);
+        $alice->configureTwoFactorAuthentication(self::EXAMPLE_2FA_SECRET);
+        $alice->confirmTwoFactorAuthenticationSetupSuccess();
 
         $manager->persist($thomas);
         $this->setReference($thomas->getEmail()->toString(), $thomas);
