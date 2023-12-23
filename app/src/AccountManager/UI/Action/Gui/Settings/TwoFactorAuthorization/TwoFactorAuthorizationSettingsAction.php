@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class TwoFactorAuthorizationSettingsAction extends AbstractController
 {
     #[Route(
-        '/{_locale}/account/{account}/settings/two-factor-authorization',
+        '/{_locale}/account/{account}/settings/two-factor-authentication',
         name: 'app.account.2fa-settings',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

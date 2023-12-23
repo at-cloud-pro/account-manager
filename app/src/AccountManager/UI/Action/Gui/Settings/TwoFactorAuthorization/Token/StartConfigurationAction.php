@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class StartConfigurationAction extends AbstractController
 {
     #[Route(
-        '/{_locale}/account/me/settings/two-factor-authorization/token/start-configuring',
+        '/{_locale}/account/me/settings/two-factor-authentication/token/start-configuring',
         name: 'app.account.start-configuring-2fa-with-token',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
