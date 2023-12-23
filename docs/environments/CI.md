@@ -9,7 +9,7 @@ well-known for both DevOps and developers. All the CI configuration files are st
 ./.github
 ```
 
-We have separate compose file for setting up application in CI mode. Check out `./etc/docker-compose.ci.yml` file
+We have separate compose file for setting up application in CI mode. Check out `./etc/envs/compose.ci.yml` file
 there, it's as empty as possible configuration for CI version of an application. Think twice before adding a new
 variable there - is it really necessary? If CI process can pass without it, most likely it's not really required to be
 there.
