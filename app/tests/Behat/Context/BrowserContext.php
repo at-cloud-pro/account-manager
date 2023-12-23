@@ -19,6 +19,7 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
 use Symfony\Component\Mailer\DataCollector\MessageDataCollector;
 
 final class BrowserContext implements Context
@@ -223,6 +224,27 @@ final class BrowserContext implements Context
         Assert::assertNotEmpty($this->response->getContent(), 'Response content is empty. It is valid only for 204 HTTP response.');
 
         dump($this->response->getContent());
+    }
+
+    #[Given('I have :level flash message :translationKey')]
+    public function iHaveFlashMessage(string $level, string $translationKey): void
+    {
+        $session = $this->browser->getRequest()->getSession();
+
+        /** @var FlashBagInterface $flashes */
+        $flashes = $session->getBag('flashes');
+
+        Assert::assertTrue($flashes->has($level));
+        Assert::assertTrue(
+            in_array($translationKey, $flashes->get($level)),
+            "Flash message '{$translationKey}' of level '{$level}' was not found."
+        );
+    }
+
+    #[Given('I do not follow redirects')]
+    public function iDoNotFollowRedirects(): void
+    {
+        $this->browser->followRedirects(false);
     }
 
     private function parseFormFieldName(string $name, string $field): string
