@@ -35,28 +35,3 @@ keywords from __x__ and __y__ unless it's absolutely necessary. Good example: `a
 
 In case you have questions - feel free to ask code owners - maybe you have unique case, and we want to name things
 differently.
-
-## Exceptions
-In this project I'm intentionally __not__ using PHP 8.1's constructor properties promotion syntax. please use full
-constructors in all classes.
-
-__Don't:__
-```php
-class Foo
-{
-    public function __construct(private readonly Bar $bar) {}
-}
-```
-
-__Do instead:__
-```php
-class Foo
-{
-    private readonly Bar $bar;
-
-    public function __construct(Bar $bar)
-    {
-        $this->bar = $bar;
-    }
-}
-```
