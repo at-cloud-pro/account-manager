@@ -17,11 +17,7 @@
 
     <div class="d-flex justify-content-end">
         <a class="btn btn-outline-dark border me-2"
-           href="{{ url('app.account.2fa-settings', {account: app.user.id}) }}">
-            {{ 'settings.two_factor_authorization.app.wizard.start_configuring.button_cancel'|trans }}
-        </a>
-        <a class="btn btn-primary" href="{{ url('app.account.show-2fa-qr-code') }}">
-            {{ 'settings.two_factor_authorization.app.wizard.start_configuring.button_continue'|trans }}
-        </a>
+           href="{{ url('app.account.2fa-settings', {account: app.user.id}) }}">{{ 'settings.two_factor_authorization.app.wizard.start_configuring.button_cancel'|trans }}</a>
+        <a class="btn btn-primary" href="{{ url('app.account.show-2fa-qr-code') }}">{{ 'settings.two_factor_authorization.app.wizard.start_configuring.button_continue'|trans }}</a>
     </div>
 {% endblock %}

@@ -52,7 +52,6 @@ Feature:
         When I submit two-factor authentication form with code "123456"
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
 
-
     Scenario: User login to sso and is redirected to confirm email
         Given I follow redirects
         When I go to "/en/authorize?service=sso"
@@ -205,3 +204,25 @@ Feature:
             | email    | albert.doe@example.com |
             | password | awesomealbert          |
         Then I expect to be on "/en/error/not-authorized"
+
+    Scenario: User signs in and if mistaken on 2FA page can repeat correct code
+        Given I follow redirects
+        When I go to "/en/authorize?service=sso"
+        Then I submit the "sign_in_form" form with:
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "654321"
+        Then I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with code "123456"
+        Then I expect to be on "/en/account"
+
+    Scenario: User can abandon 2FA and go back to landing
+        Given I follow redirects
+        When I go to "/en/authorize?service=sso"
+        Then I submit the "sign_in_form" form with:
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I click "Cancel"
+        Then I expect to be on "/"
