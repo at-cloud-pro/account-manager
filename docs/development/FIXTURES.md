@@ -20,18 +20,21 @@ In this application the fixtures are stored with reference for further reuse. Ch
 ### Test actors (User)
 Fixtures are configured in this class: `App\AccountManager\Infrastructure\Doctrine\Fixture\TestActorsFixture`
 
-| User name        | User identifier (uuid v4)              | email                                   | password       | roles                                         |
-|------------------|----------------------------------------|-----------------------------------------|----------------|-----------------------------------------------|
-| John Doe         | `44ac01e2-25bd-4ca4-b709-cd09ff584d73` | john.doe@example.com                    | awesomejoe     | `ROLE_USER`, `ROLE_ADMIN`                     |
-| Alice Doe        | `c8200823-04a2-4bb7-b0e1-563e02bb9dda` | alice.doe@example.com                   | awesomealice   | `ROLE_USER`                                   |
-| Rick Doe         | `44a556d0-64fb-45dd-b320-082fc02ab8af` | rick.doe@example.com                    | awesomerick    | `ROLE_USER`                                   |
-| Susan Doe        | `d18634c0-30ad-4f0a-904d-ba9347617b08` | susan.doe@example.com                   | awesomesusan   | `ROLE_USER`                                   |
-| Carl Doe         | `b2f9fde9-4628-44de-aad1-de5bbd906107` | carl.doe@example.com                    | awesomecarl    | `ROLE_USER`, `ROLE_SERVICE_CREATOR`           |
-| Lisa Doe         | `21fc8b47-30b3-4671-b979-5905247ca199` | lisa.doe@example.com                    | awesomelisa    | `ROLE_USER`, `ROLE_LIMITLESS_SERVICE_CREATOR` |
-| Thomas Doe       | `ca4eec95-1816-48a6-8714-805e289240cf` | thomas.doe@example.com                  | awesomethomas  | `ROLE_USER`, `ROLE_ADMIN`                     |
-| Albert Doe       | `a127c443-f049-4c56-9935-035f755146a5` | albert.doe@example.com                  | awesomealbert  | `ROLE_USER`                                   |
-| Stephen Doe      | `5d0173be-b2e1-4699-b29b-f17b96bc8898` | stephen.doe@example.com (not verified!) | awesomestephen | `ROLE_USER`                                   |
-| Karen AnotherDoe | `cb684816-3a1f-4e27-b25a-2c19da58442f` | karen@another-example.com               | awesomekaren   | `ROLE_USER`                                   |
+| User name        | User identifier (uuid v4)              | email                     | password       | roles                                         | 2FA |
+|------------------|----------------------------------------|---------------------------|----------------|-----------------------------------------------|-----|
+| John Doe         | `44ac01e2-25bd-4ca4-b709-cd09ff584d73` | john.doe@example.com      | awesomejoe     | `ROLE_USER`, `ROLE_ADMIN`                     | yes |
+| Alice Doe        | `c8200823-04a2-4bb7-b0e1-563e02bb9dda` | alice.doe@example.com     | awesomealice   | `ROLE_USER`                                   | yes |
+| Rick Doe         | `44a556d0-64fb-45dd-b320-082fc02ab8af` | rick.doe@example.com      | awesomerick    | `ROLE_USER`                                   | no  |
+| Susan Doe        | `d18634c0-30ad-4f0a-904d-ba9347617b08` | susan.doe@example.com     | awesomesusan   | `ROLE_USER`                                   | yes |
+| Carl Doe         | `b2f9fde9-4628-44de-aad1-de5bbd906107` | carl.doe@example.com      | awesomecarl    | `ROLE_USER`, `ROLE_SERVICE_CREATOR`           | no  |
+| Lisa Doe         | `21fc8b47-30b3-4671-b979-5905247ca199` | lisa.doe@example.com      | awesomelisa    | `ROLE_USER`, `ROLE_LIMITLESS_SERVICE_CREATOR` | no  |
+| Thomas Doe       | `ca4eec95-1816-48a6-8714-805e289240cf` | thomas.doe@example.com    | awesomethomas  | `ROLE_USER`, `ROLE_ADMIN`                     | yes |
+| Albert Doe       | `a127c443-f049-4c56-9935-035f755146a5` | albert.doe@example.com    | awesomealbert  | `ROLE_USER`                                   | no  |
+| Stephen Doe      | `5d0173be-b2e1-4699-b29b-f17b96bc8898` | stephen.doe@example.com   | awesomestephen | `ROLE_USER`                                   | no  |
+| Karen AnotherDoe | `cb684816-3a1f-4e27-b25a-2c19da58442f` | karen@another-example.com | awesomekaren   | `ROLE_USER`                                   | no  |
+
+For users with enabled 2FA, the 2FA authentication code is always `123456` in dev and test environments. The production
+accounts must use authenticator app.
 
 ### Services, environments and board
 Fixtures are configured in this class: 'App\ServiceManager\Infrastructure\Doctrine\Fixture\ServiceFixture`

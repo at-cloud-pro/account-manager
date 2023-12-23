@@ -116,6 +116,16 @@ final class BrowserContext implements Context
         Assert::assertSame($code, $this->response->getStatusCode());
     }
 
+    #[Then('I submit two-factor authentication form with code :code')]
+    public function iSubmitTwoFactorAuthenticationForm(string $code): void
+    {
+        $this->browser->followRedirects();
+        $crawler = $this->browser->submitForm('Check code', [
+            '_auth_code' => $code,
+        ]);
+        $this->crawler = $crawler;
+    }
+
     #[Then('I submit the :form_name form with:')]
     public function iSubmitTheFormWith(string $formName, TableNode $table): void
     {

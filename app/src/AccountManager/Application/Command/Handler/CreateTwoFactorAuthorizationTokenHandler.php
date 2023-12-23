@@ -19,7 +19,7 @@ final readonly class CreateTwoFactorAuthorizationTokenHandler
         $user = $this->userStore->get($command->userId);
 
         $secret = $this->totpAuthenticator->generateSecret();
-        $user->configureTwoFactorAuthorization($secret);
+        $user->configureTwoFactorAuthentication($secret);
 
         $this->userStore->store($user);
     }
