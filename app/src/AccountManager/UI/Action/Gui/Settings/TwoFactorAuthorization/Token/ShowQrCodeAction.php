@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ShowQrCodeAction extends AbstractCommandBusAwareAction
 {
     #[Route(
-        '/{_locale}/account/me/settings/two-factor-authorization/token/show-qr-code',
+        '/{_locale}/account/me/settings/two-factor-authentication/token/show-qr-code',
         name: 'app.account.show-2fa-qr-code',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

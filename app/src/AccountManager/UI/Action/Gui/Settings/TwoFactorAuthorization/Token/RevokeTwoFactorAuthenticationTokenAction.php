@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class RevokeTwoFactorAuthenticationTokenAction extends AbstractCommandBusAwareAction
 {
     #[Route(
-        '/{_locale}/account/{account}/settings/two-factor-authorization/token/revoke',
+        '/{_locale}/account/{account}/settings/two-factor-authentication/token/revoke',
         name: 'app.account.revoke-2fa-token',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

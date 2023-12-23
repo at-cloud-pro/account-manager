@@ -33,7 +33,7 @@ security:
     - { path: '^(%app.supported_locale%)/service', roles: ROLE_USER }
     - { path: '^(%app.supported_locale%)/authorize', roles: PUBLIC_ACCESS }
     - { path: '^(%app.supported_locale%)/sign-out', role: PUBLIC_ACCESS }
-    - { path: '^(%app.supported_locale%)/authorize/two-factor-authorization', role: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+    - { path: '^(%app.supported_locale%)/authorize/two-factor-authentication', role: IS_AUTHENTICATED_2FA_IN_PROGRESS }
     - { path: '^/api/health', roles: PUBLIC_ACCESS }
     - { path: '^/api(?!/doc|doc.json$)', roles: IS_AUTHENTICATED_FULLY }
 
