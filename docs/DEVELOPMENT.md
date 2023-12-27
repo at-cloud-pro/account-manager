@@ -10,3 +10,9 @@ See the topics:
 * [Fixtures](./development/FIXTURES.md)
 * [Testing](./development/TESTING.md)
 * [Logging](./development/LOGGING.md)
+
+The app contains these ports:
+* `80` - HTTP port for the app
+* `1025` - MailHog SMTP (only on dev and test environment)
+* `8025` - MailHog web interface (only on dev and test environment)
+* `3306` - MySQL port (public only on dev and test environment)
