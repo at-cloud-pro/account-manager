@@ -359,6 +359,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     public function getTotpAuthenticationConfiguration(): ?TotpConfigurationInterface
     {
+        if (!$this->totpSecret) {
+            return null;
+        }
+
         /** @var string $secret */
         $secret = $this->totpSecret;
 
