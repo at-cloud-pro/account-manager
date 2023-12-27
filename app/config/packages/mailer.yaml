@@ -1,17 +1,7 @@
 framework:
   mailer:
-    dsn: '%env(resolve:SENDGRID_API_DSN)%'
+    dsn: '%env(resolve:MAILER_DSN)%'
     envelope:
       sender: 'AT Cloud <noreply@atcloud.pro>'
     headers:
       From: 'AT Cloud <noreply@atcloud.pro>'
-
-when@dev:
-  framework:
-    mailer:
-      dsn: 'null://null'
-
-when@test:
-  framework:
-    mailer:
-      dsn: 'null://null'
