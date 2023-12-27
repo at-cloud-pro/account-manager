@@ -1,8 +1,6 @@
 parameters:
   app.version: '%env(resolve:APP_VERSION)%'
   app.supported_locale: 'en|pl'
-  sendgrid_api_key: '%env(resolve:SENDGRID_API_KEY)%'
-  env(SENDGRID_API_DSN): 'sendgrid+api://%sendgrid_api_key%@default'
   changelog_file_path: '%kernel.project_dir%/docs/CHANGELOG.md'
 services:
   _defaults:
