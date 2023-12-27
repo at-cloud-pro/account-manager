@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.18.0 (2023-12-27)
+### Added
+- user can configure 2FA in dedicated settings page
+- user will be forced to use 2FA if he has it configured
+- mechanism for showing and handling flash messages was introduced
+### Updated
+- account settings view was completely rewritten with focus for mobile devices
+- CI audit workflow was moved to integrate workflow to optimize GH Actions time
+
 ## 3.17.0 (2023-12-14)
 ### Added
 - profile now stores information when did the user signed in to the service last time

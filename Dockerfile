@@ -1,6 +1,6 @@
 FROM ghcr.io/at-cloud-pro/caddy-php:3.0.0 AS app
 
-ENV APP_VERSION="3.17.0"
+ENV APP_VERSION="3.18.0"
 
 RUN apt-get update -y  \
 && apt-get install -y sendmail libpng-dev \
