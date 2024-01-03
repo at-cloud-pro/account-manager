@@ -1,10 +1,8 @@
 {% extends 'pages/base_starter.html.twig' %}
 
 {% block html %}
-    <body style="min-height: 100vh" class="bg-light">
-    {{ component('Analytics:PiwikProAnalytics', {
-        shouldRunAnalytics: app.environment == 'prod'
-    }) }}
-    {% block sign_in_body %}{% endblock %}
+    <body style="min-height: 100vh" class="bg-body-tertiary">
+        <twig:Analytics:PiwikProAnalytics shouldRunAnalytics="{{ app.environment == 'prod' }}" />
+        {% block sign_in_body %}{% endblock %}
     </body>
 {% endblock %}

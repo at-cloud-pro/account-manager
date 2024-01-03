@@ -1,8 +1,8 @@
 {% trans_default_domain 'landing' %}
 
-<nav class="container navbar sticky-top bg-light border-bottom w-100">
-    <a class="navbar-brand mx-2" href="/">
-        <img src="/image/at_cloud_logo.svg" alt="AT Cloud logo" width="30" height="24">
+<nav class="container navbar sticky-top bg-body-tertiary border-bottom w-100">
+    <a class="navbar-brand mx-2" href="{{ url('app.landing') }}">
+        <img src="{{ asset('/image/at_cloud_logo.svg') }}" alt="AT Cloud logo" width="30" height="24">
         <span class="exo text-secondary">AT Cloud</span>
     </a>
 
@@ -10,20 +10,17 @@
         {% if app.current_route not in ['app.authorization.sign-in-form', 'app.authorization.sign-in-2fa`'] %}
             {% if app.user is not null %}
                 <div class="d-flex align-items-center mx-2">
-                    <a class="me-1 btn btn-sm btn-primary" href="{{ url('app.account.view', { account: app.user }) }}">
+                    <a class="me-1 btn btn-sm btn-success" href="{{ url('app.account.view', { account: app.user }) }}">
                         <span class="fa-regular fa-user me-2"></span>
                         <span>{{ app.user.name }}</span>
                         <span class="fa-regular fa-arrow-up-right ms-1"></span>
                     </a>
-                    <a class="btn btn-sm btn-outline-danger"
-                       title="{{ 'landing.nav.sign_out_button'|trans }}"
-                       href="{{ url('app.sign_out') }}"
-                    >
+                    <a class="btn btn-sm btn-light text-danger" title="{{ 'landing.nav.sign_out_button'|trans }}" href="{{ url('app.sign_out') }}">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     </a>
                 </div>
             {% else %}
-                <a class="btn btn-sm btn-primary border-0 ms-2" href="{{ url('app.authorization.sign-in-form', {service: 'sso'}) }}">
+                <a class="btn btn-sm btn-success ms-2" href="{{ url('app.authorization.sign-in-form', {service: 'sso'}) }}">
                     <span>{{ 'landing.nav.sign_in_button'|trans }}</span>
                     <span class="fa-regular fa-arrow-up-right ms-1"></span>
                 </a>

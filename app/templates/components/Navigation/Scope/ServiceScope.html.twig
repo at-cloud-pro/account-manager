@@ -1,0 +1,10 @@
+<div class="d-flex align-items-center fs-6">
+    <a class="text-dark btn btn-sm btn-light rounded-3 border-0 me-1"
+       href="{{ url('app.account.view', { userId: service.owner.id }) }}">
+        {{ service.owner.name }}
+    </a>
+    <span>/</span>
+    <a href="#" class="fw-bold btn btn-sm btn-light rounded-3 border-0 ms-1">
+        {{ service.friendlyName }}
+    </a>
+</div>

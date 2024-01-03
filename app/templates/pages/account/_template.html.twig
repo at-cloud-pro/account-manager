@@ -5,7 +5,13 @@
 {% block html %}
     <body style="min-height: 100vh">
         <twig:Navigation:AppHeader>
-            <twig:Navigation:AppHeaderScope account="{{ account is defined and account is not null ? account : null }}"/>
+            <twig:Navigation:AppHeaderScope>
+                {% if app.current_route in ['app.account.list'] %}
+                    <twig:Navigation:Scope:AllAccountsScope />
+                {% else %}
+                    <twig:Navigation:Scope:AccountScope account="{{ account }}" />
+                {% endif %}
+            </twig:Navigation:AppHeaderScope>
             {% if app.current_route in [
                 'app.account.view',
                 'app.account.profiles',
