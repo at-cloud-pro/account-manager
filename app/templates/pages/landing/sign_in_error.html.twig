@@ -6,7 +6,7 @@
 {% block sign_in_body %}
     {% include 'pages/landing/_common/_nav.html.twig' %}
     <div class="container mt-5" style="width: 25rem">
-        <section class="mx-auto bg-white rounded p-3 mt-5 mb-2 border">
+        <section class="mx-auto bg-body rounded p-3 mt-5 mb-2 border">
             <h1 class="mt-2 mb-4 fs-3 d-block exo text-center">{{ 'sign_in_error.header'|trans }}</h1>
             <p class="mt-4 form-label text-center">
                 {{ ('sign_in_error.fatal.'~errorKey|replace({'-': '_'}))|trans }}

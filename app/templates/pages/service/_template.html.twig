@@ -5,7 +5,13 @@
 {% block html %}
     <body style="min-height: 100vh">
         <twig:Navigation:AppHeader>
-            <twig:Navigation:AppHeaderScope account="{{ account is defined and account is not null ? account : null }}"/>
+            <twig:Navigation:AppHeaderScope>
+                {% if app.current_route in ['app.service.list'] %}
+                    <twig:Navigation:Scope:AllServicesScope />
+                {% else %}
+                    <twig:Navigation:Scope:ServiceScope service="{{ service }}" />
+                {% endif %}
+            </twig:Navigation:AppHeaderScope>
             {% if app.current_route in [
                 'app.service.view',
                 'app.service.list-environments',

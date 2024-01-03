@@ -45,14 +45,12 @@
 
     <h2 class="fs-4">{{ 'settings.managers.change_owner.title'|trans }}</h2>
     <p class="text-secondary">{{ 'settings.managers.change_owner.subtitle'|trans }}</p>
-    <div class="border rounded-3 bg-light p-3 my-3">
-        {{ 'settings.managers.change_owner.current_owner'|trans|replace({
-            '[': '<span class="fw-bold">',
-            ']': '</span>',
-            '{owner_name}': service.owner.name,
-            '{owner_email}': service.owner.email.toString,
-        })|raw }}
-    </div>
+    <twig:Banner text="{{ 'settings.managers.change_owner.current_owner'|trans|replace({
+        '[': '<strong>',
+        ']': '</strong>',
+        '{owner_name}': service.owner.name,
+        '{owner_email}': service.owner.email.toString,
+    })|raw }}" />
     <div>
         <div class="w-100 d-flex align-items-center justify-content-between">
             <p class="w-50 my-3">

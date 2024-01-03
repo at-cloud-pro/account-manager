@@ -63,6 +63,15 @@ body {
     border-color: var(--bs-tertiary);
 }
 
+[data-bs-theme="dark"] .btn-light {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-tertiary);
+}
+
+[data-bs-theme="dark"] .btn-light:hover, .btn-light:focus {
+    background-color: var(--bs-secondary-bg);
+}
+
 .btn-outline-primary {
     border-color: var(--brand-color);
     color: var(--brand-color);
@@ -143,13 +152,18 @@ body {
 .bg-morphic {
     border-radius: 1rem;
     background: linear-gradient(145deg, #79d2a4, #339864);
-    box-shadow:  10px 10px 30px #d3d4d5,
-    -10px -10px 30px #ffffff;
+}
+
+[data-bs-theme="light"] .bg-morphic{
+    box-shadow:  10px 10px 30px #d3d4d5, -10px -10px 30px #ffffff;
 }
 
 .bg-morphic-sm {
     border-radius: 5px;
     background: linear-gradient(145deg, #79d2a4, #339864);
-    box-shadow:  3px 3px 10px #d3d4d5,
-    -5px -5px 15px #ffffff;
 }
+
+[data-bs-theme="light"] .bg-morphic-sm {
+    box-shadow:  3px 3px 10px #d3d4d5, -5px -5px 15px #ffffff;
+}
+

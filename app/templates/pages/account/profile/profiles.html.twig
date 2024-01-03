@@ -3,13 +3,11 @@
 
 {% block account_dashboard_body %}
     {% if app.user is not same as account %}
-        <div class="bg-light border rounded p-3 mt-4">
-            {{ 'overview.viewing_as_admin'|trans|replace({
-                '[': '<strong>',
-                ']': '</strong>',
-                '{user}': app.user.name
-            })|raw }}
-        </div>
+        <twig:Banner text="{{ 'overview.viewing_as_admin'|trans|replace({
+            '[': '<strong>',
+            ']': '</strong>',
+            '{user}': app.user.name
+        })|raw }}" />
     {% endif %}
     <div class="mt-4">
         <twig:SectionHeader text="{{ 'profiles.header'|trans }}" />

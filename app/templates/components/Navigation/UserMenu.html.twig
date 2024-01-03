@@ -1,21 +1,18 @@
 {% trans_default_domain 'dashboard' %}
 
-<div class="offcanvas offcanvas-end border-0 rounded-start-3" style="width: 300px" tabindex="-1"
-     id="user-menu-offcanvas" aria-labelledby="user-menu-label">
+<div class="offcanvas offcanvas-end border-0 rounded-start-3" style="width: 300px" tabindex="-1" id="user-menu-offcanvas" aria-labelledby="user-menu-label">
     <div class="offcanvas-header pb-1">
         <div class="ms-1">
             <strong>{{ app.user.name }}</strong>
             <small class="d-block text-secondary">{{ app.user.email.toString }}</small>
         </div>
-        <button type="button" class="btn-close btn-sm btn btn-light" data-bs-dismiss="offcanvas"
+        <button type="button" class="btn-close btn-sm btn" data-bs-dismiss="offcanvas"
                 aria-label="{{ 'user_menu.close_button'|trans }}"></button>
     </div>
     <hr class="mx-3" />
     <div class="offcanvas-body pt-1 pb-5">
         <div>
-            <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">
-                {{ 'user_menu.elements.your_account.heading'|trans }}
-            </small>
+            <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">{{ 'user_menu.elements.your_account.heading'|trans }}</small>
             <ul class="navbar-nav pe-3">
                 <li class="nav-item">
                     <a class="btn btn-sm btn-menu w-100 text-start" href="{{ url('app.account.view', {account: app.user.id}) }}">
@@ -34,9 +31,7 @@
         <hr>
 
         <div>
-            <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">
-                {{ 'user_menu.elements.recent_sign_ins.heading'|trans }}
-            </small>
+            <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">{{ 'user_menu.elements.recent_sign_ins.heading'|trans }}</small>
             <ul class="navbar-nav pe-3">
                 {% for profile in app.user.profiles %}
                     <li class="nav-item">

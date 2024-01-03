@@ -2,24 +2,19 @@
 {% trans_default_domain 'account' %}
 
 {% block account_dashboard_body %}
-    {#    <div class="d-flex justify-content-end mt-4"> #}
-    {#        <a class="btn btn-sm btn-primary" href="{{ url('app.dashboard.create_new_account') }}"> #}
-    {#            {{ 'list.create_account_button'|trans }} #}
-    {#        </a> #}
-    {#    </div> #}
     <div class="border rounded rounded-4 my-4 overflow-hidden">
-        <div class="bg-light d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
+        <div class="bg-body-tertiary d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
             <div>
                 <span style="font-size: 0.8em;">{{ 'list.pagination.amount_of_elements_shown'|trans }}</span>
                 <div class="d-flex align-items-center">
                     {% for index in [8, 15, 30, 60, 120] %}
                         {% if pagination.amount == index %}
                             <a class="me-3 text-decoration-none" href="{{ url('app.account.list', {amount: index}) }}">
-                                <strong class="text-dark">{{ index }}</strong>
+                                <strong class="text-body">{{ index }}</strong>
                             </a>
                         {% else %}
                             <a class="me-3 text-decoration-none" href="{{ url('app.account.list', {amount: index}) }}">
-                                <span class="text-dark">{{ index }}</span>
+                                <span class="text-body">{{ index }}</span>
                             </a>
                         {% endif %}
                     {% endfor %}
