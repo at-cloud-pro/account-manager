@@ -4,14 +4,12 @@
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
         <twig:SectionHeader text="{{ 'settings.language_and_region.header'|trans }}" />
-        <div class="border rounded-3 bg-light p-3 my-3">
-            {{ 'settings.language_and_region.banner'|trans|replace({
-                '{country}': ('settings.language_and_region.countries.' ~ account.country.value)|trans,
-                '{language}': ('settings.language_and_region.languages.' ~ account.appLanguage.value)|trans,
-                '[': '<span class="fw-bold">',
-                ']': '</span>',
-            })|raw }}
-        </div>
+        <twig:Banner text="{{ 'settings.language_and_region.banner'|trans|replace({
+            '{country}': ('settings.language_and_region.countries.' ~ account.country.value)|trans,
+            '{language}': ('settings.language_and_region.languages.' ~ account.appLanguage.value)|trans,
+            '[': '<strong>',
+            ']': '</strong>',
+        })|raw }}" />
 
         <div class="row align-items-center justify-content-between">
             <p class="col-12 col-lg-6 my-3">{{ 'settings.language_and_region.description'|trans }}</p>

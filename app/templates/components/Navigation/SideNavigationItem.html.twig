@@ -1,0 +1,9 @@
+{% set isHighlighted = app.current_route in highlightedRoutes %}
+
+<a class="d-flex align-items-center text-body text-decoration-none w-100{% if isHighlighted %} fw-bold{% endif %}" href="{{ url }}">
+    <div class="d-inline-block {% if isHighlighted %}bg-primary{% else %}bg-body{% endif %} me-1" style="border-radius: 3px; height: 1.5rem; width: 6px;"></div>
+    <div class="px-2 py-1 rounded{% if isHighlighted %} bg-body-tertiary{% endif %} w-100">
+        <span class="fa-regular {{ icon }} fa-fw me-2"></span>
+        <span>{{ text }}</span>
+    </div>
+</a>

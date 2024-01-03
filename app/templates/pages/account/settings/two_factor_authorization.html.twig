@@ -19,9 +19,7 @@
         <h2 class="fs-5">{{ 'settings.two_factor_authorization.app.header'|trans }}</h2>
         <hr>
         {% if account.totpAuthenticationEnabled %}
-            <div class="border rounded-3 bg-light p-3 my-3">
-                {{ 'settings.two_factor_authorization.app.already_configured'|trans }}
-            </div>
+            <twig:Banner text="{{ 'settings.two_factor_authorization.app.already_configured'|trans }}" />
         {% endif %}
 
         <div class="row align-items-center justify-content-between">

@@ -4,7 +4,21 @@
 {% block service_dashboard_body %}
     <div class="row gx-5 mt-4">
         <div class="col-3">
-            {% include 'pages/service/common/_sidebar.html.twig' %}
+            <twig:Navigation:SideNavigation>
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.service.settings', {'service': service.id}) }}"
+                    icon="fa-gear"
+                    text="{{ 'settings.menu.general'|trans({}, 'service') }}"
+                    highlightedRoutes="{{ ['app.service.settings'] }}"
+                />
+                <twig:Navigation:SideNavigationsSeparator />
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.service.manager-settings', {'service': service.id}) }}"
+                    icon="fa-user-shield"
+                    text="{{ 'settings.menu.managers'|trans({}, 'service') }}"
+                    highlightedRoutes="{{ ['app.service.manager-settings'] }}"
+                />
+            </twig:Navigation:SideNavigation>
         </div>
         <div class="col-9">
             {% block service_settings_dashboard_body %}

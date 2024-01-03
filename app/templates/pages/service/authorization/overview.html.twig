@@ -4,8 +4,7 @@
 
 {% block service_dashboard_body %}
     <div class="mt-4">
-        {{ component('SettingsHeader', { text: 'authorization_overview.heading'|trans }) }}
-
+        <twig:SectionHeader text="{{ 'authorization_overview.heading'|trans }}" />
         <div class="row">
             <div class="col-12 col-md-4 col-xl-3">
                 <img
