@@ -1,16 +1,61 @@
 {% extends 'pages/base_starter.html.twig' %}
 
+{% trans_default_domain 'service' %}
+
 {% block html %}
     <body style="min-height: 100vh">
-    {{ component('Navigation:Service:Navigation', {
-        service: service is defined and service is not null ? service : null
-    }) }}
-    <div class="container">
-        {% block service_dashboard_body %}
-        {% endblock %}
-    </div>
+        <twig:Navigation:AppHeader>
+            <twig:Navigation:AppHeaderScope account="{{ account is defined and account is not null ? account : null }}"/>
+            {% if app.current_route in [
+                'app.service.view',
+                'app.service.list-environments',
+                'app.service.profiles',
+                'app.service.settings',
+                'app.service.show-environment',
+                'app.service.authorization',
+                'app.service.manager-settings'
+            ] %}
+                <twig:Navigation:LocalNavigation>
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.service.view', {'service': service.id}) }}"
+                        text="{{ 'tabs.overview'|trans({}, 'service') }}"
+                        icon="fa-house"
+                        highlightRoutes="{{ ['app.service.view'] }}"
+                    />
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.service.list-environments', {'service': service.id}) }}"
+                        text="{{ 'tabs.environments'|trans({}, 'service') }}"
+                        icon="fa-globe"
+                        highlightRoutes="{{ ['app.service.list-environments', 'app.service.show-environment'] }}"
+                    />
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.service.profiles', {'service': service.id}) }}"
+                        text="{{ 'tabs.profiles'|trans({}, 'service') }}"
+                        icon="fa-users"
+                        highlightRoutes="{{ ['app.service.profiles'] }}"
+                    />
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.service.authorization', {'service': service.id}) }}"
+                        text="{{ 'tabs.access_management'|trans({}, 'service') }}"
+                        icon="fa-user-shield"
+                        highlightRoutes="{{ ['app.service.authorization'] }}"
+                    />
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.service.settings', {'service': service.id}) }}"
+                        text="{{ 'tabs.settings'|trans({}, 'service') }}"
+                        icon="fa-gear"
+                        highlightRoutes="{{ ['app.service.settings', 'app.service.manager-settings'] }}"
+                    />
+                </twig:Navigation:LocalNavigation>
+            {% endif %}
+        </twig:Navigation:AppHeader>
 
-    {% include 'pages/common/navbars/_app_menu_offcanvas.html.twig' %}
-    {% include 'pages/common/navbars/_user_menu_offcanvas.html.twig' %}
+        <div class="container">
+            {% block service_dashboard_body %}
+            {% endblock %}
+        </div>
+
+        <twig:Navigation:UserMenu />
+        <twig:Navigation:AppMenu />
     </body>
 {% endblock %}

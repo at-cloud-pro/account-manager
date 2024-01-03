@@ -2,9 +2,7 @@
 
 {% block html %}
     <body style="min-height: 100vh" class="bg-light">
-    {{ component('Analytics:PiwikProAnalytics', {
-        shouldRunAnalytics: app.environment == 'prod'
-    }) }}
-    {% block landing_body %}{% endblock %}
+        <twig:Analytics:PiwikProAnalytics shouldRunAnalytics="{{ app.environment == 'prod' }}" />
+        {% block landing_body %}{% endblock %}
     </body>
 {% endblock %}
