@@ -3,12 +3,12 @@
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
-        {{ component('SettingsHeader', { text: 'settings.general.password.header'|trans }) }}
-        {{ component('SettingsAlert', { text: 'settings.general.password.last_changed_alert'|trans|replace({
+        <twig:SectionHeader text="{{ 'settings.general.password.header'|trans }}" />
+        <twig:Banner text="{{ 'settings.general.password.last_changed_alert'|trans|replace({
             '[': '<span class="fw-bold">',
             ']': '</span>',
-            '{date}': account.passwordLastChange|ago
-        }) }) }}
+            '{date}': account.passwordLastChange|ago }) }}"
+        />
 
         <div class="row align-items-center justify-content-between">
             <p class="col-12 col-lg-6 my-3">{{ 'settings.general.password.change_password_help'|trans }}</p>

@@ -12,13 +12,47 @@
         </div>
     {% endif %}
     <div class="mt-4">
-        {{ component('SettingsHeader', { text: 'profiles.header'|trans }) }}
+        <twig:SectionHeader text="{{ 'profiles.header'|trans }}" />
         <div class="mt-4">
             <div class="row g-3">
                 {% if account.profiles is not empty %}
                     {% for profile in account.profiles %}
                         <div class="col-12 col-lg-6 col-xl-4">
-                            {{ component('Account:ProfileCard', { profile: profile }) }}
+
+                            <div class="card">
+                                <div class="card-body">
+                                    <span class="h5 mb-0 d-block">{{ profile.service.friendlyName }}</span>
+                                    <span class="card-subtitle text-body-secondary h6 mt-0">
+                                        {{ 'profiles.card.created_at'|trans|replace({
+                                            '{created_at}': profile.createdAt|ago
+                                        })|raw }}
+                                    </span>
+                                </div>
+                                <div class="card-body border-top">
+                                    <div>
+                                        <span class="font-monospace d-block">
+                                            {{ ('profiles.card.identifier.'~profile.identifierType)|trans }}
+                                        </span>
+                                        <span class="d-block" style="font-size: 0.8em;">
+                                            {{ 'profiles.card.identifier_type'|trans }}
+                                        </span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="font-monospace d-block">{{ profile.identifierValue }}</span>
+                                        <span class="d-block" style="font-size: 0.8em;">
+                                            {{ 'profiles.card.identifier_value'|trans }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-body border-top">
+                                    <a href="{{ url('app.account.remove-profile', { account: profile.user.id, profile: profile.id }) }}"
+                                       class="btn btn-sm btn-light border"
+                                       title="{{ 'profiles.card.remove_profile'|trans }}"
+                                    >
+                                        <span class="fa-regular fa-trash text-danger"></span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     {% endfor %}
                 {% else %}
@@ -31,7 +65,6 @@
                         {% endif %}
                     </div>
                 {% endif %}
-
             </div>
         </div>
     </div>

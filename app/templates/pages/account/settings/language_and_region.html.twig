@@ -3,8 +3,7 @@
 
 {% block account_settings_dashboard_body %}
     <div class="mb-5">
-        <h2 class="fs-5">{{ 'settings.language_and_region.header'|trans }}</h2>
-        <hr>
+        <twig:SectionHeader text="{{ 'settings.language_and_region.header'|trans }}" />
         <div class="border rounded-3 bg-light p-3 my-3">
             {{ 'settings.language_and_region.banner'|trans|replace({
                 '{country}': ('settings.language_and_region.countries.' ~ account.country.value)|trans,

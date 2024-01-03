@@ -33,6 +33,36 @@ body {
     border-color: #26724b;
 }
 
+.btn-menu {
+    background-color: var(--bs-body-bg);
+}
+
+.btn-menu:hover, .btn-menu:focus {
+    background-color: var(--bs-secondary-bg);
+}
+
+[data-bs-theme="light"] .btn-scope {
+    color: var(--bs-secondary);
+    border-color: var(--bs-secondary);
+}
+
+[data-bs-theme="light"] .btn-scope:hover, .btn-scope:focus {
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-tertiary);
+}
+
+[data-bs-theme="dark"] .btn-scope {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary);
+    border-color: var(--bs-tertiary);
+}
+
+[data-bs-theme="dark"] .btn-scope:hover, .btn-scope:focus {
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-tertiary);
+    border-color: var(--bs-tertiary);
+}
+
 .btn-outline-primary {
     border-color: var(--brand-color);
     color: var(--brand-color);

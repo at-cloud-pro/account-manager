@@ -1,17 +1,56 @@
 {% extends 'pages/base_starter.html.twig' %}
 
+{% trans_default_domain 'account' %}
+
 {% block html %}
     <body style="min-height: 100vh">
-    {{ component('Navigation:Account:Navigation', {
-        account: account is defined and account is not null ? account : null
-    }) }}
+        <twig:Navigation:AppHeader>
+            <twig:Navigation:AppHeaderScope account="{{ account is defined and account is not null ? account : null }}"/>
+            {% if app.current_route in [
+                'app.account.view',
+                'app.account.profiles',
+                'app.account.settings',
+                'app.account.language-and-region-settings',
+                'app.account.2fa-settings',
+                'app.account.change-localization-settings',
+                'app.account.update-billing-data',
+                'app.account.privileges-settings'
+            ] %}
+                <twig:Navigation:LocalNavigation>
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.account.view', {userId: account.id}) }}"
+                        text="{{ 'tabs.overview'|trans({}, 'account') }}"
+                        icon="fa-house"
+                        highlightRoutes="{{ ['app.account.view','app.account.update-billing-data'] }}"
+                    />
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.account.profiles', {account: account.id}) }}"
+                        text="{{ 'tabs.profiles'|trans({}, 'account') }}"
+                        icon="fa-user-gear"
+                        highlightRoutes="{{ ['app.account.profiles'] }}"
+                    />
+                    <twig:Navigation:LocalNavigationItem
+                        url="{{ url('app.account.settings', {userId: account.id}) }}"
+                        text="{{ 'tabs.settings'|trans({}, 'account') }}"
+                        icon="fa-gear"
+                        highlightRoutes="{{ [
+                            'app.account.settings',
+                            'app.account.2fa-settings',
+                            'app.account.language-and-region-settings',
+                            'app.account.change-localization-settings',
+                            'app.account.privileges-settings']
+                        }}"
+                    />
+                </twig:Navigation:LocalNavigation>
+            {% endif %}
+        </twig:Navigation:AppHeader>
 
-    <div class="container">
-        {% block account_dashboard_body %}
-        {% endblock %}
-    </div>
+        <div class="container">
+            {% block account_dashboard_body %}
+            {% endblock %}
+        </div>
 
-    {% include 'pages/common/navbars/_app_menu_offcanvas.html.twig' %}
-    {% include 'pages/common/navbars/_user_menu_offcanvas.html.twig' %}
+        <twig:Navigation:UserMenu />
+        <twig:Navigation:AppMenu />
     </body>
 {% endblock %}
