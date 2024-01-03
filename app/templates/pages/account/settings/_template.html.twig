@@ -1,10 +1,37 @@
 {% extends 'pages/account/_template.html.twig' %}
-{% trans_default_domain 'service' %}
+{% trans_default_domain 'account' %}
 
 {% block account_dashboard_body %}
     <div class="row gx-4 gx-xl-5 mt-4">
         <div class="col-12 col-md-4 col-xl-3 mb-4 mb-md-0">
-            {% include 'pages/account/common/_sidebar.html.twig' %}
+            <twig:Navigation:SideNavigation>
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.account.settings', {'userId': account.id}) }}"
+                    icon="fa-gear"
+                    text="{{ 'settings.sidebar.general'|trans({}, 'account') }}"
+                    highlightedRoutes="{{ ['app.account.settings'] }}"
+                />
+                <twig:Navigation:SideNavigationsSeparator />
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.account.2fa-settings', {'account': account.id}) }}"
+                    icon="fa-shield-keyhole"
+                    text="{{ 'settings.sidebar.two_factor_authorization'|trans({}, 'account') }}"
+                    highlightedRoutes="{{ ['app.account.2fa-settings'] }}"
+                />
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.account.privileges-settings', {'account': account.id}) }}"
+                    icon="fa-screwdriver-wrench"
+                    text="{{ 'settings.sidebar.privileges'|trans({}, 'account') }}"
+                    highlightedRoutes="{{ ['app.account.privileges-settings'] }}"
+                />
+                <twig:Navigation:SideNavigationsSeparator />
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.account.language-and-region-settings', {'account': account.id}) }}"
+                    icon="fa-language"
+                    text="{{ 'settings.sidebar.language_and_region'|trans({}, 'account') }}"
+                    highlightedRoutes="{{ ['app.account.language-and-region-settings'] }}"
+                />
+            </twig:Navigation:SideNavigation>
         </div>
         <div class="col-12 col-md-8 col-xl-9">
             {% include 'pages/account/common/_flashes.html.twig' %}

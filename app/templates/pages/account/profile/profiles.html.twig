@@ -5,8 +5,8 @@
     {% if app.user is not same as account %}
         <div class="bg-light border rounded p-3 mt-4">
             {{ 'overview.viewing_as_admin'|trans|replace({
-                '[': '<span class="fw-bold">',
-                ']': '</span>',
+                '[': '<strong>',
+                ']': '</strong>',
                 '{user}': app.user.name
             })|raw }}
         </div>
@@ -46,7 +46,7 @@
                                 </div>
                                 <div class="card-body border-top">
                                     <a href="{{ url('app.account.remove-profile', { account: profile.user.id, profile: profile.id }) }}"
-                                       class="btn btn-sm btn-light border"
+                                       class="btn btn-sm bg-body-tertiary border"
                                        title="{{ 'profiles.card.remove_profile'|trans }}"
                                     >
                                         <span class="fa-regular fa-trash text-danger"></span>

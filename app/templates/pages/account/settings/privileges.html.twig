@@ -45,8 +45,6 @@
         {% elseif 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles or 'ROLE_SERVICE_CREATOR' in account.roles %}
             {% if 'ROLE_LIMITLESS_SERVICE_CREATOR' in account.roles %}
                 <twig:Banner text="{{ 'settings.privileges.service_creator.user_can_create_multiple_services_banner'|trans }}" />
-
-                {{ component('SettingsAlert', { text: 'settings.privileges.service_creator.user_can_create_multiple_services_banner'|trans }) }}
             {% else %}
                 <twig:Banner text="{{ 'settings.privileges.service_creator.user_can_create_one_service_banner'|trans }}" />
             {% endif %}
