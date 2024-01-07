@@ -28,8 +28,13 @@ user_menu:
         manager: 'Manager'
       view_all_services: 'View all services'
     sign_out: 'Sign out'
-    change_language_temporarily: 'Change interface language temporarily by clicking the flag:'
-    change_language_permanent: 'To change language permanently go to [Language and region settings].'
-    select_language:
-      en: 'Change user interface language to English (currently chosen)'
-      pl: 'Zmień język interfejsu na polski'
+    change_theme:
+      header: 'Theme'
+      options:
+        auto: 'Auto'
+        light: 'Light'
+        dark: 'Dark'
+    change_language:
+      header: 'Language'
+      hint: 'To change language permanently go to [Language and region settings].'
+
