@@ -86,6 +86,21 @@
         </a>
     </div>
     <footer class="p-3">
+        <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">Theme</small>
+        <div id="bd-theme">
+            <button style="font-size: 0.7em" class="btn fw-bold btn-sm text-secondary" data-bs-theme-value="light" data-bs-toggle="button">
+                <i class="fa-regular fa-sun"></i>
+                LIGHT
+            </button>
+            <button style="font-size: 0.7em" class="btn fw-bold btn-sm text-secondary" data-bs-theme-value="dark" data-bs-toggle="button">
+                <i class="fa-regular fa-moon-stars"></i>
+                DARK
+            </button>
+            <button style="font-size: 0.7em" class="btn fw-bold btn-sm text-secondary" data-bs-theme-value="auto" data-bs-toggle="button">
+                <i class="fa-regular fa-circle-half-stroke"></i>
+                AUTO
+            </button>
+        </div>
         <hr>
         <p class="mb-1" style="font-size: 0.7em;">{{ 'user_menu.elements.change_language_temporarily'|trans }}</p>
         <a class="text-decoration-none pe-1" href="{{ url(
