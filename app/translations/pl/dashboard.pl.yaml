@@ -28,8 +28,14 @@ user_menu:
         manager: 'Zarządzający'
       view_all_services: 'Zobacz wszystkie usługi'
     sign_out: 'Wyloguj się'
-    change_language_temporarily: 'Zmień tymczasowo język interfejsu klikając flagę:'
-    change_language_permanent: 'Aby zmienić język trwale, przejdź do [ustawień języka i regionu].'
-    select_language:
-      en: 'Change user interface language to English'
-      pl: 'Zmień język interfejsu na polski (aktualnie wybrany)'
+    change_theme:
+      header: 'Motyw'
+      options:
+        auto: 'Auto'
+        light: 'Jasny'
+        dark: 'Ciemny'
+    change_language:
+      header: 'Język'
+      hint: 'Aby zmienić język trwale, przejdź do [ustawień języka i regionu].'
+
+

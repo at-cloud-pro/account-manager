@@ -86,34 +86,38 @@
         </a>
     </div>
     <footer class="p-3">
-        <small class="d-block text-uppercase fw-bold pb-2" style="font-size: 0.75em;">Theme</small>
+        <hr />
+        <small class="d-block text-uppercase fw-bold py-2" style="font-size: 0.75em;">
+            {{ 'user_menu.elements.change_theme.header'|trans }}
+        </small>
         <div id="bd-theme">
-            <button style="font-size: 0.7em" class="btn fw-bold btn-sm text-secondary" data-bs-theme-value="light" data-bs-toggle="button">
-                <i class="fa-regular fa-sun"></i>
-                LIGHT
+            <button style="font-size: 0.75em" class="btn btn-menu fw-bold btn-sm text-secondary text-uppercase" data-bs-theme-value="light" data-bs-toggle="button">
+                <span class="fa-regular fa-sun"></span>
+                {{ 'user_menu.elements.change_theme.options.light'|trans }}
             </button>
-            <button style="font-size: 0.7em" class="btn fw-bold btn-sm text-secondary" data-bs-theme-value="dark" data-bs-toggle="button">
-                <i class="fa-regular fa-moon-stars"></i>
-                DARK
+            <button style="font-size: 0.75em" class="btn btn-menu fw-bold btn-sm text-secondary text-uppercase" data-bs-theme-value="dark" data-bs-toggle="button">
+                <span class="fa-regular fa-moon-stars"></span>
+                {{ 'user_menu.elements.change_theme.options.dark'|trans }}
             </button>
-            <button style="font-size: 0.7em" class="btn fw-bold btn-sm text-secondary" data-bs-theme-value="auto" data-bs-toggle="button">
-                <i class="fa-regular fa-circle-half-stroke"></i>
-                AUTO
+            <button style="font-size: 0.75em" class="btn btn-menu fw-bold btn-sm text-secondary text-uppercase" data-bs-theme-value="auto" data-bs-toggle="button">
+                <span class="fa-regular fa-circle-half-stroke"></span>
+                {{ 'user_menu.elements.change_theme.options.auto'|trans }}
             </button>
         </div>
-        <hr>
-        <p class="mb-1" style="font-size: 0.7em;">{{ 'user_menu.elements.change_language_temporarily'|trans }}</p>
-        <a class="text-decoration-none pe-1" href="{{ url(
-            app.current_route,
-            app.current_route_parameters|merge({'_locale': 'en'})
-        ) }}" title="{{ 'user_menu.elements.select_language.en'|trans }}">🇺🇸</a>
-        <a class="text-decoration-none px-1" href="{{ url(
-            app.current_route,
-            app.current_route_parameters|merge({'_locale': 'pl'})
-        ) }}" title="{{ 'user_menu.elements.select_language.pl'|trans }}">🇵🇱</a>
-        <p class="mt-1" style="font-size: 0.7em;">
-            {{ 'user_menu.elements.change_language_permanent'|trans|replace({
-                '[': '<a class="text-primary" href="' ~ url('app.account.language-and-region-settings', { account: app.user.id }) ~ '">',
+        <small class="d-block text-uppercase fw-bold py-2" style="font-size: 0.75em;">
+            {{ 'user_menu.elements.change_language.header'|trans }}
+        </small>
+        <div id="bd-theme">
+            <a href="{{ url(app.current_route, app.current_route_parameters|merge({'_locale': 'en'})) }}" style="font-size: 0.75em" class="btn btn-menu fw-bold btn-sm text-secondary text-uppercase{% if app.locale == 'en' %} active{% endif %}">
+                English
+            </a>
+            <a href="{{ url(app.current_route, app.current_route_parameters|merge({'_locale': 'pl'})) }}" style="font-size: 0.75em" class="btn btn-menu fw-bold btn-sm text-secondary text-uppercase{% if app.locale == 'pl' %} active{% endif %}">
+                Polski
+            </a>
+        </div>
+        <p class="text-secondary pt-2" style="font-size: 0.7em">
+            {{ 'user_menu.elements.change_language.hint'|trans|replace({
+                '[': '<a class="text-success" href="' ~ url('app.account.language-and-region-settings', { account: app.user.id }) ~ '">',
                 ']': '</a>'
             })|raw }}
         </p>
