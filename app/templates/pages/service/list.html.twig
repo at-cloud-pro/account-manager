@@ -12,9 +12,8 @@
         <div class="bg-body-tertiary d-flex align-items-center justify-content-between py-3 px-4 border-bottom">
         </div>
         {% for service in services %}
-            <div
-                class="d-flex align-items-center py-3 px-4{% if service is not same as services|last %} border-bottom{% endif %}">
-                <div class="me-4 row">
+            <div class="d-flex align-items-center py-3 px-4{% if service is not same as services|last %} border-bottom{% endif %}">
+                <div class="me-4 row w-100">
                     <div class="col-12 col-md-6 col-xl-4">
                         <div class="mb-3 mb-xl-0">
                             <a class="d-inline-block pb-2 pb-md-0 text-decoration-none text-body fw-bold" href="{{ url('app.service.view', {service: service.id}) }}">
@@ -37,22 +36,22 @@
                             </small>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6 col-xl-4">
-                        {% if service.description.getText != null %}
+                    {% if service.description.getText != null %}
+                        <div class="col-12 col-md-6 col-xl-4">
                             <div class="mb-3 mb-xl-0 lh-sm">
                                 <small class="text-secondary">{{ service.description.getText }}</small>
                             </div>
-                        {% endif %}
-                    </div>
-                    <div class="col-12 col-xl-4">
-                        {% if service.tags.isEmpty == false %}
+                        </div>
+                    {% endif %}
+                    {% if service.tags.isEmpty == false %}
+                        <div class="col-12 col-xl-4">
                             <div class="d-inline-block pb-2 pb-md-0">
                                 {% for tag in service.tags.toArray %}
                                     <small class="badge border border-secondary-subtle rounded-pill bg-body text-body">{{ tag.toString }}</small>
                                 {% endfor %}
                             </div>
-                        {% endif %}
-                    </div>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         {% endfor %}
