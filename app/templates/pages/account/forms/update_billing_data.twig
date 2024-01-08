@@ -54,7 +54,8 @@
                         {{ 'update_billing_data.fields.cancel'|trans }}
                     </a>
                     {{ form_widget(form.save, {
-                        label: 'update_billing_data.fields.submit'
+                        label: 'update_billing_data.fields.submit',
+                        attr: { class: 'btn-success' }
                     }) }}
                 </div>
                 {{ form_rest(form) }}

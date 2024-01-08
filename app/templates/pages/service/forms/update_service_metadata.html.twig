@@ -40,7 +40,8 @@
                 {{ 'update_service_metadata.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {
-                label: 'update_service_metadata.fields.submit'
+                label: 'update_service_metadata.fields.submit',
+                attr: { class: 'btn-success' }
             }) }}
         </div>
 

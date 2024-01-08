@@ -15,7 +15,8 @@
             {{ 'authorization_wizard.choose_authorization_type.fields.cancel'|trans }}
         </a>
         {{ form_widget(form.save, {
-            label: 'authorization_wizard.choose_authorization_type.fields.submit'
+            label: 'authorization_wizard.choose_authorization_type.fields.submit',
+            attr: { class: 'btn-success' }
         }) }}
     </div>
 

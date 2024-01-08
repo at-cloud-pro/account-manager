@@ -45,7 +45,8 @@
             {{ 'authorization_wizard.fill_context.fields.cancel'|trans }}
         </a>
         {{ form_widget(form.save, {
-            label: 'authorization_wizard.fill_context.fields.submit'
+            label: 'authorization_wizard.fill_context.fields.submit',
+            attr: { class: 'btn-success' }
         }) }}
     </div>
 

@@ -46,7 +46,8 @@
                 {{ 'create_new_environment.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {
-                label: 'create_new_environment.fields.submit'
+                label: 'create_new_environment.fields.submit',
+                attr: { class: 'btn-success' }
             }) }}
         </div>
 
