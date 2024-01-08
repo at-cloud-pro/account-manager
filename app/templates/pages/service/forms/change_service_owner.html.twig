@@ -23,7 +23,8 @@
                 {{ 'change_owner.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {
-                label: 'change_owner.fields.submit'
+                label: 'change_owner.fields.submit',
+                attr: { class: 'btn-success' }
             }) }}
         </div>
 

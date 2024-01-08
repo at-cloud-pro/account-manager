@@ -17,11 +17,11 @@
             <span>{{ 'environment_overview.integration.redirect_user_to'|trans }}</span>
             {% if environment.name is same as 'prod' %}
                 <span class="d-block font-monospace text-secondary">
-                    https://accounts.atcloud.com/en/authorize?service={{ service.canonicalName }}
+                    https://accounts.atcloud.pro/en/authorize?service={{ service.canonicalName }}
                 </span>
             {% else %}
                 <span class="d-block font-monospace text-secondary">
-                    https://accounts.atcloud.com/en/authorize?service=<span
+                    https://accounts.atcloud.pro/en/authorize?service=<span
                         class="text-primary">{{ service.canonicalName }}.{{ environment.name }}</span>
                 </span>
             {% endif %}

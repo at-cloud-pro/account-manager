@@ -23,7 +23,8 @@
                 {{ 'add_board_member.fields.cancel'|trans }}
             </a>
             {{ form_widget(form.save, {
-                label: 'add_board_member.fields.submit'
+                label: 'add_board_member.fields.submit',
+                attr: { class: 'btn-success' }
             }) }}
         </div>
 

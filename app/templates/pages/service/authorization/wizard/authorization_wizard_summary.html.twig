@@ -57,7 +57,7 @@
            class="btn btn-light border me-2">
             {{ 'authorization_wizard.summary.button.cancel'|trans }}
         </a>
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
             {{ 'authorization_wizard.summary.button.confirm'|trans }}
         </button>
     </div>
@@ -77,7 +77,7 @@
                         {{ 'authorization_wizard.summary.modal.button.back'|trans }}
                     </button>
                     <a href="{{ url('app.service.authorization-wizard-confirm-new-settings', {'service': service.id}) }}"
-                       class="btn btn-primary">
+                       class="btn btn-success">
                         {{ 'authorization_wizard.summary.modal.button.save_changes'|trans }}
                     </a>
                 </div>
