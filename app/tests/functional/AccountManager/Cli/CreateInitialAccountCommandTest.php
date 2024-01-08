@@ -22,7 +22,7 @@ final class CreateInitialAccountCommandTest extends KernelTestCase
 
         $container = $kernel->getContainer();
 
-        /** @var \App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository $userRepository */
+        /** @var UserRepository $userRepository */
         $userRepository = $container->get(UserRepository::class);
 
         $this->userRepository = $userRepository;
