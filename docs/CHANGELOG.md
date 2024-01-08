@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.19.0 (2024-01-08)
+### Added
+- added support for dark mode in app ui
+- added dark mode switcher in user menu
+- development environment now contains mailhog service
+### Updated
+- updated component for temporary language switch
+- changed the way how mailer dsn is resolved
+- form save buttons use success color now instead of brand
+### Fixed
+- service list styles breaking when no description or no tags provided
+
 ## 3.18.0 (2023-12-27)
 ### Added
 - user can configure 2FA in dedicated settings page
