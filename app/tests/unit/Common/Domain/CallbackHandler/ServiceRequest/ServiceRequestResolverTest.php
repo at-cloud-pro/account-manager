@@ -19,7 +19,7 @@ final class ServiceRequestResolverTest extends TestCase
 
     public function testServiceNameWithDot(): void
     {
-        $resolved = \App\Common\Domain\Service\CallbackHandler\ServiceRequest\ServiceRequestResolver::fromString('mock-service.dev');
+        $resolved = ServiceRequestResolver::fromString('mock-service.dev');
 
         self::assertSame('mock-service', $resolved->serviceName);
         self::assertSame('dev', $resolved->environmentName);
