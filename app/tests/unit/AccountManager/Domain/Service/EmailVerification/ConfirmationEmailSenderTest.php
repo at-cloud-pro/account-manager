@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\unit\AccountManager\Domain\Service\EmailVerification;
 
 use App\AccountManager\Domain\Service\EmailVerification\ConfirmationEmailSender;
+use App\AccountManager\Domain\Service\Mailer\ConfirmEmailAddressEmailBuilderInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
@@ -25,6 +26,7 @@ final class ConfirmationEmailSenderTest extends TestCase
         $randomNumberGeneratorMock = $this->createMock(RandomNumberGeneratorInterface::class);
         $repositoryMock = $this->createMock(ConfirmEmailCodeRepository::class);
         $mailerMock = $this->createMock(MailerInterface::class);
+        $emailBuilderMock = $this->createMock(ConfirmEmailAddressEmailBuilderInterface::class);
 
         $timeMock = new \DateTimeImmutable('2022-01-01 00:00');
 
@@ -51,8 +53,9 @@ final class ConfirmationEmailSenderTest extends TestCase
 
         $expectedMail = (new TemplatedEmail())
             ->to(new Address('test@example.com', 'Test Test'))
-            ->subject('Confirm an email on your fresh-new account!')
+            ->subject('Hello from AT Cloud, please confirm your email address')
             ->htmlTemplate('emails/confirm_email.html.twig')
+            ->textTemplate('emails/confirm_email.txt.twig')
             ->context(['name' => 'Test Test', 'code' => '123456'])
         ;
 
@@ -69,7 +72,13 @@ final class ConfirmationEmailSenderTest extends TestCase
             ->with($expectedEntity)
         ;
 
-        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $emailBuilderMock
+            ->method('build')
+            ->with($userMock, new RandomNumber('123456'))
+            ->willReturn($expectedMail)
+        ;
+
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock, $emailBuilderMock);
         $sut->sendVerificationEmail($userMock);
     }
 
@@ -80,10 +89,11 @@ final class ConfirmationEmailSenderTest extends TestCase
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
         $mailerMock = $this->createMock(MailerInterface::class);
         $userMock = $this->createMock(User::class);
+        $emailBuilderMock = $this->createMock(ConfirmEmailAddressEmailBuilderInterface::class);
 
         $repositoryMock->method('findOneBy')->willReturn(null);
 
-        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock, $emailBuilderMock);
         self::assertTrue($sut->canSendNextEmail($userMock));
     }
 
@@ -95,6 +105,7 @@ final class ConfirmationEmailSenderTest extends TestCase
         $mailerMock = $this->createMock(MailerInterface::class);
         $userMock = $this->createMock(User::class);
         $messageMock = $this->createMock(ConfirmEmailCode::class);
+        $emailBuilderMock = $this->createMock(ConfirmEmailAddressEmailBuilderInterface::class);
 
         $messageMock
             ->method('getCreatedAt')
@@ -111,7 +122,7 @@ final class ConfirmationEmailSenderTest extends TestCase
             ->willReturn(new \DateTimeImmutable('2022-01-01 12:16'))
         ;
 
-        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock, $emailBuilderMock);
         self::assertTrue($sut->canSendNextEmail($userMock));
     }
 
@@ -123,6 +134,7 @@ final class ConfirmationEmailSenderTest extends TestCase
         $userMock = $this->createMock(User::class);
         $messageMock = $this->createMock(ConfirmEmailCode::class);
         $dateTimeFactoryMock = $this->createMock(DateTimeFactoryInterface::class);
+        $emailBuilderMock = $this->createMock(ConfirmEmailAddressEmailBuilderInterface::class);
 
         $messageMock
             ->method('getCreatedAt')
@@ -139,7 +151,7 @@ final class ConfirmationEmailSenderTest extends TestCase
             ->willReturn(new \DateTimeImmutable('2022-01-01 12:14'))
         ;
 
-        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock);
+        $sut = new ConfirmationEmailSender($repositoryMock, $randomNumberGeneratorMock, $dateTimeFactoryMock, $mailerMock, $emailBuilderMock);
         self::assertFalse($sut->canSendNextEmail($userMock));
     }
 }

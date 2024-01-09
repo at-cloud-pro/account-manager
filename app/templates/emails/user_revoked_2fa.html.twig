@@ -1,0 +1,27 @@
+{% trans_default_domain 'emails' %}
+
+{% apply inline_css(source('@styles/email_styles.css')) %}
+    <div class="outer_container">
+        <div class="inner_container">
+            <h1 class="header">{{ 'user_revoked_2fa.header'|trans({'%name%': name|split(' ')|first}) }}</h1>
+
+            <p class="paragraph">
+                {{ 'user_revoked_2fa.content'|trans({
+                    '%date%': changedAt.format('d-m-Y'),
+                    '%time%': changedAt.format('H:i')
+                })|replace({
+                    '[': '<span class="bold">',
+                    ']': '</span>'
+                })|raw }}
+            </p>
+
+            <div class="footer">
+                {{ 'user_revoked_2fa.signature.regards'|trans }}
+                <br/>
+                {{ 'user_revoked_2fa.signature.team'|trans }}
+                <br/>
+                <a class="link" href="https://atcloud.pro">atcloud.pro</a>
+            </div>
+        </div>
+    </div>
+{% endapply %}

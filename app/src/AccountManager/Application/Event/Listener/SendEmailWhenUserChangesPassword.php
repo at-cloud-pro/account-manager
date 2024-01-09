@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace App\AccountManager\Application\Event\Listener;
 
 use App\AccountManager\Application\Event\UserPasswordWasChangedEvent;
-use App\AccountManager\Domain\Email\PasswordChangedEmailBuilder;
-use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
-use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
+use App\AccountManager\Domain\Service\Mailer\PasswordChangedEmailBuilderInterface;
+use App\AccountManager\Domain\Store\UserStoreInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
@@ -17,15 +16,14 @@ final readonly class SendEmailWhenUserChangesPassword
 {
     public function __construct(
         private MailerInterface $mailer,
-        private UserRepository $repository,
-        private PasswordChangedEmailBuilder $emailBuilder
-    ) { }
+        private UserStoreInterface $userStore,
+        private PasswordChangedEmailBuilderInterface $emailBuilder
+    ) {}
 
     /** @throws TransportExceptionInterface */
     public function __invoke(UserPasswordWasChangedEvent $event): void
     {
-        /** @var User $account */
-        $account = $this->repository->find($event->userId);
+        $account = $this->userStore->get($event->userId);
         $message = $this->emailBuilder->build($account, $event->occurredOn);
 
         $this->mailer->send($message);

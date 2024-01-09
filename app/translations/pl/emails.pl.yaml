@@ -17,3 +17,13 @@ confirm_email:
   signature:
     regards: 'Z poważaniem,'
     team: 'Zespół AT Cloud'
+
+user_revoked_2fa:
+  subject: '[Alert bezpieczeństwa] Autoryzacja dwuskładnikowa do Twojego konta AT Cloud została wyłączona'
+  header: 'Cześć %name%,'
+  content: 'Informujemy, że autoryzacja dwuskładnikowa do Twojego konta AT Cloud została wyłączona [%date%] o godzinie
+    [%time%] i [nie jest już wymagana] podczas logowania. Jeśli wykonałeś tę zmianę, możesz zignorować tę wiadomość.
+    Jeśli nie zmieniałeś swojego hasła, skontaktuj się z nami jak najszybciej.'
+  signature:
+    regards: 'Z poważaniem,'
+    team: 'Zespół AT Cloud'
