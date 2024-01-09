@@ -16,3 +16,13 @@ confirm_email:
   signature:
     regards: 'Best regards,'
     team: 'AT Cloud Team'
+
+user_revoked_2fa:
+  subject: '[Security alert] Your two factor authorization for AT Cloud account has been revoked'
+  header: 'Hi %name%,'
+  content: 'We kindly inform that your two factor authorization for AT Cloud account has been revoked at [%time%] on
+  [%date%] and it is [not longer required] for anyone during sign in. If you performed this change, you can safely ignore
+  this email. If you did not changed your password, please contact us immediately.'
+  signature:
+    regards: 'Best regards,'
+    team: 'AT Cloud Team'

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\AccountManager\Domain\Service\EmailVerification;
 
-use App\AccountManager\Domain\Email\ConfirmEmailAddressEmailBuilder;
 use App\AccountManager\Domain\Service\EmailVerification\Exception\EmailAlreadySentException;
+use App\AccountManager\Domain\Service\Mailer\ConfirmEmailAddressEmailBuilderInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\EmailConfirmation\ConfirmEmailCode;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Repository\ConfirmEmailCodeRepository;
@@ -21,7 +21,7 @@ final readonly class ConfirmationEmailSender implements ConfirmationEmailSenderI
         private RandomNumberGeneratorInterface $randomNumberGenerator,
         private DateTimeFactoryInterface $dateTimeFactory,
         private MailerInterface $mailer,
-        private ConfirmEmailAddressEmailBuilder $emailBuilder
+        private ConfirmEmailAddressEmailBuilderInterface $emailBuilder
     ) {}
 
     /**

@@ -1,0 +1,12 @@
+{% trans_default_domain 'emails' %}
+
+{{- 'user_revoked_2fa.header'|trans({'%name%': name|split(' ')|first}) }}
+
+{{ 'user_revoked_2fa.content'|trans({
+    '%date%': changedAt.format('d-m-Y'),
+    '%time%': changedAt.format('H:i')
+})|replace({'[': '', ']': ''}) }}
+
+{{ 'user_revoked_2fa.signature.regards'|trans }}
+{{ 'user_revoked_2fa.signature.team'|trans }}
+https://atcloud.pro
