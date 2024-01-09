@@ -4,7 +4,7 @@
 
 {% block sign_in_body %}
     {% include 'pages/landing/_common/_nav.html.twig' %}
-    <div class="container mt-5 mx-auto bg-white rounded p-4 my-2 border" style="width: 25rem">
+    <div class="container mt-5 mx-auto bg-body rounded p-4 my-2 border" style="width: 25rem">
         <h1 class="fs-3 mt-2 mb-3 text-center exo fw-bold">{{ 'confirm_email.header'|trans }}</h1>
         <div class="my-3">{{ 'confirm_email.description'|trans }}</div>
 
@@ -45,7 +45,7 @@
     </div>
 
     {% if allowSendNextEmail is same as false %}
-        <div class="alert bg-white border rounded d-flex align-items-center mb-0 mx-auto" style="max-width: 25rem">
+        <div class="alert bg-body border rounded d-flex align-items-center mb-0 mx-auto" style="max-width: 25rem">
             <span class="fa-regular fa-envelope-check me-3 fs-3"></span>
             <span>{{ 'confirm_email.resent_link_unavailable'|trans }}</span>
         </div>

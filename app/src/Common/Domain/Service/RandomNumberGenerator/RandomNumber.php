@@ -17,9 +17,4 @@ final class RandomNumber
     {
         return $this->number;
     }
-
-    public function toInt(): int
-    {
-        return (int) $this->number;
-    }
 }
