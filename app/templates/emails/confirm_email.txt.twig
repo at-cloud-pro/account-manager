@@ -1,0 +1,13 @@
+{% trans_default_domain 'emails' %}
+
+{{- 'confirm_email.header'|trans({ '%name%': name|split(' ')|first }) }}
+
+{{ 'confirm_email.content'|trans|replace({ '[': '', ']': '' }) }}
+
+{{ code }}
+
+{{ 'confirm_email.ignore_email'|trans }}
+
+{{ 'confirm_email.signature.regards'|trans }}
+{{ 'confirm_email.signature.team'|trans }}
+https://atcloud.pro

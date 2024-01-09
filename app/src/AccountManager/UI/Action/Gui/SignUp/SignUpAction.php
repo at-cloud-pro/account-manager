@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\AccountManager\UI\Action\Gui\SignUp;
 
-use App\AccountManager\Application\Event\UserWasCreated;
+use App\AccountManager\Application\Event\UserWasCreatedEvent;
 use App\AccountManager\Domain\Service\UserFactory\UserFactoryInterface;
 use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
 use App\AccountManager\Domain\UserRole;
@@ -61,7 +61,7 @@ final class SignUpAction extends AbstractController
 
         $this->userRepository->add($user, true);
 
-        $event = new UserWasCreated($id, $formData->name, $formData->email, $user->getCreatedAt());
+        $event = new UserWasCreatedEvent($id, $formData->name, $formData->email, $user->getCreatedAt());
         $this->eventDispatcher->dispatch($event);
 
         return $this->redirectToRoute('app.authorization.sign-in-form');

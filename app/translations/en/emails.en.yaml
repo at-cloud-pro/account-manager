@@ -1,0 +1,18 @@
+password_changed:
+  subject: '[Security alert] Your password for AT Cloud has been changed'
+  header: 'Hi %name%,'
+  content: 'We kindly inform that your password for AT Cloud has been changed at [%time%] on [%date%]. If you did not changed
+  your password, please contact us immediately. If you performed this change, you can safely ignore this email.'
+  signature:
+    regards: 'Best regards,'
+    team: 'AT Cloud Team'
+
+confirm_email:
+  subject: 'Hello from AT Cloud, please confirm your email address'
+  header: 'Hi %name%,'
+  content: 'Thank you for registering in [AT Cloud] platform. To activate your account, please log in and enter the code
+  below:'
+  ignore_email: 'If you did not register on our platform, please ignore this email.'
+  signature:
+    regards: 'Best regards,'
+    team: 'AT Cloud Team'

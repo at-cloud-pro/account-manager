@@ -1,0 +1,19 @@
+password_changed:
+  subject: '[Alert bezpieczeństwa] Twoje hasło do platformy AT Cloud zostało zmienione'
+  header: 'Cześć %name%,'
+  content: 'Informujemy, że Twoje hasło do platformy AT Cloud zostało zmienione [%date%] o godzinie [%time%]. Jeśli nie
+  zmieniałeś swojego hasła, skontaktuj się z nami jak najszybciej. Jeśli zmieniałeś hasło, możesz zignorować tę
+  wiadomość.'
+  signature:
+    regards: 'Z poważaniem,'
+    team: 'Zespół AT Cloud'
+
+confirm_email:
+  subject: 'Witaj w AT Cloud, potwierdź swój adres email'
+  header: 'Cześć %name%,'
+  content: 'Dziękujemy za rejestrację w platformie [AT Cloud]. Aby aktywować swoje konto, zaloguj się, a następnie
+  wprowadź kod znajdujący się poniżej:'
+  ignore_email: 'Jeśli nie rejestrowałeś się na naszej platformie, zignoruj tę wiadomość.'
+  signature:
+    regards: 'Z poważaniem,'
+    team: 'Zespół AT Cloud'

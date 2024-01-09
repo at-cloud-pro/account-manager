@@ -1,24 +1,26 @@
-{% apply inline_css(source('@styles/confirm_email_styles.css')) %}
+{% trans_default_domain 'emails' %}
+
+{% apply inline_css(source('@styles/email_styles.css')) %}
     <div class="outer_container">
         <div class="inner_container">
-            <h1 class="header">Hej {{ name|split(' ')|first }}, witamy!</h1>
+            <h1 class="header">{{ 'confirm_email.header'|trans({ '%name%': name|split(' ')|first }) }}</h1>
+
             <p class="paragraph">
-                Dziękujemy za rejestrację w <span class="bold">AT Cloud</span>.
-                Aby aktywować swoje konto, zaloguj się, a następnie wprowadź
-                kod znajdujący się poniżej:
+                {{ 'confirm_email.content'|trans|replace({ '[': '<span class="bold">', ']': '</span>' })|raw }}
             </p>
 
             <h2 class="code">{{ code }}</h2>
 
             <div class="paragraph">
-                Jeśli nie chcesz się zarejestrować, zignoruj tę wiadomość.
+                {{ 'confirm_email.ignore_email'|trans }}
             </div>
+
             <div class="footer">
-                Z wyrazami szacunku,
+                {{ 'confirm_email.signature.regards'|trans }}
                 <br/>
-                Zespół <span class="bold">AT Cloud</span>
+                {{ 'confirm_email.signature.team'|trans }}
                 <br/>
-                <a class="link" href="https://www.archi-tektur.pl">www.archi-tektur.pl</a>
+                <a class="link" href="https://atcloud.pro">atcloud.pro</a>
             </div>
         </div>
     </div>
