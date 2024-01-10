@@ -4,25 +4,19 @@ declare(strict_types=1);
 
 namespace App\AccountManager\UI\Action\Gui;
 
-use App\AccountManager\Domain\Service\UserPasswordChanger\PasswordChangerInterface;
+use App\AccountManager\Application\Command\ChangePasswordCommand;
 use App\AccountManager\Domain\UserRole;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Form\ChangePasswordType;
 use App\AccountManager\UI\Form\Data\ChangePasswordData;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-final class ChangePasswordAction extends AbstractController
+final class ChangePasswordAction extends AbstractCommandBusAwareAction
 {
-    private readonly PasswordChangerInterface $userPasswordChanger;
-
-    public function __construct(PasswordChangerInterface $userPasswordChanger)
-    {
-        $this->userPasswordChanger = $userPasswordChanger;
-    }
-
     #[IsGranted(UserRole::ROLE_USER)]
     #[Route(
         '/{_locale}/account/me/change-password',
@@ -31,6 +25,9 @@ final class ChangePasswordAction extends AbstractController
     )]
     public function __invoke(Request $request): Response
     {
+        /** @var User $user */
+        $user = $this->getUser();
+
         $form = $this->createForm(ChangePasswordType::class);
         $form->handleRequest($request);
 
@@ -43,7 +40,9 @@ final class ChangePasswordAction extends AbstractController
 
         /** @var ChangePasswordData $formData */
         $formData = $form->getData();
-        $this->userPasswordChanger->changePassword($formData->newPassword);
+
+        $command = new ChangePasswordCommand($user->getId(), $formData->newPassword);
+        $this->do($command);
 
         return $this->redirectToRoute('app.account.view');
     }

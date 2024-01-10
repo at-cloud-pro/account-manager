@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\AccountManager\UI\Command;
 
 use App\AccountManager\Domain\Service\UserFactory\UserFactoryInterface;
-use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Domain\UserRegistrationSource;
 use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;

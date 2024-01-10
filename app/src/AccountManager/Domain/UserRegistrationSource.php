@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\Domain\Service\UserFactory;
+namespace App\AccountManager\Domain;
 
 enum UserRegistrationSource: string
 {

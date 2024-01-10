@@ -6,7 +6,7 @@ namespace App\AccountManager\UI\Action\Gui\SignUp;
 
 use App\AccountManager\Application\Event\UserWasCreatedEvent;
 use App\AccountManager\Domain\Service\UserFactory\UserFactoryInterface;
-use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Domain\UserRegistrationSource;
 use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use App\AccountManager\UI\Form\Data\SignUpFormData;
