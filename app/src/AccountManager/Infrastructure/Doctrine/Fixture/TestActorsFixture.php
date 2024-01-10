@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\AccountManager\Infrastructure\Doctrine\Fixture;
 
 use App\AccountManager\Domain\Service\UserFactory\UserFactoryInterface;
-use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Domain\UserRegistrationSource;
 use App\AccountManager\Domain\UserRole;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;

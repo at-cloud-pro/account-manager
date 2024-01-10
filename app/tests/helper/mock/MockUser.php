@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\helper\mock;
 
-use App\AccountManager\Domain\Service\UserFactory\UserRegistrationSource;
+use App\AccountManager\Domain\UserRegistrationSource;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Uid\Uuid;
 
