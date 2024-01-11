@@ -2,3 +2,4 @@ flashes:
   account_manager:
     2fa_enabled: 'Autoryzacja dwuskładnikowa została włączona.'
     2fa_disabled: 'Autoryzacja dwuskładnikowa została wyłączona.'
+    password_changed: 'Twoje hasło zostało zmienione pomyślnie.'
