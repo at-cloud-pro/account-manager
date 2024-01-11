@@ -12,7 +12,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 
 #[AsEventListener(event: UserPasswordWasChangedEvent::class)]
-final readonly class SendEmailWhenUserChangesPassword
+final readonly class SendEmailWhenUserChangesPasswordListener
 {
     public function __construct(
         private MailerInterface $mailer,
