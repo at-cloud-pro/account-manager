@@ -9,7 +9,9 @@ use App\AccountManager\Domain\UserRole;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\UI\Form\ChangePasswordType;
 use App\AccountManager\UI\Form\Data\ChangePasswordData;
+use App\AccountManager\UI\Session\FlashMessages;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
+use App\Common\UI\Session\FlashTypes;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -44,6 +46,8 @@ final class ChangePasswordAction extends AbstractCommandBusAwareAction
         $command = new ChangePasswordCommand($user->getId(), $formData->newPassword);
         $this->do($command);
 
-        return $this->redirectToRoute('app.account.view');
+        $this->addFlash(FlashTypes::SUCCESS, FlashMessages::PASSWORD_CHANGED);
+
+        return $this->redirectToRoute('app.account.settings', ['userId' => $user->getId()]);
     }
 }

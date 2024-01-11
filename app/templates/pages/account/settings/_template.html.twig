@@ -1,6 +1,10 @@
 {% extends 'pages/account/_template.html.twig' %}
 {% trans_default_domain 'account' %}
 
+{% set settingPageHasCustomFlashLogic = app.current_route in [
+    'app.account.settings',
+] %}
+
 {% block account_dashboard_body %}
     <div class="row gx-4 gx-xl-5 mt-4">
         <div class="col-12 col-md-4 col-xl-3 mb-4 mb-md-0">
@@ -34,7 +38,10 @@
             </twig:Navigation:SideNavigation>
         </div>
         <div class="col-12 col-md-8 col-xl-9">
-            {% include 'pages/account/common/_flashes.html.twig' %}
+
+            {% if settingPageHasCustomFlashLogic == false %}
+                {% include 'pages/account/common/_flashes.html.twig' %}
+            {% endif %}
             {% block account_settings_dashboard_body %}
             {% endblock %}
         </div>
