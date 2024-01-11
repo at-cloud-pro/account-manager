@@ -14,7 +14,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
-#[AsEventListener(event: ServiceWasCreatedEvent::class, method: '__invoke')]
+#[AsEventListener(event: ServiceWasCreatedEvent::class)]
 final class UserCreateServiceListener
 {
     private UserStoreInterface $userStore;
