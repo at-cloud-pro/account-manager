@@ -11,7 +11,7 @@ Feature:
             | currentPassword    | awesomealice  |
             | newPassword.first  | AwesomeAlice2 |
             | newPassword.second | AwesomeAlice2 |
-        Then I expect to be on "/en/account"
+        Then I expect to be on "/en/account/c8200823-04a2-4bb7-b0e1-563e02bb9dda/settings/general"
 
     Scenario: I can easily withdraw from the form
         Given I am signed in as "alice.doe@example.com"

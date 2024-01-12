@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.20.0 (2024-01-12)
+### Added
+- user gets email when his 2fa is being disabled
+### Changed
+- modernized email sending infrastructure
+- emails have new design and are more consistent
+- improved user experience around password change feature
+### Fixed
+- cancel button on 2fa code screen is now visible on dark mode
+
 ## 3.19.0 (2024-01-08)
 ### Added
 - added support for dark mode in app ui
