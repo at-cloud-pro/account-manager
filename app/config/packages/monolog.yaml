@@ -37,7 +37,7 @@ when@prod:
         action_level: error
         handler: nested
         excluded_http_codes: [ 404, 405 ]
-        buffer_size: 500
+        buffer_size: 50
       nested:
         type: stream
         path: php://stderr
@@ -51,3 +51,4 @@ when@prod:
         type: stream
         channels: [ deprecation ]
         path: php://stderr
+        formatter: monolog.formatter.json
