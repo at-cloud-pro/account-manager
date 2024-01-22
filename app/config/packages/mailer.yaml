@@ -1,6 +1,6 @@
 framework:
   mailer:
-    dsn: '%env(resolve:MAILER_DSN)%'
+    dsn: '%env(MAILER_DSN)%'
     envelope:
       sender: 'AT Cloud <noreply@atcloud.pro>'
     headers:
