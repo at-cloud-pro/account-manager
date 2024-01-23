@@ -10,7 +10,7 @@ use App\AccountManager\UI\Form\UpdateBillingDataForm;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class UpdateBillingDataAction extends AbstractCommandBusAwareAction
 {

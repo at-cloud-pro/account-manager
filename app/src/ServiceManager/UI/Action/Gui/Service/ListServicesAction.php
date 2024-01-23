@@ -9,7 +9,7 @@ use App\ServiceManager\Application\Query\ListServicesQuery;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class ListServicesAction extends AbstractController
 {

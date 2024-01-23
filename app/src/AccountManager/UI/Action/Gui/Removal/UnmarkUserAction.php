@@ -7,7 +7,7 @@ namespace App\AccountManager\UI\Action\Gui\Removal;
 use App\AccountManager\Application\Command\UnmarkUserCommand;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 

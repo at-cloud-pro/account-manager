@@ -84,6 +84,9 @@ class Service
     #[ORM\Column(length: 255, nullable: true)]
     private null|string $url = null;
 
+    #[ORM\Column]
+    private bool $isRoleAuthorizationEnabled = false;
+
     public function __construct(Uuid $id, string $friendlyName, string $canonicalName, User $creator)
     {
         $this->id = $id;
@@ -304,5 +307,20 @@ class Service
         }
 
         return new ServiceUrl($this->url);
+    }
+
+    public function isRoleAuthorizationEnabled(): bool
+    {
+        return $this->isRoleAuthorizationEnabled;
+    }
+
+    public function enableRoleAuthorization(): void
+    {
+        $this->isRoleAuthorizationEnabled = true;
+    }
+
+    public function disableRoleAuthorization(): void
+    {
+        $this->isRoleAuthorizationEnabled = false;
     }
 }

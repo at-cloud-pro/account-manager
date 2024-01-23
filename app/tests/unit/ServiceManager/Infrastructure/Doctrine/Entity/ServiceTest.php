@@ -156,4 +156,46 @@ final class ServiceTest extends TestCase
 
         self::assertEquals(new ServiceTagList(), $service->getTags());
     }
+
+    public function testDefaultRoleAuthenticationIsDisabled(): void
+    {
+        $mockUser = $this->createStub(User::class);
+        $service = new Service(
+            Uuid::v4(),
+            'Test Service',
+            'test_service',
+            $mockUser
+        );
+
+        self::assertFalse($service->isRoleAuthorizationEnabled());
+    }
+
+    public function testRoleAuthenticationCanBeEnabled(): void
+    {
+        $mockUser = $this->createStub(User::class);
+        $service = new Service(
+            Uuid::v4(),
+            'Test Service',
+            'test_service',
+            $mockUser
+        );
+        $service->enableRoleAuthorization();
+
+        self::assertTrue($service->isRoleAuthorizationEnabled());
+    }
+
+    public function testRoleAuthenticationCanBeDisabled(): void
+    {
+        $mockUser = $this->createStub(User::class);
+        $service = new Service(
+            Uuid::v4(),
+            'Test Service',
+            'test_service',
+            $mockUser
+        );
+        $service->enableRoleAuthorization();
+        $service->disableRoleAuthorization();
+
+        self::assertFalse($service->isRoleAuthorizationEnabled());
+    }
 }

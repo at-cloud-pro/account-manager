@@ -14,7 +14,7 @@ use App\AccountManager\UI\Form\Data\ChangeLocalizationSettingsData;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class ChangeLocalizationSettingsAction extends AbstractCommandBusAwareAction

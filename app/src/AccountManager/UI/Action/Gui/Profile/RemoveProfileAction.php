@@ -10,7 +10,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class RemoveProfileAction extends AbstractCommandBusAwareAction
