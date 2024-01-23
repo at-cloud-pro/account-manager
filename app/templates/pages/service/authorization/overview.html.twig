@@ -5,7 +5,7 @@
 {% block service_dashboard_body %}
     <div class="mt-4">
         <twig:SectionHeader text="{{ 'authorization_overview.heading'|trans }}" />
-        <div class="row">
+        <div class="row mb-5">
             <div class="col-12 col-md-4 col-xl-3">
                 <img
                     src="{{ asset('image/undraw/setup_wizard.svg') }}"
@@ -67,6 +67,23 @@
                             {% endif %}
                         </ul>
                     {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <twig:SectionHeader text="{{ 'authorization_overview.role_based.heading'|trans }}" />
+        <div class="row justify-content-center mb-5">
+            <div class="col-12 col-md-8 col-xl-6">
+                <div class="text-center">
+                    <img class="d-block mx-auto my-5" height="150" src="{{ asset('image/undraw/advanced_customization.svg') }}" alt="">
+                    <h2>{{ 'authorization_overview.role_based.coming_soon_header'|trans }}</h2>
+                    <p class="text-secondary">
+                        {{ 'authorization_overview.role_based.coming_soon_body'|trans|replace({
+                            '[': '<strong>',
+                            ']': '</strong>',
+                            '<>': '&nbsp;'
+                        })|raw }}
+                    </p>
                 </div>
             </div>
         </div>

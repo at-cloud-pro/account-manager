@@ -61,6 +61,13 @@ authorization_overview:
   heading: 'Dostęp oparty o kryteria'
   wizard_description: 'Aby skonfigurować ustawienia dostępu oparte o kryteria, użyj kreatora poniżej.'
   launch_wizard_button: 'Uruchom kreator ustawień dostępu'
+  role_based:
+    heading: 'Dostęp oparty o role'
+    coming_soon_header: 'Zarządzaj rolami użytkowników z łatwością'
+    coming_soon_body: 'Dostęp oparty o role umożliwia użytkownikom łatwe definiowanie i zarządzanie rolami w aplikacji.
+    Dzięki integracji z naszym API, przyśpieszysz proces tworzenia usług, zapewnisz bezpieczeństwo i centralizację
+    ustawień dostępu. Intuicyjny interfejs ułatwia zarządzanie uprawnieniami. Planowana premiera funkcji to
+    [22<>lutego<>2024]. Więcej informacji wkrótce!'
 
 authorization_wizard:
   header: 'Kreator ustawień dostępu'

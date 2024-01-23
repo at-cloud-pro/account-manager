@@ -59,6 +59,13 @@ authorization_overview:
   heading: 'Criteria-based authorization'
   wizard_description: 'To configure how users are allowed to sign in to your service, use our authorization wizard.'
   launch_wizard_button: 'Launch authorization wizard'
+  role_based:
+    heading: 'Role-based authorization'
+    coming_soon_header: 'Manage roles for your users with ease'
+    coming_soon_body: 'Role-based access allows users to easily define and manage roles within the application. With
+    integration to our API, you will accelerate your service development process, ensuring security and centralization
+    of access settings. An intuitive interface facilitates permission management. The planned feature launch date is
+    [February<>22,<>2024]. More information coming soon!'
 
 authorization_wizard:
   header: 'Authorization wizard'
