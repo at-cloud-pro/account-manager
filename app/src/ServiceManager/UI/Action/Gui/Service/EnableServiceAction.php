@@ -9,7 +9,7 @@ use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Application\Command\EnableServiceCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class EnableServiceAction extends AbstractCommandBusAwareAction

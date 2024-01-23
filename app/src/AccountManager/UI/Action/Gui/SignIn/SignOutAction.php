@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\AccountManager\UI\Action\Gui\SignIn;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class SignOutAction extends AbstractController
 {

@@ -7,7 +7,7 @@ namespace App\Landing\UI\Action;
 use App\Landing\Domain\Service\ChangelogProviderInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class ChangelogAction extends AbstractController
 {

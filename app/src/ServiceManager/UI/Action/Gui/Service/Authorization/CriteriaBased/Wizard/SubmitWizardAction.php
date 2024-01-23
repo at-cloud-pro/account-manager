@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\Wizard;
+namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\CriteriaBased\Wizard;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\UI\State\AuthorizationWizardState;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class SubmitWizardAction extends AbstractCommandBusAwareAction
 {
