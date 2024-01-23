@@ -349,7 +349,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         /** @var User $albert */
         $albert = $this->getReference('albert.doe@example.com');
         $albertMember = new ServiceBoard(
-            Uuid::fromString('affeadd8-6140-4354-ad4e-38c8f2de17a9`'),
+            Uuid::fromString('affeadd8-6140-4354-ad4e-38c8f2de17a9'),
             $albert,
             $service7,
             ServiceBoardMemberType::Manager
