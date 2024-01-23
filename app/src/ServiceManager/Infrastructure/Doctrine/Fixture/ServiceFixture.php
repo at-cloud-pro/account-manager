@@ -14,6 +14,7 @@ use App\ServiceManager\Domain\Authorization\Context\AuthorizationContext;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationContextBuilder;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory;
 use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
+use App\ServiceManager\Domain\Description\EmptyServiceDescription;
 use App\ServiceManager\Domain\Description\ServiceDescription;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceEnvironmentType;
@@ -41,6 +42,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         $this->loadMockService4($manager, $susanTheServiceOwner);
         $this->loadMockService5($manager, $susanTheServiceOwner);
         $this->loadMockService6($manager, $susanTheServiceOwner);
+        $this->loadMockService7($manager, $susanTheServiceOwner);
 
         $manager->flush();
     }
@@ -312,5 +314,46 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
 
         $manager->persist($service6);
         $this->addReference($service6->getId()->toRfc4122(), $service6);
+    }
+
+    public function loadMockService7(ObjectManager $manager, User $owner): void
+    {
+        $service7 = new Service(
+            Uuid::fromString('2c84e721-653e-491c-aefb-25ad91dd2946'),
+            'Mock MockService 7',
+            'mock_service_7',
+            $owner
+        );
+
+        $description = new EmptyServiceDescription();
+        $service7->setDescription($description);
+
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service7->setTags($tagsList);
+
+        $env10 = new ServiceEnvironment(
+            Uuid::fromString('a5cc1ff7-adab-46f4-bd43-90480fb27843'),
+            'https://mock-domain-10.com',
+            '/mock-url-10',
+            'prod',
+            ServiceEnvironmentType::Production
+        );
+        $service7->addEnvironment($env10);
+        $service7->enableRoleAuthorization();
+
+        $manager->persist($service7);
+        $this->addReference($service7->getId()->toRfc4122(), $service7);
+
+        /** @var User $albert */
+        $albert = $this->getReference('albert.doe@example.com');
+        $albertMember = new ServiceBoard(
+            Uuid::fromString('affeadd8-6140-4354-ad4e-38c8f2de17a9`'),
+            $albert,
+            $service7,
+            ServiceBoardMemberType::Manager
+        );
+        $manager->persist($albertMember);
     }
 }

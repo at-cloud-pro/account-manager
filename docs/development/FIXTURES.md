@@ -39,14 +39,15 @@ accounts must use authenticator app.
 ### Services, environments and board
 Fixtures are configured in this class: 'App\ServiceManager\Infrastructure\Doctrine\Fixture\ServiceFixture`
 
-| Service name       | Canonical name | Service identifier (uuid v4)           | board members and their role                   | environments     | status     | authorization                                                                   |
-|--------------------|----------------|----------------------------------------|------------------------------------------------|------------------|------------|---------------------------------------------------------------------------------|
-| Mock MockService 1 | mock_service_1 | `942374d2-57d5-4deb-80c6-68713b3dbcd9` | __Susan Doe__ (owner), __Albert Doe__ (member) | dev, prod        | turned on  | allow all                                                                       |
-| Mock MockService 2 | mock_service_2 | `e01ab6f5-782d-4af2-a188-56d14958d986` | __Susan Doe__ (owner)                          | prod, stage, dev | turned off | allow all                                                                       |
-| Mock MockService 3 | mock_service_3 | `f855f0dc-cca5-41b6-abe7-3510acbca887` | __Susan Doe__ (owner)                          | prod             | turned on  | allow all                                                                       |
-| Mock MockService 4 | mock_service_4 | `1fb2619a-8aa5-4928-9f98-953fac7b283c` | __Susan Doe__ (owner)                          | prod             | turned on  | allow all except `albert.doe@example.com` email and `anotherexample.com` domain |
-| Mock MockService 5 | mock_service_4 | `b1e007d5-f401-484d-b733-8a7a24d326cf` | __Susan Doe__ (owner)                          | prod             | turned on  | deny all except `albert.doe@example.com` email and `anotherexample.com` domain  |
-| Mock MockService 6 | mock_service_4 | `2cd114f0-9b94-40d3-a18c-01ab2ce93f53` | __Susan Doe__ (owner)                          | prod             | turned on  | deny all                                                                        |
+| Service name       | Canonical name | Service identifier (uuid v4)           | board members and their role                                          | environments     | status     | authorization                                                                    |
+|--------------------|----------------|----------------------------------------|-----------------------------------------------------------------------|------------------|------------|----------------------------------------------------------------------------------|
+| Mock MockService 1 | mock_service_1 | `942374d2-57d5-4deb-80c6-68713b3dbcd9` | __Susan Doe__ (owner), __Albert Doe__ (member), __Rita Doe__ (member) | dev, prod        | turned on  | allow all                                                                        |
+| Mock MockService 2 | mock_service_2 | `e01ab6f5-782d-4af2-a188-56d14958d986` | __Susan Doe__ (owner)                                                 | prod, stage, dev | turned off | allow all                                                                        |
+| Mock MockService 3 | mock_service_3 | `f855f0dc-cca5-41b6-abe7-3510acbca887` | __Susan Doe__ (owner)                                                 | prod             | turned on  | allow all                                                                        |
+| Mock MockService 4 | mock_service_4 | `1fb2619a-8aa5-4928-9f98-953fac7b283c` | __Susan Doe__ (owner)                                                 | prod             | turned on  | allow all except `albert.doe@example.com` email and `anotherexample.com` domain  |
+| Mock MockService 5 | mock_service_5 | `b1e007d5-f401-484d-b733-8a7a24d326cf` | __Susan Doe__ (owner)                                                 | prod             | turned on  | deny all except `albert.doe@example.com` email and `anotherexample.com` domain   |
+| Mock MockService 6 | mock_service_6 | `2cd114f0-9b94-40d3-a18c-01ab2ce93f53` | __Susan Doe__ (owner)                                                 | prod             | turned on  | deny all                                                                         |
+| Mock MockService 7 | mock_service_7 | `2c84e721-653e-491c-aefb-25ad91dd2946` | __Susan Doe__ (owner), __Albert Doe__ (member)                        | prod             | turned on  | deny all, roles enabled                                                          |
 
 
 ## Additional information
