@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.21.0 (2024-01-24)
+### Added
+- user can see the spotlight of roles management feature
+- user can enable and disable role management (feature temporarily disabled)
+### Updated
+- updated project dependencies
+- upgraded project to Symfony 7.0
+
 ## 3.20.0 (2024-01-12)
 ### Added
 - user gets email when his 2fa is being disabled
