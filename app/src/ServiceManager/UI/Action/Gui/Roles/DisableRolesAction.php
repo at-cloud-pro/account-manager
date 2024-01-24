@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\RoleBased;
+namespace App\ServiceManager\UI\Action\Gui\Roles;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Application\Command\DisableRoleAuthorizationCommand;
@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DisableRolesAction extends AbstractCommandBusAwareAction
 {
     #[Route(
-        '/{_locale}/service/{service}/disable-roles',
+        '/{_locale}/service/{service}/roles/disable',
         name: 'app.service.disable-roles',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

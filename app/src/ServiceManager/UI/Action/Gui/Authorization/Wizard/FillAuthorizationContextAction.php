@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\CriteriaBased;
+namespace App\ServiceManager\UI\Action\Gui\Authorization\Wizard;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Domain\Authorization\Factory\AuthorizationContextBuilder;

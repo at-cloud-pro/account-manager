@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\CriteriaBased;
+namespace App\ServiceManager\UI\Action\Gui\Authorization\Wizard;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class SubmitWizardAction extends AbstractCommandBusAwareAction
+final class AbandonWizardAction extends AbstractCommandBusAwareAction
 {
     private AuthorizationWizardState $authorizationWizardState;
 
@@ -21,18 +21,17 @@ final class SubmitWizardAction extends AbstractCommandBusAwareAction
     }
 
     #[Route(
-        '/{_locale}/service/{service}/authorization-wizard/submit',
-        name: 'app.service.authorization-wizard-submit',
+        '/{_locale}/service/{service}/authorization-wizard/abandon',
+        name: 'app.service.abandon-authorization-wizard',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
     public function __invoke(Request $request, Service $service): Response
     {
         $this->denyAccessUnlessGranted('view', $service);
+        $this->authorizationWizardState->clear();
 
-        return $this->render('pages/service/authorization/wizard/authorization_wizard_summary.html.twig', [
-            'service' => $service,
-            'type' => $this->authorizationWizardState->getType(),
-            'context' => $this->authorizationWizardState->getContext(),
+        return $this->redirectToRoute('app.service.authorization', [
+            'service' => $service->getId(),
         ]);
     }
 }
