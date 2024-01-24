@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ServiceManager\UI\Action\Gui\Service\Authorization\RoleBased;
+namespace App\ServiceManager\UI\Action\Gui\Roles;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\ServiceManager\Application\Command\EnableRoleAuthorizationCommand;
@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class EnableRolesAction extends AbstractCommandBusAwareAction
 {
     #[Route(
-        '/{_locale}/service/{service}/enable-roles',
+        '/{_locale}/service/{service}/roles/enable',
         name: 'app.service.enable-roles',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
