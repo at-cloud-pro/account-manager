@@ -8,6 +8,8 @@ tabs:
   access_management: 'Dostęp'
   roles: 'Role'
   settings: 'Ustawienia'
+  badge:
+    soon: 'Wkrótce'
 
 list:
   create_new_service_button: 'Stwórz nową usługę'

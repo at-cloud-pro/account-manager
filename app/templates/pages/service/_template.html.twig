@@ -52,6 +52,7 @@
                         text="{{ 'tabs.roles'|trans({}, 'service') }}"
                         icon="fa-tower-control"
                         highlightRoutes="{{ ['app.service.roles'] }}"
+                        badge="{{ 'tabs.badge.soon'|trans({}, 'service') }}"
                     />
                     <twig:Navigation:LocalNavigationItem
                         url="{{ url('app.service.settings', {'service': service.id}) }}"
