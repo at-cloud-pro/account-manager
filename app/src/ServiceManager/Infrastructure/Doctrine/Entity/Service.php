@@ -27,7 +27,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ServiceRepository::class)]
-#[ORM\Table(name: 'external_service')]
+#[ORM\Table(name: 'service')]
 class Service
 {
     #[ORM\Id]
@@ -73,6 +73,13 @@ class Service
         orphanRemoval: true
     )]
     private Collection $board;
+
+    /** @var Collection<ServiceRole> */
+    #[ORM\OneToMany(
+        mappedBy: 'service',
+        targetEntity: ServiceRole::class
+    )]
+    private Collection $roles;
 
     #[ORM\Column(length: 255)]
     private string $authorizationType;
@@ -322,5 +329,11 @@ class Service
     public function disableRoleAuthorization(): void
     {
         $this->isRoleAuthorizationEnabled = false;
+    }
+
+    /** @return Collection<int, ServiceRole> */
+    public function getRoles(): Collection
+    {
+        return $this->roles;
     }
 }
