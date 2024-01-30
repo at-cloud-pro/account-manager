@@ -38,8 +38,8 @@ Feature:
         When I go to "/en/service/create"
         Then I expect response status code to be 200
         When I submit the "create_service" form with:
-            | friendlyName  | New Test Service   |
-            | canonicalName | new_test_service   |
+            | friendlyName  | New Test Service |
+            | canonicalName | new_test_service |
         Then I expect to be on "/en/service"
         And I see entity "Service" in the database:
         """

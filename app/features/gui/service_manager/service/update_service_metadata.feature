@@ -8,9 +8,9 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/update-metadata"
         Then I expect response status code to be 200
         When I submit the "update_service_metadata" form with:
-            | description   | changed lorem ipsum        |
-            | tags          | test-tag, another-test-tag |
-            | url           | https://changed-test.com   |
+            | description | changed lorem ipsum        |
+            | tags        | test-tag, another-test-tag |
+            | url         | https://changed-test.com   |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9"
         And I see entity "Service" in the database:
         """
@@ -39,9 +39,9 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/update-metadata"
         Then I expect response status code to be 200
         When I submit the "update_service_metadata" form with:
-            | description   | changed lorem ipsum        |
-            | tags          | test-tag, another-test-tag |
-            | url           | https://changed-test.com   |
+            | description | changed lorem ipsum        |
+            | tags        | test-tag, another-test-tag |
+            | url         | https://changed-test.com   |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9"
         And I see entity "Service" in the database:
         """
@@ -57,9 +57,9 @@ Feature:
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/update-metadata"
         Then I expect response status code to be 200
         When I submit the "update_service_metadata" form with:
-            | description   | changed lorem ipsum        |
-            | tags          | test-tag, another-test-tag |
-            | url           | https://changed-test.com   |
+            | description | changed lorem ipsum        |
+            | tags        | test-tag, another-test-tag |
+            | url         | https://changed-test.com   |
         Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9"
         And I see entity "Service" in the database:
         """
