@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ServiceBoardRepository::class)]
-#[ORM\Table(name: 'external_service_board')]
+#[ORM\Table(name: 'service_board')]
 class ServiceBoard
 {
     #[ORM\Id]
@@ -23,7 +23,7 @@ class ServiceBoard
     private User $user;
 
     #[ORM\ManyToOne(inversedBy: 'board')]
-    #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
+    #[ORM\JoinColumn(name: 'service_id', nullable: false)]
     private Service $service;
 
     #[ORM\Column(type: 'string', length: 255)]

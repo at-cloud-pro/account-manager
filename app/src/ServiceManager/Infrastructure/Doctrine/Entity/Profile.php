@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ProfileRepository::class)]
-#[ORM\Index(columns: ['user_id', 'external_service_id'])]
+#[ORM\Index(columns: ['user_id', 'service_id'])]
 class Profile
 {
     #[ORM\Id]
@@ -22,7 +22,7 @@ class Profile
     private User $user;
 
     #[ORM\ManyToOne(inversedBy: 'profiles')]
-    #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
+    #[ORM\JoinColumn(name: 'service_id', nullable: false)]
     private Service $service;
 
     #[ORM\Column(length: 255)]

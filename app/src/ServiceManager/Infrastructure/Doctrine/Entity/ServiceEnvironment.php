@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ServiceEnvironmentRepository::class)]
-#[ORM\Table(name: 'external_service_environment')]
+#[ORM\Table(name: 'service_environment')]
 class ServiceEnvironment
 {
     #[ORM\Id]
@@ -27,7 +27,7 @@ class ServiceEnvironment
     private string $name;
 
     #[ORM\ManyToOne(inversedBy: 'environments')]
-    #[ORM\JoinColumn(name: 'external_service_id', nullable: false)]
+    #[ORM\JoinColumn(name: 'service_id', nullable: false)]
     private ?Service $service = null;
 
     #[ORM\Column(length: 255)]
