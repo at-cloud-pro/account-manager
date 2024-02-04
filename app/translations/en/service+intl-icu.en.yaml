@@ -161,6 +161,7 @@ settings:
       header_add_button: 'Add new role'
       list:
         created_at: 'Created at'
+        edit: 'Edit'
         remove: 'Remove'
       no_roles_added:
         heading: 'No roles added yet.'
@@ -341,3 +342,11 @@ add_role:
     non_unique_friendly_name: 'Role with given friendly name already exists in this service. Choose new, unique friendly
     name.'
     non_unique_api_value: 'Role with given API value already exists in this service. Choose new, unique API value.'
+
+edit_role:
+  header: 'Edit role'
+  fields:
+    # fields are not changed from add_role
+    cancel: 'Cancel'
+    submit: 'Save changes'
+  # form_errors are not changed from add_role

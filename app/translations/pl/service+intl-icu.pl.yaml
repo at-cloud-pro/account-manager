@@ -163,6 +163,7 @@ settings:
       header_add_button: 'Dodaj nową rolę'
       list:
         created_at: 'Utworzono'
+        edit: 'Edytuj'
         remove: 'Usuń'
       no_roles_added:
         heading: 'Nie dodano jeszcze żadnych ról.'
@@ -346,3 +347,11 @@ add_role:
   form_errors:
     non_unique_friendly_name: 'Usługa o podanej nazwie już istnieje. Wybierz inną, unikalną nazwę.'
     non_unique_api_value: 'Usługa o podanej nazwie systemowej już istnieje. Wybierz inną, unikalną nazwę.'
+
+edit_role:
+  header: 'Edycja roli'
+  fields:
+    # fields are not changed from add_role
+    cancel: 'Anuluj'
+    submit: 'Zapisz zmiany'
+  # form_errors are not changed from add_role

@@ -5,4 +5,5 @@ flashes:
     password_changed: 'Twoje hasło zostało zmienione pomyślnie.'
   service:
     role_created: 'Rola została utworzona.'
+    role_edited: 'Zmiany w roli zostały zapisane.'
     role_removed: 'Rola została usunięta.'

@@ -32,11 +32,17 @@ final class ServiceRoleRepository extends ServiceEntityRepository implements Ser
     {
         $role = $this->find($id);
 
-        if ($role === null) {
+        if (null === $role) {
             throw ServiceRoleEntityException::notExists($id);
         }
 
         return $role;
+    }
+
+    public function save(ServiceRole $role): void
+    {
+        $entityManager = $this->getEntityManager();
+        $entityManager->persist($role);
     }
 
     public function remove(ServiceRole $role): void

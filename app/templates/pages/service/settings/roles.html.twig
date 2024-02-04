@@ -33,6 +33,12 @@
                         </div>
                     {% endif %}
                     <div class="ms-auto">
+                        <a href="{{ url('app.service.edit-role', {
+                            service: service.id,
+                            role: role.id
+                        }) }}" class="btn btn-outline-secondary btn-sm">
+                            {{ 'settings.roles.management.list.edit'|trans }}
+                        </a>
                         <a href="{{ url('app.service.remove-role', {
                             service: service.id,
                             role: role.id
