@@ -13,6 +13,9 @@ use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
 use App\ServiceManager\Domain\Description\AbstractServiceDescription;
 use App\ServiceManager\Domain\Description\EmptyServiceDescription;
 use App\ServiceManager\Domain\Description\ServiceDescription;
+use App\ServiceManager\Domain\Role\Description\AbstractRoleDescription;
+use App\ServiceManager\Domain\Role\Name\RoleFriendlyName;
+use App\ServiceManager\Domain\Role\Value\RoleApiValue;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceStatus;
 use App\ServiceManager\Domain\ServiceTag;
@@ -77,6 +80,7 @@ class Service
     /** @var Collection<ServiceRole> */
     #[ORM\OneToMany(
         mappedBy: 'service',
+        cascade: ['persist', 'remove'],
         targetEntity: ServiceRole::class
     )]
     private Collection $roles;
@@ -106,6 +110,7 @@ class Service
         $this->environments = new ArrayCollection();
         $this->profiles = new ArrayCollection();
         $this->board = new ArrayCollection();
+        $this->roles = new ArrayCollection();
 
         $owner = new ServiceBoard(
             Uuid::v4(),
@@ -335,5 +340,17 @@ class Service
     public function getRoles(): Collection
     {
         return $this->roles;
+    }
+
+    public function addRole(RoleFriendlyName $friendlyName, RoleApiValue $apiValue, AbstractRoleDescription $description): void
+    {
+        $role = new ServiceRole(
+            Uuid::v4(),
+            $friendlyName,
+            $apiValue,
+            $description,
+            $this
+        );
+        $this->roles->add($role);
     }
 }
