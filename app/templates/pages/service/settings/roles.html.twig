@@ -21,7 +21,7 @@
                             {{ role.apiValue.value }}
                         </span>
                         <span style="font-size: 0.8em;" class="d-block text-muted">
-                            {{ 'settings.roles.management.created_at'|trans }} {{ role.createdAt.format('Y-m-d H:i')}}
+                            {{ 'settings.roles.management.list.created_at'|trans }} {{ role.createdAt.format('Y-m-d H:i')}}
                             ({{ role.createdAt|ago }})
                         </span>
                     </div>
@@ -32,11 +32,14 @@
                             </span>
                         </div>
                     {% endif %}
-{#                    <div class="ms-auto">#}
-{#                        <a href="" class="btn btn-outline-danger btn-sm">#}
-{#                            {{ 'settings.managers.managers.list.remove'|trans }}#}
-{#                        </a>#}
-{#                    </div>#}
+                    <div class="ms-auto">
+                        <a href="{{ url('app.service.remove-role', {
+                            service: service.id,
+                            role: role.id
+                        }) }}" class="btn btn-outline-danger btn-sm">
+                            {{ 'settings.roles.management.list.remove'|trans }}
+                        </a>
+                    </div>
                 </div>
             {% endfor %}
         </div>
