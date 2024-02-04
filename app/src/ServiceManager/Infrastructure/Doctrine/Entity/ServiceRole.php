@@ -77,4 +77,19 @@ class ServiceRole
     {
         return $this->createdAt;
     }
+
+    public function updateApiValue(RoleApiValue $apiValue): void
+    {
+        $this->apiValue = $apiValue->value;
+    }
+
+    public function updateFriendlyName(RoleFriendlyName $friendlyName): void
+    {
+        $this->friendlyName = $friendlyName->value;
+    }
+
+    public function updateDescription(AbstractRoleDescription $description): void
+    {
+        $this->description = $description->getText();
+    }
 }
