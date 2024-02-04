@@ -1,13 +1,15 @@
 {% trans_default_domain 'flashes' %}
 
 {% for message in app.flashes('success') %}
-    <div class="alert alert-success">
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
         {{ message|trans }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 {% endfor %}
 
 {% for message in app.flashes('warning') %}
-    <div class="alert alert-warning">
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
         {{ message|trans }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 {% endfor %}
