@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Application\Command\Handler;
 
-use App\ServiceManager\Application\Command\AddRoleCommand;
+use App\ServiceManager\Application\Command\CreateRoleCommand;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-final readonly class AddRoleHandler
+final readonly class CreateRoleHandler
 {
     public function __construct(private ServiceStoreInterface $serviceStore) {}
 
-    public function __invoke(AddRoleCommand $command): void
+    public function __invoke(CreateRoleCommand $command): void
     {
         $service = $this->serviceStore->get($command->serviceId);
         $service->addRole(

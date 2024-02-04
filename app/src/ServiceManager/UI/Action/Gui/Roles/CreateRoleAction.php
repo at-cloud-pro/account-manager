@@ -5,15 +5,17 @@ declare(strict_types=1);
 namespace App\ServiceManager\UI\Action\Gui\Roles;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
-use App\ServiceManager\Application\Command\AddRoleCommand;
+use App\Common\UI\Session\FlashTypes;
+use App\ServiceManager\Application\Command\CreateRoleCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\UI\Form\CreateRoleType;
 use App\ServiceManager\UI\Form\Data\CreateRoleData;
+use App\ServiceManager\UI\Session\FlashMessages;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class AddRoleAction extends AbstractCommandBusAwareAction
+final class CreateRoleAction extends AbstractCommandBusAwareAction
 {
     #[Route(
         '{_locale}/service/{service}/settings/roles/new',
@@ -30,7 +32,7 @@ final class AddRoleAction extends AbstractCommandBusAwareAction
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            return $this->render('pages/service/roles/add_role_form.html.twig', [
+            return $this->render('pages/service/roles/create_role_form.html.twig', [
                 'service' => $service,
                 'form' => $form->createView(),
             ]);
@@ -39,13 +41,15 @@ final class AddRoleAction extends AbstractCommandBusAwareAction
         /** @var CreateRoleData $formData */
         $formData = $form->getData();
 
-        $command = new AddRoleCommand(
+        $command = new CreateRoleCommand(
             $service->getId(),
             $formData->friendlyName,
             $formData->apiValue,
             $formData->description
         );
+
         $this->do($command);
+        $this->addFlash(FlashTypes::SUCCESS, FlashMessages::SERVICE_ROLE_CREATED);
 
         return $this->redirectToRoute('app.service.roles-settings', ['service' => $service->getId()]);
     }

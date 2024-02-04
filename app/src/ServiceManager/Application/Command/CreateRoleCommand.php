@@ -9,7 +9,7 @@ use App\ServiceManager\Domain\Role\Name\RoleFriendlyName;
 use App\ServiceManager\Domain\Role\Value\RoleApiValue;
 use Symfony\Component\Uid\Uuid;
 
-final readonly class AddRoleCommand
+final readonly class CreateRoleCommand
 {
     public function __construct(
         public Uuid $serviceId,

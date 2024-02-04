@@ -1,6 +1,8 @@
 {% extends 'pages/service/_template.html.twig' %}
 {% trans_default_domain 'service' %}
 
+{% set settingPageHasCustomFlashLogic = app.current_route in [] %}
+
 {% block service_dashboard_body %}
     <div class="row gx-5 mt-4">
         <div class="col-3">
@@ -29,6 +31,9 @@
             </twig:Navigation:SideNavigation>
         </div>
         <div class="col-9">
+            {% if settingPageHasCustomFlashLogic == false %}
+                {% include 'pages/account/common/_flashes.html.twig' %}
+            {% endif %}
             {% block service_settings_dashboard_body %}
             {% endblock %}
         </div>
