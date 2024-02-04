@@ -159,7 +159,9 @@ settings:
     management:
       header: 'Roles management'
       header_add_button: 'Add new role'
-      created_at: 'Created at'
+      list:
+        created_at: 'Created at'
+        remove: 'Remove'
       no_roles_added:
         heading: 'No roles added yet.'
         text: 'Roles are used to manage access inside your service. You have to create roles first, then you can assign

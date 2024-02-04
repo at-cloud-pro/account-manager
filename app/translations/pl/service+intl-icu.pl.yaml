@@ -161,7 +161,9 @@ settings:
     management:
       header: 'Zarządzanie rolami'
       header_add_button: 'Dodaj nową rolę'
-      created_at: 'Utworzono'
+      list:
+        created_at: 'Utworzono'
+        remove: 'Usuń'
       no_roles_added:
         heading: 'Nie dodano jeszcze żadnych ról.'
         text: 'Role używane są do zarządzania dostępem w Twojej aplikacji. Utwórz nową rolę, a następnie przypisz ją do
