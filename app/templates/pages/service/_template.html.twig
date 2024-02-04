@@ -20,7 +20,8 @@
                 'app.service.show-environment',
                 'app.service.authorization',
                 'app.service.roles',
-                'app.service.manager-settings'
+                'app.service.roles-settings',
+                'app.service.manager-settings',
             ] %}
                 <twig:Navigation:LocalNavigation>
                     <twig:Navigation:LocalNavigationItem
@@ -58,7 +59,11 @@
                         url="{{ url('app.service.settings', {'service': service.id}) }}"
                         text="{{ 'tabs.settings'|trans({}, 'service') }}"
                         icon="fa-gear"
-                        highlightRoutes="{{ ['app.service.settings', 'app.service.manager-settings'] }}"
+                        highlightRoutes="{{ [
+                            'app.service.settings',
+                            'app.service.roles-settings',
+                            'app.service.manager-settings',
+                        ] }}"
                     />
                 </twig:Navigation:LocalNavigation>
             {% endif %}

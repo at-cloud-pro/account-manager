@@ -1,0 +1,56 @@
+{% extends 'pages/form_starter.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block form_body %}
+    <h2 class="my-3">{{ 'add_role.header'|trans }}</h2>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.friendlyName, {
+            label: 'add_role.fields.friendly_name.label',
+            help: 'add_role.fields.friendly_name.help',
+            attr: {
+                placeholder: 'add_role.fields.friendly_name.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+        {{ form_row(form.apiValue, {
+            label: 'add_role.fields.api_value.label',
+            help: 'add_role.fields.api_value.help',
+            attr: {
+                placeholder: 'add_role.fields.api_value.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+        {{ form_row(form.description, {
+            label: 'add_role.fields.description.label',
+            help: 'add_role.fields.description.help',
+            attr: {
+                placeholder: 'add_role.fields.description.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('app.service.roles-settings', {'service': service.id}) }}"
+               class="btn btn-light border me-2">
+                {{ 'add_role.fields.cancel'|trans }}
+            </a>
+            {{ form_widget(form.save, {
+                label: 'add_role.fields.submit',
+                attr: { class: 'btn-success' }
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

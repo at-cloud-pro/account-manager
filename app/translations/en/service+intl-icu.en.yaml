@@ -65,6 +65,7 @@ authorization_overview:
 
 roles_overview:
     heading: 'Roles management'
+    button: 'Add new role'
     coming_soon_header: 'Manage roles for your users with ease'
     coming_soon_body: 'Role-based access allows users to easily define and manage roles within the application. With
     integration to our API, you will accelerate your service development process, ensuring security and centralization
@@ -139,6 +140,7 @@ authorization_wizard:
 settings:
   menu:
     general: 'General'
+    roles: 'Roles'
     managers: 'Managers'
   general:
     title: 'Danger zone'
@@ -153,6 +155,16 @@ settings:
       label: 'This action cannot be undone. All the data regarding given service will be removed, including users
       authorization history, access logs and corresponding telemetry.'
       button: 'Irreversibly remove the service'
+  roles:
+    management:
+      header: 'Roles management'
+      header_add_button: 'Add new role'
+      created_at: 'Created at'
+      no_roles_added:
+        heading: 'No roles added yet.'
+        text: 'Roles are used to manage access inside your service. You have to create roles first, then you can assign
+        them to users. Create first role now!'
+        button: 'Add new role'
   managers:
     managers:
       header: 'Service managers'
@@ -305,3 +317,25 @@ update_service_metadata:
       help: 'URL displayed near your service name. It will be visible for the end user, you may leave this field empty.'
     cancel: 'Cancel'
     submit: 'Save changes'
+
+add_role:
+  header: 'Add new role'
+  fields:
+    friendly_name:
+      label: 'Role name'
+      help: 'Role name is displayed in the user interface, on the profile list. It should be short, concise and
+      user-friendly. Examples: Platform Administrator, Customer Support Member.'
+    api_value:
+      label: 'Role API value'
+      help: 'Role API value is used to identify role in the API. Use any value that will be easy to parse for you in
+      your app. Examples: ROLE_USER, CUSTOMER_SUPPORT_MEMBER.'
+    description:
+      label: 'Description'
+      help: 'Description will be visible on the role list. You may describe here what is the role purpose for other
+      service managers. You may leave this field empty.'
+    cancel: 'Cancel'
+    submit: 'Add new role'
+  form_errors:
+    non_unique_friendly_name: 'Role with given friendly name already exists in this service. Choose new, unique friendly
+    name.'
+    non_unique_api_value: 'Role with given API value already exists in this service. Choose new, unique API value.'

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
 
+use App\ServiceManager\Domain\Role\Description\AbstractRoleDescription;
+use App\ServiceManager\Domain\Role\Description\EmptyRoleDescription;
+use App\ServiceManager\Domain\Role\Description\RoleDescription;
+use App\ServiceManager\Domain\Role\Name\RoleFriendlyName;
+use App\ServiceManager\Domain\Role\Value\RoleApiValue;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceRoleRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
@@ -32,12 +37,12 @@ class ServiceRole
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
-    public function __construct(Uuid $id, string $friendlyName, string $apiValue, string $description, Service $service)
+    public function __construct(Uuid $id, RoleFriendlyName $friendlyName, RoleApiValue $apiValue, AbstractRoleDescription $description, Service $service)
     {
         $this->id = $id;
-        $this->friendlyName = $friendlyName;
-        $this->apiValue = $apiValue;
-        $this->description = $description;
+        $this->friendlyName = $friendlyName->value;
+        $this->apiValue = $apiValue->value;
+        $this->description = $description->getText();
         $this->service = $service;
 
         $this->createdAt = new \DateTimeImmutable();
@@ -48,19 +53,19 @@ class ServiceRole
         return $this->id;
     }
 
-    public function getFriendlyName(): string
+    public function getFriendlyName(): RoleFriendlyName
     {
-        return $this->friendlyName;
+        return new RoleFriendlyName($this->friendlyName);
     }
 
-    public function getApiValue(): string
+    public function getApiValue(): RoleApiValue
     {
-        return $this->apiValue;
+        return new RoleApiValue($this->apiValue);
     }
 
-    public function getDescription(): ?string
+    public function getDescription(): AbstractRoleDescription
     {
-        return $this->description;
+        return null === $this->description ? new EmptyRoleDescription() : new RoleDescription($this->description);
     }
 
     public function getService(): Service
