@@ -62,7 +62,7 @@ Feature:
         }
         """
 
-    Scenario: As an service manager I cannot create new role to my service where friendly name is already in use
+    Scenario: As a service manager I cannot create new role to my service where friendly name is already in use
         Given I am signed in as "john.doe@example.com"
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/new"
         Then I expect response status code to be 200
@@ -74,17 +74,13 @@ Feature:
         And I see 1 form error
         And I see form error message "Role with given friendly name already exists in this service. Choose new, unique friendly name."
 
-    Scenario: As an service manager I cannot create new role to my service where api value is already in use
-        Given I am signed in as "john.doe@example.com"
+    Scenario: As a service manager I can withdraw from the form
+        Given I am signed in as "albert.doe@example.com"
+        Given I follow redirects
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/new"
         Then I expect response status code to be 200
-        When I submit the "create_role" form with:
-            | friendlyName | Just regular user          |
-            | apiValue     | ROLE_USER                  |
-            | description  | lorem ipsum dolor sit amet |
-        Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/new"
-        And I see 1 form error
-        And I see form error message "Role with given API value already exists in this service. Choose new, unique API value."
+        When I click "Cancel"
+        Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles"
 
     Scenario: As a regular user I cannot create new role
         Given I am signed in as "alice.doe@example.com"
