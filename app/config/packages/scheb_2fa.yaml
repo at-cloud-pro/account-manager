@@ -11,12 +11,12 @@ scheb_two_factor:
 when@dev:
   services:
     scheb_two_factor.security.totp_authenticator:
-      class: 'App\Tests\Fake\FakeTotpAuthenticator'
+      class: 'App\Tests\PhpUnit\Fake\FakeTotpAuthenticator'
     Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface: '@scheb_two_factor.security.totp_authenticator'
 
 # omit 2FA on test environment
 when@test:
   services:
     scheb_two_factor.security.totp_authenticator:
-      class: 'App\Tests\Fake\FakeTotpAuthenticator'
+      class: 'App\Tests\PhpUnit\Fake\FakeTotpAuthenticator'
     Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface: '@scheb_two_factor.security.totp_authenticator'

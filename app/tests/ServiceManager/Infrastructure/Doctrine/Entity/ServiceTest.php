@@ -11,6 +11,10 @@ use App\ServiceManager\Domain\Authorization\Strategy\DenyAllAuthorizationStrateg
 use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
 use App\ServiceManager\Domain\Description\EmptyServiceDescription;
 use App\ServiceManager\Domain\Description\ServiceDescription;
+use App\ServiceManager\Domain\Role\Description\EmptyRoleDescription;
+use App\ServiceManager\Domain\Role\Description\RoleDescription;
+use App\ServiceManager\Domain\Role\Name\RoleFriendlyName;
+use App\ServiceManager\Domain\Role\Value\RoleApiValue;
 use App\ServiceManager\Domain\ServiceTag;
 use App\ServiceManager\Domain\ServiceTagList;
 use App\ServiceManager\Domain\Url\EmptyServiceUrl;
@@ -197,5 +201,56 @@ final class ServiceTest extends TestCase
         $service->disableRoleAuthorization();
 
         self::assertFalse($service->isRoleAuthorizationEnabled());
+    }
+
+    public function testAddRole(): void
+    {
+        $mockUser = $this->createStub(User::class);
+        $service = new Service(
+            Uuid::v4(),
+            'Test Service',
+            'test_service',
+            $mockUser
+        );
+
+        $service->addRole(
+            Uuid::fromString('008336a9-cb79-41d4-9c96-b2e2a0108219'),
+            new RoleFriendlyName('Regular user'),
+            new RoleApiValue('ROLE_USER'),
+            new EmptyRoleDescription()
+        );
+
+        $service->addRole(
+            Uuid::fromString('e994ac5f-6653-4287-8810-e04714e45a38'),
+            new RoleFriendlyName('Admin user'),
+            new RoleApiValue('ROLE_ADMIN'),
+            new RoleDescription('Lorem ipsum dolor sit amet')
+        );
+
+        self::assertCount(2, $service->getRoles());
+    }
+
+    public function testGetRoles(): void
+    {
+        $mockUser = $this->createStub(User::class);
+        $service = new Service(
+            Uuid::v4(),
+            'Test Service',
+            'test_service',
+            $mockUser
+        );
+
+        $service->addRole(
+            Uuid::fromString('bc403db3-f478-4595-ad97-911947390e14'),
+            new RoleFriendlyName('Regular user'),
+            new RoleApiValue('ROLE_USER'),
+            new EmptyRoleDescription()
+        );
+
+        $roles = $service->getRoles();
+
+        self::assertCount(1, $roles);
+        self::assertNotNull($roles[0]);
+        self::assertEquals(Uuid::fromString('bc403db3-f478-4595-ad97-911947390e14'), $roles[0]->getId());
     }
 }
