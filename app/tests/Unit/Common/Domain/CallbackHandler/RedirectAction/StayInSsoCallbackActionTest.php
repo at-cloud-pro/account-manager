@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Unit\Common\Domain\CallbackHandler\RedirectAction;
+
+use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
+use PHPUnit\Framework\TestCase;
+
+final class StayInSsoCallbackActionTest extends TestCase
+{
+    public function testIfInterfaceMethodReturnsValidSymfonyRoute(): void
+    {
+        $sut = new StayInSsoCallbackAction();
+
+        self::assertSame('app.account.view', $sut->getRedirectRoute());
+    }
+}
