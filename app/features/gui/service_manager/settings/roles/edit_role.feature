@@ -168,6 +168,14 @@ Feature:
         }
         """
 
+    Scenario: As a service manager I can withdraw from the form
+        Given I am signed in as "albert.doe@example.com"
+        Given I follow redirects
+        When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
+        Then I expect response status code to be 200
+        When I click "Cancel"
+        Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles"
+
     Scenario: As a regular user I cannot edit role
         Given I am signed in as "alice.doe@example.com"
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
