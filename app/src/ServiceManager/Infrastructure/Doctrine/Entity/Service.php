@@ -342,10 +342,10 @@ class Service
         return $this->roles;
     }
 
-    public function addRole(RoleFriendlyName $friendlyName, RoleApiValue $apiValue, AbstractRoleDescription $description): void
+    public function addRole(Uuid $id, RoleFriendlyName $friendlyName, RoleApiValue $apiValue, AbstractRoleDescription $description): void
     {
         $role = new ServiceRole(
-            Uuid::v4(),
+            $id,
             $friendlyName,
             $apiValue,
             $description,

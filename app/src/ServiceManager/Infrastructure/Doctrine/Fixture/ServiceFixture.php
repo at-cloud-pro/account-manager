@@ -16,6 +16,10 @@ use App\ServiceManager\Domain\Authorization\Factory\AuthorizationStrategyFactory
 use App\ServiceManager\Domain\Authorization\Type\AuthorizationType;
 use App\ServiceManager\Domain\Description\EmptyServiceDescription;
 use App\ServiceManager\Domain\Description\ServiceDescription;
+use App\ServiceManager\Domain\Role\Description\EmptyRoleDescription;
+use App\ServiceManager\Domain\Role\Description\RoleDescription;
+use App\ServiceManager\Domain\Role\Name\RoleFriendlyName;
+use App\ServiceManager\Domain\Role\Value\RoleApiValue;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Domain\ServiceStatus;
@@ -43,6 +47,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         $this->loadMockService5($manager, $susanTheServiceOwner);
         $this->loadMockService6($manager, $susanTheServiceOwner);
         $this->loadMockService7($manager, $susanTheServiceOwner);
+        $this->loadMockService8($manager, $susanTheServiceOwner);
 
         $manager->flush();
     }
@@ -355,5 +360,64 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             ServiceBoardMemberType::Manager
         );
         $manager->persist($albertMember);
+    }
+
+    public function loadMockService8(ObjectManager $manager, User $owner): void
+    {
+        $service = new Service(
+            Uuid::fromString('ba47ebe7-7b17-4259-8867-929d5797ed0f'),
+            'Mock MockService 8',
+            'mock_service_8',
+            $owner
+        );
+
+        $env1 = new ServiceEnvironment(
+            Uuid::fromString('6782f49e-b8e6-4086-9f00-3ec975b159b6'),
+            'http://dev.mock-domain-8.com',
+            '/mock-url-8',
+            'dev',
+            ServiceEnvironmentType::Production
+        );
+        $service->addEnvironment($env1);
+
+        $manager->persist($service);
+        $this->addReference($service->getId()->toRfc4122(), $service);
+
+        /** @var User $albert */
+        $albert = $this->getReference('albert.doe@example.com');
+        $albertMember = new ServiceBoard(
+            Uuid::fromString('a434012e-0697-455c-9676-d431896724ae'),
+            $albert,
+            $service,
+            ServiceBoardMemberType::Manager
+        );
+
+        /** @var User $rita */
+        $rita = $this->getReference('rita.doe@example.com');
+        $ritaMember = new ServiceBoard(
+            Uuid::fromString('10618514-3c79-4c45-9e0a-574364906bb3'),
+            $rita,
+            $service,
+            ServiceBoardMemberType::Manager
+        );
+
+        $manager->persist($albertMember);
+        $manager->persist($ritaMember);
+
+        $service->enableRoleAuthorization();
+        $service->addRole(
+            Uuid::fromString('488b954b-880e-4b31-8a21-b7d61ddabc96'),
+            new RoleFriendlyName('Regular user'),
+            new RoleApiValue('ROLE_USER'),
+            new EmptyRoleDescription()
+        );
+
+        $service->addRole(
+            Uuid::fromString('b3cbe5aa-b242-4fa7-933a-c0393d059690'),
+            new RoleFriendlyName('Admin user'),
+            new RoleApiValue('ROLE_ADMIN'),
+            new RoleDescription('Lorem ipsum dolor sit amet.')
+        );
+        $manager->persist($service);
     }
 }

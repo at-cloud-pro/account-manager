@@ -9,6 +9,7 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
 
 class EntityFqcnMap
 {
@@ -19,6 +20,7 @@ class EntityFqcnMap
         'Service' => Service::class,
         'ServiceEnvironment' => ServiceEnvironment::class,
         'ServiceBoard' => ServiceBoard::class,
+        'ServiceRole' => ServiceRole::class,
     ];
 
     /** @return class-string */
