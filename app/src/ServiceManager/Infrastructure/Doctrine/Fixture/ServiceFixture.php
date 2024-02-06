@@ -380,6 +380,11 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         );
         $service->addEnvironment($env1);
 
+        $tagsList = new ServiceTagList();
+        $tagsList->add(new ServiceTag('fixture-data'));
+        $tagsList->add(new ServiceTag('example-tag'));
+        $service->setTags($tagsList);
+
         $manager->persist($service);
         $this->addReference($service->getId()->toRfc4122(), $service);
 
