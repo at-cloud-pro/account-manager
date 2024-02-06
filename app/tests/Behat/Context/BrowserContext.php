@@ -247,6 +247,59 @@ final class BrowserContext implements Context
         $this->browser->followRedirects(false);
     }
 
+    #[Then('I see a :type flash message with message :content')]
+    public function iSeeASuccessFlashMessageWithMessage(string $type, string $content): void
+    {
+        Assert::assertNotNull($this->crawler, 'Crawler is null, is the request made?');
+
+        $classSelector = '.alert-'.$type;
+        $element = $this->crawler->filter($classSelector);
+        Assert::assertEquals(1, $element->count(), 'Element not found in DOM, is the selector correct?');
+
+        Assert::assertSame(
+            $content,
+            trim($element->text()),
+            'Element was found, but the content is different than expected.'
+        );
+    }
+
+    #[Then('I see :count form error')]
+    #[Then('I see :count form errors')]
+    public function iSeeFormErrors(int $count): void
+    {
+        Assert::assertNotNull($this->crawler, 'Crawler is null, is the request made?');
+        Assert::assertCount($count, $this->crawler->filter('.invalid-feedback'));
+    }
+
+    #[Then('I see form error message :content')]
+    public function iSeeFormErrorMessage(string $content): void
+    {
+        Assert::assertNotNull($this->crawler, 'Crawler is null, is the request made?');
+
+        $elements = $this->crawler->filter('.invalid-feedback');
+        Assert::assertGreaterThan(0, $elements->count(), 'No form errors found on the page.');
+
+        $formErrorMessages = $elements->each(fn (Crawler $node) => $node->text());
+
+        Assert::assertTrue(
+            in_array($content, $formErrorMessages),
+            'Some form errors exists on the page, but the expected error message was not found.'
+        );
+    }
+
+    #[Then('I dump the form errors')]
+    public function dumpFormErrors(): void
+    {
+        Assert::assertNotNull($this->crawler, 'Crawler is null, is the request made?');
+
+        $elements = $this->crawler->filter('.invalid-feedback');
+        Assert::assertGreaterThan(0, $elements->count(), 'No form errors found on the page.');
+
+        $formErrorMessages = $elements->each(fn (Crawler $node) => $node->text());
+
+        dump($formErrorMessages);
+    }
+
     private function parseFormFieldName(string $name, string $field): string
     {
         if (str_contains($field, '.')) {
