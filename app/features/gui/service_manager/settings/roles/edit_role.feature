@@ -65,7 +65,7 @@ Feature:
         }
         """
 
-    Scenario: As an service manager I cannot edit role where friendly name is already in use
+    Scenario: As a service manager I cannot edit role where friendly name is already in use
         Given I am signed in as "albert.doe@example.com"
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
         Then I expect response status code to be 200
@@ -86,7 +86,7 @@ Feature:
         }
         """
 
-    Scenario: As an service manager I cannot edit role where api value is already in use
+    Scenario: As a service manager I cannot edit role where api value is already in use
         Given I am signed in as "albert.doe@example.com"
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
         Then I expect response status code to be 200

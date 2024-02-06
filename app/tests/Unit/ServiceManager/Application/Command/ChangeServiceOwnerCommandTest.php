@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Unit\ServiceManager\Application\Command;
+
+use App\ServiceManager\Application\Command\ChangeServiceOwnerCommand;
+use Monolog\Test\TestCase;
+use Symfony\Component\Uid\Uuid;
+
+final class ChangeServiceOwnerCommandTest extends TestCase
+{
+    public function testConstructor(): void
+    {
+        $command = new ChangeServiceOwnerCommand(Uuid::fromString('5cecbc18-09fd-4405-8545-21f55671f7c7'));
+        $this->assertEquals(Uuid::fromString('5cecbc18-09fd-4405-8545-21f55671f7c7'), $command->boardMemberId);
+    }
+}
