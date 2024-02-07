@@ -8,6 +8,7 @@ use App\HealthCheck\Domain\Result\FailureResult;
 use App\HealthCheck\Domain\Result\SuccessResult;
 use App\HealthCheck\Infrastructure\Checker\DbalChecker;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Result;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 
@@ -17,8 +18,9 @@ final class DbalCheckerTest extends TestCase
     {
         $connectionMock = $this->createMock(Connection::class);
         $connectionMock
-            ->method('isConnected')
-            ->willReturn(true)
+            ->method('executeQuery')
+            ->with('SELECT DATABASE()')
+            ->willReturn($this->createMock(Result::class))
         ;
 
         $entityManagerMock = $this->createMock(EntityManagerInterface::class);
@@ -38,8 +40,9 @@ final class DbalCheckerTest extends TestCase
     {
         $connectionMock = $this->createMock(Connection::class);
         $connectionMock
-            ->method('isConnected')
-            ->willReturn(false)
+            ->method('executeQuery')
+            ->with('SELECT DATABASE()')
+            ->willThrowException(new \Exception())
         ;
 
         $entityManagerMock = $this->createMock(EntityManagerInterface::class);
