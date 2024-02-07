@@ -21,12 +21,6 @@ final class DbalChecker extends AbstractChecker
     {
         $connection = $this->entityManager->getConnection();
 
-        try {
-            $connection->connect();
-
-            return $this->success();
-        } catch (Exception) {
-            return $this->fail();
-        }
+        return $connection->isConnected() ? $this->success() : $this->fail();
     }
 }
