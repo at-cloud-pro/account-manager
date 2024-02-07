@@ -15,12 +15,10 @@ final class DbalCheckerTest extends TestCase
 {
     public function testCorrectStatusOnServiceLive(): void
     {
-        $exceptionMock = $this->createMock(\Exception::class);
-
         $connectionMock = $this->createMock(Connection::class);
         $connectionMock
-            ->method('connect')
-            ->willThrowException($exceptionMock)
+            ->method('isConnected')
+            ->willReturn(true)
         ;
 
         $entityManagerMock = $this->createMock(EntityManagerInterface::class);
@@ -31,8 +29,6 @@ final class DbalCheckerTest extends TestCase
         ;
 
         $sut = new DbalChecker($entityManagerMock);
-
-        $this->expectException(\Exception::class);
         $response = $sut->getCheckResult();
 
         self::assertEquals(new SuccessResult($sut), $response);
@@ -40,12 +36,10 @@ final class DbalCheckerTest extends TestCase
 
     public function testCorrectStatusOnServiceDown(): void
     {
-        $exceptionMock = $this->createMock(\Exception::class);
-
         $connectionMock = $this->createMock(Connection::class);
         $connectionMock
-            ->method('connect')
-            ->willThrowException($exceptionMock)
+            ->method('isConnected')
+            ->willReturn(false)
         ;
 
         $entityManagerMock = $this->createMock(EntityManagerInterface::class);
@@ -56,8 +50,6 @@ final class DbalCheckerTest extends TestCase
         ;
 
         $sut = new DbalChecker($entityManagerMock);
-
-        self::expectException(\Exception::class);
         $response = $sut->getCheckResult();
 
         self::assertEquals(new FailureResult($sut), $response);
