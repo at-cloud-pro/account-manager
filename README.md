@@ -8,7 +8,7 @@ For the backend we're using PHP and Symfony in versions given below:
 | Vendor  | Version |
 |---------|---------|
 | PHP     | 8.3     |
-| Symfony | 6.3     |
+| Symfony | 7.0     |
 | MySQL   | 8.2.0   |
 
 ### Frontend
@@ -17,7 +17,7 @@ human interfaces faster.
 
 | Vendor           | Version |
 |------------------|---------|
-| Bootstrap        | 5.3.1   |
+| Bootstrap        | 5.3.2   |
 | Font Awesome Pro | 6.4.0   |
 
 ## Development

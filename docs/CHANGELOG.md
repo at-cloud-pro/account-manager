@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.22.0 (2024-02-07)
+### Added
+- user can see the service roles list in the service roles view
+- user can create new role in the service
+- user can edit existing roles in the service
+- user can remove existing roles in the service
+- add support for flashes in service settings page
+### Updated
+- updated project dependencies
+- modified FIXTURES.md to reflect the changes in the application fixtures
+### Changed
+- behat files were reformatted
+- flattened the structure of the project tests
+
 ## 3.21.0 (2024-01-24)
 ### Added
 - user can see the spotlight of roles management feature
