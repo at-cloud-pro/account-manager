@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\HealthCheck\Infrastructure\Checker;
 
 use App\HealthCheck\Domain\Result;
-use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class DbalChecker extends AbstractChecker
