@@ -18,8 +18,13 @@ final class DbalChecker extends AbstractChecker
 
     public function getCheckResult(): Result\AbstractResult
     {
-        $connection = $this->entityManager->getConnection();
+        try {
+            $connection = $this->entityManager->getConnection();
+            $connection->executeQuery('SELECT DATABASE()')->fetchOne();
 
-        return $connection->isConnected() ? $this->success() : $this->fail();
+            return $this->success();
+        } catch (\Throwable) {
+            return $this->fail();
+        }
     }
 }
