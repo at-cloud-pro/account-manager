@@ -10,7 +10,10 @@ use App\ServiceManager\Domain\Role\Description\RoleDescription;
 use App\ServiceManager\Domain\Role\Name\RoleFriendlyName;
 use App\ServiceManager\Domain\Role\Value\RoleApiValue;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceRoleRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ServiceRoleRepository::class)]
@@ -18,7 +21,7 @@ use Symfony\Component\Uid\Uuid;
 class ServiceRole
 {
     #[ORM\Id]
-    #[ORM\Column(type: 'uuid')]
+    #[ORM\Column(type: UuidType::NAME)]
     private Uuid $id;
 
     #[ORM\Column(length: 255)]
@@ -34,6 +37,10 @@ class ServiceRole
     #[ORM\JoinColumn(name: 'service_id', nullable: false)]
     private Service $service;
 
+    /** @var Collection<int, Profile> */
+    #[ORM\ManyToMany(targetEntity: Profile::class, mappedBy: 'roles')]
+    private Collection $profiles;
+
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
@@ -45,6 +52,7 @@ class ServiceRole
         $this->description = $description->getText();
         $this->service = $service;
 
+        $this->profiles = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
     }
 
@@ -91,5 +99,11 @@ class ServiceRole
     public function updateDescription(AbstractRoleDescription $description): void
     {
         $this->description = $description->getText();
+    }
+
+    /** @return Collection<int, Profile> */
+    public function getProfiles(): Collection
+    {
+        return $this->profiles;
     }
 }

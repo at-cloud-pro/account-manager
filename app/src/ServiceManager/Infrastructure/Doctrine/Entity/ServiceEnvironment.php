@@ -7,6 +7,7 @@ namespace App\ServiceManager\Infrastructure\Doctrine\Entity;
 use App\ServiceManager\Domain\ServiceEnvironmentType;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceEnvironmentRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ServiceEnvironmentRepository::class)]
@@ -14,7 +15,7 @@ use Symfony\Component\Uid\Uuid;
 class ServiceEnvironment
 {
     #[ORM\Id]
-    #[ORM\Column(type: 'uuid', unique: true)]
+    #[ORM\Column(type: UuidType::NAME, unique: true)]
     private Uuid $id;
 
     #[ORM\Column(length: 255)]
