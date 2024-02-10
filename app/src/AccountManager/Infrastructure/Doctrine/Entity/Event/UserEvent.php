@@ -8,6 +8,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserEventRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: UserEventRepository::class)]
@@ -17,7 +18,7 @@ use Symfony\Component\Uid\Uuid;
 class UserEvent
 {
     #[ORM\Id]
-    #[ORM\Column(type: 'uuid', unique: true)]
+    #[ORM\Column(type: UuidType::NAME, unique: true)]
     private Uuid $id;
 
     #[ORM\ManyToOne(inversedBy: 'events')]

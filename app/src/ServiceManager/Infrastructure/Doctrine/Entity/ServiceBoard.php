@@ -8,6 +8,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\ServiceManager\Domain\ServiceBoardMemberType;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceBoardRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ServiceBoardRepository::class)]
@@ -15,7 +16,7 @@ use Symfony\Component\Uid\Uuid;
 class ServiceBoard
 {
     #[ORM\Id]
-    #[ORM\Column(type: 'uuid', unique: true)]
+    #[ORM\Column(type: UuidType::NAME, unique: true)]
     private Uuid $id;
 
     #[ORM\ManyToOne(inversedBy: 'boards')]

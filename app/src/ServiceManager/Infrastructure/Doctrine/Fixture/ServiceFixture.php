@@ -423,6 +423,27 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             new RoleApiValue('ROLE_ADMIN'),
             new RoleDescription('Lorem ipsum dolor sit amet.')
         );
+
+        $service->addRole(
+            Uuid::fromString('5bd1cdb8-e023-4f49-85da-ba53e0816ec8'),
+            new RoleFriendlyName('Content creator'),
+            new RoleApiValue('ROLE_CONTENT_CREATOR'),
+            new RoleDescription('This is a role for creating content.')
+        );
+
+        $service->addRole(
+            Uuid::fromString('884b25be-817c-4e72-9a7f-2197c45c43c2'),
+            new RoleFriendlyName('Content editor'),
+            new RoleApiValue('ROLE_CONTENT_EDITOR'),
+            new RoleDescription('This is a role for editing content.')
+        );
+
+        $service->addRole(
+            Uuid::fromString('06b371df-70dc-4c0c-99fa-14f924030754'),
+            new RoleFriendlyName('Content viewer'),
+            new RoleApiValue('ROLE_CONTENT_VIEWER'),
+            new RoleDescription('This is a role for viewing content.')
+        );
         $manager->persist($service);
     }
 }
