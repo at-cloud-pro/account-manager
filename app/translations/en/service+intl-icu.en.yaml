@@ -163,6 +163,7 @@ settings:
         created_at: 'Created at'
         edit: 'Edit'
         remove: 'Remove'
+        no_description_provided: 'No description provided'
       no_roles_added:
         heading: 'No roles added yet.'
         text: 'Roles are used to manage access inside your service. You have to create roles first, then you can assign
