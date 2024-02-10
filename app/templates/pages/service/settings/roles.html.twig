@@ -17,21 +17,25 @@
                 <div class="d-flex flex-column flex-md-row align-items-start justify-content-start py-3 px-4{% if role is not same as service.roles|last %} border-bottom{% endif %}">
                     <div class="me-4 mb-3 mb-md-0">
                         <span class="d-block fw-bold text-decoration-none">{{ role.friendlyName.value }}</span>
-                        <span style="font-size: 0.8em;" class="d-block text-muted">
+                        <span style="font-size: 0.8em;" class="d-block text-secondary">
                             {{ role.apiValue.value }}
                         </span>
-                        <span style="font-size: 0.8em;" class="d-block text-muted">
+                        <span style="font-size: 0.8em;" class="d-block text-secondary">
                             {{ 'settings.roles.management.list.created_at'|trans }} {{ role.createdAt.format('Y-m-d H:i')}}
                             ({{ role.createdAt|ago }})
                         </span>
                     </div>
-                    {% if role.description.text != null %}
-                        <div class="me-4 mb-3 mb-md-0">
-                            <span style="font-size: 0.8em;" class="d-block text-muted text-start">
+                    <div class="me-4 mb-3 mb-md-0">
+                        {% if role.description.text != null %}
+                            <span style="font-size: 0.8em;" class="d-block text-secondary text-start">
                                 {{ role.description.text }}
                             </span>
-                        </div>
-                    {% endif %}
+                        {% else %}
+                            <em style="font-size: 0.8em;" class="d-block text-muted text-start">
+                                {{ 'settings.roles.management.list.no_description_provided'|trans }}
+                            </em>
+                        {% endif %}
+                    </div>
                     <div class="ms-auto">
                         <a href="{{ url('app.service.edit-role', {
                             service: service.id,
