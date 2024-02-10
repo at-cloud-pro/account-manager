@@ -164,6 +164,12 @@ settings:
         edit: 'Edit'
         remove: 'Remove'
         no_description_provided: 'No description provided'
+        profiles_found: >-
+          {count, plural,
+              one   {# profile with this role}
+              other {# profiles with this role}
+          }
+        no_profiles_found: 'Brak profili z tą rolą'
       no_roles_added:
         heading: 'No roles added yet.'
         text: 'Roles are used to manage access inside your service. You have to create roles first, then you can assign

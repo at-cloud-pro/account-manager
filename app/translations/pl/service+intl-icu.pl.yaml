@@ -165,6 +165,14 @@ settings:
         created_at: 'Utworzono'
         edit: 'Edytuj'
         remove: 'Usuń'
+        no_description_provided: 'Brak opisu'
+        profiles_found: >-
+          {count, plural,
+              one   {# profil z tą rolą}
+              few   {# profile z tą rolą}
+              other {# profili z tą rolą}
+          }
+        no_profiles_found: 'Brak profili z tą rolą'
       no_roles_added:
         heading: 'Nie dodano jeszcze żadnych ról.'
         text: 'Role używane są do zarządzania dostępem w Twojej aplikacji. Utwórz nową rolę, a następnie przypisz ją do
