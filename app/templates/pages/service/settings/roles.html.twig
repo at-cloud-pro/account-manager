@@ -20,6 +20,17 @@
                         <span style="font-size: 0.8em;" class="d-block text-secondary">
                             {{ role.apiValue.value }}
                         </span>
+                        {% if role.profiles.count > 0 %}
+                            <span style="font-size: 0.8em;" class="d-block text-secondary text-start">
+                                <span class="fa-regular fa-users"></span>
+                                {{ 'settings.roles.management.list.profiles_found'|trans({count: role.profiles.count}) }}
+                            </span>
+                        {% else %}
+                            <em style="font-size: 0.8em;" class="d-block text-muted text-start">
+                                <span class="fa-regular fa-users"></span>
+                                {{ 'settings.roles.management.list.no_profiles_found'|trans }}
+                            </em>
+                        {% endif %}
                         <span style="font-size: 0.8em;" class="d-block text-secondary">
                             {{ 'settings.roles.management.list.created_at'|trans }} {{ role.createdAt.format('Y-m-d H:i')}}
                             ({{ role.createdAt|ago }})
