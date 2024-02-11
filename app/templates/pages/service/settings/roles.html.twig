@@ -17,34 +17,34 @@
                 <div class="d-flex flex-column flex-md-row align-items-start justify-content-start py-3 px-4{% if role is not same as service.roles|last %} border-bottom{% endif %}">
                     <div class="me-4 mb-3 mb-md-0">
                         <span class="d-block fw-bold text-decoration-none">{{ role.friendlyName.value }}</span>
-                        <span style="font-size: 0.8em;" class="d-block text-secondary">
+                        <small class="d-block text-secondary">
                             {{ role.apiValue.value }}
-                        </span>
+                        </small>
                         {% if role.profiles.count > 0 %}
-                            <span style="font-size: 0.8em;" class="d-block text-secondary text-start">
+                            <small class="d-block text-secondary text-start">
                                 <span class="fa-regular fa-users"></span>
                                 {{ 'settings.roles.management.list.profiles_found'|trans({count: role.profiles.count}) }}
-                            </span>
+                            </small>
                         {% else %}
-                            <em style="font-size: 0.8em;" class="d-block text-muted text-start">
+                            <small class="d-block text-muted text-start">
                                 <span class="fa-regular fa-users"></span>
-                                {{ 'settings.roles.management.list.no_profiles_found'|trans }}
-                            </em>
+                                <em>{{ 'settings.roles.management.list.no_profiles_found'|trans }}</em>
+                            </small>
                         {% endif %}
-                        <span style="font-size: 0.8em;" class="d-block text-secondary">
-                            {{ 'settings.roles.management.list.created_at'|trans }} {{ role.createdAt.format('Y-m-d H:i')}}
-                            ({{ role.createdAt|ago }})
-                        </span>
+                        <small class="d-block text-secondary">
+                            {{ 'settings.roles.management.list.created_at'|trans }} {{ role.createdAt|ago }}
+                            ({{ role.createdAt.format('Y-m-d H:i')}})
+                        </small>
                     </div>
                     <div class="me-4 mb-3 mb-md-0">
                         {% if role.description.text != null %}
-                            <span style="font-size: 0.8em;" class="d-block text-secondary text-start">
+                            <small class="d-block text-secondary text-start">
                                 {{ role.description.text }}
-                            </span>
+                            </small>
                         {% else %}
-                            <em style="font-size: 0.8em;" class="d-block text-muted text-start">
-                                {{ 'settings.roles.management.list.no_description_provided'|trans }}
-                            </em>
+                            <small class="d-block text-muted text-start">
+                                <em>{{ 'settings.roles.management.list.no_description_provided'|trans }}</em>
+                            </small>
                         {% endif %}
                     </div>
                     <div class="ms-auto">

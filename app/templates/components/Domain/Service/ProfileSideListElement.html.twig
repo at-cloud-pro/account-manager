@@ -1,0 +1,16 @@
+{% trans_default_domain 'service' %}
+
+<a href="{{ url('app.service.profiles', {
+    service: profile.service.id,
+    profile: profile.id })
+}}" class="list-group-item list-group-item-action flex-column align-items-start{% if app.current_route_parameters.profile == profile.id %} active{% endif %}">
+    <span class="mb-1">
+        {{ profile.user.name }}
+        {% if profile.user == app.user %}
+            <strong>({{ 'profiles.list.you'|trans }})</strong>
+        {% endif %}
+    </span>
+    <small class="d-block">
+        {{ 'profiles.list.created_at'|trans({'{created_at}': profile.createdAt|ago}) }}
+    </small>
+</a>

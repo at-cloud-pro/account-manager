@@ -4,47 +4,127 @@
 {% block service_dashboard_body %}
     <div class="mt-4">
         <twig:SectionHeader text="{{ 'profiles.header'|trans }}" />
-        <div class="mt-4">
-            <div class="row g-3">
-                {% if service.profiles is not empty %}
-                    {% for profile in service.profiles %}
-                        <div class="col-12 col-lg-6 col-xl-4">
-                            <div class="card">
-                                <div class="card-body">
-                                    <span class="h5 mb-0 d-block">{{ profile.user.name }}</span>
-                                    <span class="card-subtitle text-body-secondary h6 mt-0">
-                                        {{ 'profiles.card.created_at'|trans|replace({
-                                            '{created_at}': profile.createdAt|ago
-                                        })|raw }}
-                                    </span>
-                                </div>
-                                <div class="card-body border-top">
-                                    <div>
-                                        <span class="font-monospace d-block">
-                                            {{ ('profiles.card.identifier.'~profile.identifierType)|trans }}
-                                        </span>
-                                        <span class="d-block" style="font-size: 0.8em;">
-                                            {{ 'profiles.card.identifier_type'|trans }}
-                                        </span>
-                                    </div>
-                                    <div class="mt-2">
-                                        <span class="font-monospace d-block">{{ profile.identifierValue }}</span>
-                                        <span class="d-block" style="font-size: 0.8em;">
-                                            {{ 'profiles.card.identifier_value'|trans }}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="col-12 col-lg-6 col-xl-4">
-                        <h3 class="h5 mt-4">{{ 'profiles.none.header'|trans }}</h3>
-                        <p>{{ 'profiles.none.body'|trans }}</p>
+            <div class="row mt-4">
+                {% if service.profiles.count == 0 %}
+                    <div class="col-12 col-md-9 mx-auto">
+                        <twig:EmptySection
+                            heading="{{ 'profiles.empty.heading'|trans }}"
+                            image="{{ asset('image/undraw/selection.svg') }}"
+                            text="{{ 'profiles.empty.text'|trans }}"
+                        />
                     </div>
+                {% else %}
+                    <div class="col-3">
+                        <twig:SideList>
+                            {% for profile in service.profiles %}
+                                <twig:Domain:Service:ProfileSideListElement
+                                    profile="{{ profile }}"
+                                    active="{{ app.current_route_parameters.profile == profile.id }}"
+                                />
+                            {% endfor %}
+                        </twig:SideList>
+                    </div>
+                    <div class="col-9">
+                        {% if profile == null %}
+                            <twig:EmptySection
+                                heading="{{ 'profiles.list.not_chosen.heading'|trans }}"
+                                image="{{ asset('image/undraw/selection.svg') }}"
+                                text="{{ 'profiles.list.not_chosen.text'|trans }}"
+                            />
+                        {% else %}
+                            <div class="row">
+                                <div class="col-8">
+                                    <div>
+                                        <div class="mb-4">
+                                            <h2 class="fs-4 mb-4">{{ 'profiles.details.heading'|trans }}</h2>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <span class="fs-4 mx-3 fa-regular fa-id-card text-secondary"></span>
+                                                <div class="lh-sm">
+                                                    <strong class="d-block fs-5">{{ profile.user.name }}</strong>
+                                                    <small class="d-block text-secondary">
+                                                        {{ 'profiles.details.properties.name'|trans }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <span class="fs-5 mx-3 fa-regular fa-id-badge fa-fw text-secondary"></span>
+                                                <div class="lh-sm">
+                                                    <strong class="d-block">{{ profile.identifierType }}</strong>
+                                                    <small class="d-block text-secondary">
+                                                        {{ 'profiles.details.properties.identifier_type'|trans }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <span class="fs-5 mx-3 fa-regular fa-at fa-fw text-secondary"></span>
+                                                <div class="lh-sm">
+                                                    <strong class="d-block">{{ profile.identifierValue }}</strong>
+                                                    <small class="d-block text-secondary">
+                                                        {{ 'profiles.details.properties.identifier_value'|trans }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <span class="fs-5 mx-3 fa-regular fa-star-sharp fa-fw text-secondary"></span>
+                                                <div class="lh-sm">
+                                                    <strong class="d-block">{{ profile.createdAt|ago }} ({{ profile.createdAt.format('Y-m-d H:i') }})</strong>
+                                                    <small class="d-block text-secondary">
+                                                        {{ 'profiles.details.properties.created_at'|trans }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h2 class="fs-4 m-0">{{ 'profiles.roles.heading'|trans }}</h2>
+                                            {% if service.roleAuthorizationEnabled and service.roles.count > 0 %}
+                                                <a class="btn btn-success btn-sm" href="">
+                                                    {{ 'profiles.roles.assign_role_button'|trans }}
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                        {% if service.roleAuthorizationEnabled and service.roles.count > 0 %}
+                                            <ul class="list-unstyled">
+                                                {% for role in profile.roles %}
+                                                    <li class="rounded my-1 p-2 bg-body-tertiary">
+                                                <span class="d-flex justify-content-between align-items-center">
+                                                    <span>
+                                                        <strong class="d-block">{{ role.friendlyName.value }}</strong>
+                                                        <small class="d-block text-secondary">{{ role.apiValue.value }}</small>
+                                                    </span>
+                                                    <a class="btn btn-outline-danger btn-sm" href="" title="{{ 'profiles.roles.unassign_role_button'|trans }}">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </span>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% elseif service.roleAuthorizationEnabled and service.roles.count == 0 %}
+                                            <twig:SmallEmptySection
+                                                heading="{{ 'profiles.roles.no_roles.heading'|trans }}"
+                                                image="{{ asset('image/undraw/no_data.svg') }}"
+                                                text="{{ 'profiles.roles.no_roles.text'|trans }}"
+                                                buttonText="{{ 'profiles.roles.no_roles.button'|trans }}"
+                                                buttonUrl="{{ url('app.service.roles-settings', {service: service.id}) }}"
+                                            />
+                                        {% else %}
+                                            <twig:SmallEmptySection
+                                                heading="{{ 'profiles.roles.roles_disabled.heading'|trans }}"
+                                                image="{{ asset('image/undraw/no_data.svg') }}"
+                                                text="{{ 'profiles.roles.roles_disabled.text'|trans }}"
+                                                buttonText="{{ 'profiles.roles.roles_disabled.button'|trans }}"
+                                                buttonUrl="{{ url('app.service.roles', {service: service.id}) }}"
+                                            />
+                                        {% endif %}
+                                    </div>
+                                </div>
+                        {% endif %}
+                    </div>
+                </div>
                 {% endif %}
-
             </div>
-        </div>
     </div>
 {% endblock %}
