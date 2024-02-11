@@ -45,18 +45,40 @@ overview:
 
 profiles:
   header: 'Profiles'
-  card:
+  empty:
+    heading: 'No profiles yet'
+    text: 'Profile is created when user signs in to your service for the first time, but no one has signed in to your
+    service yet. Send someone to your service to create first profile now!'
+  list:
+    you: 'You'
     created_at: 'Created {created_at}'
-    identifier_type: 'Identifier type'
-    identifier_value: 'Identifier value'
-    identifier:
-      email: 'E-mail address'
-      id: 'Unique ID'
-    remove_profile: 'Remove profile'
-  none:
-    header: 'No profiles found.'
-    body: 'No one signed into this service. Redirect user to sign in page, once he will sign in you will see his
-    profile here immediately.'
+    not_chosen:
+      heading: 'No profile chosen'
+      text: 'Choose profile from the list to see details.'
+  details:
+    heading: 'Details'
+    properties:
+      name: 'Name'
+      identifier_type: 'Identifier type'
+      identifier_types:
+        id: 'Unique identifier'
+        email: 'E-mail address'
+      identifier_value: 'Identifier value'
+      created_at: 'First sign in'
+  roles:
+    heading: 'Roles'
+    no_roles_assigned: 'No roles assigned yet.'
+    assign_role_button: 'Assign role'
+    unassign_role_button: 'Unassign role'
+    roles_disabled:
+      heading: 'Role management is disabled'
+      text: 'Role management is disabled for this service. You can enable it anytime.'
+      button: 'Go to roles management'
+    no_roles:
+      heading: 'No roles are created'
+      text: 'Role management is enabled for this service, but no roles are created yet. Create first role now and come
+      back to assign it to the profile.'
+      button: 'Go to service roles settings'
 
 authorization_overview:
   heading: 'Criteria-based authorization'
@@ -160,7 +182,7 @@ settings:
       header: 'Roles management'
       header_add_button: 'Add new role'
       list:
-        created_at: 'Created at'
+        created_at: 'Created'
         edit: 'Edit'
         remove: 'Remove'
         no_description_provided: 'No description provided'
@@ -223,7 +245,7 @@ create_new_environment:
     name:
       label: 'Short environment name'
       help: 'Short environment name that will allow you to differentiate environments on the list. Environment name
-      should contain only lowercase, the name cannot repat itself in scope of one service. Examples: prod, dev, stage.'
+      should contain only lowercase, the name cannot repeat itself in scope of one service. Examples: prod, dev, stage.'
     host:
       label: 'Host'
       help: 'IP address or domain name. Examples: https://www.example.com, http://127.0.0.1:8080.'
@@ -249,7 +271,7 @@ edit_environment:
     name:
       label: 'Short environment name'
       help: 'Short environment name that will allow you to differentiate environments on the list. Environment name
-      should contain only lowercase, the name cannot repat itself in scope of one service. Examples: prod, dev, stage.'
+      should contain only lowercase, the name cannot repeat itself in scope of one service. Examples: prod, dev, stage.'
     host:
       label: 'Host'
       help: 'IP address or domain name. Examples: https://www.example.com, http://127.0.0.1:8080.'

@@ -47,18 +47,40 @@ overview:
 
 profiles:
   header: 'Profile'
-  card:
+  empty:
+    heading: 'Brak profili na ten moment'
+    text: 'Profil zostaje utworzony, gdy użytkownik zaloguje się do Twojej usługi. Na ten moment nikt jeszcze się nie
+    zalogował. Wyślij kogoś do strony logowania, aby utworzyć pierwszy profil!'
+  list:
+    you: 'Ty'
     created_at: 'Utworzono {created_at}'
-    identifier_type: 'Rodzaj identyfikatora'
-    identifier_value: 'Wartość identyfikatora'
-    identifier:
-      email: 'Adres e-mail'
-      id: 'Unikalny identyfikator'
-    remove_profile: 'Usuń profil'
-  none:
-    header: 'Nie znaleziono żadnego profilu.'
-    body: 'Nikt nie logował się nigdy do tej usługi. Przekieruj użytkownika do ekranu logowania, gdy tylko się on
-    zaloguje zobaczysz tutaj jego profil.'
+    not_chosen:
+      heading: 'Nie wybrano profilu'
+      text: 'Wybierz profil z listy by zobaczyć szczegóły.'
+  details:
+    heading: 'Szczegóły'
+    properties:
+      name: 'Imię'
+      identifier_type: 'Rodzaj identyfikatora'
+      identifier_types:
+        id: 'Unikalny identyfikator'
+        email: 'Adres e-mail'
+      identifier_value: 'Wartość identyfikatora'
+      created_at: 'Pierwsze logowanie'
+  roles:
+    heading: 'Role'
+    no_roles_assigned: 'Brak ról przypisanych do tego profilu.'
+    assign_role_button: 'Przypisz rolę'
+    unassign_role_button: 'Usuń z roli'
+    roles_disabled:
+      heading: 'Zarządzanie rolami jest wyłączone'
+      text: 'Włącz zarządzanie rolami w tej usłudze, aby móc przypisywać role do profilu.'
+      button: 'Przejdź do zarządzania rolami'
+    no_roles:
+      heading: 'Nie utworzono jeszcze żadnych ról'
+      text: 'Zarządzanie rolami jest włączone dla tej usługi, ale nie utworzono jeszcze żadnej roli. Utwórz nową rolę,
+        a następnie przypisz ją do profilu.'
+      button: 'Przejdź do ustawień roli w usłudze'
 
 authorization_overview:
   heading: 'Dostęp oparty o kryteria'

@@ -167,3 +167,8 @@ body {
     box-shadow:  3px 3px 10px #d3d4d5, -5px -5px 15px #ffffff;
 }
 
+.list-group-item.active {
+    background-color: var(--brand-color)!important;
+    border-color: var(--brand-color)!important;
+}
+
