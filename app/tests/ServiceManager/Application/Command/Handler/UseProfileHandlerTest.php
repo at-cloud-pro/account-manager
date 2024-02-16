@@ -6,8 +6,8 @@ namespace App\Tests\ServiceManager\Application\Command\Handler;
 
 use App\ServiceManager\Application\Command\Handler\UseProfileHandler;
 use App\ServiceManager\Application\Command\UseProfileCommand;
+use App\ServiceManager\Domain\Store\ProfileStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
-use App\ServiceManager\Infrastructure\Doctrine\Repository\ProfileRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -22,10 +22,10 @@ final class UseProfileHandlerTest extends TestCase
             ->with($this->equalTo(new \DateTimeImmutable('2021-01-01 00:00:00')))
         ;
 
-        $profileRepositoryMock = $this->createMock(ProfileRepository::class);
+        $profileRepositoryMock = $this->createMock(ProfileStoreInterface::class);
         $profileRepositoryMock
             ->expects($this->once())
-            ->method('find')
+            ->method('get')
             ->willReturn($profileMock)
         ;
         $profileRepositoryMock

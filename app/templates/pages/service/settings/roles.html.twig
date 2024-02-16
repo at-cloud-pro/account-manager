@@ -15,7 +15,7 @@
         <div class="border rounded my-4 overflow-hidden">
             {% for role in service.roles %}
                 <div class="d-flex flex-column flex-md-row align-items-start justify-content-start py-3 px-4{% if role is not same as service.roles|last %} border-bottom{% endif %}">
-                    <div class="me-4 mb-3 mb-md-0">
+                    <div class="me-0 me-md-2 me-lg-4 mb-3 mb-md-0">
                         <span class="d-block fw-bold text-decoration-none">{{ role.friendlyName.value }}</span>
                         <small class="d-block text-secondary">
                             {{ role.apiValue.value }}
@@ -47,17 +47,17 @@
                             </small>
                         {% endif %}
                     </div>
-                    <div class="ms-auto">
+                    <div class="ms-md-auto">
                         <a href="{{ url('app.service.edit-role', {
                             service: service.id,
                             role: role.id
-                        }) }}" class="btn btn-outline-secondary btn-sm">
+                        }) }}" class="btn btn-outline-secondary btn-sm d-block m-1 d-inline-block">
                             {{ 'settings.roles.management.list.edit'|trans }}
                         </a>
                         <a href="{{ url('app.service.remove-role', {
                             service: service.id,
                             role: role.id
-                        }) }}" class="btn btn-outline-danger btn-sm">
+                        }) }}" class="btn btn-outline-danger btn-sm m-1 d-inline-block">
                             {{ 'settings.roles.management.list.remove'|trans }}
                         </a>
                     </div>

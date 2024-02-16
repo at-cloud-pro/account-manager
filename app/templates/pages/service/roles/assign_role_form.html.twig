@@ -1,0 +1,34 @@
+{% extends 'pages/form_starter.html.twig' %}
+
+{% trans_default_domain 'service' %}
+
+{% block form_body %}
+    <h2 class="my-3">{{ 'assign_role.header'|trans }}</h2>
+    <div class="my-2">
+        {{ form_start(form) }}
+        {{ form_row(form.role, {
+            label: 'assign_role.fields.role.label',
+            help: 'assign_role.fields.role.help',
+            attr: {
+                placeholder: 'assign_role.fields.role.label',
+            },
+            row_attr: {
+                class: 'form-floating',
+            },
+        }) }}
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('app.service.roles-settings', {'service': service.id}) }}"
+               class="btn btn-light border me-2">
+                {{ 'assign_role.fields.cancel'|trans }}
+            </a>
+            {{ form_widget(form.save, {
+                label: 'assign_role.fields.submit',
+                attr: { class: 'btn-success' }
+            }) }}
+        </div>
+
+        {{ form_rest(form) }}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

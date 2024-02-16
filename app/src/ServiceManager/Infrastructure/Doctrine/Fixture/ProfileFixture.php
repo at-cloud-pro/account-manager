@@ -8,6 +8,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Doctrine\Fixture\TestActorsFixture;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -108,7 +109,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         );
 
         foreach ($roles as $role) {
-            $johnProfile->addRole($role);
+            $johnProfile->assignRole($role);
         }
 
         $manager->persist($johnProfile);
@@ -125,7 +126,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         );
 
         foreach ($roles as $role) {
-            $aliceProfile->addRole($role);
+            $aliceProfile->assignRole($role);
         }
 
         $manager->persist($aliceProfile);
@@ -141,8 +142,13 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
             new \DateTimeImmutable()
         );
 
-        foreach ($roles as $role) {
-            $rickProfile->addRole($role);
+        $assignableRoles = $roles->filter(
+            fn (ServiceRole $role) => 'Content creator' !== $role->getFriendlyName()->value
+            && 'Content editor' !== $role->getFriendlyName()->value
+        );
+
+        foreach ($assignableRoles as $role) {
+            $rickProfile->assignRole($role);
         }
 
         $manager->persist($rickProfile);
@@ -159,7 +165,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         );
 
         foreach ($roles as $role) {
-            $susanProfile->addRole($role);
+            $susanProfile->assignRole($role);
         }
 
         $manager->persist($susanProfile);

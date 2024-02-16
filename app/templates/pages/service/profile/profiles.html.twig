@@ -14,7 +14,7 @@
                         />
                     </div>
                 {% else %}
-                    <div class="col-3">
+                    <div class="col-12 col-md-4 col-lg-3">
                         <twig:SideList>
                             {% for profile in service.profiles %}
                                 <twig:Domain:Service:ProfileSideListElement
@@ -24,7 +24,7 @@
                             {% endfor %}
                         </twig:SideList>
                     </div>
-                    <div class="col-9">
+                    <div class="col-12 col-md-8 col-lg-9">
                         {% if profile == null %}
                             <twig:EmptySection
                                 heading="{{ 'profiles.list.not_chosen.heading'|trans }}"
@@ -33,9 +33,9 @@
                             />
                         {% else %}
                             <div class="row">
-                                <div class="col-8">
+                                <div class="col-12 col-lg-8">
                                     <div>
-                                        <div class="mb-4">
+                                        <div class="mb-4 mt-4 mt-lg-0">
                                             <h2 class="fs-4 mb-4">{{ 'profiles.details.heading'|trans }}</h2>
                                             <div class="d-flex align-items-center mb-3">
                                                 <span class="fs-4 mx-3 fa-regular fa-id-card text-secondary"></span>
@@ -76,14 +76,16 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-4">
+                                <div class="col-12 col-lg-4">
                                     <div>
                                         <div class="d-flex justify-content-between align-items-center mb-3">
                                             <h2 class="fs-4 m-0">{{ 'profiles.roles.heading'|trans }}</h2>
-                                            {% if service.roleAuthorizationEnabled and service.roles.count > 0 %}
-                                                <a class="btn btn-success btn-sm" href="">
+                                            {% if service.roleAuthorizationEnabled and service.roles.count > 0 and service.roles.count > profile.roles.count %}
+                                                <a class="btn btn-success btn-sm" href="{{ url('app.service.assign-role', {service: service.id, profile: profile.id}) }}">
                                                     {{ 'profiles.roles.assign_role_button'|trans }}
                                                 </a>
+                                            {% elseif service.roles.count > 0 and service.roles.count == profile.roles.count %}
+                                                <small class="text-muted">{{ 'profiles.roles.you_have_all_roles'|trans }}</small>
                                             {% endif %}
                                         </div>
                                         {% if service.roleAuthorizationEnabled and service.roles.count > 0 %}
@@ -95,7 +97,7 @@
                                                         <strong class="d-block">{{ role.friendlyName.value }}</strong>
                                                         <small class="d-block text-secondary">{{ role.apiValue.value }}</small>
                                                     </span>
-                                                    <a class="btn btn-outline-danger btn-sm" href="" title="{{ 'profiles.roles.unassign_role_button'|trans }}">
+                                                    <a class="btn btn-outline-danger btn-sm" href="{{ url('app.service.unassign-role', {service: service.id, role: role.id, profile: profile.id}) }}" title="{{ 'profiles.roles.unassign_role_button'|trans }}">
                                                         <i class="fas fa-trash"></i>
                                                     </a>
                                                 </span>

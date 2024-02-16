@@ -105,12 +105,21 @@ class Profile
         return $this->roles;
     }
 
-    public function addRole(ServiceRole $role): void
+    public function assignRole(ServiceRole $role): void
     {
         if ($this->roles->contains($role)) {
             return;
         }
 
         $this->roles->add($role);
+    }
+
+    public function unassignRole(ServiceRole $role): void
+    {
+        if (!$this->roles->contains($role)) {
+            return;
+        }
+
+        $this->roles->removeElement($role);
     }
 }
