@@ -65,11 +65,7 @@ Below are listed services with the different board members configuration:
 | Service name   | board members and their role                                                |
 |----------------|-----------------------------------------------------------------------------|
 | Mock Service 1 | __Susan Doe__ (owner)<br/>__Albert Doe__ (member)<br/>__Rita Doe__ (member) |
-| Mock Service 2 | __Susan Doe__ (owner)                                                       |
-| Mock Service 3 | __Susan Doe__ (owner)                                                       |
-| Mock Service 4 | __Susan Doe__ (owner)                                                       |
-| Mock Service 5 | __Susan Doe__ (owner)                                                       |
-| Mock Service 6 | __Susan Doe__ (owner)                                                       |
+| Mock Service 8 | __Susan Doe__ (owner)<br/>__Albert Doe__ (member)<br/>__Rita Doe__ (member) |
 
 #### Custom authorization settings
 

@@ -18,7 +18,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AssignRoleAction extends AbstractCommandBusAwareAction
 {
     #[Route(
-        '/{_locale}/service/{service}/roles/assign/{profile}',
+        '/{_locale}/service/{service}/profile/{profile}/assign-role',
         name: 'app.service.assign-role',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
