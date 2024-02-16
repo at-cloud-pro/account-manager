@@ -16,7 +16,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class UnassignRoleAction extends AbstractCommandBusAwareAction
 {
     #[Route(
-        '/{_locale}/service/{service}/roles/{role}/unassign/{profile}',
+        '/{_locale}/service/{service}/profile/{profile}/unassign-role/{role}',
         name: 'app.service.unassign-role',
         requirements: ['_locale' => '%app.supported_locale%']
     )]

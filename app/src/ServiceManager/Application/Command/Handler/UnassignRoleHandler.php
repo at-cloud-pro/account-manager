@@ -23,5 +23,6 @@ final readonly class UnassignRoleHandler
         $role = $this->serviceRoleStore->get($command->profileId);
 
         $profile->unassignRole($role);
+        $this->profileStore->add($profile);
     }
 }
