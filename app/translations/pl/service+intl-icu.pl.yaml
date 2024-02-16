@@ -72,6 +72,7 @@ profiles:
     no_roles_assigned: 'Brak ról przypisanych do tego profilu.'
     assign_role_button: 'Przypisz rolę'
     unassign_role_button: 'Usuń z roli'
+    you_have_all_roles: 'Masz wszystkie role'
     roles_disabled:
       heading: 'Zarządzanie rolami jest wyłączone'
       text: 'Włącz zarządzanie rolami w tej usłudze, aby móc przypisywać role do profilu.'
@@ -381,7 +382,14 @@ add_role:
 edit_role:
   header: 'Edycja roli'
   fields:
-    # fields are not changed from add_role
     cancel: 'Anuluj'
     submit: 'Zapisz zmiany'
-  # form_errors are not changed from add_role
+
+assign_role:
+  header: 'Przypisanie roli do profilu'
+  fields:
+    role:
+      label: 'Wybierz rolę'
+      help: 'Wyświetlane do wyboru są tylko role, które jeszcze nie zostały do tego profilu przypisane.'
+    cancel: 'Anuluj'
+    submit: 'Przypisz rolę'

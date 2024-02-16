@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\ServiceManager\Infrastructure\Doctrine\Repository;
 
+use App\ServiceManager\Domain\Store\ProfileStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Profile;
+use App\ServiceManager\Infrastructure\Exception\ProfileEntityException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @extends ServiceEntityRepository<Profile>
@@ -16,11 +19,22 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method Profile[]    findAll()
  * @method Profile[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ProfileRepository extends ServiceEntityRepository
+final class ProfileRepository extends ServiceEntityRepository implements ProfileStoreInterface
 {
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Profile::class);
+    }
+
+    public function get(Uuid $id): Profile
+    {
+        $board = $this->find($id);
+
+        if (null === $board) {
+            throw ProfileEntityException::notExists($id);
+        }
+
+        return $board;
     }
 
     public function add(Profile $entity, bool $flush = false): void
@@ -40,29 +54,4 @@ class ProfileRepository extends ServiceEntityRepository
             $this->getEntityManager()->flush();
         }
     }
-
-    //    /**
-    //     * @return ExternalServiceUserProfile[] Returns an array of ExternalServiceUserProfile objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('e.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?ExternalServiceUserProfile
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }
