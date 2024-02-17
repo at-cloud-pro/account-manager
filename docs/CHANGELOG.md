@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.23.0 (2024-02-17)
+### Added
+- service manager can assign and unassign roles to the profiles
+- profiles count is now displayed on the service settings role list
+### Changed
+- improved colors in service settings roles list
+- completely redesigned service profiles view with roles management section
+
 ## 3.22.0 (2024-02-07)
 ### Added
 - user can see the service roles list in the service roles view
