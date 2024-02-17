@@ -30,6 +30,7 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceEnvironment;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
+use Doctrine\Common\DataFixtures\FixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
 
@@ -52,7 +53,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
-    /** @return class-string[] */
+    /** @return array<class-string<FixtureInterface>> */
     public function getDependencies(): array
     {
         return [TestActorsFixture::class];

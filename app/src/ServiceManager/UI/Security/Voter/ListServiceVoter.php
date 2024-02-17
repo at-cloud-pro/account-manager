@@ -11,16 +11,17 @@ use App\ServiceManager\Infrastructure\Doctrine\Repository\ServiceBoardRepository
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
+/** @extends Voter<non-empty-string, class-string> */
 final class ListServiceVoter extends Voter
 {
     private ServiceBoardRepository $externalServiceBoardRepository;
+
+    private const string ATTRIBUTE = 'list';
 
     public function __construct(ServiceBoardRepository $externalServiceBoardRepository)
     {
         $this->externalServiceBoardRepository = $externalServiceBoardRepository;
     }
-
-    private const ATTRIBUTE = 'list';
 
     protected function supports(string $attribute, mixed $subject): bool
     {

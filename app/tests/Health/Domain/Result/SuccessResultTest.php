@@ -15,7 +15,7 @@ final class SuccessResultTest extends TestCase
         $checker = new TestChecker(true);
         $sut = new SuccessResult($checker);
 
-        $this->assertEquals('TestChecker', $sut->checkerClassName);
-        $this->assertEquals(true, $sut->isServiceHealthy);
+        self::assertEquals('TestChecker', $sut->checkerClassName);
+        self::assertEquals(true, $sut->isServiceHealthy);
     }
 }

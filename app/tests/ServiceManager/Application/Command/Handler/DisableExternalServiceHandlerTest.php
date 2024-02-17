@@ -20,18 +20,18 @@ final class DisableExternalServiceHandlerTest extends TestCase
 
         $externalServiceStore = $this->createMock(ServiceStoreInterface::class);
         $externalServiceStore
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('get')
             ->with(Uuid::fromString('ef1a1bcf-2a2c-4653-87be-88fa798d728d'))
             ->willReturn($externalService)
         ;
         $externalServiceStore
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('save')
-            ->with($this->equalTo($externalService), true)
+            ->with(self::equalTo($externalService), true)
         ;
 
-        $externalService->expects($this->once())
+        $externalService->expects(self::once())
             ->method('updateStatus')
             ->with(ServiceStatus::inactive())
         ;

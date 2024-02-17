@@ -18,7 +18,7 @@ final class RedirectToConfirmEmailListener
     private RouterInterface $router;
     private Security $security;
 
-    private const ALLOWED_URLS_WITHOUT_EMAIL_BEING_CONFIRMED = [
+    private const array ALLOWED_URLS_WITHOUT_EMAIL_BEING_CONFIRMED = [
         'app.landing',
         'app.authorization.sign-in-form',
         'app.generic_error_page',
@@ -61,7 +61,7 @@ final class RedirectToConfirmEmailListener
             return;
         }
 
-        if (in_array($route, self::ALLOWED_URLS_WITHOUT_EMAIL_BEING_CONFIRMED)) {
+        if (in_array($route, self::ALLOWED_URLS_WITHOUT_EMAIL_BEING_CONFIRMED, true)) {
             return;
         }
 

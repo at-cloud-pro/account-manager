@@ -20,8 +20,8 @@ final class ChangeLocalizationSettingsCommandTest extends TestCase
             UserAppLanguage::Polish
         );
 
-        $this->assertEquals(Uuid::fromString('c99733f3-ddf8-4301-bebb-8114fadea95a'), $command->accountId);
-        $this->assertEquals(UserCountry::US, $command->country);
-        $this->assertEquals(UserAppLanguage::Polish, $command->appLanguage);
+        self::assertEquals(Uuid::fromString('c99733f3-ddf8-4301-bebb-8114fadea95a'), $command->accountId);
+        self::assertEquals(UserCountry::US, $command->country);
+        self::assertEquals(UserAppLanguage::Polish, $command->appLanguage);
     }
 }

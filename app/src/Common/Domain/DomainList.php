@@ -22,7 +22,7 @@ final class DomainList
 
     public function isEmpty(): bool
     {
-        return empty($this->domains);
+        return 0 === count($this->domains);
     }
 
     public function has(Domain $domain): bool

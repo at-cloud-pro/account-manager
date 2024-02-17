@@ -17,7 +17,7 @@ final class ServiceRoleTest extends TestCase
 {
     public function testConstructor(): void
     {
-        $serviceMock = $this->createStub(Service::class);
+        $serviceMock = self::createStub(Service::class);
         $sut = new ServiceRole(
             Uuid::fromString('d883fc1a-9991-469b-bceb-db94236e75c5'),
             new RoleFriendlyName('Regular user'),
@@ -35,7 +35,7 @@ final class ServiceRoleTest extends TestCase
 
     public function testUpdateDescription(): void
     {
-        $serviceMock = $this->createStub(Service::class);
+        $serviceMock = self::createStub(Service::class);
         $sut = new ServiceRole(
             Uuid::fromString('d883fc1a-9991-469b-bceb-db94236e75c5'),
             new RoleFriendlyName('Regular user'),
@@ -53,7 +53,7 @@ final class ServiceRoleTest extends TestCase
 
     public function testUpdateApiValue(): void
     {
-        $serviceMock = $this->createStub(Service::class);
+        $serviceMock = self::createStub(Service::class);
         $sut = new ServiceRole(
             Uuid::fromString('d883fc1a-9991-469b-bceb-db94236e75c5'),
             new RoleFriendlyName('Regular user'),
@@ -68,7 +68,7 @@ final class ServiceRoleTest extends TestCase
 
     public function testUpdateFriendlyName(): void
     {
-        $serviceMock = $this->createStub(Service::class);
+        $serviceMock = self::createStub(Service::class);
         $sut = new ServiceRole(
             Uuid::fromString('d883fc1a-9991-469b-bceb-db94236e75c5'),
             new RoleFriendlyName('Regular user'),

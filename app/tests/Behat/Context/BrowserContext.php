@@ -89,7 +89,6 @@ final class BrowserContext implements Context
         Assert::assertNotNull($this->response, 'No response found.');
 
         $currentUrl = $this->browser->getHistory()->current()->getUri();
-        Assert::assertNotNull($currentUrl, 'Cannot determine current url.');
 
         $hostLessUrl = str_replace('http://localhost', '', $currentUrl);
         Assert::assertSame($url, $hostLessUrl);
@@ -104,7 +103,6 @@ final class BrowserContext implements Context
         Assert::assertNotNull($this->response, 'No response found.');
 
         $currentUrl = $this->browser->getHistory()->current()->getUri();
-        Assert::assertNotNull($currentUrl, 'Cannot determine current url.');
 
         $hostLessUrl = str_replace('http://localhost', '', $currentUrl);
         Assert::assertStringStartsWith($url, $hostLessUrl);
@@ -220,7 +218,6 @@ final class BrowserContext implements Context
     public function iDumpTheResponse(): void
     {
         \Webmozart\Assert\Assert::notNull($this->response, 'Response does not exist. Did you sent the request?');
-        Assert::assertNotNull($this->response->getContent(), 'Response content is null.');
         Assert::assertNotEmpty($this->response->getContent(), 'Response content is empty. It is valid only for 204 HTTP response.');
 
         dump($this->response->getContent());
@@ -236,7 +233,7 @@ final class BrowserContext implements Context
 
         Assert::assertTrue($flashes->has($level));
         Assert::assertTrue(
-            in_array($translationKey, $flashes->get($level)),
+            in_array($translationKey, $flashes->get($level), true),
             "Flash message '{$translationKey}' of level '{$level}' was not found."
         );
     }
@@ -282,7 +279,7 @@ final class BrowserContext implements Context
         $formErrorMessages = $elements->each(fn (Crawler $node) => $node->text());
 
         Assert::assertTrue(
-            in_array($content, $formErrorMessages),
+            in_array($content, $formErrorMessages, true),
             'Some form errors exists on the page, but the expected error message was not found.'
         );
     }
@@ -324,7 +321,7 @@ final class BrowserContext implements Context
         Assert::assertNotNull($user);
         $roles = $user->getRoles();
 
-        Assert::assertTrue(in_array($role, $roles), 'Role was not found.');
+        Assert::assertTrue(in_array($role, $roles, true), 'Role was not found.');
     }
 
     #[Given('I expect user to not have role :role')]
@@ -335,6 +332,6 @@ final class BrowserContext implements Context
         Assert::assertNotNull($user);
         $roles = $user->getRoles();
 
-        Assert::assertFalse(in_array($role, $roles), 'Role was not found.');
+        Assert::assertFalse(in_array($role, $roles, true), 'Role was not found.');
     }
 }

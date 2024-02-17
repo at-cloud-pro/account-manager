@@ -17,7 +17,7 @@ final class AddBoardMemberCommandTest extends TestCase
             Uuid::fromString('e23510fa-840a-4a2d-8056-d0e09e544bb4')
         );
 
-        $this->assertEquals('test@example.com', $command->userEmail);
-        $this->assertEquals(Uuid::fromString('e23510fa-840a-4a2d-8056-d0e09e544bb4'), $command->serviceId);
+        self::assertEquals('test@example.com', $command->userEmail);
+        self::assertEquals(Uuid::fromString('e23510fa-840a-4a2d-8056-d0e09e544bb4'), $command->serviceId);
     }
 }

@@ -10,7 +10,7 @@ final class Domain
 
     public function __construct(string $domain)
     {
-        if (!filter_var($domain, FILTER_VALIDATE_DOMAIN)) {
+        if (!(bool) filter_var($domain, FILTER_VALIDATE_DOMAIN)) {
             throw new \InvalidArgumentException('Invalid domain');
         }
 

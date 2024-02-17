@@ -11,9 +11,12 @@ use Symfony\Component\Form\DataTransformerInterface;
 
 final class RoleDescriptionToStringTransformer implements DataTransformerInterface
 {
-    /** @param null|AbstractRoleDescription $value */
     public function transform(mixed $value): null|string
     {
+        if (null !== $value && !$value instanceof AbstractRoleDescription) {
+            throw new \InvalidArgumentException();
+        }
+
         if (null === $value) {
             return null;
         }
@@ -21,9 +24,12 @@ final class RoleDescriptionToStringTransformer implements DataTransformerInterfa
         return $value->getText();
     }
 
-    /** @param null|string $value */
     public function reverseTransform(mixed $value): AbstractRoleDescription
     {
+        if (null !== $value && !is_string($value)) {
+            throw new \InvalidArgumentException();
+        }
+
         return null === $value ? new EmptyRoleDescription() : new RoleDescription($value);
     }
 }

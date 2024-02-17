@@ -9,6 +9,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
+/** @extends Voter<non-empty-string, User|null> */
 final class ShowAccountVoter extends Voter
 {
     private const string ATTRIBUTE = 'account.view';

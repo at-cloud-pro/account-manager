@@ -11,19 +11,25 @@ use Symfony\Component\Form\DataTransformerInterface;
 
 final class ServiceUrlToStringTransformer implements DataTransformerInterface
 {
-    /** @param null|AbstractServiceUrl $value */
     public function transform(mixed $value): null|string
     {
         if (null === $value) {
             return null;
         }
 
+        if (!$value instanceof AbstractServiceUrl) {
+            throw new \InvalidArgumentException();
+        }
+
         return $value->getText();
     }
 
-    /** @param null|string $value */
     public function reverseTransform(mixed $value): AbstractServiceUrl
     {
+        if (null !== $value && !is_string($value)) {
+            throw new \InvalidArgumentException();
+        }
+
         return null === $value ? new EmptyServiceUrl() : new ServiceUrl($value);
     }
 }

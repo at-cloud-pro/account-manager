@@ -11,9 +11,10 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceBoard;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
+/** @extends Voter<non-empty-string, Service> */
 final class ViewServiceVoter extends Voter
 {
-    private const ATTRIBUTE = 'view';
+    private const string ATTRIBUTE = 'view';
 
     protected function supports(string $attribute, mixed $subject): bool
     {

@@ -94,7 +94,6 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $sut->rememberUserInResponse($userMock, $requestMock, $responseMock);
 
         $cookies = $responseMock->headers->getCookies();
-        self::assertIsArray($cookies);
         self::assertCount(1, $cookies);
 
         self::assertSame('remembered_users', $cookies[0]->getName());
@@ -131,7 +130,6 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $sut->rememberUserInResponse($userMock, $requestMock, $responseMock);
 
         $cookies = $responseMock->headers->getCookies();
-        self::assertIsArray($cookies);
 
         // cookies header is not added, no new entry
         self::assertCount(0, $cookies);
@@ -177,7 +175,6 @@ final class RememberedUserCookiesStoreTest extends TestCase
         $sut->rememberUserInResponse($userMock, $requestMock, $responseMock);
 
         $cookies = $responseMock->headers->getCookies();
-        self::assertIsArray($cookies);
         self::assertCount(1, $cookies);
 
         self::assertSame('remembered_users', $cookies[0]->getName());

@@ -22,7 +22,7 @@ final class ServiceTagList
 
     public function isEmpty(): bool
     {
-        return empty($this->tags);
+        return 0 === count($this->tags);
     }
 
     public function has(ServiceTag $tag): bool

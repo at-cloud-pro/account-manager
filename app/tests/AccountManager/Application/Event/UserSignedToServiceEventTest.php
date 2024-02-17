@@ -16,7 +16,7 @@ final class UserSignedToServiceEventTest extends TestCase
             Uuid::fromString('a710e2ce-5801-45d5-a923-ce1d74783cd5')
         );
 
-        $this->assertEquals(Uuid::fromString('a710e2ce-5801-45d5-a923-ce1d74783cd5'), $event->profileId);
-        $this->assertEqualsWithDelta(new \DateTimeImmutable(), $event->occurredOn, 1);
+        self::assertEquals(Uuid::fromString('a710e2ce-5801-45d5-a923-ce1d74783cd5'), $event->profileId);
+        self::assertEqualsWithDelta(new \DateTimeImmutable(), $event->occurredOn, 1);
     }
 }

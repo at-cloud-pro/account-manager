@@ -32,7 +32,7 @@ final class SendEmailWhenUserWasCreatedListenerTest extends TestCase
         ;
 
         $emailSenderMock
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('sendVerificationEmail')
             ->with($userMock)
         ;

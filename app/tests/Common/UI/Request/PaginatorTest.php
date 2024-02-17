@@ -13,15 +13,15 @@ final class PaginatorTest extends TestCase
     {
         $paginator = Paginator::create(3, 50, 10);
 
-        $this->assertSame(3, $paginator->currentPage);
-        $this->assertSame(5, $paginator->pageCount);
+        self::assertSame(3, $paginator->currentPage);
+        self::assertSame(5, $paginator->pageCount);
     }
 
     public function testCreateOnEdge(): void
     {
         $paginator = Paginator::create(3, 51, 10);
 
-        $this->assertSame(3, $paginator->currentPage);
-        $this->assertSame(6, $paginator->pageCount);
+        self::assertSame(3, $paginator->currentPage);
+        self::assertSame(6, $paginator->pageCount);
     }
 }

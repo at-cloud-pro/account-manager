@@ -16,7 +16,7 @@ final class RevokeTwoFactorAuthorizationTokenCommandTest extends TestCase
             Uuid::fromString('6ba52211-dddc-4921-907e-36bfe9158e84')
         );
 
-        $this->assertEquals(
+        self::assertEquals(
             Uuid::fromString('6ba52211-dddc-4921-907e-36bfe9158e84'),
             $sut->userId
         );

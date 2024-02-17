@@ -17,19 +17,19 @@ final class UseProfileHandlerTest extends TestCase
     {
         $profileMock = $this->createMock(Profile::class);
         $profileMock
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('use')
-            ->with($this->equalTo(new \DateTimeImmutable('2021-01-01 00:00:00')))
+            ->with(self::equalTo(new \DateTimeImmutable('2021-01-01 00:00:00')))
         ;
 
         $profileRepositoryMock = $this->createMock(ProfileStoreInterface::class);
         $profileRepositoryMock
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('get')
             ->willReturn($profileMock)
         ;
         $profileRepositoryMock
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('add')
             ->with($profileMock)
         ;

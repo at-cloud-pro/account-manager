@@ -18,9 +18,9 @@ final class UpdateProfileOnUserSignInListenerTest extends TestCase
     {
         $messageBusMock = $this->createMock(MessageBusInterface::class);
         $messageBusMock
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('dispatch')
-            ->with($this->callback(
+            ->with(self::callback(
                 fn (UseProfileCommand $command) => $command->profileId->equals(Uuid::fromString('ffcef464-e736-4b3f-9f6e-6afc42b1684b'))
             ))
             ->willReturn(new Envelope(new \stdClass()))

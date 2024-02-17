@@ -22,7 +22,7 @@ final class EmailList
 
     public function isEmpty(): bool
     {
-        return empty($this->emails);
+        return 0 === count($this->emails);
     }
 
     public function has(Email $email): bool
