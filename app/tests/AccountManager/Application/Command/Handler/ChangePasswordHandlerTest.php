@@ -30,7 +30,7 @@ final class ChangePasswordHandlerTest extends TestCase
         ;
 
         $userStoreMock
-            ->expects($this->once())
+            ->expects(self::once())
             ->method('store')
             ->with($userMock)
         ;

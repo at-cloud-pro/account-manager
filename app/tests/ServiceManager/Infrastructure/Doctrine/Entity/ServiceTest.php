@@ -27,7 +27,7 @@ final class ServiceTest extends TestCase
 {
     public function testServiceIsCreatedWithDefaultValues(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
 
         $service = new Service(
             Uuid::v4(),
@@ -38,17 +38,17 @@ final class ServiceTest extends TestCase
 
         $authorizationContext = $service->getAuthorizationStrategy();
 
-        $this->assertInstanceOf(AllowAllAuthorizationStrategy::class, $authorizationContext);
-        $this->assertEquals(AuthorizationType::ALLOW_ALL, $authorizationContext->getType());
+        self::assertInstanceOf(AllowAllAuthorizationStrategy::class, $authorizationContext);
+        self::assertEquals(AuthorizationType::ALLOW_ALL, $authorizationContext->getType());
 
-        $this->assertEquals(new EmptyServiceUrl(), $service->getUrl());
-        $this->assertEquals(new EmptyServiceDescription(), $service->getDescription());
-        $this->assertEquals(new ServiceTagList(), $service->getTags());
+        self::assertEquals(new EmptyServiceUrl(), $service->getUrl());
+        self::assertEquals(new EmptyServiceDescription(), $service->getDescription());
+        self::assertEquals(new ServiceTagList(), $service->getTags());
     }
 
     public function testServiceAuthorizationContextCanBeChanged(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
 
         $service = new Service(
             Uuid::v4(),
@@ -69,7 +69,7 @@ final class ServiceTest extends TestCase
 
     public function testFullDescription(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -84,7 +84,7 @@ final class ServiceTest extends TestCase
 
     public function testEmptyDescription(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -99,7 +99,7 @@ final class ServiceTest extends TestCase
 
     public function testFullUrl(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -114,7 +114,7 @@ final class ServiceTest extends TestCase
 
     public function testEmptyUrl(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -129,7 +129,7 @@ final class ServiceTest extends TestCase
 
     public function testFullTagList(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -148,7 +148,7 @@ final class ServiceTest extends TestCase
 
     public function testEmptyTagList(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -163,7 +163,7 @@ final class ServiceTest extends TestCase
 
     public function testDefaultRoleAuthenticationIsDisabled(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -176,7 +176,7 @@ final class ServiceTest extends TestCase
 
     public function testRoleAuthenticationCanBeEnabled(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -190,7 +190,7 @@ final class ServiceTest extends TestCase
 
     public function testRoleAuthenticationCanBeDisabled(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -205,7 +205,7 @@ final class ServiceTest extends TestCase
 
     public function testAddRole(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',
@@ -232,7 +232,7 @@ final class ServiceTest extends TestCase
 
     public function testGetRoles(): void
     {
-        $mockUser = $this->createStub(User::class);
+        $mockUser = self::createStub(User::class);
         $service = new Service(
             Uuid::v4(),
             'Test Service',

@@ -18,11 +18,11 @@ final class UpdateBillingDataCommandTest extends TestCase
 
         $command = new UpdateBillingDataCommand($id);
 
-        $this->assertEquals($id, $command->userId);
-        $this->assertNull($command->address);
-        $this->assertNull($command->companyName);
-        $this->assertNull($command->taxIdentifier);
-        $this->assertNull($command->courtRegistryIdentifier);
+        self::assertEquals($id, $command->userId);
+        self::assertNull($command->address);
+        self::assertNull($command->companyName);
+        self::assertNull($command->taxIdentifier);
+        self::assertNull($command->courtRegistryIdentifier);
     }
 
     public function testCreationFromUser(): void
@@ -34,7 +34,7 @@ final class UpdateBillingDataCommandTest extends TestCase
             'court_registry_id'
         );
 
-        $userMock = $this->createStub(User::class);
+        $userMock = self::createStub(User::class);
         $userMock
             ->method('getId')
             ->willReturn(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'))
@@ -46,10 +46,10 @@ final class UpdateBillingDataCommandTest extends TestCase
 
         $command = UpdateBillingDataCommand::fromUser($userMock);
 
-        $this->assertEquals(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'), $command->userId);
-        $this->assertEquals('address', $command->address);
-        $this->assertEquals('company_name', $command->companyName);
-        $this->assertEquals('tax_id', $command->taxIdentifier);
-        $this->assertEquals('court_registry_id', $command->courtRegistryIdentifier);
+        self::assertEquals(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'), $command->userId);
+        self::assertEquals('address', $command->address);
+        self::assertEquals('company_name', $command->companyName);
+        self::assertEquals('tax_id', $command->taxIdentifier);
+        self::assertEquals('court_registry_id', $command->courtRegistryIdentifier);
     }
 }

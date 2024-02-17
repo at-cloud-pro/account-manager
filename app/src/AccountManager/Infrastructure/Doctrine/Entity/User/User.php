@@ -80,8 +80,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     private string $country;
 
     #[ORM\OneToMany(
-        mappedBy: 'user',
         targetEntity: UserEvent::class,
+        mappedBy: 'user',
         cascade: ['persist'],
         orphanRemoval: true
     )]
@@ -89,14 +89,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     /** @var Collection<ServiceBoard> */
     #[ORM\OneToMany(
-        mappedBy: 'user',
-        targetEntity: ServiceBoard::class
+        targetEntity: ServiceBoard::class,
+        mappedBy: 'user'
     )]
     private Collection $boards;
 
     #[ORM\OneToMany(
-        mappedBy: 'user',
         targetEntity: Profile::class,
+        mappedBy: 'user',
         cascade: ['persist'],
         orphanRemoval: true
     )]
@@ -275,7 +275,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     public function hasRole(UserRole $role): bool
     {
-        return in_array($role, $this->listRoles());
+        return in_array($role, $this->listRoles(), true);
     }
 
     /** @return UserRole[] */
@@ -341,7 +341,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     /** @throws CannotGenerateQrCodeException */
     public function getTotpQrCodeValidity(): \DateTimeImmutable
     {
-        if (!$this->totpSecretSetAt) {
+        if (null === $this->totpSecretSetAt) {
             throw CannotGenerateQrCodeException::notSetUp();
         }
 
@@ -360,7 +360,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     public function getTotpAuthenticationConfiguration(): ?TotpConfigurationInterface
     {
-        if (!$this->totpSecret) {
+        if (null === $this->totpSecret) {
             return null;
         }
 

@@ -14,6 +14,6 @@ final class RemoveBoardMemberCommandTest extends TestCase
     {
         $command = new RemoveBoardMemberCommand(Uuid::fromString('68e04107-0786-483f-b87a-d080068fd127'));
 
-        $this->assertEquals(Uuid::fromString('68e04107-0786-483f-b87a-d080068fd127'), $command->boardMemberId);
+        self::assertEquals(Uuid::fromString('68e04107-0786-483f-b87a-d080068fd127'), $command->boardMemberId);
     }
 }

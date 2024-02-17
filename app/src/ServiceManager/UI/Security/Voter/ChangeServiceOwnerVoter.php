@@ -10,9 +10,10 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
+/** @extends Voter<non-empty-string, Service> */
 final class ChangeServiceOwnerVoter extends Voter
 {
-    private const ATTRIBUTE = 'change_owner';
+    private const string ATTRIBUTE = 'change_owner';
 
     protected function supports(string $attribute, mixed $subject): bool
     {

@@ -11,9 +11,12 @@ use Symfony\Component\Form\DataTransformerInterface;
 
 final class ServiceDescriptionToStringTransformer implements DataTransformerInterface
 {
-    /** @param null|AbstractServiceDescription $value */
     public function transform(mixed $value): null|string
     {
+        if (null !== $value && !$value instanceof AbstractServiceDescription) {
+            throw new \InvalidArgumentException();
+        }
+
         if (null === $value) {
             return null;
         }
@@ -21,9 +24,12 @@ final class ServiceDescriptionToStringTransformer implements DataTransformerInte
         return $value->getText();
     }
 
-    /** @param null|string $value */
     public function reverseTransform(mixed $value): AbstractServiceDescription
     {
+        if (null !== $value && !is_string($value)) {
+            throw new \InvalidArgumentException();
+        }
+
         return null === $value ? new EmptyServiceDescription() : new ServiceDescription($value);
     }
 }

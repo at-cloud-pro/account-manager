@@ -50,7 +50,6 @@ final class PasswordChangedEmailBuilderTest extends TestCase
         self::assertSame('John Doe', $addresses[0]->getName());
 
         $context = $email->getContext();
-        self::assertIsArray($context);
         self::assertArrayHasKey('name', $context);
         self::assertSame('John Doe', $context['name']);
 

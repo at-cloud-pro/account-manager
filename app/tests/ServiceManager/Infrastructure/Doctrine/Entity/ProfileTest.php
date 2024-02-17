@@ -15,8 +15,8 @@ final class ProfileTest extends TestCase
     public function testConstructor(): void
     {
         $uuid = Uuid::v4();
-        $user = $this->createStub(User::class);
-        $externalService = $this->createStub(Service::class);
+        $user = self::createStub(User::class);
+        $externalService = self::createStub(Service::class);
         $identifierType = 'email';
         $identifierValue = 'test@example.com';
         $createdAt = new \DateTimeImmutable();
@@ -30,19 +30,19 @@ final class ProfileTest extends TestCase
             $createdAt
         );
 
-        $this->assertEquals($uuid, $profile->getId());
-        $this->assertEquals($user, $profile->getUser());
-        $this->assertEquals($externalService, $profile->getService());
-        $this->assertEquals($identifierType, $profile->getIdentifierType());
-        $this->assertEquals($identifierValue, $profile->getIdentifierValue());
-        $this->assertEquals($createdAt, $profile->getCreatedAt());
+        self::assertEquals($uuid, $profile->getId());
+        self::assertEquals($user, $profile->getUser());
+        self::assertEquals($externalService, $profile->getService());
+        self::assertEquals($identifierType, $profile->getIdentifierType());
+        self::assertEquals($identifierValue, $profile->getIdentifierValue());
+        self::assertEquals($createdAt, $profile->getCreatedAt());
     }
 
     public function testUse(): void
     {
         $uuid = Uuid::v4();
-        $user = $this->createStub(User::class);
-        $externalService = $this->createStub(Service::class);
+        $user = self::createStub(User::class);
+        $externalService = self::createStub(Service::class);
         $identifierType = 'email';
         $identifierValue = 'test@example.com';
         $createdAt = new \DateTimeImmutable();
@@ -58,6 +58,6 @@ final class ProfileTest extends TestCase
 
         $profile->use(new \DateTimeImmutable('2021-01-01 00:00:00'));
 
-        $this->assertEquals(new \DateTimeImmutable('2021-01-01 00:00:00'), $profile->getLastUsedAt());
+        self::assertEquals(new \DateTimeImmutable('2021-01-01 00:00:00'), $profile->getLastUsedAt());
     }
 }

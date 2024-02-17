@@ -16,7 +16,7 @@ final class CreateTwoFactorAuthorizationTokenCommandTest extends TestCase
             Uuid::fromString('5e8906f7-bcfb-4b76-88c9-28677f898f89')
         );
 
-        $this->assertEquals(
+        self::assertEquals(
             Uuid::fromString('5e8906f7-bcfb-4b76-88c9-28677f898f89'),
             $sut->userId
         );

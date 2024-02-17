@@ -19,11 +19,11 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 final class CallbackSessionStore implements CallbackSessionStoreInterface
 {
-    private const SERVICE_NAME_SESSION_KEY = 'app.callback.name';
-    private const ENVIRONMENT_NAME_SESSION_KEY = 'app.callback.environment';
-    private const IS_SSO_SESSION_KEY = 'app.callback.is_sso_login';
+    private const string SERVICE_NAME_SESSION_KEY = 'app.callback.name';
+    private const string ENVIRONMENT_NAME_SESSION_KEY = 'app.callback.environment';
+    private const string IS_SSO_SESSION_KEY = 'app.callback.is_sso_login';
 
-    private const SSO_SERVICE_NAME = 'sso';
+    private const string SSO_SERVICE_NAME = 'sso';
 
     private readonly RequestStack $requestStack;
     private readonly ServiceStoreInterface $serviceStore;
@@ -73,7 +73,9 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
             throw new CallbackServiceNotRecognizedException();
         }
 
-        if (!$environment->getService()?->getStatus()->isActive()) {
+        $service = $environment->getService();
+
+        if (null === $service || !$service->getStatus()->isActive()) {
             throw new ExternalServiceIsDisabledException();
         }
 
@@ -86,7 +88,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
     {
         $session = $this->requestStack->getSession();
 
-        if ($session->get(self::IS_SSO_SESSION_KEY, false)) {
+        if (true === $session->get(self::IS_SSO_SESSION_KEY, false)) {
             return new StayInSsoCallbackAction();
         }
 
@@ -109,7 +111,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
     {
         $session = $this->requestStack->getSession();
 
-        if ($session->get(self::IS_SSO_SESSION_KEY, false)) {
+        if (true === $session->get(self::IS_SSO_SESSION_KEY, false)) {
             return null;
         }
 
@@ -131,7 +133,7 @@ final class CallbackSessionStore implements CallbackSessionStoreInterface
     {
         $session = $this->requestStack->getSession();
 
-        $isSsoLogin = $session->get(self::IS_SSO_SESSION_KEY, false);
+        $isSsoLogin = true === $session->get(self::IS_SSO_SESSION_KEY, false);
         $isExternalAppLogin = $session->has(self::SERVICE_NAME_SESSION_KEY);
 
         return $isSsoLogin || $isExternalAppLogin;

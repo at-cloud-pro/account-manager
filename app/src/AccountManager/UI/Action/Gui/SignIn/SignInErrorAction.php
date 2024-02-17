@@ -24,7 +24,7 @@ final class SignInErrorAction extends AbstractController
             'not-authorized',
         ];
 
-        if (!in_array($errorKey, $allowedErrorKeys)) {
+        if (!in_array($errorKey, $allowedErrorKeys, true)) {
             throw $this->createNotFoundException();
         }
 

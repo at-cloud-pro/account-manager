@@ -16,7 +16,7 @@ final class ConfirmTwoFactorAuthorizationSetupCommandTest extends TestCase
             Uuid::fromString('3c842a5b-9779-4418-8f28-c2d2eab14d4b')
         );
 
-        $this->assertEquals(
+        self::assertEquals(
             Uuid::fromString('3c842a5b-9779-4418-8f28-c2d2eab14d4b'),
             $sut->userId
         );

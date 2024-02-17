@@ -11,6 +11,7 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
+use Doctrine\Common\DataFixtures\FixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Uid\Uuid;
 
@@ -171,7 +172,7 @@ final class ProfileFixture extends Fixture implements DependentFixtureInterface
         $manager->persist($susanProfile);
     }
 
-    /** @return class-string[] */
+    /** @return array<class-string<FixtureInterface>> */
     public function getDependencies(): array
     {
         return [

@@ -10,9 +10,10 @@ use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
+/** @extends Voter<non-empty-string, class-string> */
 final class CreateServiceVoter extends Voter
 {
-    private const ATTRIBUTE = 'create';
+    private const string ATTRIBUTE = 'create';
 
     protected function supports(string $attribute, mixed $subject): bool
     {

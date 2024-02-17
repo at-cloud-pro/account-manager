@@ -33,7 +33,7 @@ final class ConfirmNewSettingsWizardAction extends AbstractCommandBusAwareAction
         $type = $this->authorizationWizardState->getType();
         $context = $this->authorizationWizardState->getContext();
 
-        if (!$type || !$context) {
+        if (null === $type || null === $context) {
             return $this->redirectToRoute('app.service.start-authorization-wizard', [
                 'service' => $service->getId(),
             ]);

@@ -29,9 +29,9 @@ final class AddRoleHandler
 
         $user = $this->userStore->get($command->accountId);
 
-        $userIsAdmin = in_array(UserRole::Administrator, $user->listRoles());
+        $userIsAdmin = in_array(UserRole::Administrator, $user->listRoles(), true);
 
-        if ($userIsAdmin and in_array($command->role, $rolesAdminCannotHave)) {
+        if ($userIsAdmin && in_array($command->role, $rolesAdminCannotHave, true)) {
             throw RoleRuleException::userOwningRoleCannotHaveAddedRole(UserRole::Administrator, $command->role);
         }
 
