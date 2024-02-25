@@ -2,21 +2,22 @@ services:
   app:
     user: "0"
     env_file:
-      - { path: ./docker/dev/app/.env.dev, required: true }
+      - { path: ./docker/app/.env.dev, required: true }
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
     ports:
       - { target: 80, published: 80 }
     volumes:
-      - { type: volume, source: composer_cache, target: /root/.composer/cache }
-      - { type: bind, source: ./app, target: /app }
-      - { type: bind, source: ./docs, target: /app/docs }
+      - { type: bind, source: ., target: /app }
     working_dir: /app
   database:
     ports:
       - { target: 3306, published: 3306 }
-    env_file:
-      - { path: ./docker/dev/mysql/.env.dev, required: true }
+    environment:
+        MYSQL_ROOT_PASSWORD: "password"
+        MYSQL_DATABASE: "at-cloud-sso"
+        MYSQL_USER: "user"
+        MYSQL_PASSWORD: "password"
   mailhog:
     image: teawithfruit/mailhog:v1
     restart: always
