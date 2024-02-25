@@ -1,0 +1,29 @@
+services:
+  app:
+    user: "0"
+    env_file:
+      - { path: ./docker/dev/app/.env.dev, required: true }
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"
+    ports:
+      - { target: 80, published: 80 }
+    volumes:
+      - { type: volume, source: composer_cache, target: /root/.composer/cache }
+      - { type: bind, source: ./app, target: /app }
+      - { type: bind, source: ./docs, target: /app/docs }
+    working_dir: /app
+  database:
+    ports:
+      - { target: 3306, published: 3306 }
+    env_file:
+      - { path: ./docker/dev/mysql/.env.dev, required: true }
+  mailhog:
+    image: teawithfruit/mailhog:v1
+    restart: always
+    ports:
+      - { target: 8025, published: 8025 }
+      - { target: 1025, published: 1025 }
+volumes:
+  composer_cache:
+    driver: local
+    name: global_composer_cache

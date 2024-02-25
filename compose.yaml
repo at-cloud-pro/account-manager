@@ -4,20 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
       target: app
-    image: ghcr.io/at-cloud-pro/account-manager:${APP_VERSION:-3.23.0}
     depends_on:
       - database
-    environment:
-      # Application
-      APP_ENV: "dev"
-      APP_SECRET: "a9806d99cd5c1503d8af30c963c9411f"
-      DATABASE_URL: "mysql://user:password@database:3306/at-cloud-sso"
   database:
     image: 'mysql:8.2.0'
     ports:
-      - "3306:3306"
-    environment:
-      MYSQL_ROOT_PASSWORD: "password"
-      MYSQL_DATABASE: "at-cloud-sso"
-      MYSQL_USER: "user"
-      MYSQL_PASSWORD: "password"
+      - { target: 3306, published: 3306 }

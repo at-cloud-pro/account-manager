@@ -22,7 +22,7 @@ jobs:
       - { name: "Clone git repository", uses: "actions/checkout@v3" }
 
       # build containers using minimal configuration
-      - { name: "Load CI configuration", run: "ln -s ./etc/envs/compose.ci.yaml . && mv compose.ci.yaml compose.override.yml" }
+      - { name: "Load CI configuration", run: "ln -s ./etc/envs/compose.dev.yaml . && mv compose.dev.yaml compose.override.yml" }
       - { name: "Build Docker images", run: "docker-compose build" }
       - { name: "Pull up Docker containers", run: "docker-compose up --detach" }
 
