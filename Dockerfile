@@ -1,4 +1,4 @@
-FROM caddy-php-image:4.0.0 AS app
+FROM at-cloud-pro/caddy-php-image:4.0.0 AS app
 
 ENV APP_VERSION="3.23.0"
 
