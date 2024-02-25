@@ -2,7 +2,7 @@ services:
   app:
     user: "0"
     env_file:
-      - { path: ./docker/app/.env.dev, required: true }
+      - ./docker/app/.env.dev
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
     ports:
