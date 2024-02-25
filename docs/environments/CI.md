@@ -21,7 +21,7 @@ Workflow file is defined under default directory (`./github/workflows/deploy.yam
 
 ## Commands
 For specific environment like CI we prepared separate commands you can use. Below we listed the most important ones. For
-the most features we use Composer Scripts, defined in `scripts` tag in `./app/composer.json`.
+the most features we use Composer Scripts, defined in `scripts` tag in `./composer.json`.
 
 > You can omit the 'run' keyword if script name is unambiguous, and that's what we did below. Instead of using
 > `composer run script-name` we call `composer script-name`.

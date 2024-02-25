@@ -1,4 +1,4 @@
-FROM caddy-php-image:4.0.0 AS app
+FROM caddy-php-image:local AS app
 
 ENV APP_VERSION="3.23.0"
 
@@ -6,8 +6,7 @@ RUN apk update \
 && apk add --no-cache ssmtp libpng-dev \
 && docker-php-ext-install gd
 
-COPY ./app /app
-COPY ./docs /app/docs
+COPY . /app
 
 RUN composer install
 

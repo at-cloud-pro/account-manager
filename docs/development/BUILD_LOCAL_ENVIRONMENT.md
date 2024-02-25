@@ -17,19 +17,19 @@ First things first you have to copy the development environment template. It' lo
 to leave it there and create a symbolic link.
 
 ```shell
-ln -s ./docker/dev/compose.dev.yaml .
+ln -s ./docker/compose.dev.yaml .
 mv compose.dev.yaml compose.override.yaml
 ```
 
 > __Note for macOS (Apple Silicon CPUs) users__
 >
-> By default `linux/amd64` image is built. Use `.compose.override.yaml` file and add there information below to build more
-> optimized image version:
-> ```yaml
-> services:
->  app:
->    platform: linux/arm64
->  #rest of the file
+> By default, in the Docker `linux/amd64` image is built. It may have lower performance, so you may want to build
+> the image for Apple Silicon architecture. To do so, you have to set the `DOCKER_DEFAULT_PLATFORM` environment each
+> time before build, or set it in your shell configuration file (e.g. `~/.bashrc` or `~/.zshrc`).
+> ```sh
+>  # previous entries
+>
+>  export DOCKER_DEFAULT_PLATFORM=linux/arm64
 > ```
 Now we'll use `docker` to build our image locally, with local architecture:
 
