@@ -1,15 +1,10 @@
 services:
   app:
-    env_file:
-      - { path: ./docker/app/.env.ci, required: true }
+    env_file: ./docker/app/.env.ci
   database:
     ports:
       - { target: 3306 }
-    environment:
-      MYSQL_ROOT_PASSWORD: "password"
-      MYSQL_DATABASE: "at-cloud-sso"
-      MYSQL_USER: "user"
-      MYSQL_PASSWORD: "password"
+    env_file: ./docker/mysql/.env.ci
   mailhog:
     image: teawithfruit/mailhog:v1
     restart: always
