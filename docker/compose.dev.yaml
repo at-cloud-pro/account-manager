@@ -1,8 +1,7 @@
 services:
   app:
     user: "0"
-    env_file:
-      - ./docker/app/.env.dev
+    env_file: ./docker/app/.env.dev
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
     ports:
@@ -13,11 +12,7 @@ services:
   database:
     ports:
       - { target: 3306, published: 3306 }
-    environment:
-        MYSQL_ROOT_PASSWORD: "password"
-        MYSQL_DATABASE: "at-cloud-sso"
-        MYSQL_USER: "user"
-        MYSQL_PASSWORD: "password"
+    env_file: ./docker/mysql/.env.dev
   mailhog:
     image: teawithfruit/mailhog:v1
     restart: always
