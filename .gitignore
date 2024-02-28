@@ -13,6 +13,9 @@ compose.override.yaml
 #############################
 ### PHP / Symfony
 #############################
+# Environment file
+.env
+
 # Vendors
 vendor
 

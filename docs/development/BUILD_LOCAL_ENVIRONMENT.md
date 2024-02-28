@@ -17,6 +17,7 @@ First things first you have to copy the development environment template. It' lo
 to leave it there and create a symbolic link.
 
 ```shell
+ln -s ./docker/app/.env.dev .env
 ln -s ./docker/compose.dev.yaml .
 mv compose.dev.yaml compose.override.yaml
 ```
