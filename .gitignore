@@ -24,4 +24,4 @@ app/var
 /app/.php-cs-fixer.cache
 
 # Front-end bundles
-app/public/bundles
+public/bundles

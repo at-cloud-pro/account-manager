@@ -30,8 +30,7 @@ services:
     ports: ["80:80"]
     volumes:
       - { type: volume, source: composer_cache, target: /root/.composer/cache }
-      - { type: bind, source: ./app, target: /app }
-      - { type: bind, source: ./docs, target: /app/docs }
+      - { type: bind, source: ., target: /app }
     working_dir: /app
   database:
     ports: ["3306:3306"]

@@ -7,8 +7,7 @@ RUN apk update \
 && docker-php-ext-configure gd \
 && docker-php-ext-install gd
 
-COPY ./app /app
-COPY ./docs /app/docs
+COPY . /app
 
 RUN composer install
 
