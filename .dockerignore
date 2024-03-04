@@ -16,10 +16,10 @@
 #############################
 .dockerignore
 Dockerfile
-compose.*.yml
+compose.*.yaml
 compose.yaml
 
 #############################
 ### PHP
 #############################
-/app/vendor
+/vendor
