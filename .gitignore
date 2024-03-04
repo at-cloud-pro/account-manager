@@ -27,4 +27,5 @@ var
 public/bundles
 
 # Locally-chosen environment
+/.env
 /.env.local

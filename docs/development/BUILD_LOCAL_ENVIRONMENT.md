@@ -18,7 +18,7 @@ to leave it there and create a symbolic link.
 
 ```shell
 ln -s ./docker/app/.env.dev .
-mv .env.dev .env
+mv .env.dev .env.local
 ln -s ./docker/compose.dev.yaml .
 mv compose.dev.yaml compose.override.yaml
 ```
@@ -57,14 +57,6 @@ docker compose exec app bash -ce "
 ```
 
 Now you're all set, you can visit the [localhost](http://localhost), you should see the project landing page.
-
-## Entering the app's container
-
-If for some reason you'd like to enter the container, use the command below.
-
-```shell
-docker compose exec app bash
-```
 
 ## Removing local environment
 

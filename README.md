@@ -1,4 +1,4 @@
-# AT Cloud SSO
+# AT Cloud Account Manager
 The single sign-on server and identity access management service for AT Cloud services.
 
 ## Tech stack
