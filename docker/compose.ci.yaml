@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      env_file: "docker/app/.env.ci"
+  database:
+    ports: ["3306"]
+    env_file: "docker/mysql/.env.dev"
+  mailhog:
+    image: richarvey/mailhog:latest
+    restart: always
+    ports:
+      - "1025"
