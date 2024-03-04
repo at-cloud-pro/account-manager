@@ -1,9 +1,10 @@
-FROM ghcr.io/at-cloud-pro/caddy-php:3.0.0 AS app
+FROM ghcr.io/at-cloud-pro/caddy-php:4.0.0 AS app
 
 ENV APP_VERSION="3.23.0"
 
-RUN apt-get update -y  \
-&& apt-get install -y sendmail libpng-dev \
+RUN apk update \
+&& apk add --no-cache msmtp libpng-dev \
+&& docker-php-ext-configure gd \
 && docker-php-ext-install gd
 
 COPY ./app /app
@@ -11,10 +12,12 @@ COPY ./docs /app/docs
 
 RUN composer install
 
-RUN chmod --recursive a+r /app \
-&& chmod --recursive a+x /app/bin/* \
-&& chown --recursive www-data:www-data /app/var \
-&& chmod --recursive a+w /app/var
+RUN chmod -R a+r /app \
+&& chmod -R a+x /app/bin/* \
+&& chown -R www-data:www-data /app/var \
+&& chmod -R a+w /app/var \
+&& chmod -R a+w /app/vendor \
+&& chmod -R a+w /app/public
 
 ENV APP_ENV="prod"
 
