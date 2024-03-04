@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# 3.24.0 (2024-03-04)
+### Changed
+- app directory is flat now
+- alpine caddy image is used instead of debian
+- updated project dependencies
+- updated test workflows
+- docker now has dedicated environments for development and testing
+
 ## 3.23.0 (2024-02-17)
 ### Added
 - service manager can assign and unassign roles to the profiles

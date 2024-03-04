@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: [ "**", "!**.md" ]
 env:
-  PACKAGE_VERSION: "3.23.0"
+  PACKAGE_VERSION: "3.24.0"
 jobs:
   version:
     runs-on: "ubuntu-22.04"
