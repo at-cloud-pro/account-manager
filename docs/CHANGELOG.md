@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.24.0 (2024-03-04)
+### Changed
+- switched image to alpine
+
 ## 3.23.0 (2024-02-17)
 ### Added
 - service manager can assign and unassign roles to the profiles
