@@ -96,13 +96,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $queryBuilder = $this->createQueryBuilder('user');
         $queryBuilder
             ->setFirstResult($pagination->offset)
-            ->setMaxResults($pagination->amount)
-        ;
+            ->setMaxResults($pagination->amount);
 
         return $queryBuilder
             ->getQuery()
-            ->getResult()
-        ;
+            ->getResult();
     }
 
     public function getTotal(): int

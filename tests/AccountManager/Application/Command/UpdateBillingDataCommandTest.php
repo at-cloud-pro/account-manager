@@ -37,12 +37,10 @@ final class UpdateBillingDataCommandTest extends TestCase
         $userMock = self::createStub(User::class);
         $userMock
             ->method('getId')
-            ->willReturn(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'))
-        ;
+            ->willReturn(Uuid::fromString('7de8bf64-3932-416d-bc35-56ffdfa89533'));
         $userMock
             ->method('getBillingData')
-            ->willReturn($billingData)
-        ;
+            ->willReturn($billingData);
 
         $command = UpdateBillingDataCommand::fromUser($userMock);
 

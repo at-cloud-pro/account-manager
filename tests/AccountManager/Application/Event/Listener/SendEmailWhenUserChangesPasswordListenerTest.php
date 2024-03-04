@@ -26,26 +26,22 @@ final class SendEmailWhenUserChangesPasswordListenerTest extends TestCase
 
         $userMock
             ->method('getId')
-            ->willReturn(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'))
-        ;
+            ->willReturn(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'));
 
         $userStoreMock
             ->method('get')
             ->with(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'))
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $emailBuilderMock
             ->method('build')
             ->with($userMock, new \DateTimeImmutable('2024-01-01 00:00:00'))
-            ->willReturn($templatedEmailMock)
-        ;
+            ->willReturn($templatedEmailMock);
 
         $mailerMock
             ->expects(self::once())
             ->method('send')
-            ->with($templatedEmailMock)
-        ;
+            ->with($templatedEmailMock);
 
         $event = new UserPasswordWasChangedEvent(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'), new \DateTimeImmutable('2024-01-01 00:00:00'));
         $sut = new SendEmailWhenUserChangesPasswordListener($mailerMock, $userStoreMock, $emailBuilderMock);

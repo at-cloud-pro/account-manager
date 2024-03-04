@@ -24,8 +24,7 @@ final class CreateRoleHandlerTest extends TestCase
         $serviceStoreMock
             ->method('get')
             ->with(Uuid::fromString('b02f6a0a-cc70-4211-bd76-18f5de953dae'))
-            ->willReturn($serviceMock)
-        ;
+            ->willReturn($serviceMock);
 
         $serviceMock
             ->expects(self::once())
@@ -35,13 +34,11 @@ final class CreateRoleHandlerTest extends TestCase
                 new RoleFriendlyName('Regular user'),
                 new RoleApiValue('ROLE_USER'),
                 new EmptyRoleDescription()
-            )
-        ;
+            );
 
         $serviceStoreMock
             ->method('save')
-            ->with($serviceMock)
-        ;
+            ->with($serviceMock);
 
         $command = new CreateRoleCommand(
             Uuid::fromString('b02f6a0a-cc70-4211-bd76-18f5de953dae'),

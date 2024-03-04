@@ -48,8 +48,7 @@ final class EditEnvironmentData
             $context->buildViolation('error.form.url_must_starts_with_slash')
                 ->atPath('url')
                 ->setTranslationDomain('error')
-                ->addViolation()
-            ;
+                ->addViolation();
         }
     }
 
@@ -74,7 +73,6 @@ final class EditEnvironmentData
         $context->buildViolation('error.form.env_name_must_be_unique_in_service')
             ->atPath('name')
             ->setTranslationDomain('error')
-            ->addViolation()
-        ;
+            ->addViolation();
     }
 }

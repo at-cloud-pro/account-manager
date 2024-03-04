@@ -19,8 +19,7 @@ final class AppCheckerTest extends TestCase
         $httpClientMock
             ->expects(self::once())
             ->method('request')
-            ->with('GET', 'http://localhost')
-        ;
+            ->with('GET', 'http://localhost');
 
         $sut = new AppChecker($httpClientMock);
         $response = $sut->getCheckResult();
@@ -37,8 +36,7 @@ final class AppCheckerTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with('GET', 'http://localhost')
-            ->willThrowException($transportExceptionMock)
-        ;
+            ->willThrowException($transportExceptionMock);
 
         $sut = new AppChecker($httpClientMock);
 

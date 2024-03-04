@@ -27,8 +27,7 @@ final class EmailVerifierTest extends TestCase
 
         $confirmEmailCodeRepositoryMock
             ->method('findOneBy')
-            ->willReturn(null)
-        ;
+            ->willReturn(null);
 
         $sut = new EmailVerifier(
             $confirmEmailCodeRepositoryMock,
@@ -55,44 +54,37 @@ final class EmailVerifierTest extends TestCase
 
         $userMock
             ->expects(self::once())
-            ->method('confirmEmailAddress')
-        ;
+            ->method('confirmEmailAddress');
 
         $userRepositoryMock
             ->expects(self::once())
             ->method('add')
-            ->with($userMock, true)
-        ;
+            ->with($userMock, true);
 
         $confirmEmailCodeMock = $this->createMock(ConfirmEmailCode::class);
         $confirmEmailCodeMock
             ->expects(self::once())
             ->method('markUsed')
-            ->with($time)
-        ;
+            ->with($time);
 
         $confirmEmailCodeRepositoryMock
             ->method('findOneBy')
-            ->willReturn($confirmEmailCodeMock)
-        ;
+            ->willReturn($confirmEmailCodeMock);
 
         $dateTimeFactoryMock
             ->method('now')
-            ->willReturn($time)
-        ;
+            ->willReturn($time);
 
         $userMock
             ->method('getRoles')
-            ->willReturn(['ROLE_USER', 'ROLE_ADMIN', 'ROLE_EMAIL_VERIFIED'])
-        ;
+            ->willReturn(['ROLE_USER', 'ROLE_ADMIN', 'ROLE_EMAIL_VERIFIED']);
 
         $expectedPassport = new UsernamePasswordToken($userMock, 'gui', ['ROLE_USER', 'ROLE_ADMIN', 'ROLE_EMAIL_VERIFIED']);
 
         $tokenStorageMock
             ->expects(self::once())
             ->method('setToken')
-            ->with($expectedPassport)
-        ;
+            ->with($expectedPassport);
 
         $sut = new EmailVerifier(
             $confirmEmailCodeRepositoryMock,

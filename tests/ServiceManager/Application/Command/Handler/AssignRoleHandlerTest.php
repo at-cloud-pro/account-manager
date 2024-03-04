@@ -25,25 +25,21 @@ final class AssignRoleHandlerTest extends TestCase
 
         $serviceRoleStoreMock
             ->method('get')
-            ->willReturn($serviceRoleMock)
-        ;
+            ->willReturn($serviceRoleMock);
 
         $profileStoreMock
             ->method('get')
-            ->willReturn($profileMock)
-        ;
+            ->willReturn($profileMock);
 
         $profileStoreMock
             ->expects(self::once())
             ->method('add')
-            ->with($profileMock)
-        ;
+            ->with($profileMock);
 
         $profileMock
             ->expects(self::once())
             ->method('assignRole')
-            ->with($serviceRoleMock)
-        ;
+            ->with($serviceRoleMock);
 
         $sut = new AssignRoleHandler($profileStoreMock, $serviceRoleStoreMock);
         $command = new AssignRoleCommand(

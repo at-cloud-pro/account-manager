@@ -23,8 +23,7 @@ final class UpdateProfileOnUserSignInListenerTest extends TestCase
             ->with(self::callback(
                 fn (UseProfileCommand $command) => $command->profileId->equals(Uuid::fromString('ffcef464-e736-4b3f-9f6e-6afc42b1684b'))
             ))
-            ->willReturn(new Envelope(new \stdClass()))
-        ;
+            ->willReturn(new Envelope(new \stdClass()));
 
         $sut = new UpdateProfileOnUserSignInListener($messageBusMock);
 

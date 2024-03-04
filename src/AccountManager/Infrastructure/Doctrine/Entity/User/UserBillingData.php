@@ -7,10 +7,10 @@ namespace App\AccountManager\Infrastructure\Doctrine\Entity\User;
 final readonly class UserBillingData
 {
     public function __construct(
-        public null|string $address,
-        public null|string $companyName,
-        public null|string $taxIdentifier,
-        public null|string $courtRegistryIdentifier
+        public ?string $address,
+        public ?string $companyName,
+        public ?string $taxIdentifier,
+        public ?string $courtRegistryIdentifier
     ) {}
 
     public function isEmpty(): bool

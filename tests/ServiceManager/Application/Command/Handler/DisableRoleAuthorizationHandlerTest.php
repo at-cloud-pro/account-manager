@@ -18,21 +18,18 @@ final class DisableRoleAuthorizationHandlerTest extends TestCase
         $serviceMock = $this->createMock(Service::class);
         $serviceMock
             ->expects(self::once())
-            ->method('disableRoleAuthorization')
-        ;
+            ->method('disableRoleAuthorization');
 
         $serviceStoreMock = $this->createMock(ServiceStoreInterface::class);
         $serviceStoreMock
             ->method('get')
             ->with(Uuid::fromString('239520ba-baf7-481c-b707-02bf9c688001'))
-            ->willReturn($serviceMock)
-        ;
+            ->willReturn($serviceMock);
 
         $serviceStoreMock
             ->expects(self::once())
             ->method('save')
-            ->with($serviceMock)
-        ;
+            ->with($serviceMock);
 
         $command = new DisableRoleAuthorizationCommand(Uuid::fromString('239520ba-baf7-481c-b707-02bf9c688001'));
         $sut = new DisableRoleAuthorizationHandler($serviceStoreMock);

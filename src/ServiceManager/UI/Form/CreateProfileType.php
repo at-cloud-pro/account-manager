@@ -26,8 +26,7 @@ final class CreateProfileType extends AbstractType
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'create_profile.fields.submit',
-            ])
-        ;
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

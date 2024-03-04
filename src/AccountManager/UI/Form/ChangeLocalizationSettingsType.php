@@ -37,8 +37,7 @@ final class ChangeLocalizationSettingsType extends AbstractType
                 'choices' => $allLanguages,
                 'choice_label' => fn (string $language) => 'settings.language_and_region.languages.'.$language,
             ])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

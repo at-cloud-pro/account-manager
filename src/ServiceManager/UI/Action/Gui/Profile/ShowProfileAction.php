@@ -17,7 +17,7 @@ final class ShowProfileAction extends AbstractController
         name: 'app.service.profiles',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
-    public function __invoke(Service $service, null|Profile $profile): Response
+    public function __invoke(Service $service, ?Profile $profile): Response
     {
         $this->denyAccessUnlessGranted('view', $service);
 

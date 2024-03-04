@@ -46,8 +46,7 @@ final class CreateAccountType extends AbstractType
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'accounts.creating_new.submit',
-            ])
-        ;
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

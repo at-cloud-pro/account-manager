@@ -26,28 +26,24 @@ final class ChangePasswordHandlerTest extends TestCase
         $userStoreMock
             ->method('get')
             ->with(Uuid::fromString('b3a97fbe-bd97-43a5-a265-765554b6f7de'))
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $userStoreMock
             ->expects(self::once())
             ->method('store')
-            ->with($userMock)
-        ;
+            ->with($userMock);
 
         $hasherMock = $this->createMock(UserPasswordHasherInterface::class);
         $hasherMock
             ->method('hashPassword')
             ->with($userMock, 'my-brand-new-password')
-            ->willReturn('my-new-hashed-password')
-        ;
+            ->willReturn('my-new-hashed-password');
 
         $eventDispatcherMock = $this->createMock(EventDispatcherInterface::class);
         $eventDispatcherMock
             ->expects(self::once())
             ->method('dispatch')
-            ->with(new IsInstanceOf(UserPasswordWasChangedEvent::class))
-        ;
+            ->with(new IsInstanceOf(UserPasswordWasChangedEvent::class));
 
         $command = new ChangePasswordCommand(
             Uuid::fromString('b3a97fbe-bd97-43a5-a265-765554b6f7de'),
@@ -56,14 +52,12 @@ final class ChangePasswordHandlerTest extends TestCase
 
         $userMock
             ->method('getId')
-            ->willReturn(Uuid::fromString('b3a97fbe-bd97-43a5-a265-765554b6f7de'))
-        ;
+            ->willReturn(Uuid::fromString('b3a97fbe-bd97-43a5-a265-765554b6f7de'));
 
         $userMock
             ->expects(self::once())
             ->method('changePassword')
-            ->with('my-new-hashed-password')
-        ;
+            ->with('my-new-hashed-password');
 
         $sut = new ChangePasswordHandler($userStoreMock, $hasherMock, $eventDispatcherMock);
         $sut($command);

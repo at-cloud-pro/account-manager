@@ -11,7 +11,7 @@ use Symfony\Component\Form\DataTransformerInterface;
 
 final class ServiceUrlToStringTransformer implements DataTransformerInterface
 {
-    public function transform(mixed $value): null|string
+    public function transform(mixed $value): ?string
     {
         if (null === $value) {
             return null;
