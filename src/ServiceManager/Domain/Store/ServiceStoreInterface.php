@@ -21,7 +21,7 @@ interface ServiceStoreInterface
 
     public function remove(Service $entity, bool $flush = false): void;
 
-    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): null|ServiceEnvironment;
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): ?ServiceEnvironment;
 
     public function get(Uuid $id): Service;
 

@@ -27,9 +27,9 @@ final class BrowserContext implements Context
     private readonly KernelBrowser $browser;
     private readonly UserRepository $userRepository;
 
-    private null|Response $response = null;
-    private null|Crawler $crawler = null;
-    private null|User $currentUser = null;
+    private ?Response $response = null;
+    private ?Crawler $crawler = null;
+    private ?User $currentUser = null;
 
     public function __construct(KernelBrowser $browser, UserRepository $userRepository)
     {

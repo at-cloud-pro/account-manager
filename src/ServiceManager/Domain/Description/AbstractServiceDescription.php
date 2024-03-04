@@ -6,5 +6,5 @@ namespace App\ServiceManager\Domain\Description;
 
 abstract class AbstractServiceDescription
 {
-    abstract public function getText(): null|string;
+    abstract public function getText(): ?string;
 }

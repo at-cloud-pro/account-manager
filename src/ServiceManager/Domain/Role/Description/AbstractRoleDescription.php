@@ -6,5 +6,5 @@ namespace App\ServiceManager\Domain\Role\Description;
 
 abstract class AbstractRoleDescription
 {
-    abstract public function getText(): null|string;
+    abstract public function getText(): ?string;
 }

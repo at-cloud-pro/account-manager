@@ -57,8 +57,7 @@ final class FillAuthorizationContextAction extends AbstractCommandBusAwareAction
         $context = $this->authorizationContextBuilder
             ->addEmails($submittedFormData->emails)
             ->addEmailDomains($submittedFormData->emailDomains)
-            ->getInstance()
-        ;
+            ->getInstance();
 
         $this->authorizationWizardState->saveAuthorizationContext($context);
 

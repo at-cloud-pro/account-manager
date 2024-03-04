@@ -6,5 +6,5 @@ namespace App\ServiceManager\Domain\Url;
 
 abstract class AbstractServiceUrl
 {
-    abstract public function getText(): null|string;
+    abstract public function getText(): ?string;
 }

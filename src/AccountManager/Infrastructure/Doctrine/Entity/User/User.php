@@ -62,16 +62,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     private ?\DateTimeImmutable $passwordLastChange = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private null|string $billingAddress = null;
+    private ?string $billingAddress = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private null|string $billingCompanyName = null;
+    private ?string $billingCompanyName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private null|string $billingTaxIdentifier = null;
+    private ?string $billingTaxIdentifier = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private null|string $billingCourtRegistryIdentifier = null;
+    private ?string $billingCourtRegistryIdentifier = null;
 
     #[ORM\Column(length: 5)]
     private string $appLanguage;
@@ -106,13 +106,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     private bool $emailConfirmed = false;
 
     #[ORM\Column(type: 'string', nullable: true)]
-    private null|string $totpSecret = null;
+    private ?string $totpSecret = null;
 
     #[ORM\Column(nullable: true)]
-    private null|\DateTimeImmutable $totpSecretSetAt = null;
+    private ?\DateTimeImmutable $totpSecretSetAt = null;
 
     #[ORM\Column(nullable: true)]
-    private null|\DateTimeImmutable $totpSuccessfullyConfiguredAt = null;
+    private ?\DateTimeImmutable $totpSuccessfullyConfiguredAt = null;
 
     /** @param UserRole[] $roles */
     public function __construct(Uuid $id, string $name, string $email, array $roles, UserRegistrationSource $registrationSource)

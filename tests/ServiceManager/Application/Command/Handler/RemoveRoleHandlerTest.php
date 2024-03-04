@@ -21,14 +21,12 @@ final class RemoveRoleHandlerTest extends TestCase
         $serviceRoleStoreMock
             ->method('get')
             ->with(Uuid::fromString('18322f6e-0518-47e7-b9e2-8e24129b7800'))
-            ->willReturn($serviceRoleMock)
-        ;
+            ->willReturn($serviceRoleMock);
 
         $serviceRoleStoreMock
             ->expects(self::once())
             ->method('remove')
-            ->with($serviceRoleMock)
-        ;
+            ->with($serviceRoleMock);
 
         $command = new RemoveRoleCommand(Uuid::fromString('18322f6e-0518-47e7-b9e2-8e24129b7800'));
         $sut = new RemoveRoleHandler($serviceRoleStoreMock);

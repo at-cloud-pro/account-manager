@@ -21,26 +21,22 @@ final class ChangeLocalizationSettingsHandlerTest extends TestCase
         $userMock
             ->expects(self::once())
             ->method('setCountry')
-            ->with(UserCountry::US)
-        ;
+            ->with(UserCountry::US);
         $userMock
             ->expects(self::once())
             ->method('setAppLanguage')
-            ->with(UserAppLanguage::Polish)
-        ;
+            ->with(UserAppLanguage::Polish);
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);
         $userStoreMock
             ->method('get')
             ->with(Uuid::fromString('4299494f-21fa-428a-81e2-0fa78831c7a6'))
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $userStoreMock
             ->expects(self::once())
             ->method('store')
-            ->with($userMock)
-        ;
+            ->with($userMock);
 
         $sut = new ChangeLocalizationSettingsHandler($userStoreMock);
 

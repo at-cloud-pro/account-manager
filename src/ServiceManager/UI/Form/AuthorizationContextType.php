@@ -20,8 +20,7 @@ final class AuthorizationContextType extends AbstractType
         $builder
             ->add('emails', EmailListType::class, ['required' => false])
             ->add('emailDomains', DomainListType::class, ['required' => false])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

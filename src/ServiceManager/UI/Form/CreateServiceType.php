@@ -24,8 +24,7 @@ final class CreateServiceType extends AbstractType
             ->add('description', ServiceDescriptionType::class, ['required' => false])
             ->add('tags', ServiceTagListType::class, ['required' => false])
             ->add('url', ServiceUrlType::class, ['required' => false])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -22,20 +22,17 @@ final class SendEmailWhenUserWasCreatedListenerTest extends TestCase
 
         $userMock
             ->method('getId')
-            ->willReturn(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'))
-        ;
+            ->willReturn(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'));
 
         $userStoreMock
             ->method('get')
             ->with(Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'))
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $emailSenderMock
             ->expects(self::once())
             ->method('sendVerificationEmail')
-            ->with($userMock)
-        ;
+            ->with($userMock);
 
         $event = new UserWasCreatedEvent(
             Uuid::fromString('28cc3a19-7cfa-4402-9d12-1061a4667adf'),

@@ -31,7 +31,7 @@ class ServiceRole
     private string $apiValue;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    private null|string $description = null;
+    private ?string $description = null;
 
     #[ORM\ManyToOne(inversedBy: 'roles')]
     #[ORM\JoinColumn(name: 'service_id', nullable: false)]

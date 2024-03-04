@@ -22,8 +22,7 @@ final class EditRoleType extends AbstractType
             ->add('friendlyName', RoleFriendlyNameType::class)
             ->add('apiValue', RoleApiValueType::class)
             ->add('description', RoleDescriptionType::class, ['required' => false])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

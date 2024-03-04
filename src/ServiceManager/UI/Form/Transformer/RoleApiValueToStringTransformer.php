@@ -9,7 +9,7 @@ use Symfony\Component\Form\DataTransformerInterface;
 
 final class RoleApiValueToStringTransformer implements DataTransformerInterface
 {
-    public function transform(mixed $value): null|string
+    public function transform(mixed $value): ?string
     {
         if (null !== $value && !$value instanceof RoleApiValue) {
             throw new \InvalidArgumentException();
@@ -18,7 +18,7 @@ final class RoleApiValueToStringTransformer implements DataTransformerInterface
         return null === $value ? null : $value->value;
     }
 
-    public function reverseTransform(mixed $value): null|RoleApiValue
+    public function reverseTransform(mixed $value): ?RoleApiValue
     {
         if (null !== $value && !is_string($value)) {
             throw new \InvalidArgumentException('Invalid value');

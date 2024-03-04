@@ -19,8 +19,7 @@ final class ApiDocCheckerTest extends TestCase
         $httpClientMock
             ->expects(self::once())
             ->method('request')
-            ->with('GET', 'http://localhost/api/doc')
-        ;
+            ->with('GET', 'http://localhost/api/doc');
 
         $sut = new ApiDocChecker($httpClientMock);
         $response = $sut->getCheckResult();
@@ -37,8 +36,7 @@ final class ApiDocCheckerTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with('GET', 'http://localhost/api/doc')
-            ->willThrowException($transportExceptionMock)
-        ;
+            ->willThrowException($transportExceptionMock);
 
         $sut = new ApiDocChecker($httpClientMock);
 

@@ -43,8 +43,7 @@ final class EditRoleData
         $context->buildViolation('add_role.form_errors.non_unique_friendly_name')
             ->atPath('friendlyName')
             ->setTranslationDomain('service')
-            ->addViolation()
-        ;
+            ->addViolation();
     }
 
     #[Assert\Callback]
@@ -62,7 +61,6 @@ final class EditRoleData
         $context->buildViolation('add_role.form_errors.non_unique_api_value')
             ->atPath('apiValue')
             ->setTranslationDomain('service')
-            ->addViolation()
-        ;
+            ->addViolation();
     }
 }

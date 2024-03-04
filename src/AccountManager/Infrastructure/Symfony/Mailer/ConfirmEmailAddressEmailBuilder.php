@@ -32,8 +32,7 @@ final readonly class ConfirmEmailAddressEmailBuilder extends AbstractEmailBuilde
             ->textTemplate(self::EMAIL_RAW_TEMPLATE_PATH)
             ->htmlTemplate(self::EMAIL_HTML_TEMPLATE_PATH)
             ->locale($user->getAppLanguage()->value)
-            ->context(['name' => $user->getName(), 'code' => $number->toString()])
-        ;
+            ->context(['name' => $user->getName(), 'code' => $number->toString()]);
 
         return $email;
     }

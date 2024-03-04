@@ -25,25 +25,21 @@ final class UnassignRoleHandlerTest extends TestCase
 
         $serviceRoleStoreMock
             ->method('get')
-            ->willReturn($serviceRoleMock)
-        ;
+            ->willReturn($serviceRoleMock);
 
         $profileStoreMock
             ->method('get')
-            ->willReturn($profileMock)
-        ;
+            ->willReturn($profileMock);
 
         $profileStoreMock
             ->expects(self::once())
             ->method('add')
-            ->with($profileMock)
-        ;
+            ->with($profileMock);
 
         $profileMock
             ->expects(self::once())
             ->method('unassignRole')
-            ->with($serviceRoleMock)
-        ;
+            ->with($serviceRoleMock);
 
         $sut = new UnassignRoleHandler($profileStoreMock, $serviceRoleStoreMock);
         $command = new UnassignRoleCommand(

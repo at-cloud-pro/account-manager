@@ -20,26 +20,22 @@ final class RevokeTwoFactorAuthorizationTokenHandlerTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->expects(self::once())
-            ->method('revokeTwoFactorAuthorization')
-        ;
+            ->method('revokeTwoFactorAuthorization');
 
         $userMock
             ->method('getId')
-            ->willReturn(Uuid::fromString('d99a5d73-adaa-4e45-a038-d6e703bc0ba2'))
-        ;
+            ->willReturn(Uuid::fromString('d99a5d73-adaa-4e45-a038-d6e703bc0ba2'));
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);
         $userStoreMock
             ->method('get')
             ->with(Uuid::fromString('a928d03d-a853-4751-b0bd-92eae4a4be08'))
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $userStoreMock
             ->expects(self::once())
             ->method('store')
-            ->with($userMock)
-        ;
+            ->with($userMock);
 
         $eventDispatcherMock = $this->createMock(EventDispatcherInterface::class);
         $eventDispatcherMock
@@ -49,8 +45,7 @@ final class RevokeTwoFactorAuthorizationTokenHandlerTest extends TestCase
                 fn (UserRevokedTwoFactorAuthorizationEvent $event) => $event->userId->equals(
                     Uuid::fromString('d99a5d73-adaa-4e45-a038-d6e703bc0ba2')
                 )
-            ))
-        ;
+            ));
 
         $sut = new RevokeTwoFactorAuthorizationTokenHandler($userStoreMock, $eventDispatcherMock);
 

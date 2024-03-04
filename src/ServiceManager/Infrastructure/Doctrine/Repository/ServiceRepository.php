@@ -45,7 +45,7 @@ final class ServiceRepository extends ServiceEntityRepository implements Service
         }
     }
 
-    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): null|ServiceEnvironment
+    public function findOneByCanonicalNameAndEnvironmentName(string $canonicalName, string $environmentName): ?ServiceEnvironment
     {
         $service = $this->findOneBy(['canonicalName' => $canonicalName]);
 
@@ -71,8 +71,7 @@ final class ServiceRepository extends ServiceEntityRepository implements Service
             ->join('es.board', 'esb')
             ->join('esb.user', 'u')
             ->where('u.id = :user_id')
-            ->setParameter('user_id', $user->getId()->toBinary())
-        ;
+            ->setParameter('user_id', $user->getId()->toBinary());
 
         return $queryBuilder->getQuery()->getResult();
     }
