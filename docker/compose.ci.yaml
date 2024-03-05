@@ -1,10 +1,21 @@
 services:
   app:
     environment:
-      env_file: "docker/app/.env.ci"
+      APP_ENV: "test"
+      JWT_PASSPHRASE: "NotSoSafe"
+      MAILER_DSN: "smtp://mailhog:1025"
+      SHELL_VERBOSITY: -1
+      SYMFONY_PHPUNIT_REMOVE: ""
+      SYMFONY_PHPUNIT_VERSION: "10.5"
+      KERNEL_CLASS: "\\App\\Common\\Infrastructure\\Symfony\\Kernel"
+      SYMFONY_DEPRECATIONS_HELPER: "disabled"
   database:
     ports: ["3306"]
-    env_file: "docker/mysql/.env.dev"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: at-cloud-sso
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
   mailhog:
     image: richarvey/mailhog:latest
     restart: always

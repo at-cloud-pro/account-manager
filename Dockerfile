@@ -8,7 +8,6 @@ RUN apk update \
 && docker-php-ext-install gd
 
 COPY . /app
-COPY docker/app/.env.prod /app/.env
 
 RUN composer install
 
