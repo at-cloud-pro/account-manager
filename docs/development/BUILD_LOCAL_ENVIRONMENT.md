@@ -18,7 +18,7 @@ to leave it there and create a symbolic link.
 
 ```shell
 ln -s ./docker/app/.env.dev .
-mv .env.dev .env.local
+mv .env.dev .env
 ln -s ./docker/compose.dev.yaml .
 mv compose.dev.yaml compose.override.yaml
 ```
