@@ -9,6 +9,7 @@ use App\AccountManager\UI\Action\Api\Response\CurrentUserData;
 use App\AccountManager\UI\Action\Api\Response\UserIdentifier;
 use App\Common\UI\Response\SimpleGenericResponse;
 use App\ServiceManager\Domain\Store\ServiceStoreInterface;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ProfileRepository;
 use Nelmio\ApiDocBundle\Annotation\Model;
 use Nelmio\ApiDocBundle\Annotation\Security;
@@ -88,8 +89,12 @@ final class GetCurrentUserAction extends AbstractController
             return $this->json($response, Response::HTTP_FORBIDDEN);
         }
 
+        $roles = array_map(
+            fn (ServiceRole $role) => $role->getApiValue()->value,
+            $profile->getRoles()->toArray()
+        );
         $identifier = new UserIdentifier($profile->getIdentifierType(), $profile->getIdentifierValue());
-        $payload = new CurrentUserData($user->getName(), $identifier);
+        $payload = new CurrentUserData($user->getName(), $identifier, $roles);
 
         return $this->json($payload);
     }

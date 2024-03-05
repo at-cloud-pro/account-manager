@@ -52,7 +52,8 @@ Feature:
             "identifier": {
                 "type": "id",
                 "value": "44ac01e2-25bd-4ca4-b709-cd09ff584d73"
-            }
+            },
+            "roles": []
         }
         """
 
@@ -68,7 +69,31 @@ Feature:
             "identifier": {
                 "type": "email",
                 "value": "john.doe@example.com"
-            }
+            },
+            "roles": []
+        }
+        """
+
+    Scenario: I get the account details with roles
+        Given I am authenticated as "john.doe@example.com"
+        Given I set up HTTP header "X-Sso-External-Service-Id" with value "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+        When I send a "GET" request to "/api/security/me"
+        And I expect response status code to be 200
+        And I expect the response content to be:
+        """
+        {
+            "name": "John Doe",
+            "identifier": {
+                "type": "id",
+                "value": "44ac01e2-25bd-4ca4-b709-cd09ff584d73"
+            },
+            "roles": [
+                "ROLE_CONTENT_VIEWER",
+                "ROLE_USER",
+                "ROLE_CONTENT_CREATOR",
+                "ROLE_CONTENT_EDITOR",
+                "ROLE_ADMIN"
+            ]
         }
         """
 
