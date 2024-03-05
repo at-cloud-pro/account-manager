@@ -16,6 +16,7 @@ $config
         'ordered_class_elements' => false,
         'php_unit_test_class_requires_covers' => false,
         'php_unit_internal_class' => false,
+        'multiline_whitespace_before_semicolons' => ['strategy' => 'no_multi_line'],
     ])
     ->setFinder($finder);
 

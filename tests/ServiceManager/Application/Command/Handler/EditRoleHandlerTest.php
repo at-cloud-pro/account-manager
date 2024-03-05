@@ -24,32 +24,27 @@ final class EditRoleHandlerTest extends TestCase
         $serviceRoleStoreMock
             ->method('get')
             ->with(Uuid::fromString('b0f6f605-6164-4ee3-a4fc-afa3c5586507'))
-            ->willReturn($serviceRoleMock)
-        ;
+            ->willReturn($serviceRoleMock);
 
         $serviceRoleMock
             ->expects(self::once())
             ->method('updateFriendlyName')
-            ->with(new RoleFriendlyName('Regular user'))
-        ;
+            ->with(new RoleFriendlyName('Regular user'));
 
         $serviceRoleMock
             ->expects(self::once())
             ->method('updateApiValue')
-            ->with(new RoleApiValue('ROLE_USER'))
-        ;
+            ->with(new RoleApiValue('ROLE_USER'));
 
         $serviceRoleMock
             ->expects(self::once())
             ->method('updateDescription')
-            ->with(new EmptyRoleDescription())
-        ;
+            ->with(new EmptyRoleDescription());
 
         $serviceRoleStoreMock
             ->expects(self::once())
             ->method('save')
-            ->with($serviceRoleMock)
-        ;
+            ->with($serviceRoleMock);
 
         $command = new EditRoleCommand(
             Uuid::fromString('b0f6f605-6164-4ee3-a4fc-afa3c5586507'),

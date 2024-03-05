@@ -37,7 +37,6 @@ final class UniqueEntityFieldValidator extends ConstraintValidator
 
         $this->context->buildViolation($constraint->message)
             ->atPath($constraint->field)
-            ->addViolation()
-        ;
+            ->addViolation();
     }
 }

@@ -51,8 +51,7 @@ final class RenderQrCodeAction extends AbstractController
             ->size(400)
             ->margin(0)
             ->roundBlockSizeMode(RoundBlockSizeMode::Margin)
-            ->build()
-        ;
+            ->build();
 
         return new Response($result->getString(), 200, ['Content-Type' => 'image/png']);
     }

@@ -20,8 +20,7 @@ final class ChangePasswordType extends AbstractType
         $builder
             ->add('currentPassword', PasswordType::class)
             ->add('newPassword', RepeatedType::class, ['type' => PasswordType::class])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

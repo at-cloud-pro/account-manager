@@ -24,23 +24,19 @@ final class ConfirmEmailAddressEmailBuilderTest extends TestCase
             ->expects(self::once())
             ->method('trans')
             ->with('confirm_email.subject', [], 'emails', 'en')
-            ->willReturn('translated subject')
-        ;
+            ->willReturn('translated subject');
 
         $userMock
             ->method('getName')
-            ->willReturn('John Doe')
-        ;
+            ->willReturn('John Doe');
 
         $userMock
             ->method('getEmail')
-            ->willReturn(new Email('john.doe@example.com'))
-        ;
+            ->willReturn(new Email('john.doe@example.com'));
 
         $userMock
             ->method('getAppLanguage')
-            ->willReturn(UserAppLanguage::English)
-        ;
+            ->willReturn(UserAppLanguage::English);
 
         $sut = new ConfirmEmailAddressEmailBuilder($translatorMock);
         $email = $sut->build($userMock, $randomNumber);

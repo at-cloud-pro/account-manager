@@ -18,8 +18,7 @@ final class AddBoardMemberType extends AbstractType
     {
         $builder
             ->add('email', EmailType::class)
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

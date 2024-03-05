@@ -22,8 +22,7 @@ final class SignInFormType extends AbstractType
             ->add('email', EmailType::class)
             ->add('password', PasswordType::class)
             ->add('shouldUserBeRemembered', CheckboxType::class, ['required' => false])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

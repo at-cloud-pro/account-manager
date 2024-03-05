@@ -23,13 +23,12 @@ final class ChooseServiceAuthorizationTypeType extends AbstractType
                     'authorization_wizard.choose_authorization_type.fields.type.values.allow_all' => AuthorizationType::ALLOW_ALL,
                     'authorization_wizard.choose_authorization_type.fields.type.values.deny_all' => AuthorizationType::DENY_ALL,
                 ],
-                'choice_value' => fn (null|AuthorizationType $type) => $type->value ?? null,
+                'choice_value' => fn (?AuthorizationType $type) => $type->value ?? null,
                 'expanded' => true,
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'authorization_wizard.choose_authorization_type.fields.submit',
-            ])
-        ;
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

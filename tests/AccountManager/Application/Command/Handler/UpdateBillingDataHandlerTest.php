@@ -29,21 +29,18 @@ final class UpdateBillingDataHandlerTest extends TestCase
         $userMock
             ->expects(self::once())
             ->method('updateBillingData')
-            ->with($billingDataMock)
-        ;
+            ->with($billingDataMock);
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);
         $userStoreMock
             ->expects(self::once())
             ->method('get')
             ->with($id)
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $userStoreMock
             ->expects(self::once())
-            ->method('store')
-        ;
+            ->method('store');
 
         $commandMock = new UpdateBillingDataCommand($id);
         $commandMock->courtRegistryIdentifier = 'testCourtID';

@@ -40,8 +40,7 @@ final class CreateEnvironmentData
             $context->buildViolation('create_new_environment.form_errors.url_must_starts_with_slash')
                 ->atPath('url')
                 ->setTranslationDomain('service')
-                ->addViolation()
-            ;
+                ->addViolation();
         }
     }
 
@@ -59,7 +58,6 @@ final class CreateEnvironmentData
         $context->buildViolation('create_new_environment.form_errors.env_name_must_be_unique_in_service')
             ->atPath('name')
             ->setTranslationDomain('service')
-            ->addViolation()
-        ;
+            ->addViolation();
     }
 }

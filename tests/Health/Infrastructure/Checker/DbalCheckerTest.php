@@ -20,15 +20,13 @@ final class DbalCheckerTest extends TestCase
         $connectionMock
             ->method('executeQuery')
             ->with('SELECT DATABASE()')
-            ->willReturn($this->createMock(Result::class))
-        ;
+            ->willReturn($this->createMock(Result::class));
 
         $entityManagerMock = $this->createMock(EntityManagerInterface::class);
         $entityManagerMock
             ->expects(self::once())
             ->method('getConnection')
-            ->willReturn($connectionMock)
-        ;
+            ->willReturn($connectionMock);
 
         $sut = new DbalChecker($entityManagerMock);
         $response = $sut->getCheckResult();
@@ -42,15 +40,13 @@ final class DbalCheckerTest extends TestCase
         $connectionMock
             ->method('executeQuery')
             ->with('SELECT DATABASE()')
-            ->willThrowException(new \Exception())
-        ;
+            ->willThrowException(new \Exception());
 
         $entityManagerMock = $this->createMock(EntityManagerInterface::class);
         $entityManagerMock
             ->expects(self::once())
             ->method('getConnection')
-            ->willReturn($connectionMock)
-        ;
+            ->willReturn($connectionMock);
 
         $sut = new DbalChecker($entityManagerMock);
         $response = $sut->getCheckResult();

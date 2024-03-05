@@ -21,8 +21,7 @@ final class UpdateBillingDataForm extends AbstractType
             ->add('companyName', TextType::class, ['required' => false])
             ->add('taxIdentifier', TextType::class, ['required' => false])
             ->add('courtRegistryIdentifier', TextType::class, ['required' => false])
-            ->add('save', SubmitType::class, ['label' => 'account.form.billing_data.submit'])
-        ;
+            ->add('save', SubmitType::class, ['label' => 'account.form.billing_data.submit']);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -15,7 +15,7 @@ class ConfirmEmailCode
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private null|int $id = null;
+    private ?int $id = null;
 
     #[ORM\Column(length: 6)]
     private string $code;
@@ -28,7 +28,7 @@ class ConfirmEmailCode
     private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(nullable: true)]
-    private null|\DateTimeImmutable $usedAt = null;
+    private ?\DateTimeImmutable $usedAt = null;
 
     public function __construct(string $code, User $user, \DateTimeImmutable $createdAt)
     {
@@ -37,7 +37,7 @@ class ConfirmEmailCode
         $this->createdAt = $createdAt;
     }
 
-    public function getId(): null|int
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -57,7 +57,7 @@ class ConfirmEmailCode
         return $this->createdAt;
     }
 
-    public function getUsedAt(): null|\DateTimeImmutable
+    public function getUsedAt(): ?\DateTimeImmutable
     {
         return $this->usedAt;
     }

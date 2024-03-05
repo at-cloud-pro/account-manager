@@ -10,10 +10,10 @@ use Symfony\Component\Uid\Uuid;
 final class UpdateBillingDataCommand
 {
     public Uuid $userId;
-    public null|string $address = null;
-    public null|string $companyName = null;
-    public null|string $taxIdentifier = null;
-    public null|string $courtRegistryIdentifier = null;
+    public ?string $address = null;
+    public ?string $companyName = null;
+    public ?string $taxIdentifier = null;
+    public ?string $courtRegistryIdentifier = null;
 
     public function __construct(Uuid $userId)
     {
