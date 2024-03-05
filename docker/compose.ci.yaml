@@ -11,11 +11,6 @@ services:
       SYMFONY_DEPRECATIONS_HELPER: "disabled"
   database:
     ports: ["3306"]
-    environment:
-      MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: at-cloud-sso
-      MYSQL_USER: user
-      MYSQL_PASSWORD: password
   mailhog:
     image: richarvey/mailhog:latest
     restart: always
