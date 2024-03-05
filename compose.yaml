@@ -11,3 +11,8 @@ services:
     image: 'mysql:8.2.0'
     ports:
       - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "password"
+      MYSQL_DATABASE: "at-cloud-sso"
+      MYSQL_USER: "user"
+      MYSQL_PASSWORD: "password"
