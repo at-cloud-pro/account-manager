@@ -25,6 +25,3 @@ var
 
 # Front-end bundles
 public/bundles
-
-# Locally-chosen environment
-/.env
