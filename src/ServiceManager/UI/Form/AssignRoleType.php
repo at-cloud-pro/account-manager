@@ -38,8 +38,7 @@ final class AssignRoleType extends AbstractType
                 'choices' => $availableRoles,
                 'choice_label' => fn (ServiceRole $role) => $role->getFriendlyName()->value,
             ])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

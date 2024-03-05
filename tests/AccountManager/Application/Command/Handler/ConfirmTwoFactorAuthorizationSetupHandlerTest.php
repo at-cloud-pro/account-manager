@@ -18,21 +18,18 @@ final class ConfirmTwoFactorAuthorizationSetupHandlerTest extends TestCase
         $userMock = $this->createMock(User::class);
         $userMock
             ->expects(self::once())
-            ->method('confirmTwoFactorAuthenticationSetupSuccess')
-        ;
+            ->method('confirmTwoFactorAuthenticationSetupSuccess');
 
         $userStoreMock = $this->createMock(UserStoreInterface::class);
         $userStoreMock
             ->method('get')
             ->with(Uuid::fromString('b4efa0d8-2c31-4ce5-ae8f-f15e84bf6524'))
-            ->willReturn($userMock)
-        ;
+            ->willReturn($userMock);
 
         $userStoreMock
             ->expects(self::once())
             ->method('store')
-            ->with($userMock)
-        ;
+            ->with($userMock);
 
         $sut = new ConfirmTwoFactorAuthorizationSetupHandler($userStoreMock);
 

@@ -48,7 +48,7 @@ final class AuthorizationWizardState
         $session->remove(self::AUTHORIZATION_CONTEXT_SESSION_KEY);
     }
 
-    public function getContext(): null|AuthorizationContext
+    public function getContext(): ?AuthorizationContext
     {
         $session = $this->requestStack->getSession();
         $contextAsArray = $session->get(self::AUTHORIZATION_CONTEXT_SESSION_KEY);
@@ -60,7 +60,7 @@ final class AuthorizationWizardState
         return AuthorizationContext::fromArray($contextAsArray);
     }
 
-    public function getType(): null|AuthorizationType
+    public function getType(): ?AuthorizationType
     {
         $session = $this->requestStack->getSession();
         $typeValue = $session->get(self::AUTHORIZATION_TYPE_SESSION_KEY);

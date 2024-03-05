@@ -48,7 +48,7 @@ class Service
     private bool $status;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    private null|string $description = null;
+    private ?string $description = null;
 
     /** @var string[] */
     #[ORM\Column(type: 'json')]
@@ -94,7 +94,7 @@ class Service
     private array $authorizationContext;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private null|string $url = null;
+    private ?string $url = null;
 
     #[ORM\Column]
     private bool $isRoleAuthorizationEnabled = false;
@@ -215,7 +215,7 @@ class Service
         return $this->board->exists(fn ($i, ServiceBoard $board) => $board->getUser()->getEmail()->toString() === $user->getEmail()->toString());
     }
 
-    public function getOwner(): null|User
+    public function getOwner(): ?User
     {
         /** @var Collection<Service> $owners */
         $owners = $this->board->filter(

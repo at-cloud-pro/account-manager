@@ -18,8 +18,7 @@ final class ConfirmEmailType extends AbstractType
     {
         $builder
             ->add('code', TextType::class)
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

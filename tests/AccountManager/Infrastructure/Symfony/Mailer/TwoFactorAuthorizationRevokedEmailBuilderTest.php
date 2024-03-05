@@ -23,23 +23,19 @@ final class TwoFactorAuthorizationRevokedEmailBuilderTest extends TestCase
             ->expects(self::once())
             ->method('trans')
             ->with('user_revoked_2fa.subject', [], 'emails', 'en')
-            ->willReturn('translated subject')
-        ;
+            ->willReturn('translated subject');
 
         $userMock
             ->method('getName')
-            ->willReturn('John Doe')
-        ;
+            ->willReturn('John Doe');
 
         $userMock
             ->method('getEmail')
-            ->willReturn(new Email('john.doe@example.com'))
-        ;
+            ->willReturn(new Email('john.doe@example.com'));
 
         $userMock
             ->method('getAppLanguage')
-            ->willReturn(UserAppLanguage::English)
-        ;
+            ->willReturn(UserAppLanguage::English);
 
         $sut = new TwoFactorAuthorizationRevokedEmailBuilder($translatorMock);
         $email = $sut->build($userMock, $now);

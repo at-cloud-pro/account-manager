@@ -23,18 +23,15 @@ final class DisableExternalServiceHandlerTest extends TestCase
             ->expects(self::once())
             ->method('get')
             ->with(Uuid::fromString('ef1a1bcf-2a2c-4653-87be-88fa798d728d'))
-            ->willReturn($externalService)
-        ;
+            ->willReturn($externalService);
         $externalServiceStore
             ->expects(self::once())
             ->method('save')
-            ->with(self::equalTo($externalService), true)
-        ;
+            ->with(self::equalTo($externalService), true);
 
         $externalService->expects(self::once())
             ->method('updateStatus')
-            ->with(ServiceStatus::inactive())
-        ;
+            ->with(ServiceStatus::inactive());
 
         $command = new DisableServiceCommand(Uuid::fromString('ef1a1bcf-2a2c-4653-87be-88fa798d728d'));
         $handler = new DisableServiceHandler($externalServiceStore);

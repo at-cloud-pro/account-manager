@@ -9,7 +9,7 @@ use Symfony\Component\Form\DataTransformerInterface;
 
 final class RoleFriendlyNameToStringTransformer implements DataTransformerInterface
 {
-    public function transform(mixed $value): null|string
+    public function transform(mixed $value): ?string
     {
         if (null !== $value && !$value instanceof RoleFriendlyName) {
             throw new \InvalidArgumentException();
@@ -18,7 +18,7 @@ final class RoleFriendlyNameToStringTransformer implements DataTransformerInterf
         return null === $value ? null : $value->value;
     }
 
-    public function reverseTransform(mixed $value): null|RoleFriendlyName
+    public function reverseTransform(mixed $value): ?RoleFriendlyName
     {
         if (null !== $value && !is_string($value)) {
             throw new \InvalidArgumentException();

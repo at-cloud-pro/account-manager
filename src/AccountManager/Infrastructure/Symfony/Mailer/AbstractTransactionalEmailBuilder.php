@@ -30,8 +30,7 @@ abstract readonly class AbstractTransactionalEmailBuilder extends AbstractEmailB
             ->textTemplate(static::EMAIL_RAW_TEMPLATE_PATH)
             ->htmlTemplate(static::EMAIL_HTML_TEMPLATE_PATH)
             ->locale($user->getAppLanguage()->value)
-            ->context(['name' => $user->getName(), 'changedAt' => $changedAt])
-        ;
+            ->context(['name' => $user->getName(), 'changedAt' => $changedAt]);
 
         return $email;
     }

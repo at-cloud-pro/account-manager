@@ -24,12 +24,11 @@ final class CreateEnvironmentType extends AbstractType
             ->add('url', TextType::class)
             ->add('type', ChoiceType::class, [
                 'choice_label' => fn (ServiceEnvironmentType $type) => 'edit_environment.fields.type.options.'.$type->value,
-                'choice_value' => fn (null|ServiceEnvironmentType $type) => $type->value ?? '',
+                'choice_value' => fn (?ServiceEnvironmentType $type) => $type->value ?? '',
                 'choices' => ServiceEnvironmentType::cases(),
                 'expanded' => true,
             ])
-            ->add('save', SubmitType::class)
-        ;
+            ->add('save', SubmitType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
