@@ -23,25 +23,25 @@ jobs:
 
       # build containers using minimal configuration
       - { name: "Load CI configuration", run: "ln -s ./docker/compose.ci.yaml . && mv compose.ci.yaml compose.override.yaml" }
-      - { name: "Build Docker images", run: "docker-compose build" }
-      - { name: "Pull up Docker containers", run: "docker-compose up --detach" }
+      - { name: "Build Docker images", run: "docker compose build" }
+      - { name: "Pull up Docker containers", run: "docker compose up --detach" }
 
       # linting, code style, static analysis
-      - { name: "Run composer packages audit", run: "docker-compose exec -T app composer audit" }
-      - { name: "Check JWT configuration", run: "docker-compose exec -T app bin/console lexik:jwt:check-config" }
-      - { name: "Lint Symfony service container", run: "docker-compose exec -T app bin/console lint:container" }
-      - { name: "Lint YAML config files", run: "docker-compose exec -T app bin/console lint:yaml config" }
-      - { name: "Lint YAML translation files", run: "docker-compose exec -T app bin/console lint:yaml translations" }
-      - { name: "Lint Twig templates", run: "docker-compose exec -T app bin/console lint:twig templates" }
-      - { name: "Lint Doctrine schema", run: "docker-compose exec -T app bin/console doctrine:schema:validate --skip-sync -vvv --no-interaction" }
-      - { name: "Lint PHP source code", run: "docker-compose exec -T app vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes" }
-      - { name: "Run code static analysis", run: "docker-compose exec -T app vendor/bin/phpstan analyse" }
+      - { name: "Run composer packages audit", run: "docker compose exec -T app composer audit" }
+      - { name: "Check JWT configuration", run: "docker compose exec -T app bin/console lexik:jwt:check-config" }
+      - { name: "Lint Symfony service container", run: "docker compose exec -T app bin/console lint:container" }
+      - { name: "Lint YAML config files", run: "docker compose exec -T app bin/console lint:yaml config" }
+      - { name: "Lint YAML translation files", run: "docker compose exec -T app bin/console lint:yaml translations" }
+      - { name: "Lint Twig templates", run: "docker compose exec -T app bin/console lint:twig templates" }
+      - { name: "Lint Doctrine schema", run: "docker compose exec -T app bin/console doctrine:schema:validate --skip-sync -vvv --no-interaction" }
+      - { name: "Lint PHP source code", run: "docker compose exec -T app vendor/bin/php-cs-fixer fix --dry-run --using-cache no --allow-risky=yes" }
+      - { name: "Run code static analysis", run: "docker compose exec -T app vendor/bin/phpstan analyse" }
 
       # unit tests
-      - { name: "Unit tests", run: "docker-compose exec -T app vendor/bin/phpunit --do-not-cache-result --testsuite unit" }
+      - { name: "Unit tests", run: "docker compose exec -T app vendor/bin/phpunit --do-not-cache-result --testsuite unit" }
 
       # functional tests
       - { name: "Prepare test environment", run: "bash docker/scripts/ci/prepare-test-env" }
-      - { name: "CLI functional tests", run: "docker-compose exec -T app vendor/bin/phpunit --do-not-cache-result --testsuite functional" }
-      - { name: "UI functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite gui" }
-      - { name: "API functional tests", run: "docker-compose exec -T app vendor/bin/behat --format progress --suite api" }
+      - { name: "CLI functional tests", run: "docker compose exec -T app vendor/bin/phpunit --do-not-cache-result --testsuite functional" }
+      - { name: "UI functional tests", run: "docker compose exec -T app vendor/bin/behat --format progress --suite gui" }
+      - { name: "API functional tests", run: "docker compose exec -T app vendor/bin/behat --format progress --suite api" }
