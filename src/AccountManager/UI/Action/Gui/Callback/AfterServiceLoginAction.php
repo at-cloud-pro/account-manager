@@ -9,9 +9,7 @@ use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\AccountManager\Infrastructure\Jwt\ProfileAwareJwtManagerInterface;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
-use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ProfileRepository;
-use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -25,7 +23,7 @@ final class AfterServiceLoginAction extends AbstractController
         private readonly CallbackSessionStoreInterface $callbackSessionStore,
         private readonly ProfileAwareJwtManagerInterface $tokenGenerator,
         private readonly EventDispatcherInterface $eventDispatcher
-    ) { }
+    ) {}
 
     #[IsGranted('ROLE_USER')]
     #[Route('/redirect_to_external_service', name: 'app.callback.redirect_to_external_service')]
