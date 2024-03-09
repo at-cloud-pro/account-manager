@@ -6,8 +6,10 @@ namespace App\AccountManager\UI\Action\Gui\Callback;
 
 use App\AccountManager\Application\Event\UserSignedInToServiceEvent;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
+use App\AccountManager\Infrastructure\Jwt\ProfileAwareJwtManagerInterface;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
+use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
 use App\ServiceManager\Infrastructure\Doctrine\Repository\ProfileRepository;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -18,22 +20,12 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class AfterServiceLoginAction extends AbstractController
 {
-    private ProfileRepository $profileRepository;
-    private CallbackSessionStoreInterface $callbackSessionStore;
-    private JWTTokenManagerInterface $tokenGenerator;
-    private EventDispatcherInterface $eventDispatcher;
-
     public function __construct(
-        ProfileRepository $repository,
-        CallbackSessionStoreInterface $callbackSessionStore,
-        JWTTokenManagerInterface $tokenGenerator,
-        EventDispatcherInterface $eventDispatcher
-    ) {
-        $this->profileRepository = $repository;
-        $this->callbackSessionStore = $callbackSessionStore;
-        $this->tokenGenerator = $tokenGenerator;
-        $this->eventDispatcher = $eventDispatcher;
-    }
+        private readonly ProfileRepository $profileRepository,
+        private readonly CallbackSessionStoreInterface $callbackSessionStore,
+        private readonly ProfileAwareJwtManagerInterface $tokenGenerator,
+        private readonly EventDispatcherInterface $eventDispatcher
+    ) { }
 
     #[IsGranted('ROLE_USER')]
     #[Route('/redirect_to_external_service', name: 'app.callback.redirect_to_external_service')]
@@ -56,7 +48,7 @@ final class AfterServiceLoginAction extends AbstractController
 
         $action = $this->callbackSessionStore->getAction();
 
-        $token = $this->tokenGenerator->create($user);
+        $token = $this->tokenGenerator->createFromProfile($profile);
         $urlWithTokenParam = "{$action->getRedirectRoute()}?token={$token}";
 
         $this->callbackSessionStore->clearSessionState();
