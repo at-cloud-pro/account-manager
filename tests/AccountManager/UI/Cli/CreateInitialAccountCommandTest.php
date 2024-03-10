@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AccountManager\UI\Cli;
+namespace App\Tests\AccountManager\UI\Cli;
 
 use App\AccountManager\Infrastructure\Doctrine\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Console\Application;

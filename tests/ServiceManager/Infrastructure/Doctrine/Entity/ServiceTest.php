@@ -217,14 +217,16 @@ final class ServiceTest extends TestCase
             Uuid::fromString('008336a9-cb79-41d4-9c96-b2e2a0108219'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
-            new EmptyRoleDescription()
+            new EmptyRoleDescription(),
+            true
         );
 
         $service->addRole(
             Uuid::fromString('e994ac5f-6653-4287-8810-e04714e45a38'),
             new RoleFriendlyName('Admin user'),
             new RoleApiValue('ROLE_ADMIN'),
-            new RoleDescription('Lorem ipsum dolor sit amet')
+            new RoleDescription('Lorem ipsum dolor sit amet'),
+            false
         );
 
         self::assertCount(2, $service->getRoles());
@@ -244,7 +246,8 @@ final class ServiceTest extends TestCase
             Uuid::fromString('bc403db3-f478-4595-ad97-911947390e14'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
-            new EmptyRoleDescription()
+            new EmptyRoleDescription(),
+            false
         );
 
         $roles = $service->getRoles();

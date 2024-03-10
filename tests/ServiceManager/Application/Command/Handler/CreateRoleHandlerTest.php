@@ -33,7 +33,8 @@ final class CreateRoleHandlerTest extends TestCase
                 self::isInstanceOf(Uuid::class),
                 new RoleFriendlyName('Regular user'),
                 new RoleApiValue('ROLE_USER'),
-                new EmptyRoleDescription()
+                new EmptyRoleDescription(),
+                false
             );
 
         $serviceStoreMock
@@ -44,7 +45,8 @@ final class CreateRoleHandlerTest extends TestCase
             Uuid::fromString('b02f6a0a-cc70-4211-bd76-18f5de953dae'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
-            new EmptyRoleDescription()
+            new EmptyRoleDescription(),
+            false
         );
         $sut = new CreateRoleHandler($serviceStoreMock);
         $sut($command);

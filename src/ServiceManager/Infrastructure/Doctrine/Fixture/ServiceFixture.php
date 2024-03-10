@@ -415,35 +415,40 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             Uuid::fromString('488b954b-880e-4b31-8a21-b7d61ddabc96'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
-            new EmptyRoleDescription()
+            new EmptyRoleDescription(),
+            true
         );
 
         $service->addRole(
             Uuid::fromString('b3cbe5aa-b242-4fa7-933a-c0393d059690'),
             new RoleFriendlyName('Admin user'),
             new RoleApiValue('ROLE_ADMIN'),
-            new RoleDescription('Lorem ipsum dolor sit amet.')
+            new RoleDescription('Lorem ipsum dolor sit amet.'),
+            false
         );
 
         $service->addRole(
             Uuid::fromString('5bd1cdb8-e023-4f49-85da-ba53e0816ec8'),
             new RoleFriendlyName('Content creator'),
             new RoleApiValue('ROLE_CONTENT_CREATOR'),
-            new RoleDescription('This is a role for creating content.')
+            new RoleDescription('This is a role for creating content.'),
+            false
         );
 
         $service->addRole(
             Uuid::fromString('884b25be-817c-4e72-9a7f-2197c45c43c2'),
             new RoleFriendlyName('Content editor'),
             new RoleApiValue('ROLE_CONTENT_EDITOR'),
-            new RoleDescription('This is a role for editing content.')
+            new RoleDescription('This is a role for editing content.'),
+            false
         );
 
         $service->addRole(
             Uuid::fromString('06b371df-70dc-4c0c-99fa-14f924030754'),
             new RoleFriendlyName('Content viewer'),
             new RoleApiValue('ROLE_CONTENT_VIEWER'),
-            new RoleDescription('This is a role for viewing content.')
+            new RoleDescription('This is a role for viewing content.'),
+            false
         );
         $manager->persist($service);
     }

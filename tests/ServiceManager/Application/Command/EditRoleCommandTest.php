@@ -20,11 +20,13 @@ final class EditRoleCommandTest extends TestCase
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
             new RoleDescription('Lorem ipsum dolor sit amet'),
+            false
         );
 
         self::assertEquals(Uuid::fromString('01608776-b722-434c-8267-5f15b63a8d58'), $sut->roleId);
         self::assertEquals(new RoleFriendlyName('Regular user'), $sut->friendlyName);
         self::assertEquals(new RoleApiValue('ROLE_USER'), $sut->apiValue);
         self::assertEquals(new RoleDescription('Lorem ipsum dolor sit amet'), $sut->description);
+        self::assertFalse($sut->isDefault);
     }
 }
