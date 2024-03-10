@@ -366,6 +366,10 @@ add_role:
       label: 'Description'
       help: 'Description will be visible on the role list. You may describe here what is the role purpose for other
       service managers. You may leave this field empty.'
+    is_default:
+      label: 'Set role as a default'
+      help: 'Setting role as a default will add it to every new profile that will be created in the future. Default
+      roles still can be removed from the profile manually anytime.'
     cancel: 'Cancel'
     submit: 'Add new role'
   form_errors:

@@ -45,7 +45,8 @@ final class CreateRoleAction extends AbstractCommandBusAwareAction
             $service->getId(),
             $formData->friendlyName,
             $formData->apiValue,
-            $formData->description
+            $formData->description,
+            $formData->isDefault
         );
 
         $this->do($command);

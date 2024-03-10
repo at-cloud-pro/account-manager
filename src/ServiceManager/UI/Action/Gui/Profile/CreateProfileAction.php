@@ -52,13 +52,20 @@ final class CreateProfileAction extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        /** @var Service $externalService */
-        $externalService = $this->callbackSessionStore->getService();
+        /** @var Service $service */
+        $service = $this->callbackSessionStore->getService();
 
         $identifierType = $formData->type;
         $identifierValue = 'id' === $identifierType ? Uuid::v4()->toRfc4122() : $user->getEmail()->toString();
 
-        $profile = new Profile(Uuid::v4(), $user, $externalService, $identifierType, $identifierValue, new \DateTimeImmutable());
+        $profile = new Profile(Uuid::v4(), $user, $service, $identifierType, $identifierValue, new \DateTimeImmutable());
+
+        $defaultRoles = $service->getDefaultRoles();
+
+        foreach ($defaultRoles as $role) {
+            $profile->assignRole($role);
+        }
+
         $this->profileRepository->add($profile, true);
 
         return $this->redirectToRoute('app.callback.redirect_to_external_service');
