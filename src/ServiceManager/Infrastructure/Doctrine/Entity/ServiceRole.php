@@ -44,13 +44,23 @@ class ServiceRole
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
-    public function __construct(Uuid $id, RoleFriendlyName $friendlyName, RoleApiValue $apiValue, AbstractRoleDescription $description, Service $service)
-    {
+    #[ORM\Column(type: 'boolean')]
+    private bool $isDefault;
+
+    public function __construct(
+        Uuid $id,
+        RoleFriendlyName $friendlyName,
+        RoleApiValue $apiValue,
+        AbstractRoleDescription $description,
+        Service $service,
+        bool $isDefault = false
+    ) {
         $this->id = $id;
         $this->friendlyName = $friendlyName->value;
         $this->apiValue = $apiValue->value;
         $this->description = $description->getText();
         $this->service = $service;
+        $this->isDefault = $isDefault;
 
         $this->profiles = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
@@ -99,6 +109,16 @@ class ServiceRole
     public function updateDescription(AbstractRoleDescription $description): void
     {
         $this->description = $description->getText();
+    }
+
+    public function isDefault(): bool
+    {
+        return $this->isDefault;
+    }
+
+    public function setIsDefault(bool $isDefault): void
+    {
+        $this->isDefault = $isDefault;
     }
 
     /** @return Collection<int, Profile> */

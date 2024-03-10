@@ -21,7 +21,8 @@ final readonly class CreateRoleHandler
             Uuid::v4(),
             $command->friendlyName,
             $command->apiValue,
-            $command->description
+            $command->description,
+            $command->isDefault
         );
 
         $this->serviceStore->save($service);

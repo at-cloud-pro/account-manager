@@ -39,6 +39,11 @@
             },
         }) }}
 
+        {{ form_row(form.isDefault, {
+            label: 'add_role.fields.is_default.label',
+            help: 'add_role.fields.is_default.help',
+        }) }}
+
         <div class="d-flex justify-content-end">
             <a href="{{ url('app.service.roles-settings', {'service': service.id}) }}"
                class="btn btn-light border me-2">

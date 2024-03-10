@@ -17,6 +17,7 @@ final class CreateRoleData
     public RoleFriendlyName $friendlyName;
     public RoleApiValue $apiValue;
     public AbstractRoleDescription $description;
+    public bool $isDefault;
 
     public function __construct(private readonly Service $service) {}
 

@@ -15,6 +15,7 @@ final readonly class CreateRoleCommand
         public Uuid $serviceId,
         public RoleFriendlyName $friendlyName,
         public RoleApiValue $apiValue,
-        public AbstractRoleDescription $description
+        public AbstractRoleDescription $description,
+        public bool $isDefault
     ) {}
 }

@@ -343,15 +343,27 @@ class Service
         return $this->roles;
     }
 
-    public function addRole(Uuid $id, RoleFriendlyName $friendlyName, RoleApiValue $apiValue, AbstractRoleDescription $description): void
-    {
+    public function addRole(
+        Uuid $id,
+        RoleFriendlyName $friendlyName,
+        RoleApiValue $apiValue,
+        AbstractRoleDescription $description,
+        bool $isDefault
+    ): void {
         $role = new ServiceRole(
             $id,
             $friendlyName,
             $apiValue,
             $description,
-            $this
+            $this,
+            $isDefault
         );
         $this->roles->add($role);
+    }
+
+    /** @return Collection<ServiceRole> */
+    public function getDefaultRoles(): Collection
+    {
+        return $this->roles->filter(fn (ServiceRole $role) => $role->isDefault());
     }
 }
