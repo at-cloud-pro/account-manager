@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.26.0 (2024-03-10)
+### Changed
+- JSON API endpoint `/api/security/me` now contains user roles
+- JWT token has now profile roles in the token payload
+
 ## 3.25.0 (2024-03-05)
 ### Changed
 - changed the way how environments are created and how environment variables are managed
