@@ -20,6 +20,7 @@ final readonly class EditRoleHandler
         $role->updateApiValue($command->apiValue);
         $role->updateFriendlyName($command->friendlyName);
         $role->updateDescription($command->description);
+        $role->setIsDefault($command->isDefault);
 
         $this->serviceRoleStore->save($role);
     }

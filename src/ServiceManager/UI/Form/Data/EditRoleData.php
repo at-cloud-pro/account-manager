@@ -18,6 +18,7 @@ final class EditRoleData
     public RoleFriendlyName $friendlyName;
     public RoleApiValue $apiValue;
     public AbstractRoleDescription $description;
+    public bool $isDefault;
 
     public function __construct(ServiceRole $role)
     {
@@ -26,6 +27,7 @@ final class EditRoleData
         $this->friendlyName = $role->getFriendlyName();
         $this->apiValue = $role->getApiValue();
         $this->description = $role->getDescription();
+        $this->isDefault = $role->isDefault();
     }
 
     #[Assert\Callback]

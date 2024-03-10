@@ -10,6 +10,7 @@ use App\ServiceManager\UI\Form\Type\RoleApiValueType;
 use App\ServiceManager\UI\Form\Type\RoleDescriptionType;
 use App\ServiceManager\UI\Form\Type\RoleFriendlyNameType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -22,6 +23,7 @@ final class EditRoleType extends AbstractType
             ->add('friendlyName', RoleFriendlyNameType::class)
             ->add('apiValue', RoleApiValueType::class)
             ->add('description', RoleDescriptionType::class, ['required' => false])
+            ->add('isDefault', CheckboxType::class, ['required' => false])
             ->add('save', SubmitType::class);
     }
 

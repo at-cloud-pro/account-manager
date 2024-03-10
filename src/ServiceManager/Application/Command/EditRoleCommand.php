@@ -15,6 +15,7 @@ final readonly class EditRoleCommand
         public Uuid $roleId,
         public RoleFriendlyName $friendlyName,
         public RoleApiValue $apiValue,
-        public AbstractRoleDescription $description
+        public AbstractRoleDescription $description,
+        public bool $isDefault
     ) {}
 }

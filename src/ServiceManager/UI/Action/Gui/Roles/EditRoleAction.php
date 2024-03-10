@@ -9,7 +9,6 @@ use App\Common\UI\Session\FlashTypes;
 use App\ServiceManager\Application\Command\EditRoleCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
-use App\ServiceManager\UI\Form\Data\CreateRoleData;
 use App\ServiceManager\UI\Form\Data\EditRoleData;
 use App\ServiceManager\UI\Form\EditRoleType;
 use App\ServiceManager\UI\Session\FlashMessages;
@@ -28,9 +27,7 @@ final class EditRoleAction extends AbstractCommandBusAwareAction
     {
         $this->denyAccessUnlessGranted('view', $service);
 
-        $emptyFormData = new EditRoleData($role);
-
-        $form = $this->createForm(EditRoleType::class, $emptyFormData);
+        $form = $this->createForm(EditRoleType::class, new EditRoleData($role));
         $form->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
@@ -40,14 +37,15 @@ final class EditRoleAction extends AbstractCommandBusAwareAction
             ]);
         }
 
-        /** @var CreateRoleData $formData */
+        /** @var EditRoleData $formData */
         $formData = $form->getData();
 
         $command = new EditRoleCommand(
             $role->getId(),
             $formData->friendlyName,
             $formData->apiValue,
-            $formData->description
+            $formData->description,
+            $formData->isDefault
         );
 
         $this->do($command);

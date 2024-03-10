@@ -41,6 +41,11 @@ final class EditRoleHandlerTest extends TestCase
             ->method('updateDescription')
             ->with(new EmptyRoleDescription());
 
+        $serviceRoleMock
+            ->expects(self::once())
+            ->method('setIsDefault')
+            ->with(false);
+
         $serviceRoleStoreMock
             ->expects(self::once())
             ->method('save')
@@ -50,7 +55,8 @@ final class EditRoleHandlerTest extends TestCase
             Uuid::fromString('b0f6f605-6164-4ee3-a4fc-afa3c5586507'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
-            new EmptyRoleDescription()
+            new EmptyRoleDescription(),
+            false
         );
         $sut = new EditRoleHandler($serviceRoleStoreMock);
         $sut($command);
