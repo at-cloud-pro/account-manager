@@ -14,4 +14,11 @@ final class RoleApiValueTest extends TestCase
         $sut = new RoleApiValue('ROLE_USER');
         self::assertSame('ROLE_USER', $sut->value);
     }
+
+    public function testEquals(): void
+    {
+        $sut = new RoleApiValue('ROLE_USER');
+        $other = new RoleApiValue('ROLE_USER');
+        self::assertTrue($sut->equals($other));
+    }
 }

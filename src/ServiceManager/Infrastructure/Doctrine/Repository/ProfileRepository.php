@@ -37,13 +37,9 @@ final class ProfileRepository extends ServiceEntityRepository implements Profile
         return $board;
     }
 
-    public function add(Profile $entity, bool $flush = false): void
+    public function add(Profile $entity): void
     {
         $this->getEntityManager()->persist($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
     }
 
     public function remove(Profile $entity, bool $flush = false): void
