@@ -24,6 +24,7 @@ final class ProfileAwareJwtManager extends JWTManager implements ProfileAwareJwt
             'uit' => $profile->getIdentifierType(),
             'uiv' => $profile->getIdentifierValue(),
             'sr' => $rolesAsArray,
+            'email' => $profile->getUser()->getEmail()->toString(),
         ];
 
         return $this->generateJwtStringAndDispatchEvents($profile->getUser(), $payload);
