@@ -11,7 +11,7 @@ interface ProfileStoreInterface
 {
     public function get(Uuid $id): Profile;
 
-    public function add(Profile $entity, bool $flush = false): void;
+    public function add(Profile $entity): void;
 
     public function remove(Profile $entity, bool $flush = false): void;
 }

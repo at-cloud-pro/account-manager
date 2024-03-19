@@ -14,4 +14,11 @@ final class RoleFriendlyNameTest extends TestCase
         $sut = new RoleFriendlyName('Regular user');
         self::assertSame('Regular user', $sut->value);
     }
+
+    public function testEquals(): void
+    {
+        $sut = new RoleFriendlyName('Regular user');
+        $other = new RoleFriendlyName('Regular user');
+        self::assertTrue($sut->equals($other));
+    }
 }
