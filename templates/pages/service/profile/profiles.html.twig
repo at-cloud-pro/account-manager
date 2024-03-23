@@ -85,7 +85,7 @@
                                                     {{ 'profiles.roles.assign_role_button'|trans }}
                                                 </a>
                                             {% elseif service.roles.count > 0 and service.roles.count == profile.roles.count %}
-                                                <small class="text-muted">{{ 'profiles.roles.you_have_all_roles'|trans }}</small>
+                                                <small class="text-muted">{{ 'profiles.roles.profile_has_all_roles'|trans }}</small>
                                             {% endif %}
                                         </div>
                                         {% if service.roleAuthorizationEnabled and service.roles.count > 0 %}
