@@ -18,7 +18,30 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "ROLE_USER",
             "description": "lorem ipsum dolor sit amet",
-            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9"
+            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9",
+            "isDefault": false
+        }
+        """
+
+    Scenario: As an admin user I create new default role in a service
+        Given I am signed in as "john.doe@example.com"
+        When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles/new"
+        Then I expect response status code to be 200
+        When I submit the "create_role" form with:
+            | friendlyName | Regular default user       |
+            | apiValue     | ROLE_DEFAULT_USER          |
+            | description  | lorem ipsum dolor sit amet |
+            | isDefault    | 1                          |
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles"
+        And I see a success flash message with message "Role was created."
+        And I see entity "ServiceRole" in the database:
+        """
+        {
+            "friendlyName": "Regular default user",
+            "apiValue": "ROLE_DEFAULT_USER",
+            "description": "lorem ipsum dolor sit amet",
+            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9",
+            "isDefault": true
         }
         """
 
@@ -38,7 +61,30 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "ROLE_USER",
             "description": "lorem ipsum dolor sit amet",
-            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9"
+            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9",
+            "isDefault": false
+        }
+        """
+
+    Scenario: As a service owner I create new default role in my service
+        Given I am signed in as "susan.doe@example.com"
+        When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles/new"
+        Then I expect response status code to be 200
+        When I submit the "create_role" form with:
+            | friendlyName | Regular default user       |
+            | apiValue     | ROLE_DEFAULT_USER          |
+            | description  | lorem ipsum dolor sit amet |
+            | isDefault    | 1                          |
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles"
+        And I see a success flash message with message "Role was created."
+        And I see entity "ServiceRole" in the database:
+        """
+        {
+            "friendlyName": "Regular default user",
+            "apiValue": "ROLE_DEFAULT_USER",
+            "description": "lorem ipsum dolor sit amet",
+            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9",
+            "isDefault": true
         }
         """
 
@@ -58,7 +104,30 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "ROLE_USER",
             "description": "lorem ipsum dolor sit amet",
-            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9"
+            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9",
+            "isDefault": false
+        }
+        """
+
+    Scenario: As a service manager I create new default role in my service
+        Given I am signed in as "albert.doe@example.com"
+        When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles/new"
+        Then I expect response status code to be 200
+        When I submit the "create_role" form with:
+            | friendlyName | Regular default user       |
+            | apiValue     | ROLE_DEFAULT_USER          |
+            | description  | lorem ipsum dolor sit amet |
+            | isDefault    | 1                          |
+        Then I expect to be on "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles"
+        And I see a success flash message with message "Role was created."
+        And I see entity "ServiceRole" in the database:
+        """
+        {
+            "friendlyName": "Regular default user",
+            "apiValue": "ROLE_DEFAULT_USER",
+            "description": "lorem ipsum dolor sit amet",
+            "service": "942374d2-57d5-4deb-80c6-68713b3dbcd9",
+            "isDefault": true
         }
         """
 
