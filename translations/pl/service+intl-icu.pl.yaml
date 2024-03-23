@@ -72,7 +72,7 @@ profiles:
     no_roles_assigned: 'Brak ról przypisanych do tego profilu.'
     assign_role_button: 'Przypisz rolę'
     unassign_role_button: 'Usuń z roli'
-    you_have_all_roles: 'Masz wszystkie role'
+    profile_has_all_roles: 'Profil posiada wszystkie dostępne role'
     roles_disabled:
       heading: 'Zarządzanie rolami jest wyłączone'
       text: 'Włącz zarządzanie rolami w tej usłudze, aby móc przypisywać role do profilu.'
