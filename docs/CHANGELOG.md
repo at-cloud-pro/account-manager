@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.27.0 (2024-03-23)
+### Added
+- service manager can mark role as a default
+### Fixed
+- user email is now available in the JWT token payload
+
 ## 3.26.0 (2024-03-10)
 ### Changed
 - JSON API endpoint `/api/security/me` now contains user roles

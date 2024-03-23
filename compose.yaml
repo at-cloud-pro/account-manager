@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: app
-    image: ghcr.io/at-cloud-pro/account-manager:${APP_VERSION:-3.26.0}
+    image: ghcr.io/at-cloud-pro/account-manager:${APP_VERSION:-3.27.0}
     depends_on:
       - database
   database:

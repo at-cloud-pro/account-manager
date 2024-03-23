@@ -1,5 +1,5 @@
 {
-    "version": "3.26.0",
+    "version": "3.27.0",
     "name": "at-cloud-pro/account-manager",
     "description": "The single sign-on server and identity access management service for AT Cloud services",
     "type": "project",
