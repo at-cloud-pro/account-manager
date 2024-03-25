@@ -71,6 +71,7 @@ profiles:
     assign_role_button: 'Assign role'
     unassign_role_button: 'Unassign role'
     profile_has_all_roles: 'This profile has all available roles'
+    settings_link: 'You can create, edit, remove roles in [service roles settings].'
     roles_disabled:
       heading: 'Role management is disabled'
       text: 'Role management is disabled for this service. You can enable it anytime.'
@@ -195,6 +196,7 @@ settings:
               other {# profiles with this role}
           }
         no_profiles_found: 'Brak profili z tą rolą'
+        assign_role_link: 'You can assign and unassign roles remove roles in [profile list].'
       no_roles_added:
         heading: 'No roles added yet.'
         text: 'Roles are used to manage access inside your service. You have to create roles first, then you can assign
