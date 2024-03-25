@@ -376,12 +376,12 @@ create_role:
       label: 'Opis roli'
       help: 'Opis roli będzie widoczny na liście ról. Możesz opisać tutaj rolę tak, aby była ona zrozumiała dla innych
       menedżerów usługi. Możesz pozostawić to pole puste.'
-      is_default:
-        label: 'Ustaw rolę jako domyślną'
-        help: ' Ustawienie roli jako domyślnej spowoduje dodanie jej do każdego nowego profilu, który będzie tworzony w
-        przyszłości. Domyślne role nadal można w każdej chwili ręcznie usunąć z profilu.'
-      assign_to_existing_profiles:
-        label: 'Przypisz tą rolę do wszystkich istniejących profili'
+    is_default:
+      label: 'Ustaw rolę jako domyślną'
+      help: ' Ustawienie roli jako domyślnej spowoduje dodanie jej do każdego nowego profilu, który będzie tworzony w
+      przyszłości. Domyślne role nadal można w każdej chwili ręcznie usunąć z profilu.'
+    assign_to_existing_profiles:
+      label: 'Przypisz tą rolę do wszystkich istniejących profili'
     cancel: 'Anuluj'
     submit: 'Dodaj nową rolę'
   form_errors:
