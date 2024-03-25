@@ -183,6 +183,8 @@ settings:
       header: 'Roles management'
       header_add_button: 'Add new role'
       list:
+        is_default: 'Default role'
+        is_default_tooltip: 'Role marked as default is added to every new profile that will be created in the future.'
         created_at: 'Created'
         edit: 'Edit'
         remove: 'Remove'
