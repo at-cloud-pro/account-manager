@@ -19,11 +19,12 @@ Feature:
             "friendlyName": "Changed regular user",
             "apiValue": "CHANGED_ROLE_USER",
             "description": "changed lorem ipsum dolor sit amet",
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
-    Scenario: As a service owner I edit new role in my service
+    Scenario: As a service owner I edit role in my service
         Given I am signed in as "susan.doe@example.com"
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
         Then I expect response status code to be 200
@@ -40,7 +41,8 @@ Feature:
             "friendlyName": "Changed regular user",
             "apiValue": "CHANGED_ROLE_USER",
             "description": "changed lorem ipsum dolor sit amet",
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
@@ -61,7 +63,54 @@ Feature:
             "friendlyName": "Changed regular user",
             "apiValue": "CHANGED_ROLE_USER",
             "description": "changed lorem ipsum dolor sit amet",
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
+        }
+        """
+
+    Scenario: As a service manager I edit role in my service and I assign it to every profile in the service
+        Given I am signed in as "albert.doe@example.com"
+        When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
+        Then I expect response status code to be 200
+        When I submit the "edit_role" form with:
+            | friendlyName                 | Changed regular user               |
+            | apiValue                     | CHANGED_ROLE_USER                  |
+            | description                  | changed lorem ipsum dolor sit amet |
+            | assignRoleToExistingProfiles | 1                               |
+        Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles"
+        And I see a success flash message with message "Role changes were saved and edited role was assigned to all existing profiles in this service."
+        And I see entity "ServiceRole" in the database:
+        """
+        {
+            "id": "488b954b-880e-4b31-8a21-b7d61ddabc96",
+            "friendlyName": "Changed regular user",
+            "apiValue": "CHANGED_ROLE_USER",
+            "description": "changed lorem ipsum dolor sit amet",
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
+        }
+        """
+
+    Scenario: As a service manager I edit role in my service and I set it as a default
+        Given I am signed in as "albert.doe@example.com"
+        When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles/488b954b-880e-4b31-8a21-b7d61ddabc96/edit"
+        Then I expect response status code to be 200
+        When I submit the "edit_role" form with:
+            | friendlyName | Changed regular user               |
+            | apiValue     | CHANGED_ROLE_USER                  |
+            | description  | changed lorem ipsum dolor sit amet |
+            | isDefault    | 1                               |
+        Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles"
+        And I see a success flash message with message "Role changes were saved."
+        And I see entity "ServiceRole" in the database:
+        """
+        {
+            "id": "488b954b-880e-4b31-8a21-b7d61ddabc96",
+            "friendlyName": "Changed regular user",
+            "apiValue": "CHANGED_ROLE_USER",
+            "description": "changed lorem ipsum dolor sit amet",
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
@@ -82,7 +131,8 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "ROLE_USER",
             "description": null,
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
@@ -103,7 +153,8 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "ROLE_USER",
             "description": null,
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
@@ -123,7 +174,8 @@ Feature:
             "friendlyName": "Changed regular user",
             "apiValue": "ROLE_USER",
             "description": null,
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
@@ -143,7 +195,8 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "CHANGED_ROLE_USER",
             "description": null,
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 
@@ -164,7 +217,8 @@ Feature:
             "friendlyName": "Regular user",
             "apiValue": "ROLE_USER",
             "description": "changed lorem ipsum dolor sit amet",
-            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f"
+            "service": "ba47ebe7-7b17-4259-8867-929d5797ed0f",
+            "isDefault": true
         }
         """
 

@@ -30,7 +30,7 @@ final class CreateRoleHandlerTest extends TestCase
             ->expects(self::once())
             ->method('addRole')
             ->with(
-                self::isInstanceOf(Uuid::class),
+                Uuid::fromString('c6cc0b16-5d12-442d-95db-b0bea5b7ab36'),
                 new RoleFriendlyName('Regular user'),
                 new RoleApiValue('ROLE_USER'),
                 new EmptyRoleDescription(),
@@ -42,6 +42,7 @@ final class CreateRoleHandlerTest extends TestCase
             ->with($serviceMock);
 
         $command = new CreateRoleCommand(
+            Uuid::fromString('c6cc0b16-5d12-442d-95db-b0bea5b7ab36'),
             Uuid::fromString('b02f6a0a-cc70-4211-bd76-18f5de953dae'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),

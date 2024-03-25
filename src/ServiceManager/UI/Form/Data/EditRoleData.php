@@ -19,6 +19,7 @@ final class EditRoleData
     public RoleApiValue $apiValue;
     public AbstractRoleDescription $description;
     public bool $isDefault;
+    public bool $assignRoleToExistingProfiles = false;
 
     public function __construct(ServiceRole $role)
     {

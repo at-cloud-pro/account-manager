@@ -44,6 +44,10 @@
             help: 'add_role.fields.is_default.help',
         }) }}
 
+        {{ form_row(form.assignRoleToExistingProfiles, {
+            label: 'add_role.fields.assign_to_existing_profiles.label',
+        }) }}
+
         <div class="d-flex justify-content-end">
             <a href="{{ url('app.service.roles-settings', {'service': service.id}) }}"
                class="btn btn-light border me-2">

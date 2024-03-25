@@ -12,6 +12,7 @@ use Symfony\Component\Uid\Uuid;
 final readonly class CreateRoleCommand
 {
     public function __construct(
+        public Uuid $roleId,
         public Uuid $serviceId,
         public RoleFriendlyName $friendlyName,
         public RoleApiValue $apiValue,

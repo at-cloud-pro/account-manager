@@ -377,6 +377,8 @@ add_role:
         label: 'Ustaw rolę jako domyślną'
         help: ' Ustawienie roli jako domyślnej spowoduje dodanie jej do każdego nowego profilu, który będzie tworzony w
         przyszłości. Domyślne role nadal można w każdej chwili ręcznie usunąć z profilu.'
+      assign_to_existing_profiles:
+        label: 'Przypisz tą rolę do wszystkich istniejących profili'
     cancel: 'Anuluj'
     submit: 'Dodaj nową rolę'
   form_errors:
