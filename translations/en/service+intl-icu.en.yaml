@@ -370,6 +370,8 @@ add_role:
       label: 'Set role as a default'
       help: 'Setting role as a default will add it to every new profile that will be created in the future. Default
       roles still can be removed from the profile manually anytime.'
+    assign_to_existing_profiles:
+      label: 'Assign this role to every existing profile'
     cancel: 'Cancel'
     submit: 'Add new role'
   form_errors:

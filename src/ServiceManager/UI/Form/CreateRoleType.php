@@ -24,6 +24,7 @@ final class CreateRoleType extends AbstractType
             ->add('apiValue', RoleApiValueType::class)
             ->add('description', RoleDescriptionType::class, ['required' => false])
             ->add('isDefault', CheckboxType::class, ['required' => false])
+            ->add('assignRoleToExistingProfiles', CheckboxType::class, ['required' => false])
             ->add('save', SubmitType::class);
     }
 

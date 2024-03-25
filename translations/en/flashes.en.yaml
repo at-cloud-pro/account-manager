@@ -5,5 +5,8 @@ flashes:
     password_changed: 'Your password was changed successfully.'
   service:
     role_created: 'Role was created.'
+    role_created_and_added_to_profiles: 'Role was created and assigned to all profiles existing in this service.'
     role_edited: 'Role changes were saved.'
+    role_edited_and_added_to_profiles: 'Role changes were saved and edited role was assigned to all existing profiles in
+    this service.'
     role_removed: 'Role was removed.'

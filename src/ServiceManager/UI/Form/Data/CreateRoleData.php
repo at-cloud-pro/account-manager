@@ -18,6 +18,7 @@ final class CreateRoleData
     public RoleApiValue $apiValue;
     public AbstractRoleDescription $description;
     public bool $isDefault;
+    public bool $assignRoleToExistingProfiles = false;
 
     public function __construct(private readonly Service $service) {}
 

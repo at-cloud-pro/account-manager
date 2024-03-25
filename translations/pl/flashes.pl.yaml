@@ -5,5 +5,8 @@ flashes:
     password_changed: 'Twoje hasło zostało zmienione pomyślnie.'
   service:
     role_created: 'Rola została utworzona.'
+    role_created_and_added_to_profiles: 'Rola została utworzona i została przypisana do istniejących profili w usłudze.'
     role_edited: 'Zmiany w roli zostały zapisane.'
+    role_edited_and_added_to_profiles: 'Zmiany w roli zostały zapisane, a zmieniona rola została przypisana do
+    wszystkich istniejących profili w tej usłudze.'
     role_removed: 'Rola została usunięta.'

@@ -6,6 +6,7 @@ namespace App\ServiceManager\UI\Action\Gui\Roles;
 
 use App\Common\UI\Action\AbstractCommandBusAwareAction;
 use App\Common\UI\Session\FlashTypes;
+use App\ServiceManager\Application\Command\AssignRoleCommand;
 use App\ServiceManager\Application\Command\EditRoleCommand;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\Service;
 use App\ServiceManager\Infrastructure\Doctrine\Entity\ServiceRole;
@@ -49,7 +50,18 @@ final class EditRoleAction extends AbstractCommandBusAwareAction
         );
 
         $this->do($command);
-        $this->addFlash(FlashTypes::SUCCESS, FlashMessages::SERVICE_ROLE_EDITED);
+        $flashMessage = FlashMessages::SERVICE_ROLE_EDITED;
+
+        if ($formData->assignRoleToExistingProfiles) {
+            foreach ($service->getProfiles() as $profile) {
+                $command = new AssignRoleCommand($role->getId(), $profile->getId());
+                $this->do($command);
+            }
+
+            $flashMessage = FlashMessages::SERVICE_ROLE_EDITED_AND_ADDED_TO_PROFILES;
+        }
+
+        $this->addFlash(FlashTypes::SUCCESS, $flashMessage);
 
         return $this->redirectToRoute('app.service.roles-settings', ['service' => $service->getId()]);
     }
