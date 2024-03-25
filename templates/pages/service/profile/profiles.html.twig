@@ -92,18 +92,24 @@
                                             <ul class="list-unstyled">
                                                 {% for role in profile.roles %}
                                                     <li class="rounded my-1 p-2 bg-body-tertiary">
-                                                <span class="d-flex justify-content-between align-items-center">
-                                                    <span>
-                                                        <strong class="d-block">{{ role.friendlyName.value }}</strong>
-                                                        <small class="d-block text-secondary">{{ role.apiValue.value }}</small>
-                                                    </span>
-                                                    <a class="btn btn-outline-danger btn-sm" href="{{ url('app.service.unassign-role', {service: service.id, role: role.id, profile: profile.id}) }}" title="{{ 'profiles.roles.unassign_role_button'|trans }}">
-                                                        <i class="fas fa-trash"></i>
-                                                    </a>
-                                                </span>
+                                                        <span class="d-flex justify-content-between align-items-center">
+                                                            <span>
+                                                                <strong class="d-block">{{ role.friendlyName.value }}</strong>
+                                                                <small class="d-block text-secondary">{{ role.apiValue.value }}</small>
+                                                            </span>
+                                                            <a class="btn btn-outline-danger btn-sm" href="{{ url('app.service.unassign-role', {service: service.id, role: role.id, profile: profile.id}) }}" title="{{ 'profiles.roles.unassign_role_button'|trans }}">
+                                                                <i class="fas fa-trash"></i>
+                                                            </a>
+                                                        </span>
                                                     </li>
                                                 {% endfor %}
                                             </ul>
+                                            <small class="d-block text-center text-secondary">
+                                                {{ 'profiles.roles.settings_link'|trans|replace({
+                                                    '[': '<a class="text-success" href="' ~ url('app.service.roles-settings', {service: service.id}) ~ '">',
+                                                    ']': '</a>'
+                                                })|raw }}
+                                            </small>
                                         {% elseif service.roleAuthorizationEnabled and service.roles.count == 0 %}
                                             <twig:SmallEmptySection
                                                 heading="{{ 'profiles.roles.no_roles.heading'|trans }}"

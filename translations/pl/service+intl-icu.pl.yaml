@@ -73,6 +73,7 @@ profiles:
     assign_role_button: 'Przypisz rolę'
     unassign_role_button: 'Usuń z roli'
     profile_has_all_roles: 'Profil posiada wszystkie dostępne role'
+    settings_link: 'Możesz tworzyć, edytować i usuwać role w [ustawieniach roli usługi].'
     roles_disabled:
       heading: 'Zarządzanie rolami jest wyłączone'
       text: 'Włącz zarządzanie rolami w tej usłudze, aby móc przypisywać role do profilu.'
@@ -199,6 +200,7 @@ settings:
               other {# profili z tą rolą}
           }
         no_profiles_found: 'Brak profili z tą rolą'
+        assign_role_link: 'Możesz przypisywać i usuwać role na [liście profili].'
       no_roles_added:
         heading: 'Nie dodano jeszcze żadnych ról.'
         text: 'Role używane są do zarządzania dostępem w Twojej aplikacji. Utwórz nową rolę, a następnie przypisz ją do
