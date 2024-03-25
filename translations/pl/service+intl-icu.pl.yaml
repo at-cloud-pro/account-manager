@@ -185,6 +185,9 @@ settings:
       header: 'Zarządzanie rolami'
       header_add_button: 'Dodaj nową rolę'
       list:
+        is_default: 'Rola domyślna'
+        is_default_tooltip: 'Rola domyślna zostanie przypisana do każdego nowego profilu, który zostanie utworzony w tej
+        usłudze.'
         created_at: 'Utworzono'
         edit: 'Edytuj'
         remove: 'Usuń'

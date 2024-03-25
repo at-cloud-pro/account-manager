@@ -13,10 +13,18 @@
     </div>
     {% if service.roles|length > 0 %}
         <div class="border rounded my-4 overflow-hidden">
-            {% for role in service.roles %}
-                <div class="d-flex flex-column flex-md-row align-items-start justify-content-start py-3 px-4{% if role is not same as service.roles|last %} border-bottom{% endif %}">
+            {% set allRoles = service.roles|sort((roleA, roleB) => roleB.isDefault <=> roleA.isDefault) %}
+            {% for role in allRoles %}
+                <div class="d-flex flex-column flex-md-row align-items-start justify-content-start py-3 px-4{% if role is not same as allRoles|last %} border-bottom{% endif %}">
                     <div class="me-0 me-md-2 me-lg-4 mb-3 mb-md-0">
-                        <span class="d-block fw-bold text-decoration-none">{{ role.friendlyName.value }}</span>
+                        <div class="d-block fw-bold text-decoration-none d-flex align-items-center">
+                            <span>{{ role.friendlyName.value }}</span>
+                            {% if role.isDefault %}
+                                <span data-bs-toggle="tooltip" data-bs-title="{{ 'settings.roles.management.list.is_default_tooltip'|trans }}" class="badge rounded-pill border border-success text-success ms-2">
+                                    {{ 'settings.roles.management.list.is_default'|trans }}
+                                </span>
+                            {% endif %}
+                        </div>
                         <small class="d-block text-secondary">
                             {{ role.apiValue.value }}
                         </small>
@@ -75,4 +83,9 @@
             </a>
         </div>
     {% endif %}
+
+    <script>
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    </script>
 {% endblock %}
