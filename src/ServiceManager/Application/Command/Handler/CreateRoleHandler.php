@@ -16,7 +16,7 @@ final readonly class CreateRoleHandler
     public function __invoke(CreateRoleCommand $command): void
     {
         $service = $this->serviceStore->get($command->serviceId);
-        $service->addRole(
+        $service->assignRole(
             $command->roleId,
             $command->friendlyName,
             $command->apiValue,

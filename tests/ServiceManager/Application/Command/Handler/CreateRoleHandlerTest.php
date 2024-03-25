@@ -28,7 +28,7 @@ final class CreateRoleHandlerTest extends TestCase
 
         $serviceMock
             ->expects(self::once())
-            ->method('addRole')
+            ->method('assignRole')
             ->with(
                 Uuid::fromString('c6cc0b16-5d12-442d-95db-b0bea5b7ab36'),
                 new RoleFriendlyName('Regular user'),

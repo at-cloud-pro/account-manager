@@ -343,7 +343,7 @@ class Service
         return $this->roles;
     }
 
-    public function addRole(
+    public function assignRole(
         Uuid $id,
         RoleFriendlyName $friendlyName,
         RoleApiValue $apiValue,

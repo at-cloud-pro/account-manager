@@ -32,7 +32,7 @@ final class CreateRoleData
             return;
         }
 
-        $context->buildViolation('add_role.form_errors.non_unique_friendly_name')
+        $context->buildViolation('create_role.form_errors.non_unique_friendly_name')
             ->atPath('friendlyName')
             ->setTranslationDomain('service')
             ->addViolation();
@@ -48,7 +48,7 @@ final class CreateRoleData
             return;
         }
 
-        $context->buildViolation('add_role.form_errors.non_unique_api_value')
+        $context->buildViolation('create_role.form_errors.non_unique_api_value')
             ->atPath('apiValue')
             ->setTranslationDomain('service')
             ->addViolation();
