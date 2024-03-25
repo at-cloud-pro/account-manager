@@ -411,7 +411,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
         $manager->persist($ritaMember);
 
         $service->enableRoleAuthorization();
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('488b954b-880e-4b31-8a21-b7d61ddabc96'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
@@ -419,7 +419,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             true
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('b3cbe5aa-b242-4fa7-933a-c0393d059690'),
             new RoleFriendlyName('Admin user'),
             new RoleApiValue('ROLE_ADMIN'),
@@ -427,7 +427,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             false
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('5bd1cdb8-e023-4f49-85da-ba53e0816ec8'),
             new RoleFriendlyName('Content creator'),
             new RoleApiValue('ROLE_CONTENT_CREATOR'),
@@ -435,7 +435,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             false
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('884b25be-817c-4e72-9a7f-2197c45c43c2'),
             new RoleFriendlyName('Content editor'),
             new RoleApiValue('ROLE_CONTENT_EDITOR'),
@@ -443,7 +443,7 @@ final class ServiceFixture extends Fixture implements DependentFixtureInterface
             false
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('06b371df-70dc-4c0c-99fa-14f924030754'),
             new RoleFriendlyName('Content viewer'),
             new RoleApiValue('ROLE_CONTENT_VIEWER'),

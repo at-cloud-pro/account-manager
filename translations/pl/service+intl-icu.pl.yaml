@@ -358,7 +358,7 @@ update_service_metadata:
     cancel: 'Anuluj'
     submit: 'Zapisz zmiany'
 
-add_role:
+create_role:
   header: 'Dodawanie nowej roli'
   fields:
     friendly_name:

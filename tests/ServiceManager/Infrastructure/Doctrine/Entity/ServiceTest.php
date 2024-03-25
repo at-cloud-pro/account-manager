@@ -203,7 +203,7 @@ final class ServiceTest extends TestCase
         self::assertFalse($service->isRoleAuthorizationEnabled());
     }
 
-    public function testAddRole(): void
+    public function testassignRole(): void
     {
         $mockUser = self::createStub(User::class);
         $service = new Service(
@@ -213,7 +213,7 @@ final class ServiceTest extends TestCase
             $mockUser
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('008336a9-cb79-41d4-9c96-b2e2a0108219'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),
@@ -221,7 +221,7 @@ final class ServiceTest extends TestCase
             true
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('e994ac5f-6653-4287-8810-e04714e45a38'),
             new RoleFriendlyName('Admin user'),
             new RoleApiValue('ROLE_ADMIN'),
@@ -242,7 +242,7 @@ final class ServiceTest extends TestCase
             $mockUser
         );
 
-        $service->addRole(
+        $service->assignRole(
             Uuid::fromString('bc403db3-f478-4595-ad97-911947390e14'),
             new RoleFriendlyName('Regular user'),
             new RoleApiValue('ROLE_USER'),

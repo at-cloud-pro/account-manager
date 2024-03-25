@@ -21,7 +21,7 @@ final class CreateRoleAction extends AbstractCommandBusAwareAction
 {
     #[Route(
         '{_locale}/service/{service}/settings/roles/new',
-        name: 'app.service.add-role',
+        name: 'app.service.assign-role',
         requirements: ['_locale' => '%app.supported_locale%']
     )]
     public function __invoke(Request $request, Service $service): Response
