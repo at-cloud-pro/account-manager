@@ -14,14 +14,13 @@
                     highlightedRoutes="{{ ['app.service.settings'] }}"
                 />
                 <twig:Navigation:SideNavigationsSeparator />
-                {% if service.isRoleAuthorizationEnabled() %}
-                    <twig:Navigation:SideNavigationItem
-                        url="{{ url('app.service.roles-settings', {'service': service.id}) }}"
-                        icon="fa-tower-control"
-                        text="{{ 'settings.menu.roles'|trans({}, 'service') }}"
-                        highlightedRoutes="{{ ['app.service.roles-settings'] }}"
-                    />
-                {% endif %}
+                <twig:Navigation:SideNavigationItem
+                    url="{{ url('app.service.roles-settings', {'service': service.id}) }}"
+                    icon="fa-tower-control"
+                    text="{{ 'settings.menu.roles'|trans({}, 'service') }}"
+                    highlightedRoutes="{{ ['app.service.roles-settings'] }}"
+                    badge="{{ 'settings.menu.badge_new'|trans({}, 'service') }}"
+                />
                 <twig:Navigation:SideNavigationItem
                     url="{{ url('app.service.manager-settings', {'service': service.id}) }}"
                     icon="fa-user-shield"

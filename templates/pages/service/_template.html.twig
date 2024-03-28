@@ -19,7 +19,6 @@
                 'app.service.settings',
                 'app.service.show-environment',
                 'app.service.authorization',
-                'app.service.roles',
                 'app.service.roles-settings',
                 'app.service.manager-settings',
             ] %}
@@ -47,13 +46,6 @@
                         text="{{ 'tabs.access_management'|trans({}, 'service') }}"
                         icon="fa-user-shield"
                         highlightRoutes="{{ ['app.service.authorization'] }}"
-                    />
-                    <twig:Navigation:LocalNavigationItem
-                        url="{{ url('app.service.roles', {'service': service.id}) }}"
-                        text="{{ 'tabs.roles'|trans({}, 'service') }}"
-                        icon="fa-tower-control"
-                        highlightRoutes="{{ ['app.service.roles'] }}"
-                        badge="{{ 'tabs.badge.soon'|trans({}, 'service') }}"
                     />
                     <twig:Navigation:LocalNavigationItem
                         url="{{ url('app.service.settings', {'service': service.id}) }}"

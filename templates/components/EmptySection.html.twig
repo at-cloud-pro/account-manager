@@ -2,4 +2,7 @@
     <img class="mt-2 mt-md-5 px-0 px-md-3 px-lg-5 w-50" src="{{ image }}" alt="">
     <h1 class="h4 mt-5 fw-bold">{{ heading }}</h1>
     <p class="text-secondary">{{ text }}</p>
+    {% if buttonUrl is defined and buttonText is defined %}
+        <a class="btn btn-primary mt-2" href="{{ buttonUrl }}">{{ buttonText }}</a>
+    {% endif %}
 </div>

@@ -5,7 +5,7 @@
     <div class="mt-4">
         <twig:SectionHeader text="{{ 'profiles.header'|trans }}" />
             <div class="row mt-4">
-                {% if service.profiles.count == 0 %}
+                {% if service.profiles.empty %}
                     <div class="col-12 col-md-9 mx-auto">
                         <twig:EmptySection
                             heading="{{ 'profiles.empty.heading'|trans }}"
@@ -110,7 +110,7 @@
                                                     ']': '</a>'
                                                 })|raw }}
                                             </small>
-                                        {% elseif service.roleAuthorizationEnabled and service.roles.count == 0 %}
+                                        {% elseif service.roleAuthorizationEnabled and service.roles.empty %}
                                             <twig:SmallEmptySection
                                                 heading="{{ 'profiles.roles.no_roles.heading'|trans }}"
                                                 image="{{ asset('image/undraw/no_data.svg') }}"
@@ -124,7 +124,7 @@
                                                 image="{{ asset('image/undraw/no_data.svg') }}"
                                                 text="{{ 'profiles.roles.roles_disabled.text'|trans }}"
                                                 buttonText="{{ 'profiles.roles.roles_disabled.button'|trans }}"
-                                                buttonUrl="{{ url('app.service.roles', {service: service.id}) }}"
+                                                buttonUrl="{{ url('app.service.roles-settings', {service: service.id}) }}"
                                             />
                                         {% endif %}
                                     </div>
