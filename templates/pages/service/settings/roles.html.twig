@@ -3,6 +3,38 @@
 {% trans_default_domain 'service' %}
 
 {% block service_settings_dashboard_body %}
+    <div class="mb-5">
+        <h2 class="fs-4">{{ 'settings.roles.enable.header'|trans }}</h2>
+        <div class="w-100 d-flex align-items-center justify-content-between">
+            <p class="w-50 my-3 text-secondary">{{ 'settings.roles.enable.text'|trans }}</p>
+            {% if service.roleAuthorizationEnabled %}
+                {% if service.owner.id.equals(app.user.id) %}
+                    <a class="btn btn-light border w-25 my-3 text-danger" href="{{ path('app.service.disable-roles', {'service': service.id}) }}">
+                        {{ 'settings.roles.enable.button_disable_roles'|trans }}
+                    </a>
+                {% else %}
+                    <span class="w-25" data-bs-toggle="tooltip" data-bs-title="{{ 'settings.roles.enable.not_an_owner'|trans }}">
+                         <a class="btn btn-light border text-center my-3 text-danger disabled" href="{{ path('app.service.disable-roles', {'service': service.id}) }}" disabled>
+                            {{ 'settings.roles.enable.button_disable_roles'|trans }}
+                        </a>
+                    </span>
+                {% endif %}
+            {% else %}
+                {% if service.owner.id.equals(app.user.id) %}
+                    <a class="btn btn-light border w-25 my-3" href="{{ path('app.service.enable-roles', {'service': service.id}) }}">
+                        {{ 'settings.roles.enable.button_enable_roles'|trans }}
+                    </a>
+                {% else %}
+                    <span class="w-25" data-bs-toggle="tooltip" data-bs-title="{{ 'settings.roles.enable.not_an_owner'|trans }}">
+                        <a  class="btn btn-light border my-3 disabled" href="{{ path('app.service.enable-roles', {'service': service.id}) }}" disabled>
+                        {{ 'settings.roles.enable.button_enable_roles'|trans }}
+                    </a>
+                    </span>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
     <div class="d-flex align-items-center justify-content-between">
         <h2 class="fs-4">{{ 'settings.roles.management.header'|trans }}</h2>
         {% if service.roles|length > 0 %}
@@ -11,6 +43,13 @@
             </a>
         {% endif %}
     </div>
+
+    {% if service.roleAuthorizationEnabled == false %}
+        <div class="alert alert-warning mt-2">
+            {{ 'settings.roles.management.service_disabled_warning'|trans }}
+        </div>
+    {% endif %}
+
     {% if service.roles|length > 0 %}
         <div class="border rounded my-4 overflow-hidden">
             {% set allRoles = service.roles|sort((roleA, roleB) => roleB.isDefault <=> roleA.isDefault) %}

@@ -5,5 +5,8 @@
     <div class="px-2 py-1 rounded{% if isHighlighted %} bg-body-tertiary{% endif %} w-100">
         <span class="fa-regular {{ icon }} fa-fw me-2"></span>
         <span>{{ text }}</span>
+        {% if badge is defined %}
+            <small class="badge rounded-pill border border-success text-success ms-1">{{ badge }}</small>
+        {% endif %}
     </div>
 </a>

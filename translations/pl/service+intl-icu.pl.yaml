@@ -8,8 +8,6 @@ tabs:
   access_management: 'Dostęp'
   roles: 'Role'
   settings: 'Ustawienia'
-  badge:
-    soon: 'Wkrótce'
 
 list:
   create_new_service_button: 'Stwórz nową usługę'
@@ -89,14 +87,6 @@ authorization_overview:
   wizard_description: 'Aby skonfigurować ustawienia dostępu oparte o kryteria, użyj kreatora poniżej.'
   launch_wizard_button: 'Uruchom kreator ustawień dostępu'
 
-roles_overview:
-  heading: 'Zarządzanie rolami'
-  coming_soon_header: 'Zarządzaj rolami użytkowników z łatwością'
-  coming_soon_body: 'Dostęp oparty o role umożliwia użytkownikom łatwe definiowanie i zarządzanie rolami w aplikacji.
-  Dzięki integracji z naszym API, przyśpieszysz proces tworzenia usług, zapewnisz bezpieczeństwo i centralizację
-  ustawień dostępu. Intuicyjny interfejs ułatwia zarządzanie uprawnieniami. Planowana premiera funkcji to
-  [22<>lutego<>2024]. Więcej informacji wkrótce!'
-
 authorization_wizard:
   header: 'Kreator ustawień dostępu'
   current_service_context: 'Obecnie zmieniasz ustawienia dla usługi [{service_name}].'
@@ -167,6 +157,7 @@ settings:
     general: 'Ogólne'
     roles: 'Role'
     managers: 'Osoby zarządzające'
+    badge_new: 'Nowość'
   general:
     title: 'Zarządzanie'
     disable_service:
@@ -182,9 +173,19 @@ settings:
       powiązane. Usunięta zostanie także historia logowania użytkowników do tej usługi oraz powiązane statystyki.'
       button: 'Bezpowrotnie usuń usługę'
   roles:
+    enable:
+      header: 'Autoryzacja oparta o role'
+      text: 'Dostęp oparty na rolach umożliwia użytkownikom łatwe definiowanie i zarządzanie rolami w aplikacji. Dzięki
+      integracji z naszym API, przyspieszysz proces tworzenia usług, zapewniając bezpieczeństwo i centralizację ustawień
+      dostępu.'
+      button_enable_roles: 'Włącz zarządzanie rolami'
+      button_disable_roles: 'Wyłącz zarządzanie rolami'
+      not_an_owner: 'Tylko właściciel usługi może to włączyć i wyłączyć zarządzanie rolami.'
     management:
       header: 'Zarządzanie rolami'
       header_add_button: 'Dodaj nową rolę'
+      service_disabled_warning: 'Włącz autoryzację opartą na rolach w powyższej sekcji, aby zachować role poniżej w
+      tokenie JWT oraz w API.'
       list:
         is_default: 'Rola domyślna'
         is_default_tooltip: 'Rola domyślna zostanie przypisana do każdego nowego profilu, który zostanie utworzony w tej

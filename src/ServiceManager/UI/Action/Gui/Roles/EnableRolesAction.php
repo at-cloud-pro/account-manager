@@ -24,6 +24,6 @@ final class EnableRolesAction extends AbstractCommandBusAwareAction
         $command = new EnableRoleAuthorizationCommand($service->getId());
         $this->do($command);
 
-        return $this->redirectToRoute('app.service.authorization', ['service' => $service->getId()]);
+        return $this->redirectToRoute('app.service.roles-settings', ['service' => $service->getId()]);
     }
 }

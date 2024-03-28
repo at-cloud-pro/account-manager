@@ -8,8 +8,6 @@ tabs:
   access_management: 'Access'
   roles: 'Roles'
   settings: 'Settings'
-  badge:
-    soon: 'Soon'
 
 list:
   create_new_service_button: 'Create new service'
@@ -87,15 +85,6 @@ authorization_overview:
   wizard_description: 'To configure how users are allowed to sign in to your service, use our authorization wizard.'
   launch_wizard_button: 'Launch authorization wizard'
 
-roles_overview:
-    heading: 'Roles management'
-    button: 'Add new role'
-    coming_soon_header: 'Manage roles for your users with ease'
-    coming_soon_body: 'Role-based access allows users to easily define and manage roles within the application. With
-    integration to our API, you will accelerate your service development process, ensuring security and centralization
-    of access settings. An intuitive interface facilitates permission management. The planned feature launch date is
-    [February<>22,<>2024]. More information coming soon!'
-
 authorization_wizard:
   header: 'Authorization wizard'
   current_service_context: 'Currently you are changing settings for [{service_name}] service.'
@@ -166,6 +155,7 @@ settings:
     general: 'General'
     roles: 'Roles'
     managers: 'Managers'
+    badge_new: 'New'
   general:
     title: 'Danger zone'
     disable_service:
@@ -180,9 +170,19 @@ settings:
       authorization history, access logs and corresponding telemetry.'
       button: 'Irreversibly remove the service'
   roles:
+    enable:
+      header: 'Role-based authorization'
+      text: 'Role-based access allows users to easily define and manage roles within the application. With integration
+      to our API, you will accelerate your service development process, ensuring security and centralization of access
+      settings.'
+      button_enable_roles: 'Enable roles management'
+      button_disable_roles: 'Disable roles management'
+      not_an_owner: 'Only service owner can enable and disable role-based management.'
     management:
       header: 'Roles management'
       header_add_button: 'Add new role'
+      service_disabled_warning: 'Enable role-based authorization on section above to persist roles below in JWT token
+      and in the API.'
       list:
         is_default: 'Default role'
         is_default_tooltip: 'Role marked as default is added to every new profile that will be created in the future.'

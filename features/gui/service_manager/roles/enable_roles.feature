@@ -5,7 +5,7 @@ Feature:
     Scenario: As an admin user I can enable roles
         Given I am signed in as "john.doe@example.com"
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/roles/enable"
-        Then I expect redirect to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
+        Then I expect redirect to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles"
         And I see entity "Service" in the database:
         """
         {
@@ -17,7 +17,7 @@ Feature:
     Scenario: As a service owner I can enable roles
         Given I am signed in as "susan.doe@example.com"
         When I go to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/roles/enable"
-        Then I expect redirect to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/access-management"
+        Then I expect redirect to "/en/service/942374d2-57d5-4deb-80c6-68713b3dbcd9/settings/roles"
         And I see entity "Service" in the database:
         """
         {

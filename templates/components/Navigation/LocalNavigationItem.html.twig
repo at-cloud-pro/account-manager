@@ -3,9 +3,6 @@
         <a class="btn btn-sm bg-body-tertiary btn-primary text-secondary-emphasis border-0 rounded-3 fw-bold text-dark" href="{{ url }}">
             <span class="fa-regular {{ icon }} me-1"></span>
             <span>{{ text }}</span>
-            {% if badge is defined and badge is not null %}
-                <span class="badge bg-secondary text-uppercase">{{ badge }}</span>
-            {% endif %}
         </a>
     </li>
 {% else %}
@@ -13,9 +10,6 @@
         <a class="btn btn-sm bg-body-tertiary btn-primary text-secondary-emphasis border-0 rounded-3 text-dark" href="{{ url }}">
             <span class="fa-regular {{ icon }} me-1"></span>
             <span>{{ text }}</span>
-            {% if badge is defined and badge is not null %}
-                <span class="badge bg-secondary text-uppercase">{{ badge }}</span>
-            {% endif %}
         </a>
     </li>
 {% endif %}
