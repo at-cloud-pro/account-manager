@@ -16,7 +16,7 @@ final class UniqueEntityField extends Constraint
     public string $field;
 
     #[HasNamedArguments]
-    public function __construct(string $entityClass, string $field, mixed $options = null, array $groups = null, mixed $payload = null)
+    public function __construct(string $entityClass, string $field, mixed $options = null, ?array $groups = null, mixed $payload = null)
     {
         parent::__construct($options, $groups, $payload);
         $this->entityClass = $entityClass;
