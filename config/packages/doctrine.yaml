@@ -3,7 +3,6 @@ doctrine:
     url: '%env(resolve:DATABASE_URL)%'
     server_version: '8.2.0'
     profiling_collect_backtrace: '%kernel.debug%'
-    use_savepoints: true
   orm:
     auto_generate_proxy_classes: true
     enable_lazy_ghost_objects: true
