@@ -31,8 +31,11 @@
                                 {% endif %}
                             </small>
                             <small class="d-block text-secondary">
-                                {{ service.board|length }} {{ 'list.element.board_members'|trans({count: service.board|length}) }},
-                                {{ service.environments|length }} {{ 'list.element.environments'|trans({count: service.environments|length}) }}
+                                {{ 'list.element.board_members'|trans({count: service.board|length}) }},
+                                {{ 'list.element.environments'|trans({count: service.environments|length}) }}
+                            </small>
+                            <small class="d-block text-secondary">
+                                {{ 'list.element.profiles'|trans({count: service.environments|length}) }}
                             </small>
                         </div>
                     </div>
