@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.28.0 (2024-03-28)
+### Added
+- service manager can add the role to all existing users in the service
+- if service is default, it is marked on the roles list
+- add convenient switching between profile list and service roles list
+- finalize work on service roles management user interface
+- profiles count is shown in the service list
+### Changed
+- renamed translation keys
+### Fixed
+- fix copy about profile having all available roles
+- fix copy in Polish translation on role edition
+
 ## 3.27.0 (2024-03-23)
 ### Added
 - service manager can mark role as a default
