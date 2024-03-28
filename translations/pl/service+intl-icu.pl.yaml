@@ -15,15 +15,24 @@ list:
     owned_by: "Zarządzane przez"
     board_members: >-
       {count, plural,
-          one   {osoba zarządzająca}
-          few   {osoby zarządzające}
-          other {osób zarządzających}
+          =0    {brak osób zarządzających}
+          one   {# osoba zarządzająca}
+          few   {# osoby zarządzające}
+          other {# osób zarządzających}
       }
     environments: >-
       {count, plural,
-          one   {środowisko}
-          few   {środowiska}
-          other {środowisk}
+          =0    {brak środowisk}
+          one   {# środowisko}
+          few   {# środowiska}
+          other {# środowisk}
+      }
+    profiles: >-
+      {count, plural,
+          =0    {brak profili}
+          one   {# profil}
+          few   {# profile}
+          other {# profili}
       }
 
 overview:
