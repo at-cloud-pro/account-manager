@@ -89,7 +89,7 @@ curl --location --request GET 'https://accounts.atcloud.pro/api/security/me' \
                         <span class="text-muted fst-italic">{{ 'overview.about.no_tags'|trans }}</span>
                     {% else %}
                         {% for tag in service.tags.toArray %}
-                            <span class="badge rounded-pill my-1 me-1 bg-primary">{{ tag.toString }}</span>
+                            <span class="badge text-success border border-success rounded-pill my-1 me-1">{{ tag.toString }}</span>
                         {% endfor %}
                     {% endif %}
                 </div>
