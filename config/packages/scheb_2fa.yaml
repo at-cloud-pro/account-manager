@@ -6,6 +6,12 @@ scheb_two_factor:
     enabled: true
     issuer: AT Cloud
     template: pages/landing/sign_in_2fa.html.twig
+  trusted_device:
+    enabled: true
+    lifetime: 7776000 # 90 days
+    extend_lifetime: true
+    cookie_name: at_cloud_2fa_trusted_device
+    cookie_secure: auto
 
 # omit 2FA on dev environment
 when@dev:

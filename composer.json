@@ -18,6 +18,7 @@
         "nelmio/api-doc-bundle": "^4.12",
         "scheb/2fa-bundle": "^7.0",
         "scheb/2fa-totp": "^7.0",
+        "scheb/2fa-trusted-device": "^7.2",
         "symfony/asset": "7.0.*",
         "symfony/dotenv": "7.0.*",
         "symfony/event-dispatcher": "7.0.*",

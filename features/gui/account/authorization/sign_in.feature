@@ -15,7 +15,12 @@ Feature:
             | password               | awesomejoe           |
             | shouldUserBeRemembered | 1                    |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with code "123456"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456"
+        }
+        """
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect cookie "remembered_users" is sent with content:
         """
@@ -34,7 +39,12 @@ Feature:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with code "123456"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456"
+        }
+        """
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
         And I expect not having any cookies
 
@@ -49,7 +59,12 @@ Feature:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with code "123456"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456"
+        }
+        """
         Then I expect to be on url starting with "https://mock-domain-2.com/mock-url-2?token="
 
     Scenario: User login to sso and is redirected to confirm email
@@ -67,7 +82,12 @@ Feature:
             | email    | alice.doe@example.com |
             | password | awesomealice          |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with code "123456"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456"
+        }
+        """
         Then I expect to be on "/en/account"
 
     Scenario: User can skip login to sso form once logged in
@@ -212,9 +232,19 @@ Feature:
             | email    | alice.doe@example.com |
             | password | awesomealice          |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with code "654321"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "654321"
+        }
+        """
         Then I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with code "123456"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456"
+        }
+        """
         Then I expect to be on "/en/account"
 
     Scenario: User can abandon 2FA and go back to landing
@@ -226,3 +256,48 @@ Feature:
         And I expect to be on "/en/authorize/two-factor-authentication"
         When I click "Cancel"
         Then I expect to be on "/"
+
+    Scenario: User can mark his browser as trusted and skip 2FA on second attempt
+        Given I follow redirects
+        When I go to "/en/authorize?service=sso"
+        Then I submit the "sign_in_form" form with:
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456",
+            "_trusted": "on"
+        }
+        """
+        Then I expect to be on "/en/account"
+        And I go to "/en/sign-out"
+        And I expect to be on "/"
+        When I go to "/en/authorize?service=sso"
+        And I submit the "sign_in_form" form with:
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
+        Then I expect to be on "/en/account"
+
+    Scenario: User will see 2FA form again if browser is not trusted
+        Given I follow redirects
+        When I go to "/en/authorize?service=sso"
+        Then I submit the "sign_in_form" form with:
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
+        And I expect to be on "/en/authorize/two-factor-authentication"
+        When I submit two-factor authentication form with:
+        """
+        {
+            "_auth_code": "123456"
+        }
+        """
+        Then I expect to be on "/en/account"
+        And I go to "/en/sign-out"
+        And I expect to be on "/"
+        When I go to "/en/authorize?service=sso"
+        And I submit the "sign_in_form" form with:
+            | email    | alice.doe@example.com |
+            | password | awesomealice          |
+        Then I expect to be on "/en/authorize/two-factor-authentication"
