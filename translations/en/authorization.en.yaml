@@ -19,6 +19,9 @@ sign_in_2fa:
   description: 'Two-factor authorization protects your account from unauthorized access.'
   fields:
     code: 'Enter code from the application'
+    should_trust_device:
+      label: 'Trust this device'
+      description: 'If you trust this device, you will not be asked for a code again for 90 days.'
     cancel: 'Cancel'
     submit: 'Check code'
 

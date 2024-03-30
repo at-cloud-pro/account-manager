@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ef05e3eefc285e411abfdf0ee9990cb8",
+    "content-hash": "bddaeb55a5877959cbc978b070a546ee",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2893,6 +2893,57 @@
             ],
             "support": {
                 "source": "https://github.com/scheb/2fa-totp/tree/v7.2.0"
+            },
+            "time": "2024-01-18T20:20:03+00:00"
+        },
+        {
+            "name": "scheb/2fa-trusted-device",
+            "version": "v7.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/scheb/2fa-trusted-device.git",
+                "reference": "693c42bb3794a9fbeb881d324433102413283b9b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/scheb/2fa-trusted-device/zipball/693c42bb3794a9fbeb881d324433102413283b9b",
+                "reference": "693c42bb3794a9fbeb881d324433102413283b9b",
+                "shasum": ""
+            },
+            "require": {
+                "lcobucci/clock": "^3.0",
+                "lcobucci/jwt": "^5.0",
+                "php": "~8.2.0 || ~8.3.0",
+                "scheb/2fa-bundle": "self.version"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Scheb\\TwoFactorBundle\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Scheb",
+                    "email": "me@christianscheb.de"
+                }
+            ],
+            "description": "Extends scheb/2fa-bundle with trusted devices support",
+            "homepage": "https://github.com/scheb/2fa",
+            "keywords": [
+                "2fa",
+                "Authentication",
+                "symfony",
+                "trusted-device",
+                "two-factor",
+                "two-step"
+            ],
+            "support": {
+                "source": "https://github.com/scheb/2fa-trusted-device/tree/v7.2.0"
             },
             "time": "2024-01-18T20:20:03+00:00"
         },

@@ -72,6 +72,17 @@ final class BrowserContext implements Context
         $this->response = $this->browser->getResponse();
     }
 
+    #[When('I submit two-factor authentication form with:')]
+    public function iSubmitTwoFactorAuthenticationForm(PyStringNode $node): void
+    {
+        $values = json_decode($node->getRaw(), true);
+
+        $this->browser->followRedirects();
+
+        $crawler = $this->browser->submitForm('Check code', $values);
+        $this->crawler = $crawler;
+    }
+
     #[Then('I expect redirect to :url')]
     public function iExpectRedirectTo(string $url): void
     {
@@ -113,16 +124,6 @@ final class BrowserContext implements Context
     {
         Assert::assertNotNull($this->response);
         Assert::assertSame($code, $this->response->getStatusCode());
-    }
-
-    #[Then('I submit two-factor authentication form with code :code')]
-    public function iSubmitTwoFactorAuthenticationForm(string $code): void
-    {
-        $this->browser->followRedirects();
-        $crawler = $this->browser->submitForm('Check code', [
-            '_auth_code' => $code,
-        ]);
-        $this->crawler = $crawler;
     }
 
     #[Then('I submit the :form_name form with:')]

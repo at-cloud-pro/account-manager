@@ -31,7 +31,15 @@
         </div>
 
         {% if displayTrustedOption %}
-            <p class="widget"><label for="_trusted"><input id="_trusted" type="checkbox" name="{{ trustedParameterName }}" />{{ "sign_in_2fa.fields.code"|trans }}</label></p>
+            <div class="mb-3">
+                <div class="form-check">
+                    <input type="checkbox" id="_trusted" name="{{ trustedParameterName }}" class="form-check-input">
+                    <label class="form-check-label" for="_trusted">{{ "sign_in_2fa.fields.should_trust_device.label"|trans }}</label>
+                </div>
+                <div class="form-text mb-0 help-text">
+                    {{ "sign_in_2fa.fields.should_trust_device.description"|trans }}
+                </div>
+            </div>
         {% endif %}
         {% if isCsrfProtectionEnabled %}
             <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">

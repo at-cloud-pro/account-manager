@@ -97,4 +97,17 @@ final class UserTest extends TestCase
             $user->getTotpAuthenticationConfiguration()
         );
     }
+
+    public function testGetTrustedTokenVersion(): void
+    {
+        $user = MockUserFactory::getFirst();
+        self::assertEquals(0, $user->getTrustedTokenVersion());
+    }
+
+    public function testInvalidateAllTrustedDevices(): void
+    {
+        $user = MockUserFactory::getFirst();
+        $user->invalidateAllTrustedDevices();
+        self::assertEquals(1, $user->getTrustedTokenVersion());
+    }
 }
