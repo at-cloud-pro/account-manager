@@ -161,6 +161,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
         $this->password = $newHashedPassword;
         $this->passwordLastChange = $now;
+
+        $this->removeRole(UserRole::UserMustChangePassword);
+    }
+
+    public function forcePasswordChange(): void
+    {
+        $this->addRole(UserRole::UserMustChangePassword);
     }
 
     public function markAccountForRemoval(User $initiator): void

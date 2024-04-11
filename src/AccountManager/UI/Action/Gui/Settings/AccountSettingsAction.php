@@ -33,7 +33,7 @@ final class AccountSettingsAction extends AbstractController
         $currentlyLoggedUser = $this->getUser();
         $currentlyViewedUser = 'me' === $userId ? $currentlyLoggedUser : $this->userRepository->find($userId);
 
-        return $this->render('pages/account/settings/general.html.twig', [
+        return $this->render('pages/account/settings/general/index.html.twig', [
             'account' => $currentlyViewedUser,
         ]);
     }

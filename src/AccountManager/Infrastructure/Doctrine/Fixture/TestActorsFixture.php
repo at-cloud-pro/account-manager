@@ -174,8 +174,6 @@ final class TestActorsFixture extends Fixture
         $manager->persist($stephen);
         $this->setReference($stephen->getEmail()->toString(), $stephen);
 
-        $manager->flush();
-
         $karen = $this->userFactory->createNew(
             Uuid::fromString('cb684816-3a1f-4e27-b25a-2c19da58442f'),
             'Karen AnotherDoe',
@@ -189,6 +187,21 @@ final class TestActorsFixture extends Fixture
 
         $manager->persist($karen);
         $this->setReference($karen->getEmail()->toString(), $karen);
+
+        $peter = $this->userFactory->createNew(
+            Uuid::fromString('96170105-06eb-483d-975f-7ada51bac601'),
+            'Peter Doe',
+            'peter.doe@example.com',
+            'awesomepeter',
+            [UserRole::User],
+            UserRegistrationSource::FromAppFixtures
+        );
+
+        $peter->confirmEmailAddress(new \DateTimeImmutable());
+        $peter->forcePasswordChange();
+
+        $manager->persist($peter);
+        $this->setReference($peter->getEmail()->toString(), $peter);
 
         $manager->flush();
     }

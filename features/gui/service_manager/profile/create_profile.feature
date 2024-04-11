@@ -13,7 +13,7 @@ Feature:
             | email    | john.doe@example.com |
             | password | awesomejoe           |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I submit two-factor authentication form with values:
+        When I submit two-factor authentication form with:
         """
         {
             "_auth_code": "123456"

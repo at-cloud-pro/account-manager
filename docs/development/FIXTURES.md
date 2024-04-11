@@ -36,10 +36,11 @@ Fixtures are configured in this class: `App\AccountManager\Infrastructure\Doctri
 | Albert Doe       | `a127c443-f049-4c56-9935-035f755146a5` | albert.doe@example.com    | awesomealbert  | `ROLE_USER`                                   | no  |
 | Stephen Doe      | `5d0173be-b2e1-4699-b29b-f17b96bc8898` | stephen.doe@example.com   | awesomestephen | `ROLE_USER`                                   | no  |
 | Karen AnotherDoe | `cb684816-3a1f-4e27-b25a-2c19da58442f` | karen@another-example.com | awesomekaren   | `ROLE_USER`                                   | no  |
+| Peter Doe        | `96170105-06eb-483d-975f-7ada51bac601` | peter.doe@example.com     | awesomepeter   | `ROLE_USER`, `ROLE_USER_MUST_CHANGE_PASSWORD` | no  |
 
 For users with enabled 2FA, the 2FA authentication code is always `123456` in dev and test environments. The production
 accounts must use authenticator app.
-
+``
 ### Services, environments and board
 
 Fixtures are configured in this class: 'App\ServiceManager\Infrastructure\Doctrine\Fixture\ServiceFixture`

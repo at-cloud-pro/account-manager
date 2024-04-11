@@ -49,12 +49,23 @@ settings:
     privileges: 'Roles and privileges'
     language_and_region: 'Region and language'
   general:
-    password:
-      header: 'Your password'
+    change_password:
+      header: 'Your platform password'
       last_changed_alert: 'Your password has been changed last time [{date}].'
       change_password_help: 'If you are suspecting that your password is leaked or not secure enough, we highly advise
       to change it.'
       button: 'Change password'
+    force_password_change:
+      header: 'Platform password'
+      last_changed_alert: 'Password has been changed last time [{date}].'
+      change_password_help: 'You cannot change manually the password for someone else account for security reasons.
+      Force user to change the password if you suspect that it is leaked or not secure enough. User will be asked to
+      change the password on the next sign in. This action will also automatically revoke all active sessions and
+      trusted browsers.'
+      button: 'Force password change'
+      already_forced_password_change: 'Password change has been already forced for this account.'
+      alert_password_change_already_forced: 'User password change is in progress. User will be asked to change the
+      password on the next sign in.'
     management:
       header: 'Danger zone'
       help: 'If you want to remove your account with all the data, click the button on the right. Platform admin will check out your billings and will remove your account if everything will be finalized.'

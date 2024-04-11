@@ -50,11 +50,22 @@ settings:
     privileges: 'Role i uprawnienia'
     language_and_region: 'Region i język'
   general:
-    password:
-      header: 'Twoje hasło'
+    change_password:
+      header: 'Twoje hasło do konta'
       last_changed_alert: 'Twoje hasło ostatni raz zostało zmienione [{date}].'
       change_password_help: 'Jeżeli masz podejrzenie, że Twoje hasło wyciekło, zmień je teraz.'
       button: 'Zmień hasło'
+    force_password_change:
+      header: 'Hasło do konta'
+      last_changed_alert: 'Hasło ostatni raz zostało zmienione [{date}].'
+      change_password_help: 'Ze względów bezpieczeństwa nie można ręcznie zmienić hasła do konta innej osoby. Wymuś
+      użytkownikowi zmianę hasła, jeśli podejrzewasz, że wyciekło lub nie jest wystarczająco bezpieczne. Użytkownik
+      zostanie poproszony o zmianę hasła przy następnym logowaniu. Ta czynność spowoduje również automatyczne anulowanie
+      wszystkich aktywnych sesji tego użytkownika i zaufanych przeglądarek.'
+      button: 'Wymuś zmianę hasła'
+      already_forced_password_change: 'Wymuszono już zmianę hasła dla użytkownika.'
+      alert_password_change_already_forced: 'Użytkownik jest w trakcie wymuszonej zmiany hasła. Zostanie on poproszony
+      o wybranie nowego hasła przy następnym logowaniu.'
     management:
       header: 'Zarządzanie'
       help: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia i
