@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\UI\Action\Gui;
+namespace App\AccountManager\UI\Action\Gui\Settings\Password;
 
 use App\AccountManager\Application\Command\ChangePasswordCommand;
 use App\AccountManager\Domain\UserRole;
