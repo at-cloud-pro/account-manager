@@ -3,6 +3,8 @@ flashes:
     2fa_enabled: 'Two-factor authentication was enabled successfully.'
     2fa_disabled: 'Two-factor authentication was disabled successfully.'
     password_changed: 'Your password was changed successfully.'
+    trusted_device_forgotten: 'Trusted devices were forgotten successfully. You will be asked to enter two-factor
+    authentication code on your next login.'
   service:
     role_created: 'Role was created.'
     role_created_and_added_to_profiles: 'Role was created and assigned to all profiles existing in this service.'

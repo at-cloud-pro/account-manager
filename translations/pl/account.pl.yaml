@@ -66,6 +66,13 @@ settings:
       already_forced_password_change: 'Wymuszono już zmianę hasła dla użytkownika.'
       alert_password_change_already_forced: 'Użytkownik jest w trakcie wymuszonej zmiany hasła. Zostanie on poproszony
       o wybranie nowego hasła przy następnym logowaniu.'
+    trusted_devices:
+      header: 'Zaufane urządzenia'
+      description: 'Zaufane urządzenia to te, które oznaczyłeś jako bezpieczne. Możesz zapomnieć wszystkie zaufane
+      urządzenia, jeśli podejrzewasz, że ktoś inny ma dostęp do twojego konta. Gdy zapomnisz wszystkie zaufane
+      urządzenia, zostaniesz poproszony o ponowne wprowadzenie dwuetapowej weryfikacji podczas logowania.'
+      forget_all_devices: 'Zapomnij zaufane urządzenia'
+      cannot_forget_2fa_disabled: 'Funkcja zaufanych urządzeń jest dostępna tylko wraz z włączoną autoryzacją dwuetapową.'
     management:
       header: 'Zarządzanie'
       help: 'Jeżeli chcesz usunąć swoje konto, kliknij przycisk obok. Administrator systemu przejrzy rozliczenia i

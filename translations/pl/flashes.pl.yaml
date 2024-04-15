@@ -3,6 +3,8 @@ flashes:
     2fa_enabled: 'Autoryzacja dwuskładnikowa została włączona.'
     2fa_disabled: 'Autoryzacja dwuskładnikowa została wyłączona.'
     password_changed: 'Twoje hasło zostało zmienione pomyślnie.'
+    trusted_device_forgotten: 'Zaufane urządzenia zostały pomyślnie zapomniane. Następnym razem, gdy się zalogujesz,
+    zostaniesz poproszony o wprowadzenie kodu uwierzytelniania dwuetapowego.'
   service:
     role_created: 'Rola została utworzona.'
     role_created_and_added_to_profiles: 'Rola została utworzona i została przypisana do istniejących profili w usłudze.'
