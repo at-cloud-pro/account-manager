@@ -1,0 +1,9 @@
+{% if disabled or url is not defined %}
+    <button class="btn border btn-light my-3" disabled>{{ text }}</button>
+{% else %}
+    <a class="btn border btn-light my-3" href="{{ url }}">{{ text }}</a>
+{% endif %}
+
+{% if disabled and disabledReason is not empty %}
+    <small class="d-block text-danger mx-auto">{{ disabledReason }}</small>
+{% endif %}

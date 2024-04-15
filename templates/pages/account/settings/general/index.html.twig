@@ -2,7 +2,7 @@
 {% trans_default_domain 'account' %}
 
 {% block account_settings_dashboard_body %}
-    <div class="mb-5">
+    <div class="mb-3">
         {% if account == app.user %}
             <twig:SectionHeader text="{{ 'settings.general.change_password.header'|trans }}" />
             {% if 'flashes.account_manager.change_password_changed' in app.session.flashbag.peek('success') %}
@@ -63,6 +63,7 @@
             </div>
         {% endif %}
     </div>
+
     <div class="mb-5">
         <h2 class="fs-5 text-danger">{{ 'settings.general.management.header'|trans }}</h2>
         <hr>
@@ -70,8 +71,7 @@
             <p class="w-50 my-3">{{ 'settings.general.management.help'|trans }}</p>
             <div class="col-12 col-lg-3">
                 <div class="text-center">
-                    <a class="btn border btn-light text-danger my-3"
-                       href="{{ url('app.account.mark_for_removal') }}">
+                    <a class="btn border btn-light text-danger my-3" href="{{ url('app.account.mark_for_removal') }}">
                         {{ 'settings.general.management.button'|trans }}
                     </a>
                 </div>

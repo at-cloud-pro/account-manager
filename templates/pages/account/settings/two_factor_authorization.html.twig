@@ -2,7 +2,7 @@
 {% trans_default_domain 'account' %}
 
 {% block account_settings_dashboard_body %}
-    <div class="mb-5">
+    <div class="mb-3">
         <div class="row my-5 gy-4 gy-lg-0 gx-lg-5 mt-0">
             <div class="col-12 col-lg-6">
                 <div class="w-100 h-100 d-flex align-items-center justify-content-center">
@@ -24,30 +24,48 @@
 
         <div class="row align-items-center justify-content-between">
             <p class="col-12 col-lg-6 my-3 text-muted">{{ 'settings.two_factor_authorization.app.description'|trans }}</p>
-            <div class="col-12 col-lg-4">
-                <div class="text-center">
-                    {% if account.totpAuthenticationEnabled %}
-                        <a class="btn btn-light border text-danger my-3"
-                           href="{{ url('app.account.revoke-2fa-token', {account: account.id}) }}">
-                            {{ 'settings.two_factor_authorization.app.button_revoke'|trans }}
+            <div class="col-12 col-lg-4 text-center">
+                {% if account.totpAuthenticationEnabled %}
+                    <a class="btn btn-light border text-danger my-3"
+                       href="{{ url('app.account.revoke-2fa-token', {account: account.id}) }}">
+                        {{ 'settings.two_factor_authorization.app.button_revoke'|trans }}
+                    </a>
+                {% else %}
+                    {% if app.user.id.equals(account.id) %}
+                        <a class="btn btn-light border my-3"
+                           href="{{ url('app.account.start-configuring-2fa-with-token') }}">
+                            {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
                         </a>
                     {% else %}
-                        {% if app.user.id.equals(account.id) %}
-                            <a class="btn btn-light border my-3"
-                               href="{{ url('app.account.start-configuring-2fa-with-token') }}">
-                                {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
-                            </a>
-                        {% else %}
-                            <button class="btn btn-light border my-3" disabled>
-                                {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
-                            </button>
-                            <small class="d-block text-danger mx-auto">
-                                {{ 'settings.two_factor_authorization.app.cannot_configure_for_3rd_party'|trans }}
-                            </small>
-                        {% endif %}
+                        <button class="btn btn-light border my-3" disabled>
+                            {{ 'settings.two_factor_authorization.app.button_enable'|trans }}
+                        </button>
+                        <small class="d-block text-danger mx-auto">
+                            {{ 'settings.two_factor_authorization.app.cannot_configure_for_3rd_party'|trans }}
+                        </small>
                     {% endif %}
-                </div>
+                {% endif %}
             </div>
         </div>
     </div>
+
+    <div class="mb-5">
+        <twig:SectionHeader text="{{ 'settings.general.trusted_devices.header'|trans }}" />
+        <div class="row align-items-center justify-content-between">
+            <p class="col-12 col-lg-6 my-3 text-muted">{{ 'settings.general.trusted_devices.description'|trans }}</p>
+            <div class="col-12 col-lg-4 text-center">
+                <twig:SectionButton
+                    text="{{ 'settings.general.trusted_devices.forget_all_devices'|trans }}"
+                    url="{{ url('app.account.forget-trusted-devices', {user: account.id}) }}"
+                    disabled="{{ not account.totpAuthenticationEnabled }}"
+                    disabledReason="{{ 'settings.general.trusted_devices.cannot_forget_2fa_disabled'|trans }}"
+                />
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    </script>
 {% endblock %}

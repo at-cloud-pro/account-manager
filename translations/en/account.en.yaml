@@ -66,6 +66,13 @@ settings:
       already_forced_password_change: 'Password change has been already forced for this account.'
       alert_password_change_already_forced: 'User password change is in progress. User will be asked to change the
       password on the next sign in.'
+    trusted_devices:
+      header: 'Trusted devices'
+      description: 'Trusted devices are the devices that you have marked as safe. You can forget all trusted devices if
+      you suspect that someone else has access to your account. Once you will forget trusted devices, you will be asked
+      to enter 2FA during sign in again.'
+      forget_all_devices: 'Forget all trusted devices'
+      cannot_forget_2fa_disabled: 'Trusted devices feature is available only when two-factor authentication is enabled.'
     management:
       header: 'Danger zone'
       help: 'If you want to remove your account with all the data, click the button on the right. Platform admin will check out your billings and will remove your account if everything will be finalized.'
