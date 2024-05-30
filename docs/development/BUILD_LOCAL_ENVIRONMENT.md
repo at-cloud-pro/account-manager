@@ -17,10 +17,7 @@ First things first you have to copy the development environment template. It' lo
 to leave it there and create a symbolic link.
 
 ```shell
-ln -s ./docker/app/.env.dev .
-mv .env.dev .env
-ln -s ./docker/compose.dev.yaml .
-mv compose.dev.yaml compose.override.yaml
+ln -s ./docker/dev/compose.override.yaml .
 ```
 
 > __Note for macOS (Apple Silicon CPUs) users__
@@ -33,16 +30,10 @@ mv compose.dev.yaml compose.override.yaml
 >    platform: linux/arm64
 >  #rest of the file
 > ```
-Now we'll use `docker` to build our image locally, with local architecture:
+Now we'll use `docker` to build our image locally and run the containers. Run the command below:
 
 ```shell
-docker compose build
-```
-
-It may take few seconds, when it's completed proceed with running the container:
-
-```shell
-docker compose up --detach
+docker compose up --detach --build
 ```
 
 Remember that you have installed the vendors in an image, however while creating container you've replaced built app
