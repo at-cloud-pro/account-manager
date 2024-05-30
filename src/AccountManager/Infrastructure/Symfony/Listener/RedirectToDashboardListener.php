@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\Infrastructure\Symfony\Listener\RedirectOnLogin;
+namespace App\AccountManager\Infrastructure\Symfony\Listener;
 
+use App\AccountManager\Domain\UserRole;
+use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\Domain\Service\CallbackHandler\CallbackSessionStoreInterface;
 use App\Common\Domain\Service\CallbackHandler\RedirectAction\StayInSsoCallbackAction;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
@@ -42,6 +44,13 @@ final class RedirectToDashboardListener
     private function supports(LoginSuccessEvent $event): bool
     {
         if (Firewall::NAME_GUI !== $event->getFirewallName()) {
+            return false;
+        }
+
+        /** @var User $user */
+        $user = $event->getUser();
+
+        if ($user->hasRole(UserRole::UserMustChangePassword)) {
             return false;
         }
 

@@ -13,11 +13,13 @@ use PHPUnit\Framework\Constraint\IsInstanceOf;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Uid\Uuid;
 
 final class ChangePasswordHandlerTest extends TestCase
 {
-    public function testPasswordIsChangingCorrectly(): void
+    public function testInvoke(): void
     {
         $userMock = $this->createMock(User::class);
         $userMock->changePassword('initial_raw_password');
@@ -45,6 +47,18 @@ final class ChangePasswordHandlerTest extends TestCase
             ->method('dispatch')
             ->with(new IsInstanceOf(UserPasswordWasChangedEvent::class));
 
+        $tokenStorageMock = $this->createMock(TokenStorageInterface::class);
+        $tokenStorageMock
+            ->expects(self::once())
+            ->method('setToken')
+            ->with(
+                self::callback(
+                    function (UsernamePasswordToken $token) use ($userMock) {
+                        return $token->getUser() === $userMock && 'gui' === $token->getFirewallName();
+                    }
+                )
+            );
+
         $command = new ChangePasswordCommand(
             Uuid::fromString('b3a97fbe-bd97-43a5-a265-765554b6f7de'),
             'my-brand-new-password'
@@ -59,7 +73,12 @@ final class ChangePasswordHandlerTest extends TestCase
             ->method('changePassword')
             ->with('my-new-hashed-password');
 
-        $sut = new ChangePasswordHandler($userStoreMock, $hasherMock, $eventDispatcherMock);
+        $sut = new ChangePasswordHandler(
+            $userStoreMock,
+            $hasherMock,
+            $eventDispatcherMock,
+            $tokenStorageMock
+        );
         $sut($command);
     }
 }

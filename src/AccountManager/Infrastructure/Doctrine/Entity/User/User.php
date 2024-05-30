@@ -286,13 +286,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     public function hasRole(UserRole $role): bool
     {
-        return in_array($role, $this->listRoles(), true);
+        return $this->listRoles()->contains($role);
     }
 
-    /** @return UserRole[] */
-    public function listRoles(): array
+    /** @return Collection<UserRole> */
+    public function listRoles(): Collection
     {
-        return array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
+        $roles = array_map(fn (string $roleAsString) => UserRole::from($roleAsString), $this->roles);
+
+        return new ArrayCollection($roles);
     }
 
     public function isEmailConfirmed(): bool

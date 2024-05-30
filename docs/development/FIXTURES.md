@@ -40,7 +40,7 @@ Fixtures are configured in this class: `App\AccountManager\Infrastructure\Doctri
 
 For users with enabled 2FA, the 2FA authentication code is always `123456` in dev and test environments. The production
 accounts must use authenticator app.
-``
+
 ### Services, environments and board
 
 Fixtures are configured in this class: 'App\ServiceManager\Infrastructure\Doctrine\Fixture\ServiceFixture`

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\Infrastructure\Symfony\Listener\RedirectOnLogin;
+namespace App\AccountManager\Infrastructure\Symfony\Listener;
 
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
 use App\Common\Infrastructure\Symfony\Security\Firewall;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\Routing\RouterInterface;
 
 #[AsEventListener(event: RequestEvent::class, method: 'onRequest')]
-final class RedirectToConfirmEmailListener
+final class ConfirmEmailOnSignInListener
 {
     private RouterInterface $router;
     private Security $security;

@@ -283,10 +283,10 @@ Feature:
     Scenario: User will see 2FA form again if browser is not trusted
         Given I follow redirects
         When I go to "/en/authorize?service=sso"
-        Then I submit the "sign_in_form" form with:
+        When I submit the "sign_in_form" form with:
             | email    | alice.doe@example.com |
             | password | awesomealice          |
-        And I expect to be on "/en/authorize/two-factor-authentication"
+        Then I expect to be on "/en/authorize/two-factor-authentication"
         When I submit two-factor authentication form with:
         """
         {
@@ -301,3 +301,10 @@ Feature:
             | email    | alice.doe@example.com |
             | password | awesomealice          |
         Then I expect to be on "/en/authorize/two-factor-authentication"
+
+    Scenario: User signs in and is redirected to set up new password
+        When I go to "/en/authorize?service=sso"
+        When I submit the "sign_in_form" form with:
+            | email                  | peter.doe@example.com |
+            | password               | awesomepeter          |
+        Then I expect to be on "/en/account/me/forced-password-change"

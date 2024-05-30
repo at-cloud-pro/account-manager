@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\AccountManager\Infrastructure\Symfony\Listener\RedirectOnLogin;
+namespace App\AccountManager\Infrastructure\Symfony\Listener;
 
 use App\AccountManager\Domain\Service\ServiceAuthenticator\ServiceAuthenticatorInterface;
 use App\AccountManager\Infrastructure\Doctrine\Entity\User\User;
