@@ -30,7 +30,7 @@
             {% endif %}
         </div>
 
-        {% if displayTrustedOption %}
+        {% if displayTrustedOption and not is_granted('ROLE_USER_MUST_CHANGE_PASSWORD') %}
             <div class="mb-3">
                 <div class="form-check">
                     <input type="checkbox" id="_trusted" name="{{ trustedParameterName }}" class="form-check-input">

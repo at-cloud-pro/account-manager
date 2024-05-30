@@ -413,6 +413,20 @@ change_password:
     cancel: 'Cancel'
     submit: 'Change password'
 
+forced_password_change:
+  header: 'Set up new password'
+  description: 'You are forced to change your password. Please set up a new one.'
+  fields:
+    password_first:
+      label: 'New password'
+      help: 'New password must contain at least 12 characters. You must use at least one small letter, one big letter,
+      one digit and one special character. Using a password manager is highly appreciated for your security. Please do
+      not use generic passwords.'
+    password_second:
+      label: 'Repeat new password'
+    sign_out: 'Sign out'
+    submit: 'Set up new password'
+
 update_billing_data:
   header: 'Your billing data'
   fields:
