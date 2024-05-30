@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file. See [standa
 - user can invalidate his trusted devices
 - user must change password after admin forces the change
 ### Changed
-- modernized local environment
+- modernized local environment~~
 
 ## 3.28.0 (2024-03-28)
 ### Added
