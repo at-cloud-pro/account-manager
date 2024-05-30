@@ -16,9 +16,9 @@ jobs:
       - { name: "Clone git repository", uses: "actions/checkout@v4" }
 
       # build containers
-      - { name: "Build app Docker image", run: "docker build -t ${{ env.PACKAGE_NAME }}:$(jq -r '.version' package.json) ." }
+      - { name: "Build app Docker image", run: "docker build -t ${{ env.PACKAGE_NAME }}:$(jq -r '.version' composer.json) ." }
 
       # publish tag and image
-      - { name: "Release tag", run: "git tag $(jq -r '.version' package.json)" }
+      - { name: "Release tag", run: "git tag $(jq -r '.version' composer.json)" }
       - { name: "Publish tag", run: "git push --tags" }
-      - { name: "Publish docker image", run: "docker push ${{ env.PACKAGE_NAME}}:$(jq -r '.version' package.json)" }
+      - { name: "Publish docker image", run: "docker push ${{ env.PACKAGE_NAME}}:$(jq -r '.version' composer.json)" }
