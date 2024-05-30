@@ -1,5 +1,8 @@
 services:
   app:
+    build:
+      context: .
+      target: ci
     environment:
       APP_ENV: "test"
       JWT_PASSPHRASE: "NotSoSafe"

@@ -9,17 +9,26 @@ RUN apk update \
 
 COPY . /app
 
-RUN composer install
-
-RUN chmod -R a+r /app \
-&& chmod -R a+x /app/bin/* \
-&& chown -R www-data:www-data /app/var \
-&& chmod -R a+w /app/var \
-&& chmod -R a+w /app/vendor \
-&& chmod -R a+w /app/public
-
-ENV APP_ENV="prod"
+RUN composer install --no-dev --no-interaction --no-progress --no-suggest
 
 USER www-data:www-data
 
+FROM app AS development
+
+ENV APP_ENV="dev"
+ENTRYPOINT ["./docker/dev/entrypoint"]
+HEALTHCHECK CMD curl --fail http://localhost || exit 1
+
+FROM app AS ci
+
+ENV APP_ENV="test"
+
+ENTRYPOINT ["./docker/ci/entrypoint"]
+HEALTHCHECK CMD curl --fail http://localhost || exit 1
+
+FROM app AS production
+
+ENV APP_ENV="prod"
+RUN composer install --no-dev --no-interaction
+ENTRYPOINT ["./docker/prod/entrypoint"]
 HEALTHCHECK CMD curl --fail http://localhost || exit 1

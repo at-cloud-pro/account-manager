@@ -3,10 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: app
+      target: production
     image: ghcr.io/at-cloud-pro/account-manager:${APP_VERSION:-3.28.0}
     depends_on:
-      - database
+      database:
+        condition: service_healthy
   database:
     image: 'mysql:8.2.0'
     ports:
@@ -16,3 +17,8 @@ services:
       MYSQL_DATABASE: "at-cloud-sso"
       MYSQL_USER: "user"
       MYSQL_PASSWORD: "password"
+    healthcheck:
+      test: "/usr/bin/mysql --user=root --password=password --execute \"SHOW DATABASES;\""
+      interval: 2s
+      timeout: 20s
+      retries: 10

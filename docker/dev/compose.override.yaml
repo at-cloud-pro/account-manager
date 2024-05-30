@@ -1,6 +1,8 @@
 services:
   app:
-    user: "0"
+    build:
+      context: .
+      target: development
     environment:
       # PHP level cache
       PHP_OPCACHE_ENABLE: "false"
