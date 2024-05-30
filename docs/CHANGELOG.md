@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.29.0 (2024-05-31)
+### Added
+- user can mark his browser as trusted
+- admin can force someone to reset password
+- user can invalidate his trusted devices
+- user must change password after admin forces the change
+### Changed
+- modernized local environment
+
 ## 3.28.0 (2024-03-28)
 ### Added
 - service manager can add the role to all existing users in the service
