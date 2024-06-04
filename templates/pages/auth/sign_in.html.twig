@@ -36,6 +36,9 @@
                 </div>
             </div>
         </div>
+        {% if service_name is not null %}
+            {% include 'pages/auth/partial/redirect_to_service.html.twig' %}
+        {% endif %}
         {% include 'pages/auth/partial/auth_additional_links.html.twig' %}
     </div>
 {% endblock %}
