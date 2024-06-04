@@ -1,21 +1,24 @@
 sign_in:
   page_title: 'AT Cloud | Zaloguj się'
-  header: 'Zaloguj się'
   form:
+    header: 'Zaloguj się'
     email: 'Adres e-mail'
     password: 'Hasło'
     remember_me: 'Zapamiętaj mnie'
     submit: 'Zaloguj się'
     errors:
       invalid_credentials: 'Nie znaleziono użytkownika z podanym adresem e-mail i hasłem.'
+  users_list:
+    header: 'Konta'
+    use_another_account:
+      text: 'Nie widzisz tu swojego konta?'
+      button: 'Zaloguj się innym kontem'
+    user_logged_out: 'wylogowano'
   redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi [%service_name%].'
-  use_another_account: 'Nie widzisz tu swojego konta? [Zaloguj się innym kontem]'
   sign_up_proposition:
     header: 'Cześć!'
     paragraph: 'Nowy użytkownik? Utwórz swoje konto w kilka sekund'
     button: 'Zarejestruj się'
-  select_account: 'Wybierz konto'
-  user_logged_out: 'wylogowano'
   additional_links:
     about_us: 'O nas'
     privacy_policy: 'Polityka prywatności'
