@@ -1,0 +1,45 @@
+{{ form_start(form) }}
+{{ form_row(form.name, {
+    label: 'sign_up.form.name',
+    attr: {
+        placeholder: 'sign_up.form.name'
+    },
+    row_attr: {
+        class: 'form-floating',
+    }
+}) }}
+{{ form_row(form.email, {
+    label: 'sign_up.form.email',
+    help: 'sign_up.form.email_help',
+    attr: {
+        placeholder: 'sign_up.form.email'
+    },
+    row_attr: {
+        class: 'form-floating',
+    }
+}) }}
+{{ form_row(form.password.first, {
+    label: 'sign_up.form.password_one',
+    help: 'sign_up.form.password_one_help',
+    attr: {
+        placeholder: 'sign_up.form.password_one'
+    },
+    row_attr: {
+        class: 'form-floating',
+    }
+}) }}
+{{ form_row(form.password.second, {
+    label: 'sign_up.form.password_repeat',
+    attr: {
+        placeholder: 'sign_up.form.password_repeat'
+    },
+    row_attr: {
+        class: 'form-floating',
+    }
+}) }}
+{{ form_row(form.save, {
+    label: 'sign_up.form.submit',
+    attr: { class: 'btn-primary w-100' }
+}) }}
+{{ form_rest(form) }}
+{{ form_end(form) }}

@@ -32,6 +32,18 @@ body {
     background-color: #26724b;
     border-color: #26724b;
 }
+[data-bs-theme="dark"] .btn-primary {
+    background-color: #26734c;
+    border-color: #26734c;
+}
+[data-bs-theme="dark"] .btn-primary:hover {
+    background-color: #20603f;
+    border-color: #20603f;
+}
+[data-bs-theme="dark"] .btn-check:checked+.btn-primary, .btn-primary.active, .btn-primary.show, .btn-primary:first-child:active, :not(.btn-check)+.btn-primary:active {
+    background-color: #1a4c32;
+    border-color: #1a4c32;
+}
 
 .btn-menu {
     background-color: var(--bs-body-bg);

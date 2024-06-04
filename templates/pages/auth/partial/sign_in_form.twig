@@ -1,0 +1,48 @@
+{% trans_default_domain 'authorization' %}
+
+{{ form_start(form) }}
+{{ form_row(form.email, {
+    label: 'sign_in.form.email',
+    attr: {
+        placeholder: 'sign_in.form.email'
+    },
+    row_attr: {
+        class: 'form-floating',
+    }
+}) }}
+
+{{ form_row(form.password, {
+    label: 'sign_in.form.password',
+    attr: {
+        placeholder: 'sign_in.form.password'
+    },
+    row_attr: {
+        class: 'form-floating',
+    }
+}) }}
+
+{{ form_row(form.shouldUserBeRemembered, {
+    label: 'sign_in.form.remember_me',
+    attr: {
+        placeholder: 'sign_in.form.remember_me'
+    },
+    row_attr: {
+        class: 'form-switch mb-3 ps-3',
+    },
+}) }}
+
+{% if error is defined and error and error.messageKey is same as 'Invalid credentials.' %}
+    <div class="alert alert-danger border-0 mt-2 mb-3 d-flex align-items-center" role="alert">
+        <div style="width: 2rem; height: 2rem;" class="d-inline-flex flex-shrink-0 align-items-center justify-content-center bg-danger shadow-sm rounded">
+            <span class="fa-solid fa-triangle-exclamation" style="color: #f8d7da"></span>
+        </div>
+        <span class="lh-sm ms-3">{{ 'sign_in.form.errors.invalid_credentials'|trans }}</span>
+    </div>
+{% endif %}
+
+{{ form_row(form.save, {
+    label: 'sign_in.form.submit',
+    attr: { class: 'w-100 btn btn-primary'}
+}) }}
+{{ form_rest(form) }}
+{{ form_end(form) }}
