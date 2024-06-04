@@ -14,8 +14,7 @@ sign_in:
       text: 'Your account is not here?'
       button: 'Sign in with another account'
     user_logged_out: 'signed out'
-  redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi
-  [%service_name%].'
+  redirect_to_external_service: 'After successful authorization we will redirect you back to [%service_name%] service.'
   sign_up_proposition:
     header: 'Hello, there!'
     paragraph: 'New to the platform? Create your account in seconds'

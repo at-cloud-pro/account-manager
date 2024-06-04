@@ -14,7 +14,7 @@ sign_in:
       text: 'Nie widzisz tu swojego konta?'
       button: 'Zaloguj się innym kontem'
     user_logged_out: 'wylogowano'
-  redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi [%service_name%].'
+  redirect_to_external_service: 'Po pomyślnej autoryzacji przekierujemy Cię z powrotem do usługi [%service_name%].'
   sign_up_proposition:
     header: 'Cześć!'
     paragraph: 'Nowy użytkownik? Utwórz swoje konto w kilka sekund'
