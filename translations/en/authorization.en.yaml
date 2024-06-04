@@ -1,22 +1,25 @@
 sign_in:
   page_title: 'AT Cloud | Sign in'
-  header: 'Sign in'
   form:
+    header: 'Sign in'
     email: 'E-mail address'
     password: 'Password'
     remember_me: 'Remember me'
     submit: 'Sign in'
     errors:
       invalid_credentials: 'User with given name and password was not found.'
+  users_list:
+    header: 'Accounts'
+    use_another_account:
+      text: 'Your account is not here?'
+      button: 'Sign in with another account'
+    user_logged_out: 'signed out'
   redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi
   [%service_name%].'
-  use_another_account: 'Your account is not here? [Sign in with another account]'
   sign_up_proposition:
     header: 'Hello, there!'
     paragraph: 'New to the platform? Create your account in seconds'
     button: 'Sign up'
-  select_account: 'Choose an account'
-  user_logged_out: 'signed out'
   additional_links:
     about_us: 'About us'
     privacy_policy: 'Privacy policy'

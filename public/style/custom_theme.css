@@ -143,6 +143,9 @@ body {
 .bg-primary {
     background-color: var(--brand-color)!important;
 }
+[data-bs-theme="dark"] .bg-primary {
+    background-color: #339864!important;
+}
 
 .bg-primary-light {
     background: #d8f2e5;

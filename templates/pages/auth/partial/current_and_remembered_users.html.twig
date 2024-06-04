@@ -1,8 +1,8 @@
 {% trans_default_domain 'authorization' %}
 
-<div class="mx-auto bg-body rounded p-3 mt-5 mb-2 border">
-    <h1 class="mt-2 mb-4 fs-3 text-center exo">{{ 'sign_in.select_account'|trans }}</h1>
+<h1 class="h1 text-body mb-4 text-center fw-bold">{{ 'sign_in.users_list.header'|trans }}</h1>
 
+<div class="mt-4">
     {# Show current user if logged in #}
     {% if app.user is not null %}
         {% if service_name is not null %}
@@ -10,10 +10,8 @@
         {% else %}
             {% set redirect_url = url('app.account.view', {userId: 'me'}) %}
         {% endif %}
-        <a href="{{ redirect_url }}" class="btn btn-light border d-flex align-items-center m-2 p-3"
-           data-phpunit-hook="current-user">
-            <div class="bg-primary rounded me-3 d-flex align-items-center justify-content-center"
-                 style="width: 2rem; height: 2rem;">
+        <a href="{{ redirect_url }}" class="btn btn-light border d-flex align-items-center mt-4 p-3" data-phpunit-hook="current-user">
+            <div class="bg-primary rounded me-3 d-flex align-items-center justify-content-center" style="width: 2rem; height: 2rem;">
                 <span class="fa-solid fa-user text-white"></span>
             </div>
             <div class="text-start">
@@ -30,27 +28,26 @@
 
     {% if (users_from_session_filtered is not empty) %}
         {% for user in users_from_session_filtered %}
-            <a href="{{ url('app.authorization.sign-in-form', {fill_with_email: user.email, show_sign_in_form: true}) }}"
-               class="btn btn-light border d-flex d-block m-2 p-3 d-flex align-items-center" data-phpunit-hook="remembered-cookie-user">
-                <div class="bg-secondary rounded me-3 d-flex align-items-center justify-content-center"
-                     style="width: 2rem; height: 2rem;">
+            <a href="{{ url('app.authorization.sign-in-form', {fill_with_email: user.email, show_sign_in_form: true}) }}" class="btn btn-light border d-flex d-block mt-3 p-3 d-flex align-items-center" data-phpunit-hook="remembered-cookie-user">
+                <div class="bg-secondary rounded me-3 d-flex align-items-center justify-content-center" style="width: 2rem; height: 2rem;">
                     <span class="fa-solid fa-user text-white"></span>
                 </div>
 
                 <div class="text-start">
                     <span class="d-block lh fw-bold">{{ user.name }}</span>
                     <span class="d-block text-secondary lh fst-italic" style="font-size: 0.8em;">
-                        ({{ 'sign_in.user_logged_out'|trans }})
-                    </span>
+                    ({{ 'sign_in.users_list.user_logged_out'|trans }})
+                </span>
                 </div>
             </a>
         {% endfor %}
     {% endif %}
-
-    <p data-phpunit-hook="skip-to-form" class="text-center w-100 mt-4 mb-2">
-        {{ 'sign_in.use_another_account'|trans|replace({
-            '[': '<a class="link-primary d-block" href="'~url('app.authorization.sign-in-form', {show_sign_in_form: true})~'">',
-            ']': '</a>'
-        })|raw }}
-    </p>
 </div>
+
+<p data-phpunit-hook="skip-to-form" class="text-center w-100 mt-4 mb-2">
+    <span>{{ 'sign_in.users_list.use_another_account.text'|trans }}</span>
+    <a class="btn btn-outline-secondary mt-2" href="{{ url('app.authorization.sign-in-form', {show_sign_in_form: true}) }}">
+        {{ 'sign_in.users_list.use_another_account.button'|trans }}
+        <span class="ms-1 fa-solid fa-arrow-right"></span>
+    </a>
+</p>

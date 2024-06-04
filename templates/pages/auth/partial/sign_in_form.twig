@@ -1,5 +1,7 @@
 {% trans_default_domain 'authorization' %}
 
+<h1 class="h1 text-body mb-4 text-center fw-bold">{{ 'sign_in.form.header'|trans }}</h1>
+
 {{ form_start(form) }}
 {{ form_row(form.email, {
     label: 'sign_in.form.email',
