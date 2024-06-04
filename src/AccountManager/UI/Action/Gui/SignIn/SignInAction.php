@@ -51,7 +51,7 @@ final class SignInAction extends AbstractController
 
         $error = $authenticationUtils->getLastAuthenticationError();
 
-        return $this->render('pages/landing/sign_in.html.twig', [
+        return $this->render('pages/auth/sign_in.html.twig', [
             'form' => $form->createView(),
             'error' => $error,
             'service_name' => $serviceName,

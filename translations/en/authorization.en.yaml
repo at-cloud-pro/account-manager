@@ -1,17 +1,26 @@
 sign_in:
   page_title: 'AT Cloud | Sign in'
   header: 'Sign in'
-  fields:
+  form:
     email: 'E-mail address'
     password: 'Password'
     remember_me: 'Remember me'
     submit: 'Sign in'
+    errors:
+      invalid_credentials: 'User with given name and password was not found.'
   redirect_to_external_service: 'Po pomyślnym zalogowaniu zostaniesz przekierowany z powrotem do usługi
   [%service_name%].'
   use_another_account: 'Your account is not here? [Sign in with another account]'
-  sign_up_proposition: 'First time here? [Sign up]'
+  sign_up_proposition:
+    header: 'Hello, there!'
+    paragraph: 'New to the platform? Create your account in seconds'
+    button: 'Sign up'
   select_account: 'Choose an account'
   user_logged_out: 'signed out'
+  additional_links:
+    about_us: 'About us'
+    privacy_policy: 'Privacy policy'
+    terms_and_conditions: 'Terms and conditions'
 
 sign_in_2fa:
   page_title: 'AT Cloud | Enter two-factor authentication code'
@@ -39,18 +48,21 @@ sign_in_error:
     owner.'
 
 sign_up:
-  page_title: 'AT Cloud | Sign on'
-  header: 'Create new account'
-  sign_in_proposition: 'Do you have an account already? [Sign in]'
-  fields:
-    name: 'First name and last name'
+  page_title: 'AT Cloud | Sign up'
+  header: 'Sign up'
+  sign_in_proposition:
+    header: 'Already here?'
+    paragraph: 'Step back to previous page and sign in with your account'
+    button: 'Sign in'
+  form:
+    name: 'First and last name'
     email: 'E-mail address'
     email_help: 'We will require you to confirm this email, we will email you a code that we will ask for later.'
     password_one: 'Password'
     password_one_help: 'Your password must have at least 12 characters. You must use at least one lowercase character,
     one uppercase, one digit and one special character. We highly recommend using password manager.'
     password_repeat: 'Repeat your password'
-  submit: 'Sign up'
+    submit: 'Sign up'
 
 create_profile:
   page_title: 'AT Cloud | Select identifier for your new profile'
