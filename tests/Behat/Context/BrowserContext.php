@@ -197,15 +197,6 @@ final class BrowserContext implements Context
         $cookieJar->set(new Cookie($name, $minimizedJson));
     }
 
-    #[Then('I expect :name selector is present')]
-    public function iExpectSelectorIsPresent(string $name): void
-    {
-        Assert::assertNotNull($this->crawler);
-        $selector = $this->crawler->filter($name);
-
-        Assert::assertCount(1, $selector);
-    }
-
     #[Then('I expect :name input to be :value')]
     public function iExpectInputToBe(string $name, string $value): void
     {

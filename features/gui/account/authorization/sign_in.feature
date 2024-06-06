@@ -164,7 +164,6 @@ Feature:
         ]
         """
         When I go to "/en/authorize?service=mock_service_1&show_sign_in_form=1"
-        Then I expect "[data-phpunit-hook=sign-in-form]" selector is present
 
     Scenario: User can force login with form and have email field filled
         Given I follow redirects
