@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.30.0 (2024-07-05)
+### Changed
+- sign in screen has new, more user-friendly design
+- sign up screen is much more concise and user-friendly
+
 ## 3.29.0 (2024-05-31)
 ### Added
 - user can mark his browser as trusted
@@ -9,7 +14,7 @@ All notable changes to this project will be documented in this file. See [standa
 - user can invalidate his trusted devices
 - user must change password after admin forces the change
 ### Changed
-- modernized local environment~~
+- modernized local environment
 
 ## 3.28.0 (2024-03-28)
 ### Added

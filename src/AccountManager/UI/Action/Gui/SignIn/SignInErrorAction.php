@@ -28,7 +28,7 @@ final class SignInErrorAction extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        return $this->render('pages/landing/sign_in_error.html.twig', [
+        return $this->render('pages/auth/sign_in_error.html.twig', [
             'errorKey' => $errorKey,
         ]);
     }
