@@ -1,0 +1,18 @@
+{% extends 'pages/sign_in_starter.html.twig' %}
+
+{% trans_default_domain 'authorization' %}
+
+{% block title %}{{ 'sign_in_2fa.page_title'|trans }}{% endblock %}
+
+{% block sign_in_body %}
+    <div class="container mt-4 mb-2 pt-md-5" style="max-width: 450px">
+        <div class="d-flex align-items-center justify-content-center w-100 mb-4">
+            <img src="{{ asset('/image/at_cloud_logo.svg') }}" alt="AT Cloud logo" width="60" height="48">
+            <span class="exo text-secondary h2">AT Cloud</span>
+        </div>
+        <div class="shadow bg-body rounded-3 p-3 px-sm-3 px-md-4 mt-4 mb-2 pt-md-5">
+            {% include 'pages/auth/partial/2fa_form.html.twig' %}
+        </div>
+        {% include 'pages/auth/partial/auth_additional_links.html.twig' %}
+    </div>
+{% endblock %}

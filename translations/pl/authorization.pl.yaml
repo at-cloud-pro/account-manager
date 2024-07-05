@@ -27,15 +27,14 @@ sign_in:
 sign_in_2fa:
   page_title: 'AT Cloud | Wprowadź kod z aplikacji autoryzacyjnej'
   header: 'Autoryzacja dwuskładnikowa'
-  description: 'Autoryzacja dwuskładnikowa chroni Twoje konto przed nieautoryzowanym dostępem.'
   fields:
     code: 'Wprowadź kod z aplikacji'
-    cancel: 'Anuluj'
+    cancel: 'Wróć do logowania'
     submit: 'Sprawdź kod'
 
 sign_in_error:
-  page_title: 'AT Cloud | Wystąpił błąd'
-  header: 'Wystąpił błąd'
+  page_title: 'AT Cloud | Wystąpił błąd poczas logowania'
+  header: 'Błąd logowania'
   message:
     invalid_credentials: 'Nie znaleziono użytkownika z podanym adresem e-mail i hasłem.'
     account_locked: 'Twoje konto zostało zablokowane. Skontaktuj się z administratorem aby dowiedzieć się dlaczego.'
@@ -43,6 +42,7 @@ sign_in_error:
     no_callback_params: 'Brak parametrów zwrotnych URL.'
     service_not_recognized: 'Host zwrotny nie został rozpoznany.'
     external_service_disabled: 'Dostęp do usługi, do której próbujesz się zalogować został wyłączony przez jej administratora.'
+    not_authorized: 'Nie masz uprawnień, aby zalogować się do tej usługi. Ustawieniami uprawnień zarządza właściciel usługi.'
 
 sign_up:
   page_title: 'AT Cloud | Zarejestruj się'

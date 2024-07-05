@@ -27,18 +27,17 @@ sign_in:
 sign_in_2fa:
   page_title: 'AT Cloud | Enter two-factor authentication code'
   header: 'Two-factor authorization'
-  description: 'Two-factor authorization protects your account from unauthorized access.'
   fields:
     code: 'Enter code from the application'
     should_trust_device:
       label: 'Trust this device'
       description: 'If you trust this device, you will not be asked for a code again for 90 days.'
-    cancel: 'Cancel'
+    cancel: 'Back to sign in'
     submit: 'Check code'
 
 sign_in_error:
-  page_title: 'AT Cloud | An error occurred'
-  header: 'An error occurred'
+  page_title: 'AT Cloud | Sign-in error occurred'
+  header: 'Sign in error'
   message:
     invalid_credentials: 'User with given name and password was not found.'
     account_locked: 'Your account is locked. Contact your admin to find out why.'
