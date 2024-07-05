@@ -253,7 +253,7 @@ Feature:
             | email    | alice.doe@example.com |
             | password | awesomealice          |
         And I expect to be on "/en/authorize/two-factor-authentication"
-        When I click "Cancel"
+        When I click "Back to sign in"
         Then I expect to be on "/"
 
     Scenario: User can mark his browser as trusted and skip 2FA on second attempt
