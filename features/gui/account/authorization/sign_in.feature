@@ -304,6 +304,6 @@ Feature:
     Scenario: User signs in and is redirected to set up new password
         When I go to "/en/authorize?service=sso"
         When I submit the "sign_in_form" form with:
-            | email                  | peter.doe@example.com |
-            | password               | awesomepeter          |
+            | email    | peter.doe@example.com |
+            | password | awesomepeter          |
         Then I expect to be on "/en/account/me/forced-password-change"
