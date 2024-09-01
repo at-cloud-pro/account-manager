@@ -7,7 +7,7 @@ Feature:
         Given I follow redirects
         When I go to "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/profile/49a82c31-7bc9-4871-92ca-f2f465d2c005/assign-role"
         Then I submit the "assign_role" form with:
-        | role | 884b25be-817c-4e72-9a7f-2197c45c43c2 |
+            | role | 884b25be-817c-4e72-9a7f-2197c45c43c2 |
         Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/profile/49a82c31-7bc9-4871-92ca-f2f465d2c005"
 
     Scenario: As a service owner I assign a role to a profile

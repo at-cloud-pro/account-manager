@@ -76,7 +76,7 @@ Feature:
             | friendlyName                 | Changed regular user               |
             | apiValue                     | CHANGED_ROLE_USER                  |
             | description                  | changed lorem ipsum dolor sit amet |
-            | assignRoleToExistingProfiles | 1                               |
+            | assignRoleToExistingProfiles | 1                                  |
         Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles"
         And I see a success flash message with message "Role changes were saved and edited role was assigned to all existing profiles in this service."
         And I see entity "ServiceRole" in the database:
@@ -99,7 +99,7 @@ Feature:
             | friendlyName | Changed regular user               |
             | apiValue     | CHANGED_ROLE_USER                  |
             | description  | changed lorem ipsum dolor sit amet |
-            | isDefault    | 1                               |
+            | isDefault    | 1                                  |
         Then I expect to be on "/en/service/ba47ebe7-7b17-4259-8867-929d5797ed0f/settings/roles"
         And I see a success flash message with message "Role changes were saved."
         And I see entity "ServiceRole" in the database:

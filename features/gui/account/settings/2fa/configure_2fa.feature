@@ -1,4 +1,3 @@
-
 Feature:
     As an user
     I want to configure 2fa for an account
